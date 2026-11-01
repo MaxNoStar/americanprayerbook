@@ -75,8 +75,10 @@ export function HymnalView({
               </p>
             )}
             <input
+              type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
+              aria-label="Search the hymnal"
               placeholder="Search the first line, or a name"
               className="mb-3 w-full rounded-[var(--radius-md)] border border-rule bg-paper-deep px-3 py-2 font-ui text-sm"
             />
@@ -84,6 +86,7 @@ export function HymnalView({
               <select
                 value={section}
                 onChange={(e) => setSection(e.target.value)}
+                aria-label="Hymnal section"
                 className="mb-3 w-full rounded-[var(--radius-md)] border border-rule bg-paper px-3 py-2 font-ui text-sm"
               >
                 {HYMNAL_SECTIONS.map((name) => (

@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { OfflineSection } from "@/components/office/OfflineSection";
 import { Link } from "@tanstack/react-router";
 import { X } from "lucide-react";
@@ -56,6 +57,28 @@ function Seg<T extends string>({
 
 export function SettingsPanel({ open, onClose }: { open: boolean; onClose: () => void }) {
   const s = useOfficeStore();
+  const panel = useRef<HTMLElement | null>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
+  // The panel is always mounted and slid off-screen, so it needs Escape and
+  // focus handling of its own: it had neither, and a keyboard or screen-reader
+  // user had no way out and no idea it had opened.
+  useEffect(() => {
+    if (!open) return;
+    const returnTo = document.activeElement as HTMLElement | null;
+    panel.current?.querySelector<HTMLElement>("button, [href], select, input")?.focus();
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onCloseRef.current();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      returnTo?.focus?.();
+    };
+  }, [open]);
+
   return (
     <>
       <div
@@ -71,7 +94,9 @@ export function SettingsPanel({ open, onClose }: { open: boolean; onClose: () =>
           "fixed top-0 right-0 z-50 h-full w-full max-w-md bg-paper shadow-[var(--shadow-border)] flex flex-col transition-transform duration-200 ease-out",
           open ? "translate-x-0" : "translate-x-full",
         )}
+        ref={panel}
         role="dialog"
+        aria-modal="true"
         aria-label="Office settings"
         aria-hidden={!open}
         inert={!open ? true : undefined}
@@ -226,6 +251,20 @@ export function SettingsPanel({ open, onClose }: { open: boolean; onClose: () =>
                 { id: "sm", label: "Small" },
                 { id: "md", label: "Medium" },
                 { id: "lg", label: "Large" },
+              ]}
+            />
+          </Row>
+          <Row
+            label="Appearance"
+            hint="Auto follows your device. The office is often said before dawn and after dark."
+          >
+            <Seg<ThemeId>
+              value={s.theme ?? "auto"}
+              onChange={(theme) => s.patch({ theme })}
+              options={[
+                { id: "auto", label: "Auto" },
+                { id: "light", label: "Light" },
+                { id: "dark", label: "Dark" },
               ]}
             />
           </Row>
