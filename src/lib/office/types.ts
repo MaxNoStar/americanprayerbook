@@ -66,6 +66,8 @@ export type ResolvedOffice = {
 export type CreedId = "apostles" | "nicene";
 export type AfterCollectsId = "prayers" | "litany" | "penitential" | "both";
 export type RsvpTheme = "parchment" | "night" | "lamp";
+/** Page theme. "auto" follows the device. */
+export type ThemeId = "auto" | "light" | "dark";
 
 export type AppSection = "office" | "bible" | "rosary" | "hymnal" | "articles" | "guide";
 export type ArticlesPane = "articles" | "homilies" | "confessions";
@@ -90,6 +92,7 @@ export type Settings = {
   hymns: boolean;
   creed: CreedId;
   afterCollects: AfterCollectsId;
+  theme: ThemeId;
   fontSize: "sm" | "md" | "lg";
   rsvpWpm: number;
   rsvpTheme: RsvpTheme;

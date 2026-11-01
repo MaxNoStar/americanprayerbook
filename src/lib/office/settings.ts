@@ -16,6 +16,7 @@ const DEFAULTS: Settings = {
   hymns: true,
   creed: "apostles",
   afterCollects: "prayers",
+  theme: "auto",
   fontSize: "md",
   rsvpWpm: 300,
   rsvpTheme: "parchment",
@@ -39,7 +40,7 @@ type Store = Settings & {
 const SETTINGS_KEYS = [
   "translation", "lectionary", "psalter", "psalmText", "propers", "useProperPsalms",
   "devotionalKalendar", "showRubrics", "extraPrayers", "marianAnthems", "hymns",
-  "creed", "afterCollects", "fontSize", "rsvpWpm", "rsvpTheme",
+  "creed", "afterCollects", "theme", "fontSize", "rsvpWpm", "rsvpTheme",
 ] as const satisfies readonly (keyof Settings)[];
 
 /**
@@ -56,6 +57,7 @@ const ALLOWED = {
   propers: ["1662", "1928"],
   creed: ["apostles", "nicene"],
   afterCollects: ["prayers", "litany", "penitential", "both"],
+  theme: ["auto", "light", "dark"],
   fontSize: ["sm", "md", "lg"],
   rsvpTheme: ["parchment", "night", "lamp"],
 } as const satisfies Partial<Record<keyof Settings, readonly string[]>>;

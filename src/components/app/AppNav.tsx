@@ -11,31 +11,42 @@ const NAV = [
   { to: "/guide", label: "Guide", icon: Lamp },
 ] as const;
 
+/**
+ * A tab bar on a phone, a left rail on a laptop. The app was built mobile-only,
+ * so on a wide screen it was a phone column stranded in empty parchment with a
+ * 1280px-wide tab bar across the bottom.
+ */
 export function AppNav() {
   const rsvpOpen = useOfficeStore((s) => s.rsvpOpen);
   if (rsvpOpen) return null;
 
   return (
     <nav
-      className="fixed bottom-0 inset-x-0 z-40 border-t border-rule/80 bg-paper app-tabbar"
       aria-label="Sections"
+      className="app-tabbar fixed inset-x-0 bottom-0 z-40 border-t border-rule/80 bg-paper
+                 md:inset-y-0 md:left-0 md:right-auto md:w-56 md:border-r md:border-t-0"
     >
-      <div className="mx-auto grid max-w-3xl grid-cols-6">
+      <div className="mx-auto grid max-w-3xl grid-cols-6 md:mx-0 md:max-w-none md:grid-cols-1 md:gap-1 md:p-3 md:pt-6">
+        <p className="hidden md:mb-4 md:block md:px-3">
+          <span className="kicker block">The Daily Office</span>
+          <span className="font-display text-lg text-ink">1928</span>
+        </p>
         {NAV.map(({ to, label, icon: Icon }) => (
           <Link
             key={to}
             to={to}
-            // `/articles` also covers the homilies and confessions readers.
             activeOptions={{ exact: false }}
-            className="flex flex-col items-center justify-center gap-1 min-h-14 font-ui text-[0.65rem] tracking-wide text-muted"
+            className="flex min-h-14 flex-col items-center justify-center gap-1 font-ui text-[0.65rem] tracking-wide text-muted
+                       md:min-h-11 md:flex-row md:justify-start md:gap-3 md:rounded-[var(--radius-md)] md:px-3 md:text-sm
+                       md:hover:bg-paper-deep"
             activeProps={{
-              className: "text-rubric",
+              className: "text-rubric md:bg-paper-deep",
               "aria-current": "page",
             }}
           >
             {({ isActive }) => (
               <>
-                <Icon className="size-5" strokeWidth={isActive ? 2.2 : 1.7} />
+                <Icon className="size-5 shrink-0" strokeWidth={isActive ? 2.2 : 1.7} />
                 {label}
               </>
             )}

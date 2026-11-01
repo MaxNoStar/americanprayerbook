@@ -39,7 +39,70 @@
   --spacing-safe: env(safe-area-inset-bottom, 0px);
 }
 
+/*
+ * Dark mode. The office is prayed before dawn and after dark, so this is not a
+ * cosmetic alternate — it is half the use of the app.
+ *
+ * The parchment is inverted rather than greyed: a warm near-black page, warm
+ * off-white ink, and a rubric lifted well off the deep red, which is close to
+ * unreadable on a dark ground.
+ *
+ * "Auto" follows the system; the data-theme attribute overrides it either way.
+ */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-paper: #16120f;
+    --color-paper-deep: #221c17;
+    --color-ink: #ece0cb;
+    --color-ink-soft: #c3b7a2;
+    --color-rubric: #d98a86;
+    --color-muted: #9a8e7c;
+    --color-rule: #3a322a;
+    --color-surface: #1e1812;
+    --color-accent: #d98a86;
+    --color-accent-fg: #16120f;
+    --shadow-border:
+      0 0 0 1px rgba(236, 224, 203, 0.1), 0 1px 2px rgba(0, 0, 0, 0.5);
+  }
+}
+
+:root[data-theme="dark"] {
+  --color-paper: #16120f;
+  --color-paper-deep: #221c17;
+  --color-ink: #ece0cb;
+  --color-ink-soft: #c3b7a2;
+  --color-rubric: #d98a86;
+  --color-muted: #9a8e7c;
+  --color-rule: #3a322a;
+  --color-surface: #1e1812;
+  --color-accent: #d98a86;
+  --color-accent-fg: #16120f;
+  --shadow-border:
+    0 0 0 1px rgba(236, 224, 203, 0.1), 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* The laid-paper texture has to invert with it, or it glows. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .paper-bg {
+    background-image:
+      linear-gradient(180deg, rgba(34, 28, 23, 0.5), rgba(14, 11, 9, 0.6)),
+      repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(236, 224, 203, 0.02) 28px);
+  }
+}
+:root[data-theme="dark"] .paper-bg {
+  background-image:
+    linear-gradient(180deg, rgba(34, 28, 23, 0.5), rgba(14, 11, 9, 0.6)),
+    repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(236, 224, 203, 0.02) 28px);
+}
+
 @layer base {
+  /* Focus was visible on exactly two elements; every hand-rolled button fell
+     back to the UA outline, which reads poorly on the parchment. */
+  :focus-visible {
+    outline: 2px solid var(--color-rubric);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -58,6 +121,16 @@
 
 .app-tabbar {
   padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* On a laptop the nav is a left rail, so nothing needs to clear the bottom. */
+@media (min-width: 48rem) {
+  :root {
+    --spacing-app-nav: 0px;
+  }
+  .app-tabbar {
+    padding-bottom: 0;
+  }
 }
 .rosary-page {
   height: 100dvh;

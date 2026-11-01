@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useOfficeStore } from "@/lib/office/settings";
-import type { LectionaryId, PsalmTextId, PsalterId, ProperId, RsvpTheme, Translation } from "@/lib/office/types";
+import type { LectionaryId, PsalmTextId, PsalterId, ProperId, RsvpTheme, Translation, ThemeId } from "@/lib/office/types";
 import { cn } from "@/lib/utils";
 
 function Row({

@@ -24,8 +24,8 @@ export function OfflineSection() {
 
       {!supported || !registered ? (
         <p className="text-xs text-muted leading-relaxed">
-          This page is not being served over a secure connection, so it cannot be saved for offline
-          use. Open it over https, or from localhost, and this will become available.
+          Saving for offline use is not available here. It needs a browser that supports service
+          workers, on a page served over https or from localhost.
         </p>
       ) : (
         <>
