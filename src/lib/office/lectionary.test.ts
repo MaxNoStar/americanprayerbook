@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { parseLesson } from "./scripture.ts";
+import type { DayOffice } from "./types.ts";
 
 const lect = JSON.parse(
   readFileSync(new URL("../../data/lectionary-1662.json", import.meta.url), "utf8"),
@@ -149,4 +150,88 @@ test("parseLesson handles combined and whole-book 1662 appointments", () => {
   assert.equal(toEnd[0]?.chapter, 5);
   assert.equal(toEnd[0]?.from, 21);
   assert.equal(toEnd[0]?.to, 999);
+});
+
+// ---- the American table, against the 1945 table it was transcribed from -------
+//
+// The transcription read a page that prints Morning and Evening side by side, and
+// where the two columns did not line up, rows slid: a Monday's evening lessons
+// became its morning's, the week's last evening fell off the end, and whole weeks
+// sat half a row out. See docs/liturgical-questions.md.
+
+const NEW_TESTAMENT = new Set([
+  "mat", "mrk", "luk", "jhn", "act", "rom", "1co", "2co", "gal", "eph", "php", "col", "1th", "2th",
+  "1ti", "2ti", "tit", "phm", "heb", "jas", "1pe", "2pe", "1jn", "2jn", "3jn", "jud", "rev",
+]);
+
+const ROWS_1928 = Object.entries(lect1928.weeks).flatMap(([week, days]) =>
+  Object.entries(days as Record<string, DayOffice>).map(([day, row]) => ({ week, day, row })),
+);
+
+test("every week of the American table has all seven days, and only them", () => {
+  // Christmastide alone is dated rather than weekly.
+  const DATED = new Set(["christmas-week", "christmas-1", "christmas-2"]);
+  const SEVEN = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
+  for (const [week, days] of Object.entries(lect1928.weeks)) {
+    if (DATED.has(week)) continue;
+    assert.deepEqual(Object.keys(days as object), SEVEN, week);
+  }
+});
+
+test("every office in the American table has its psalms and both lessons", () => {
+  const empty: string[] = [];
+  for (const { week, day, row } of ROWS_1928) {
+    for (const office of ["mp", "ep"] as const) {
+      const o = row[office];
+      if (!o.psalms.length) empty.push(`${week} ${day} ${office} psalms`);
+      if (!o.first) empty.push(`${week} ${day} ${office} first`);
+      if (!o.second) empty.push(`${week} ${day} ${office} second`);
+    }
+  }
+  assert.deepEqual(empty, []);
+});
+
+test("the Old Testament for First Lessons, the New for Second", () => {
+  // "The Old Testament is appointed for the First Lessons, and the New Testament
+  // for the Second Lessons, at Morning and Evening Prayer throughout the year."
+  // A row that has slid across a column breaks this first.
+  const wrong: string[] = [];
+  const check = (where: string, o: { first: string; second: string }) => {
+    const first = parseLesson(o.first)[0]?.book;
+    const second = parseLesson(o.second)[0]?.book;
+    if (!first || NEW_TESTAMENT.has(first)) wrong.push(`${where} first: ${o.first}`);
+    if (!second || !NEW_TESTAMENT.has(second)) wrong.push(`${where} second: ${o.second}`);
+  };
+  for (const { week, day, row } of ROWS_1928) {
+    check(`${week} ${day} mp`, row.mp);
+    check(`${week} ${day} ep`, row.ep);
+  }
+  for (const h of lect1928.holyDays) {
+    check(`${h.name} mp`, h.mp);
+    check(`${h.name} ep`, h.ep);
+  }
+  assert.deepEqual(wrong, []);
+});
+
+test("the rows that had slid read as the 1945 table prints them", () => {
+  const row = (week: string, day: string) => (lect1928.weeks as Record<string, Record<string, DayOffice>>)[week]![day]!;
+
+  // Rogation Monday to the Saturday after Ascension Day.
+  assert.deepEqual(row("easter-5", "mon").mp, { psalms: ["Ps 104"], first: "Deuteronomy 8:1-11, 17-20", second: "Matthew 6:5-15" });
+  assert.deepEqual(row("easter-5", "wed").ep, { psalms: ["Ps 99"], first: "Three Children 29-37", second: "Luke 24:44-53" });
+  assert.deepEqual(row("easter-5", "thu").mp, { psalms: ["Ps 96"], first: "Daniel 7:9-10, 13-14", second: "Ephesians 4:1-16" });
+  assert.deepEqual(row("easter-5", "thu").ep, { psalms: ["Ps 24", "Ps 47"], first: "Isaiah 33:5-6, 17, 20-22", second: "Hebrews 4:14-5:10" });
+  assert.deepEqual(row("easter-5", "sat").ep, { psalms: ["Ps 8", "Ps 98"], first: "Jeremiah 23:5-8", second: "Acts 2:1-21" });
+
+  // The week had no Thursday or Saturday, and its Monday held Tuesday's lessons.
+  assert.deepEqual(row("septuagesima", "mon").mp, { psalms: ["Ps 123", "Ps 127"], first: "Genesis 1:1-19", second: "Mark 6:7-13" });
+  assert.equal(row("septuagesima", "thu").mp.first, "Genesis 3");
+  assert.equal(row("septuagesima", "sat").ep.first, "Amos 5:1-13");
+
+  // The Saturdays before Advent, which used to repeat the Sunday.
+  assert.deepEqual(row("3-before-advent", "sat").mp, { psalms: ["Ps 104"], first: "Malachi 3:16-4:6", second: "1 Peter 3:1-12" });
+  assert.deepEqual(row("2-before-advent", "sat").ep, { psalms: ["Ps 99", "Ps 100"], first: "Wisdom 7:22-8:1", second: "Jude" });
+
+  // The Third Week in Advent had no psalms at all.
+  assert.deepEqual(row("advent-3", "wed").mp.psalms, ["Ps 1", "Ps 15"]);
 });

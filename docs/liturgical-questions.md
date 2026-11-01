@@ -17,8 +17,16 @@ text layer:
 | `Lectionary_1945.pdf` | the revised lectionary in use **1945–1978** |
 
 The HTML paths under `/1928/` (`Tables.htm`, `Lectionary.htm`, `BCP1928.htm`)
-all 404; the contents page links only PDFs. Extract them with
-`pdftotext -layout`.
+all 404; the contents page links only PDFs. `Propers.pdf` from the same page holds
+the Collects, Epistles and Gospels.
+
+**Read the page images, not the text layer.** `pdftotext -layout` interleaves the
+Morning and Evening columns of the 1945 table wherever their rows are not level,
+and that is how the table in item 8 came to be wrong. Morning is on the left of
+every spread: the header says so, and the starred lessons, which the rubric gives
+to Morning Prayer, never appear on the right. These PDFs are also retypings with
+slips of their own (item 8 lists the ones found), so a reading is checked against
+its neighbours as well as against the page.
 
 **A warning worth repeating:** web searches on "1928 Book of Common Prayer"
 freely mix the **American 1928 BCP** with the **English 1928 Proposed Book**,
@@ -135,7 +143,9 @@ is exact and not a coincidence:
 |---|---|---|---|
 | Ash Wednesday MP | Isa. 58:1-12 / Heb. 12:1-14 | **identical** | Isa. 58 / Luke 15 |
 | Ash Wednesday EP | Jonah 3-4 / Luke 15:10-32 | **identical** | Isa. 1:2-20 / Luke 3:1-22 |
-| Ascension MP | Isa. 33:5-6,17,20-22 / Heb. 4:14-5:10 | **identical** | II Kings 2:1-15 / Heb. 4:14-5:10 |
+
+(The table above originally had a third row showing Ascension Day agreeing too.
+That row rested on the interleaved text and was the app's slid row; see item 8.)
 
 This is the right table to ship. The 1928 Prayer Book was reprinted from 1945
 onward carrying the revised lectionary, so the 1945 tables are what "the 1928
@@ -150,6 +160,54 @@ at the import site in `src/lib/office/lectionary.ts`.
 `weeks["easter-5"].sun.mp.first` read `"Ezekiel 34:25-3"` — an end verse below
 its start. Corrected to `"Ezekiel 34:25-31"`. It was the only such defect among
 all 1,600 references in the file.
+
+### 8. Rows of the American table had slid across its columns — *fixed*
+
+Found by reading every row of `Lectionary_1945.pdf` by the position of its words on
+the page and comparing the result with `src/data/lectionary-1928.json`, then checking
+each disagreement against the page image.
+
+The transcription had read Morning and Evening as one stream, so wherever a line
+wrapped on one side the two columns came apart, and a row's evening lessons became
+the next row's morning. Whole stretches sat half a row out and the last evening of
+the week fell off the end; a Saturday with no row fell back to repeating the Sunday.
+
+| | what was wrong |
+|---|---|
+| The Fifth Sunday after the Epiphany, all week | half a row out |
+| The Sixth Sunday after the Epiphany, the Sunday | two sets of lessons run together |
+| Septuagesima week | Monday held Tuesday's lessons; no Thursday or Saturday |
+| The Second Sunday after Easter, Thursday on | half a row out; Saturday's evening left in a stray row |
+| Rogation Monday to the Saturday after Ascension Day | half a row out (this was open question B) |
+| The Sixteenth Sunday after Trinity, Wednesday evening on | half a row out; a stray row |
+| The Twenty-third Sunday after Trinity, Thursday evening on | half a row out |
+| The Third and Second Sundays before Advent | rows missing, the rest displaced; no Saturdays |
+| The Third Sunday in Advent, all week | no psalms at all |
+
+And some single cells: Psalms 22:23 for 21:23 on the Third Sunday before Advent;
+Ps. 77 for Ps. 7 (Trinity VII Tuesday), Ps. 73 for Ps. 44 (Trinity I Saturday), Ps. 25
+and Ps. 66 where there were none (Trinity XXII Tuesday, Trinity XXIV Sunday); psalm
+sections and second psalms dropped (69:30-37 in five places, 89:1-19, 119:1-16,
+31:1-6, 21:1-6 & 24, 137:1-6 & 138, 141:1-4 & 142); "68 or 27" read as both; **Ecclus.
+2:1-11 for Eccles. 2:1-11, 18-23** on Trinity V, reading the wrong book; Luke 3:10-17
+for 13:10-17 on Trinity XVII; I Cor. 3:1-7 for 3:1-17; Acts 16:6-16 for 16:6-15; Acts
+25:1-27 for 25:13-27; Gen. 22:1-14 for 22:1-14, 19. Among the Fixed Holy Days: St.
+Andrew's evening John 11:20-36 for 12:20-36, and St. Matthew's Job 29:12-25 for 28:12
+and Psalm 119 whole for 119:1-16.
+
+**Where the PDF itself has slipped, the app keeps the sense of the table:** Ezek. 4:12-20
+sits between 14:1-11 and 18:1-4 and is read as 14:12-20; Isa. 10:1-11 sits before 40:12-17
+and is read as 40:1-11; Rev. 19:1-46 is 19:1-16; Pet. 1:1-9 on January 11 is I Peter.
+
+What the table still does not do, deliberately left alone: it prints a second set
+of lessons for most Sundays, and the app takes the first; and it prints an Eve row
+for each Fixed Holy Day, with footnotes moving a few lessons in particular seasons,
+none of which the app reads. Those are features to add, not errors in what is there.
+
+`lectionary.test.ts` now checks that every week has its seven days and every office
+its psalms and both lessons, and tests the rubric that "the Old Testament is appointed
+for the First Lessons, and the New Testament for the Second Lessons", which a row
+that has slid across a column breaks first.
 
 ---
 
@@ -169,32 +227,3 @@ Ember Days in that same week. Nothing in the 1928 tables settles it.
 
 **What would settle it:** a printed 1928 BCP, an almanac, or an *ordo* for 2022
 or 2023 showing the September or December Ember Days.
-
-### B. Evening Prayer in the Ascension week may be a day out
-
-In the Ascension week the app's **evening** offices look shifted one day early
-against the 1945 table:
-
-| | app | 1945 table |
-|---|---|---|
-| Rogation Wednesday EP | Ps 96, Dan. 7:9-10 13-14, Eph. 4:1-16 | Ps 144, Jer. 14:1-9, 1 John 5:5-15 |
-| Ascension Day EP | Ps 15, Micah 4:1-7, … | Ps 96, Dan. 7:9-10 13-14, Eph. 4:1-16 |
-| Friday after Ascension EP | — | Ps 15, 108:1-5, Micah 4:1-7, Rom. 8:31 |
-
-So the app's Ascension Day evening carries what 1945 gives the *Friday after*,
-and Ascension Day's own evening sits a day earlier on Rogation Wednesday.
-
-It may equally be deliberate: Evening Prayer on the eve of a feast belonging to
-that feast is ordinary first-evensong practice, and the 1945 table does print
-an "Ascension Eve" row.
-
-**Why this is not being changed on the strength of the research.**
-`Lectionary_1945.pdf` prints Morning and Evening in two page columns whose
-left/right order flips between spreads — in the Ash Wednesday spread the
-morning column is on the left, in the Ascension spread it is on the right — and
-`pdftotext` interleaves them. Column position therefore cannot be trusted to
-say which office a cell belongs to, and a plausible-looking conclusion here
-would be built on an artifact of text extraction rather than on the book.
-
-**What would settle it:** a printed copy, or the page images rather than the
-text layer, for the Rogation-to-Ascension spread.
