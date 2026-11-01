@@ -1,3 +1,13 @@
+// Despite the filename and the "1928" id, this table is the *1945* American
+// lectionary, not the 1928-1944 one. Verified against the two official tables
+// (justus.anglican.org, Lectionary_1928.pdf and Lectionary_1945.pdf): Ash
+// Wednesday here reads Isa. 58:1-12 / Heb. 12:1-14 at Morning Prayer and
+// Jonah 3-4 / Luke 15:10-32 at Evening, which is the 1945 table verbatim; the
+// 1928 table instead appoints Isa. 58 / Luke 15 and Isa. 1:2-20 / Luke 3:1-22.
+// This is the right table to ship: 1928 Prayer Books printed from 1945 onward
+// carry the revised lectionary, so it is what "the 1928 office" means in
+// practice. The id stays "1928" so no persisted setting has to migrate; the
+// Settings label says "American". See docs/liturgical-questions.md.
 import lect1928 from "@/data/lectionary-1928.json";
 import lect1662 from "@/data/lectionary-1662.json";
 import lect1871 from "@/data/lectionary-1871.json";

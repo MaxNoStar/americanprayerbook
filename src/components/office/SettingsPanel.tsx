@@ -120,13 +120,13 @@ export function SettingsPanel({ open, onClose }: { open: boolean; onClose: () =>
           </Row>
           <Row
             label="Daily lessons"
-            hint="Cranmer’s original 1662 table (civil year), the 1871 revised tables printed in later 1662 books, or the 1928 Christian-year lectionary."
+            hint="Cranmer’s original 1662 table (civil year), the 1871 revised tables printed in later 1662 books, or the American Christian-year lectionary — the 1945 revision, as carried in 1928 Prayer Books printed from that year on."
           >
             <Seg<LectionaryId>
               value={s.lectionary === "1871" || s.lectionary === "1662" ? s.lectionary : "1928"}
               onChange={(lectionary) => s.patch({ lectionary })}
               options={[
-                { id: "1928", label: "1928" },
+                { id: "1928", label: "American" },
                 { id: "1662", label: "1662" },
                 { id: "1871", label: "1871" },
               ]}
@@ -134,14 +134,14 @@ export function SettingsPanel({ open, onClose }: { open: boolean; onClose: () =>
           </Row>
           <Row
             label="Psalm cycle"
-            hint="Which Psalms are appointed: the thirty-day cycle, or the 1928 lectionary tables."
+            hint="Which Psalms are appointed: the thirty-day cycle, or the same American lectionary tables used for the lessons."
           >
             <Seg<PsalterId>
               value={s.psalter}
               onChange={(psalter) => s.patch({ psalter })}
               options={[
                 { id: "30day", label: "30-day" },
-                { id: "1928", label: "1928 lectionary" },
+                { id: "1928", label: "Lectionary" },
               ]}
             />
           </Row>
