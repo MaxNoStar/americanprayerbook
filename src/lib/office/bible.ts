@@ -1,3 +1,4 @@
+import { asset } from "../base-path.ts";
 import type { PsalmTextId, Translation } from "./types";
 import { bookFallbacks, cleanVerseText, parseLesson, type VerseRef } from "./scripture";
 import type { BibleBookMeta } from "./bible-catalog";
@@ -23,7 +24,7 @@ async function loadBook(translation: BibleId, book: string): Promise<ChapterMap 
     const hit = cache.get(key);
     if (hit) return hit;
     try {
-      const res = await fetch(`/bible/${translation}/${id}.json`);
+      const res = await fetch(asset(`bible/${translation}/${id}.json`));
       if (!res.ok) continue;
       const data = (await res.json()) as ChapterMap;
       cache.set(key, data);
@@ -107,7 +108,7 @@ const manifestCache = new Map<Translation, BibleBookMeta[]>();
 export async function loadManifest(translation: Translation): Promise<BibleBookMeta[]> {
   const hit = manifestCache.get(translation);
   if (hit) return hit;
-  const res = await fetch(`/bible/${translation}/manifest.json`);
+  const res = await fetch(asset(`bible/${translation}/manifest.json`));
   if (!res.ok) return [];
   const data = (await res.json()) as BibleBookMeta[];
   manifestCache.set(translation, data);

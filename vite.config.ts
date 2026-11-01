@@ -2,6 +2,8 @@ import { defineConfig } from "vite";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import viteReact from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
+// @ts-expect-error JS plugin alongside the TS config
+import { swManifest } from "./scripts/sw-manifest-plugin.mjs";
 
 /**
  * Static single-page build. There is no server: every route renders in the
@@ -20,6 +22,17 @@ export default defineConfig({
     tanstackRouter({ target: "react", autoCodeSplitting: true }),
     tailwindcss(),
     viteReact(),
+    // Must run after the bundle exists: it rewrites dist/sw.js in place.
+    swManifest({
+      extra: [
+        "manifest.webmanifest",
+        "favicon.svg",
+        "favicon-32.png",
+        "icon-192.png",
+        "icon-512-v3.png",
+        "apple-touch-icon-v3.png",
+      ],
+    }),
   ],
   build: {
     outDir: "dist",

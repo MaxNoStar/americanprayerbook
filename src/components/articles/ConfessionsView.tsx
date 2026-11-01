@@ -6,7 +6,6 @@ import { RsvpReader } from "@/components/rsvp/RsvpReader";
 import { CONFESSIONS_PREFACE, type Confession, type ConfessionMeta } from "@/data/confessions";
 import { confessionToVerses, loadConfession, loadConfessionCatalog } from "@/lib/office/confessions";
 import { roman } from "@/lib/office/homilies";
-import { registerOffline } from "@/lib/office/offline";
 import type { LoadedVerse } from "@/lib/office/bible";
 import { cn } from "@/lib/utils";
 
@@ -30,7 +29,6 @@ export function ConfessionsView({
   const [rsvp, setRsvp] = useState<RsvpTarget | null>(null);
 
   useEffect(() => {
-    registerOffline();
     let live = true;
     loadConfessionCatalog().then((list) => {
       if (live) setCatalog(list);

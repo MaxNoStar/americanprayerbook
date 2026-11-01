@@ -1,3 +1,4 @@
+import { asset } from "../base-path.ts";
 import type { Homily, HomilyMeta, HomilyPart } from "@/data/homilies";
 import type { LoadedVerse } from "./bible";
 
@@ -88,7 +89,7 @@ const homilyCache = new Map<string, Homily>();
 
 export async function loadHomilyCatalog(): Promise<HomilyMeta[]> {
   if (catalogCache) return catalogCache;
-  const res = await fetch("/homilies/manifest.json");
+  const res = await fetch(asset("homilies/manifest.json"));
   if (!res.ok) return [];
   const data = (await res.json()) as HomilyMeta[];
   catalogCache = data;
@@ -99,7 +100,7 @@ export async function loadHomily(id: string): Promise<Homily | null> {
   const hit = homilyCache.get(id);
   if (hit) return hit;
   try {
-    const res = await fetch(`/homilies/${id}.json`);
+    const res = await fetch(asset(`homilies/${id}.json`));
     if (!res.ok) return null;
     const data = (await res.json()) as Homily;
     if (!data?.id || !Array.isArray(data.parts)) return null;

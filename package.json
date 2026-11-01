@@ -12,7 +12,8 @@
     "typecheck": "tsc --noEmit",
     "test": "TZ=America/New_York node --experimental-strip-types --test \"src/**/*.test.ts\"",
     "lint": "eslint .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "test:offline": "node scripts/offline-smoke.mjs"
   },
   "dependencies": {
     "@fontsource/eb-garamond": "^5.3.0",

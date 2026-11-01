@@ -1,3 +1,4 @@
+import { OfflineSection } from "@/components/office/OfflineSection";
 import { Link } from "@tanstack/react-router";
 import { X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -257,10 +258,7 @@ export function SettingsPanel({ open, onClose }: { open: boolean; onClose: () =>
             Prayer Book Psalter or from the public-domain King James Version and World English Bible
             (with Apocrypha). Preferences stay on this device. Nothing is collected or sent anywhere.
           </p>
-          <p className="mt-3 text-xs text-muted leading-relaxed">
-            After the office has loaded once, the Prayer Book and the Bible remain on this device and can
-            be prayed without an internet connection. Add the page to your Home Screen to keep it at hand.
-          </p>
+            <OfflineSection />
           <Link
             to="/guide"
             onClick={onClose}

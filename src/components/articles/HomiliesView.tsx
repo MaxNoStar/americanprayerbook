@@ -5,7 +5,6 @@ import { RsvpLaunch } from "@/components/rsvp/RsvpLaunch";
 import { RsvpReader } from "@/components/rsvp/RsvpReader";
 import { HOMILIES_PREFACE, HOMILY_BOOKS, type Homily, type HomilyMeta } from "@/data/homilies";
 import { homilyToVerses, loadHomily, loadHomilyCatalog, partParagraphs, partTitle, roman } from "@/lib/office/homilies";
-import { registerOffline } from "@/lib/office/offline";
 import type { LoadedVerse } from "@/lib/office/bible";
 import { cn } from "@/lib/utils";
 
@@ -29,7 +28,6 @@ export function HomiliesView({
   const [rsvp, setRsvp] = useState<RsvpTarget | null>(null);
 
   useEffect(() => {
-    registerOffline();
     let live = true;
     loadHomilyCatalog().then((list) => {
       if (live) setCatalog(list);

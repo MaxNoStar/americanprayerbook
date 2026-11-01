@@ -15,7 +15,6 @@ import * as L from "@/data/liturgy";
 import { longDate } from "@/lib/office/calendar";
 import { loadLesson, loadPsalms, type LoadedVerse } from "@/lib/office/bible";
 import { resolveOffice } from "@/lib/office/lectionary";
-import { registerOffline } from "@/lib/office/offline";
 import { isEasterDay, mayOmitVenite, sentenceOccasion, veniteAntiphon } from "@/lib/office/seasonal";
 import { selectSettings, useOfficeStore } from "@/lib/office/settings";
 import { useShallow } from "zustand/react/shallow";
@@ -94,10 +93,6 @@ export function OfficeView({
   const [mpGospelCanticle, setMpGospelCanticle] = useState<"benedictus" | "jubilate">("benedictus");
   const [epCanticle, setEpCanticle] = useState<"magnificat" | "cantate" | "bonum">("magnificat");
   const [epGospelCanticle, setEpGospelCanticle] = useState<"nunc" | "deus" | "benedic">("nunc");
-
-  useEffect(() => {
-    registerOffline();
-  }, []);
 
   const resolved = useMemo(
     () => resolveOffice(date, office, settings),

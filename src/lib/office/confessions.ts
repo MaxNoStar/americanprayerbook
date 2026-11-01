@@ -1,3 +1,4 @@
+import { asset } from "../base-path.ts";
 import type { Confession, ConfessionMeta } from "@/data/confessions";
 import type { LoadedVerse } from "./bible.ts";
 import { splitSentences } from "./homilies.ts";
@@ -7,7 +8,7 @@ const confessionCache = new Map<string, Confession>();
 
 export async function loadConfessionCatalog(): Promise<ConfessionMeta[]> {
   if (catalogCache) return catalogCache;
-  const res = await fetch("/confessions/manifest.json");
+  const res = await fetch(asset("confessions/manifest.json"));
   if (!res.ok) return [];
   const data = (await res.json()) as ConfessionMeta[];
   catalogCache = data;
@@ -18,7 +19,7 @@ export async function loadConfession(id: string): Promise<Confession | null> {
   const hit = confessionCache.get(id);
   if (hit) return hit;
   try {
-    const res = await fetch(`/confessions/${id}.json`);
+    const res = await fetch(asset(`confessions/${id}.json`));
     if (!res.ok) return null;
     const data = (await res.json()) as Confession;
     if (!data?.id || !Array.isArray(data.parts)) return null;
