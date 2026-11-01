@@ -3,6 +3,10 @@
 
 Source: public-domain HTML tables at eskimo.com/~lhowell/bcp1662 (1871 calendar).
 The Act of Parliament (34 & 35 Vict. c. 37) put these tables in the 1662 book.
+
+The JSON has since been corrected by hand, cell by cell, from the table's own
+pattern: that page has typing slips, and this parser mangles a few compound links.
+Running this again undoes those corrections. See docs/liturgical-questions.md, item 12.
 """
 from __future__ import annotations
 

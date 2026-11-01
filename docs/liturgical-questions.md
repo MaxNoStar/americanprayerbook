@@ -261,6 +261,35 @@ pinned by `calendar.test.ts`.
 
 ---
 
+### 12. The 1871 table carried its website's typing slips — *fixed*
+
+`lectionary-1871.json` was scraped from the transcription at
+[eskimo.com/~lhowell/bcp1662](https://www.eskimo.com/~lhowell/bcp1662/info/calendar.html),
+which was typed by hand and has slips of its own, and `parse-1871-table.py` added a
+few more by joining two links into one span. Three of them named chapters that do not
+exist, so the lesson came up blank: Exodus 115, John 23, Zechariah 38.
+
+That page is the only copy to hand, so these were settled by the table's own
+structure, not by a second reading of it. The Second Lessons run through the New
+Testament twice a year, Mornings and Evenings changing places at midsummer, so each
+reading has a twin; the First Lessons run in order, each ending where the next begins.
+
+| Cells | Was | Now | Evidence |
+|---|---|---|---|
+| Mornings of 11–23 August | Ezekiel 7 … 36 | Jeremiah 7 … 36 | Jeremiah is being read on the Evenings between them, and Morning takes it up again on the 25th. Ezekiel begins on the 27th |
+| 13 Feb EP | Exodus 115:1-22 | Exodus 15:1-22 | 14 Feb begins at 15:22 |
+| 18 Oct EP | Zechariah 38:1-15 | Ecclesiasticus 38:1-15 | St. Luke: "Honour a physician." The page has only "38:1-15" |
+| 27 Dec MP | John 23:1-36 | John 13:23-36 | St. John: the disciple leaning on Jesus' bosom, at verse 23 |
+| 11 Jun MP | John 4:31-54 | Acts 4:31-37 | St. Barnabas is named at Acts 4:36. The page has "4:31" under the column's John |
+| 27 Jan EP | Genesis 49:1-17 | Genesis 41:1-17 | 28 Jan begins at 41:17 |
+| 12–16 Oct EP | Habakkuk 3, Haggai 2:4, Zechariah 1, Ecclus. 2:10 | Habakkuk 2, Zephaniah 2:4-15, Haggai 1, Haggai 2:10-23 | The Mornings beside them: Zephaniah 1:14–2:4, Zephaniah 3, Haggai 2:1-10 |
+| 7 Sep EP, 30 Oct EP | Ezekiel 27:26-21, Wisdom 6:22-7 | Ezekiel 27:26-36, Wisdom 6:22-7:15 | They ran backward, and so read nothing. Wisdom 7:15 opens the next day |
+| 15 Feb, 28 Mar, 15 Apr, 12 May, 13 Aug, 14 Oct, 10 Nov | Matthew 25:3, Luke 3:23, Galatians 2:13, 1 Timothy 1:1-17, Romans 11:25, Luke 11:1-29, Hebrews 3:17 | Matthew 25:31, Luke 3:1-23, Galatians 5:13, 1 Timothy 1:1-18, Romans 11:1-25, Luke 11:29, Hebrews 3:7 | Each one's twin in the other half of the year |
+| 10 Jun, 17 Jun, 11 Jul, 15 Jul, 18 Jul, 22 Jul, 24 Jul, 4 Aug, 30 Aug | the whole of both chapters | where the lesson actually ends | The page was right ("30 & 31:1", "1 & 3"); the parser was not |
+
+`src/data/lectionary-1871.test.ts` holds the table to that pattern. Running the
+parser again undoes all of this. The cells the pattern cannot reach are open item B.
+
 ## Open
 
 ### A. Ember Days when the anchor date is itself a Wednesday
@@ -277,3 +306,18 @@ Ember Days in that same week. Nothing in the 1928 tables settles it.
 
 **What would settle it:** a printed 1928 BCP, an almanac, or an *ordo* for 2022
 or 2023 showing the September or December Ember Days.
+
+### B. Two 1871 holy-day lessons that read oddly, and the row for 29 February
+
+A holy day's lesson stands outside the courses, so the pattern in item 12 cannot
+check it. These read as slips and are left as the page has them:
+
+- **St. Thomas, 21 December, Morning:** John 19:1-24, the Passion, where the story of
+  Thomas is at John 20. Probably John 20:19-24.
+- **The Circumcision, 1 January, Morning:** Genesis 17:19-27, where the covenant of
+  circumcision begins at verse 9. Probably Genesis 17:9-27.
+- **29 February:** Matthew 7 and Romans 12 stand outside both courses.
+
+*What would settle it:* the Schedule to the Act itself,
+[34 & 35 Vict. c. 37](https://www.legislation.gov.uk/ukpga/Vict/34-35/37/schedule), or
+any Prayer Book printed between 1872 and 1922.
