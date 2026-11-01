@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { parseLesson, type VerseRef } from "./scripture.ts";
+import { bookFallbacks, parseLesson, type VerseRef } from "./scripture.ts";
 
 function fmt(refs: VerseRef[]): string {
   return refs.map((r) => `${r.book} ${r.chapter}:${r.from}-${r.to}`).join(" | ");
@@ -94,4 +94,33 @@ test("every lectionary lesson string parses to at least one verse range", () => 
   }
 
   assert.deepEqual(failures, []);
+});
+
+test("Susanna and Bel read as themselves, not as the first chapter of Daniel", () => {
+  // The 1662 table appoints "Susanna" for Evening Prayer on 22 November and "Bel
+  // and the Dragon" for Morning Prayer on 23 November. The Greek Daniel comes
+  // first in the fallback order only where a reference can be mapped into it, and
+  // these cannot: they parse to chapter 1, which in dag.json is Daniel 1.
+  const OPENINGS: Record<string, Record<string, RegExp>> = {
+    kjv: { sus: /^There dwelt a man in Babylon/, bel: /^And king Astyages/ },
+    web: { sus: /^A man lived in Babylon/, bel: /^King Astyages/ },
+  };
+  for (const [translation, books] of Object.entries(OPENINGS)) {
+    for (const [lesson, id] of [["Susanna", "sus"], ["Bel and the Dragon", "bel"]] as const) {
+      assert.equal(parseLesson(lesson)[0]?.book, id);
+      const file = bookFallbacks(id)
+        .map((candidate) => new URL(`../../../public/bible/${translation}/${candidate}.json`, import.meta.url))
+        .find((url) => {
+          try {
+            readFileSync(url);
+            return true;
+          } catch {
+            return false;
+          }
+        });
+      assert.ok(file, `${translation} has ${id}`);
+      const book = JSON.parse(readFileSync(file!, "utf8"));
+      assert.match(book["1"]["1"], books[id]!, `${translation} ${lesson}`);
+    }
+  }
 });

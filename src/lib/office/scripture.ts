@@ -163,8 +163,6 @@ const ALIASES: [string, string][] = [
 
 const FALLBACKS: Record<string, string[]> = {
   s3y: ["dag", "s3y"],
-  sus: ["dag", "sus"],
-  bel: ["dag", "bel"],
   lje: ["bar", "lje"],
   esg: ["esg", "est"],
 };
