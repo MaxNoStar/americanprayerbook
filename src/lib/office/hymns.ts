@@ -98,14 +98,18 @@ function seasonSections(day: LiturgicalDay, office: OfficeId): string[] {
   }
 }
 
-function pick(hymns: Hymn[], sections: string[], salt: number): Hymn {
+function pick(hymns: Hymn[], sections: string[], salt: number): Hymn | null {
   const inSection = hymns.filter((h) => sections.includes(h.section) && h.verses.length > 0);
   const short = inSection.filter((h) => h.verses.length <= OFFICE_VERSES);
   const list = short.length ? short : inSection;
   const fallback = list.length
     ? list
     : hymns.filter((h) => h.section === "Morning" && h.verses.length <= OFFICE_VERSES);
-  return fallback[Math.abs(salt) % fallback.length]!;
+  // Every list can come back empty if the hymnal is filtered down to nothing;
+  // dividing by zero here used to hand `undefined` to a caller that reads .verses.
+  const pool = fallback.length ? fallback : hymns.filter((h) => h.verses.length > 0);
+  if (!pool.length) return null;
+  return pool[Math.abs(salt) % pool.length] ?? null;
 }
 
 /** The hymn appointed before Benedictus or Magnificat. Red-letter days win, then memorials, then the season. */
@@ -115,7 +119,7 @@ export function appointedHymn(
   office: OfficeId,
   day: LiturgicalDay,
   devotion: { name: string; memorial: string } | null,
-): Hymn {
+): Hymn | null {
   const sections =
     occasionSections(day) ??
     (devotion ? memorialSections(devotion.name, devotion.memorial) : seasonSections(day, office));

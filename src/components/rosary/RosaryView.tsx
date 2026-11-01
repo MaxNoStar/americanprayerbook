@@ -53,6 +53,10 @@ export function RosaryView({
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === "SELECT" || tag === "INPUT" || tag === "TEXTAREA") return;
+      // A dialog owns the keyboard while it is open.
+      if (settingsOpen || jumpOpen) return;
       if (e.key === "ArrowRight" || e.key === " ") {
         e.preventDefault();
         setStep((s) => Math.min(steps.length - 1, s + 1));
@@ -68,7 +72,7 @@ export function RosaryView({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [steps.length]);
+  }, [steps.length, settingsOpen, jumpOpen]);
 
   const current = steps[step] ?? steps[0]!;
   const atEnd = step >= steps.length - 1;

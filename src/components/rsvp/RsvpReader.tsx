@@ -250,7 +250,7 @@ export function RsvpReader({
             onPointerDown={beginScrub}
             onPointerUp={endScrub}
             onPointerCancel={endScrub}
-            onInput={(e) => moveScrub(Number((e.target as HTMLInputElement).value))}
+            onChange={(e) => moveScrub(Number(e.target.value))}
           />
         </div>
 

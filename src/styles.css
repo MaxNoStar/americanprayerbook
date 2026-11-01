@@ -167,9 +167,6 @@
   padding-bottom: env(safe-area-inset-bottom, 0px);
   overscroll-behavior: none;
 }
-body:has(.rsvp-overlay) .app-tabbar {
-  display: none;
-}
 .rsvp-overlay.rsvp-parchment {
   --rsvp-bg: var(--color-paper);
   --rsvp-fg: var(--color-ink);

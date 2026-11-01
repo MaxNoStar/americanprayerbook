@@ -37,10 +37,13 @@ export function KalendarSheet({
     wasOpen.current = open;
   }, [open, date]);
 
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") onCloseRef.current();
     };
     document.addEventListener("keydown", onKey);
     const id = window.setTimeout(() => {
@@ -50,7 +53,7 @@ export function KalendarSheet({
       document.removeEventListener("keydown", onKey);
       window.clearTimeout(id);
     };
-  }, [open, onClose, year, month]);
+  }, [open, year, month]);
 
   return (
     <>

@@ -13,7 +13,10 @@ const hymns = file.hymns;
 function on(iso: string, office: "mp" | "ep", devotion: { name: string; memorial: string } | null = null) {
   const [y, m, d] = iso.split("-").map(Number);
   const date = new Date(y!, m! - 1, d);
-  return appointedHymn(hymns, date, office, liturgicalDay(date), devotion);
+  const hymn = appointedHymn(hymns, date, office, liturgicalDay(date), devotion);
+  // A hymn is always appointed: the fallback chain ends at the Morning section.
+  assert.ok(hymn, `no hymn appointed for ${iso} ${office}`);
+  return hymn;
 }
 
 test("the 1916 hymnal appoints a hymn for the feast, the saint, or the season", () => {

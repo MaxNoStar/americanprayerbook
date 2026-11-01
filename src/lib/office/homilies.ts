@@ -166,8 +166,7 @@ export function homilyToVerses(homily: Homily, partN?: number): LoadedVerse[] {
 
 export function roman(n: number): string {
   const ones = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"];
-  if (n >= 30) return `XXX${ones[n - 30]}`;
-  if (n >= 20) return `XX${ones[n - 20]}`;
-  if (n >= 10) return `X${ones[n - 10]}`;
-  return ones[n] ?? String(n);
+  const tens = ["", "X", "XX", "XXX", "XL", "L", "LX", "LXX", "LXXX", "XC"];
+  if (!Number.isInteger(n) || n < 1 || n > 99) return String(n);
+  return `${tens[Math.floor(n / 10)]}${ones[n % 10]}`;
 }

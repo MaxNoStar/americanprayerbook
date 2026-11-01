@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { CalendarDays, ChevronLeft, ChevronRight, Settings2, Sunrise, Sunset } from "lucide-react";
 import { AfterCollects } from "./AfterCollects";
 import { MarianAnthem } from "./MarianAnthem";
@@ -88,6 +88,7 @@ export function OfficeView({
   const patch = useOfficeStore((s) => s.patch);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [kalendarOpen, setKalendarOpen] = useState(false);
+  const closeKalendar = useCallback(() => setKalendarOpen(false), []);
   const [rsvp, setRsvp] = useState<{ title: string; subtitle: string; verses: LoadedVerse[] } | null>(null);
   const [mpCanticle, setMpCanticle] = useState<"te-deum" | "benedictus-es" | "benedicite">("te-deum");
   const [mpGospelCanticle, setMpGospelCanticle] = useState<"benedictus" | "jubilate">("benedictus");
@@ -147,8 +148,12 @@ export function OfficeView({
         <div className="mx-auto flex max-w-3xl justify-center px-4 pb-3">
           <button
             type="button"
-            onClick={() => settings.devotionalKalendar && setKalendarOpen(true)}
-            className="inline-flex items-center gap-2 font-ui text-sm text-ink-soft"
+            onClick={() => setKalendarOpen(true)}
+            disabled={!settings.devotionalKalendar}
+            aria-haspopup="dialog"
+            aria-expanded={kalendarOpen}
+            aria-label={`${longDate(date)} — open the kalendar`}
+            className="inline-flex items-center gap-2 font-ui text-sm text-ink-soft disabled:cursor-default disabled:opacity-100"
           >
             <CalendarDays className="size-4" />
             {longDate(date)}
@@ -423,9 +428,9 @@ export function OfficeView({
 
       <SettingsPanel open={settingsOpen} onClose={() => setSettingsOpen(false)} />
       <KalendarSheet
-        open={kalendarOpen && !!settings.devotionalKalendar}
+        open={kalendarOpen && settings.devotionalKalendar !== false}
         date={date}
-        onClose={() => setKalendarOpen(false)}
+        onClose={closeKalendar}
         onPick={(d) => {
           onDateChange(isoDate(d));
           setKalendarOpen(false);

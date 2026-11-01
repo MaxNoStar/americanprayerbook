@@ -43,6 +43,48 @@ const SETTINGS_KEYS = [
 ] as const satisfies readonly (keyof Settings)[];
 
 /**
+ * Allowed values for every persisted preference. Values used to be cast blind
+ * out of localStorage, so a stale `lectionary: "1979"` fell through
+ * resolveOffice's if/else chain to the 1662 tables, and an invalid `fontSize`
+ * produced a broken class string. Anything unrecognised falls back here.
+ */
+const ALLOWED = {
+  translation: ["kjv", "web"],
+  lectionary: ["1662", "1871", "1928"],
+  psalter: ["30day", "1928"],
+  psalmText: ["bcp1928", "bible"],
+  propers: ["1662", "1928"],
+  creed: ["apostles", "nicene"],
+  afterCollects: ["prayers", "litany", "penitential", "both"],
+  fontSize: ["sm", "md", "lg"],
+  rsvpTheme: ["parchment", "night", "lamp"],
+} as const satisfies Partial<Record<keyof Settings, readonly string[]>>;
+
+const BOOLEANS = [
+  "useProperPsalms", "devotionalKalendar", "showRubrics",
+  "extraPrayers", "marianAnthems", "hymns",
+] as const satisfies readonly (keyof Settings)[];
+
+/** Coerce an untrusted blob into valid Settings, field by field. */
+export function sanitizeSettings(raw: unknown): Settings {
+  const input = (raw ?? {}) as Record<string, unknown>;
+  const out: Record<string, unknown> = { ...DEFAULTS };
+
+  for (const [key, allowed] of Object.entries(ALLOWED)) {
+    const v = input[key];
+    if (typeof v === "string" && (allowed as readonly string[]).includes(v)) out[key] = v;
+  }
+  for (const key of BOOLEANS) {
+    if (typeof input[key] === "boolean") out[key] = input[key];
+  }
+  const wpm = input.rsvpWpm;
+  if (typeof wpm === "number" && Number.isFinite(wpm)) {
+    out.rsvpWpm = Math.min(500, Math.max(100, Math.round(wpm)));
+  }
+  return out as Settings;
+}
+
+/**
  * The settings slice on its own. Pair with zustand's `useShallow` so a view
  * re-renders when a preference changes and not when unrelated state does.
  */
@@ -66,13 +108,17 @@ export const useOfficeStore = create<Store>()(
       name: "daily-office-1928",
       skipHydration: true,
       version: 3,
+      // v3 moved navigation into the URL; anything that is not a recognised
+      // preference is dropped rather than carried forward. A `version` newer
+      // than this one means the user has been on a later build, so the stored
+      // blob is sanitised rather than trusted.
       migrate: (persisted) => {
-        // v3 moved navigation into the URL; anything not a known preference is
-        // dropped rather than carried forward.
         const old = (persisted ?? {}) as Record<string, unknown>;
-        const next: Record<string, unknown> = { seenGuide: old.seenGuide === true };
-        for (const k of SETTINGS_KEYS) if (k in old) next[k] = old[k];
-        return next as Store;
+        return { ...sanitizeSettings(old), seenGuide: old.seenGuide === true } as Store;
+      },
+      merge: (persisted, current) => {
+        const old = (persisted ?? {}) as Record<string, unknown>;
+        return { ...current, ...sanitizeSettings(old), seenGuide: old.seenGuide === true };
       },
       partialize: (s) => ({ ...selectSettings(s), seenGuide: s.seenGuide }) as Store,
     },

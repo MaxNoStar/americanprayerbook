@@ -297,7 +297,7 @@ function parseSpec(book: string, spec: string, out: VerseRef[]): void {
 /** Parse a lectionary lesson string into verse ranges. */
 export function parseLesson(ref: string): VerseRef[] {
   const cleaned = ref
-    .replace(/&/g, "&")
+    .replace(/&amp;/g, "&")
     .replace(/\u2013/g, "-")
     .replace(/\u2014/g, "-")
     .replace(/\bend\b/gi, "999")

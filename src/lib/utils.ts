@@ -12,9 +12,15 @@ export function isoDate(d: Date): string {
   return `${y}-${m}-${day}`;
 }
 
+/**
+ * Parse YYYY-MM-DD as a local date. Anything unparseable falls back to today
+ * rather than producing an Invalid Date that silently poisons the calendar.
+ */
 export function parseIsoDate(s: string): Date {
-  const [y, m, d] = s.split("-").map(Number);
-  return new Date(y, (m ?? 1) - 1, d ?? 1);
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s ?? "");
+  if (!m) return startOfDay(new Date());
+  const date = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  return Number.isNaN(date.getTime()) ? startOfDay(new Date()) : date;
 }
 
 export function addDays(d: Date, n: number): Date {

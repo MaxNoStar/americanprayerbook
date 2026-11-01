@@ -2,6 +2,7 @@ import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
 import { useMemo } from "react";
 import { OfficeView } from "@/components/office/OfficeView";
 import { isValidIsoDate, suggestOffice, todayIso } from "@/lib/office/today";
+import { useDayRollover } from "@/lib/office/use-day-rollover";
 import type { OfficeId } from "@/lib/office/types";
 import { parseIsoDate } from "@/lib/utils";
 
@@ -33,6 +34,14 @@ function Office() {
   // No office in the URL means "whatever suits the hour" rather than whatever
   // was last used, which used to leave mornings showing Evening Prayer.
   const office = o ?? suggestOffice();
+
+  // Follow midnight only when the office on screen *was* today; a deliberately
+  // chosen past or future day stays put.
+  useDayRollover((today, previous) => {
+    if (dateIso === previous) {
+      void navigate({ to: "/office/$date", params: { date: today }, search: { o }, replace: true });
+    }
+  });
 
   return (
     <OfficeView

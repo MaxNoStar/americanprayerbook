@@ -13,6 +13,6 @@ export function hymnFor(
   office: OfficeId,
   day: LiturgicalDay,
   devotion: { name: string; memorial: string } | null,
-): Hymn {
+): Hymn | null {
   return appointedHymn(HYMNS, date, office, day, devotion);
 }
