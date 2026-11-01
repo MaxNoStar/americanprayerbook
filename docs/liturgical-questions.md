@@ -222,6 +222,30 @@ the following Sunday", and "On January 13, read Isa. 60:10".
 
 `src/lib/office/lectionary.ts`, pinned by `lectionary.test.ts` over sixteen years.
 
+### 10. The last Sundays after Trinity took Epiphany collects every year — *fixed*
+
+The Third and Second Sundays before Advent always read the collects for the Sixth
+and Fifth Sundays after the Epiphany. The rubric, from `Propers.pdf`, closing the
+Twenty-fourth Sunday after Trinity:
+
+> If in any year there be twenty-six Sundays after Trinity, the service for the Sixth
+> Sunday after the Epiphany shall be used on the Twenty-fifth Sunday. If there be
+> twenty-seven, the service for the Sixth Sunday after the Epiphany shall be used on
+> the Twenty-sixth, and the service for the Fifth Sunday after the Epiphany on the
+> Twenty-fifth. If there be fewer than twenty-five Sundays, the overplus shall be
+> omitted.
+
+So the Epiphany collects are only for filling a shortfall, and the order is the Fifth
+and then the Sixth, the reverse of what the code had. In 2026, with exactly
+twenty-five Sundays, 8 and 15 November are Trinity XXIII and XXIV. The Sundays are now
+named by their number after Trinity too, since that is whose collect they read.
+
+The week's Psalms and Lessons do not change. The 1945 table's "Third Sunday before
+Advent" is counted back from Advent and read every year, as the code already did.
+
+`src/lib/office/calendar.ts` (`sundayAfterTrinity`), pinned by `calendar.test.ts` for
+every year from 2021 to 2040.
+
 ---
 
 ## Open

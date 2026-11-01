@@ -220,3 +220,60 @@ test("dates read as American, not British", () => {
   assert.equal(longDate(new Date(2026, 9, 31)), "Saturday, October 31, 2026");
   assert.equal(longDate(new Date(2027, 0, 6)), "Wednesday, January 6, 2027");
 });
+
+test("the Sundays after Trinity follow the rubric for the end of the season", () => {
+  // "If in any year there be twenty-six Sundays after Trinity, the service for the
+  // Sixth Sunday after the Epiphany shall be used on the Twenty-fifth Sunday. If there
+  // be twenty-seven, the service for the Sixth Sunday after the Epiphany shall be used
+  // on the Twenty-sixth, and the service for the Fifth Sunday after the Epiphany on
+  // the Twenty-fifth. If there be fewer than twenty-five Sundays, the overplus shall
+  // be omitted."
+  const collectOf = (iso: string) => day(iso).collectId;
+
+  // 2026 has exactly twenty-five, so no Epiphany Sunday is wanted at all.
+  assert.equal(collectOf("2026-11-08"), "trinity-23");
+  assert.equal(day("2026-11-08").sundayName, "The Twenty-third Sunday after Trinity");
+  assert.equal(collectOf("2026-11-10"), "trinity-23", "and through its week");
+  assert.equal(collectOf("2026-11-15"), "trinity-24");
+  assert.equal(collectOf("2026-11-22"), "next-before-advent");
+
+  // 2027 has twenty-six.
+  assert.equal(collectOf("2027-11-07"), "trinity-24");
+  assert.equal(collectOf("2027-11-14"), "epiphany-6");
+  assert.equal(day("2027-11-14").sundayName, "The Twenty-fifth Sunday after Trinity");
+  assert.equal(collectOf("2027-11-21"), "next-before-advent");
+
+  // 2035 has twenty-seven.
+  assert.equal(collectOf("2035-11-04"), "trinity-24");
+  assert.equal(collectOf("2035-11-11"), "epiphany-5");
+  assert.equal(collectOf("2035-11-18"), "epiphany-6");
+  assert.equal(day("2035-11-18").sundayName, "The Twenty-sixth Sunday after Trinity");
+  assert.equal(collectOf("2035-11-25"), "next-before-advent");
+
+  // 2038 has twenty-two: the overplus is omitted.
+  assert.equal(collectOf("2038-11-07"), "trinity-20");
+  assert.equal(collectOf("2038-11-14"), "trinity-21");
+  assert.equal(collectOf("2038-11-21"), "next-before-advent");
+});
+
+test("every year's Sundays after Trinity run in order, for twenty years", () => {
+  for (let year = 2021; year <= 2040; year++) {
+    const trinity = addDays(easterSunday(year), 56);
+    const advent = adventSunday(year);
+    const collects: string[] = [];
+    for (let d = addDays(trinity, 7); d < advent; d = addDays(d, 7)) {
+      const cal = liturgicalDay(d);
+      // A Holy Day on the Sunday takes its own collect; count by the week instead.
+      const midweek = liturgicalDay(addDays(d, cal.holyDay ? 1 : 0));
+      collects.push(midweek.holyDay ? cal.collectId : midweek.collectId);
+    }
+    const total = collects.length;
+    const expected = Array.from({ length: Math.min(total - 1, 24) }, (_, i) => `trinity-${i + 1}`);
+    if (total === 26) expected.push("epiphany-6");
+    if (total === 27) expected.push("epiphany-5", "epiphany-6");
+    expected.push("next-before-advent");
+    assert.ok(total >= 22 && total <= 27, `${year} has ${total} Sundays after Trinity`);
+    const ignoringFeasts = collects.map((c, i) => (c.startsWith("trinity-") || c.startsWith("epiphany-") || c === "next-before-advent" ? c : expected[i]));
+    assert.deepEqual(ignoringFeasts, expected, `${year} (${total} Sundays)`);
+  }
+});

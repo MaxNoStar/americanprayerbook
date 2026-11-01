@@ -115,6 +115,27 @@ function weeksBetween(fromSunday: Date, date: Date): number {
   return Math.floor((dayNumber(date) - dayNumber(fromSunday)) / 7);
 }
 
+/**
+ * The name and collect of the nth Sunday after Trinity, in a year that has `total`
+ * of them. The Prayer Book's rubric, closing the Twenty-fourth Sunday:
+ *
+ *   If in any year there be twenty-six Sundays after Trinity, the service for the
+ *   Sixth Sunday after the Epiphany shall be used on the Twenty-fifth Sunday. If
+ *   there be twenty-seven, the service for the Sixth Sunday after the Epiphany shall
+ *   be used on the Twenty-sixth, and the service for the Fifth Sunday after the
+ *   Epiphany on the Twenty-fifth. If there be fewer than twenty-five Sundays, the
+ *   overplus shall be omitted.
+ *
+ * The last of them is always the Sunday next before Advent, so it never comes here.
+ * The Psalms and Lessons are a separate matter: that table counts back from Advent,
+ * which is why the week keeps its "3-before-advent" whatever its collect is.
+ */
+function sundayAfterTrinity(n: number, total: number): [name: string, collectId: string] {
+  const name = `The ${ordinal(n)} Sunday after Trinity`;
+  if (n <= 24) return [name, `trinity-${n}`];
+  return [name, n === total - 1 ? "epiphany-6" : "epiphany-5"];
+}
+
 export function liturgicalDay(input: Date): LiturgicalDay {
   const date = startOfDay(input);
   const year = date.getFullYear();
@@ -286,12 +307,10 @@ export function liturgicalDay(input: Date): LiturgicalDay {
       collectId = "next-before-advent";
     } else if (sundaysToAdvent === 2) {
       weekKey = "2-before-advent";
-      sundayName = "The Second Sunday before Advent";
-      collectId = "epiphany-5";
+      [sundayName, collectId] = sundayAfterTrinity(weeksBetween(trinity, thisSunday), weeksBetween(trinity, nextAdvent) - 1);
     } else if (sundaysToAdvent === 3) {
       weekKey = "3-before-advent";
-      sundayName = "The Third Sunday before Advent";
-      collectId = "epiphany-6";
+      [sundayName, collectId] = sundayAfterTrinity(weeksBetween(trinity, thisSunday), weeksBetween(trinity, nextAdvent) - 1);
     } else {
       const w = weeksBetween(trinity, date);
       if (w === 0) {
@@ -396,7 +415,7 @@ function ordinal(n: number): string {
     "", "First", "Second", "Third", "Fourth", "Fifth", "Sixth", "Seventh", "Eighth",
     "Ninth", "Tenth", "Eleventh", "Twelfth", "Thirteenth", "Fourteenth", "Fifteenth",
     "Sixteenth", "Seventeenth", "Eighteenth", "Nineteenth", "Twentieth",
-    "Twenty-first", "Twenty-second", "Twenty-third", "Twenty-fourth",
+    "Twenty-first", "Twenty-second", "Twenty-third", "Twenty-fourth", "Twenty-fifth", "Twenty-sixth",
   ];
   return names[n] ?? `${n}th`;
 }
