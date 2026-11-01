@@ -1,12 +1,10 @@
 import { Sunrise } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { GUIDE_INTRO, GUIDE_SECTIONS } from "@/data/guide";
-import { useOfficeStore } from "@/lib/office/settings";
+import { useFontSizeClass } from "@/lib/office/use-font-size";
 
-export function GuideView() {
-  const setSection = useOfficeStore((s) => s.setSection);
-  const fontSize = useOfficeStore((s) => s.fontSize);
-  const fs = fontSize === "sm" ? "fs-sm" : fontSize === "lg" ? "fs-lg" : "";
+export function GuideView({ onBegin }: { onBegin: () => void }) {
+  const fs = useFontSizeClass();
 
   return (
     <div className="min-h-dvh">
@@ -36,7 +34,7 @@ export function GuideView() {
           <Button
             variant="primary"
             className="min-h-12 px-6 font-ui"
-            onClick={() => setSection("office")}
+            onClick={onBegin}
           >
             <Sunrise className="size-4" />
             Begin the Office

@@ -9,32 +9,32 @@ import {
   fiveDecadeSteps,
   pachomiusLandmarks,
   pachomiusSteps,
-  suggestedSet,
   trentSteps,
   type RosaryLandmark,
   type RosaryStep,
 } from "@/data/rosary";
 import { useOfficeStore } from "@/lib/office/settings";
+import { useFontSizeClass } from "@/lib/office/use-font-size";
 import type { RosaryKind, RosarySet } from "@/lib/office/types";
 import { cn } from "@/lib/utils";
 
-export function RosaryView() {
-  const store = useOfficeStore();
+export function RosaryView({
+  kind,
+  set,
+  onKindChange,
+  onSetChange,
+}: {
+  kind: RosaryKind;
+  set: RosarySet;
+  onKindChange: (kind: RosaryKind) => void;
+  onSetChange: (set: RosarySet) => void;
+}) {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [jumpOpen, setJumpOpen] = useState(false);
   const [step, setStep] = useState(0);
 
-  useEffect(() => {
-    void useOfficeStore.persist.rehydrate();
-  }, []);
 
-  useEffect(() => {
-    if (!store.rosarySet) store.setRosarySet(suggestedSet(new Date().getDay()));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
-  const kind = store.rosaryKind ?? "anglican";
-  const set = store.rosarySet ?? "joyful";
   const steps = useMemo(() => {
     if (kind === "anglican") return anglicanSteps();
     if (kind === "pachomius") return pachomiusSteps();
@@ -73,7 +73,8 @@ export function RosaryView() {
   const current = steps[step] ?? steps[0]!;
   const atEnd = step >= steps.length - 1;
   const atStart = step === 0;
-  const fs = store.fontSize === "sm" ? "fs-sm" : store.fontSize === "lg" ? "fs-lg" : "";
+  const fs = useFontSizeClass();
+  const showRubrics = useOfficeStore((s) => s.showRubrics);
   const activeMark = landmarks.length ? activeLandmarkId(step, landmarks) : "";
 
   function jumpTo(index: number) {
@@ -117,14 +118,14 @@ export function RosaryView() {
           </Button>
         </div>
         <div className="mx-auto max-w-3xl px-4 pb-3">
-          <KindToggle value={kind} onChange={(k) => store.setRosaryKind(k)} />
+          <KindToggle value={kind} onChange={onKindChange} />
           {kind !== "anglican" ? (
             <>
               {kind === "pachomius" ? null : (
                 <SetToggle
                   value={set}
                   sets={["joyful", "sorrowful", "glorious", "luminous"]}
-                  onChange={(s) => store.setRosarySet(s)}
+                  onChange={onSetChange}
                 />
               )}
               <JumpMenu
@@ -175,7 +176,7 @@ export function RosaryView() {
           <p className="font-ui text-xs tracking-[0.14em] uppercase text-rubric mb-2 text-center">
             {current.label}
           </p>
-          {current.rubric && store.showRubrics ? <p className="rubric mb-4 text-center">{current.rubric}</p> : null}
+          {current.rubric && showRubrics ? <p className="rubric mb-4 text-center">{current.rubric}</p> : null}
           <p className={cn("whitespace-pre-wrap", current.prayer.length > 200 ? "text-left" : "text-center")}>{current.prayer}</p>
           {current.response ? (
             <p className="mt-3 italic text-ink-soft text-center">{current.response}</p>

@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useOfficeStore } from "@/lib/office/settings";
@@ -260,16 +261,13 @@ export function SettingsPanel({ open, onClose }: { open: boolean; onClose: () =>
             After the office has loaded once, the Prayer Book and the Bible remain on this device and can
             be prayed without an internet connection. Add the page to your Home Screen to keep it at hand.
           </p>
-          <button
-            type="button"
-            className="mt-6 min-h-11 w-full rounded-[var(--radius-md)] bg-paper-deep px-3 font-ui text-sm text-ink"
-            onClick={() => {
-              s.setSection("guide");
-              onClose();
-            }}
+          <Link
+            to="/guide"
+            onClick={onClose}
+            className="mt-6 min-h-11 w-full rounded-[var(--radius-md)] bg-paper-deep px-3 font-ui text-sm text-ink flex items-center justify-center"
           >
             Open the first-time guide
-          </button>
+          </Link>
         </div>
       </aside>
     </>

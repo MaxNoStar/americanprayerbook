@@ -8,7 +8,6 @@ import { confessionToVerses, loadConfession, loadConfessionCatalog } from "@/lib
 import { roman } from "@/lib/office/homilies";
 import { registerOffline } from "@/lib/office/offline";
 import type { LoadedVerse } from "@/lib/office/bible";
-import { useOfficeStore } from "@/lib/office/settings";
 import { cn } from "@/lib/utils";
 
 type RsvpTarget = {
@@ -17,9 +16,15 @@ type RsvpTarget = {
   verses: LoadedVerse[];
 };
 
-export function ConfessionsView({ fontClass }: { fontClass: string }) {
-  const confessionId = useOfficeStore((s) => s.confessionId);
-  const setConfessionId = useOfficeStore((s) => s.setConfessionId);
+export function ConfessionsView({
+  fontClass,
+  confessionId,
+  onOpen,
+}: {
+  fontClass: string;
+  confessionId: string | null;
+  onOpen: (id: string | null) => void;
+}) {
   const [catalog, setCatalog] = useState<ConfessionMeta[] | null>(null);
   const [doc, setDoc] = useState<Confession | null>(null);
   const [rsvp, setRsvp] = useState<RsvpTarget | null>(null);
@@ -56,7 +61,7 @@ export function ConfessionsView({ fontClass }: { fontClass: string }) {
         <ConfessionReader
           fontClass={fontClass}
           doc={doc}
-          onBack={() => setConfessionId("")}
+          onBack={() => onOpen(null)}
           onRsvp={setRsvp}
         />
         <RsvpReader
@@ -86,7 +91,7 @@ export function ConfessionsView({ fontClass }: { fontClass: string }) {
             <button
               key={c.id}
               type="button"
-              onClick={() => setConfessionId(c.id)}
+              onClick={() => onOpen(c.id)}
               className="w-full text-left min-h-11 px-3 py-2 rounded-[var(--radius-md)] hover:bg-paper-deep"
             >
               <span className="block font-ui text-xs tracking-[0.14em] uppercase text-rubric">

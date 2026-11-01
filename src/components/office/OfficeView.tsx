@@ -17,10 +17,11 @@ import { loadLesson, loadPsalms, type LoadedVerse } from "@/lib/office/bible";
 import { resolveOffice } from "@/lib/office/lectionary";
 import { registerOffline } from "@/lib/office/offline";
 import { isEasterDay, mayOmitVenite, sentenceOccasion, veniteAntiphon } from "@/lib/office/seasonal";
-import { useOfficeStore } from "@/lib/office/settings";
+import { selectSettings, useOfficeStore } from "@/lib/office/settings";
+import { useShallow } from "zustand/react/shallow";
 import { formatPsalmRef } from "@/lib/office/scripture";
 import type { OfficeId, PsalmRef, PsalmTextId, Translation } from "@/lib/office/types";
-import { addDays, cn, isoDate, parseIsoDate } from "@/lib/utils";
+import { addDays, cn, isoDate } from "@/lib/utils";
 
 function Speaker({ who, children }: { who?: string; children: React.ReactNode }) {
   return (
@@ -70,8 +71,21 @@ function Dialogue({ rows }: { rows: { min: string; ans: string }[] }) {
   );
 }
 
-export function OfficeView() {
-  const store = useOfficeStore();
+export function OfficeView({
+  date,
+  office,
+  onDateChange,
+  onOfficeChange,
+}: {
+  date: Date;
+  office: OfficeId;
+  onDateChange: (iso: string) => void;
+  onOfficeChange: (office: OfficeId) => void;
+}) {
+  // Per-field selectors: subscribing to the whole store re-rendered this view
+  // on every unrelated write, which blanked and refetched the Psalter.
+  const settings = useOfficeStore(useShallow(selectSettings));
+  const patch = useOfficeStore((s) => s.patch);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [kalendarOpen, setKalendarOpen] = useState(false);
   const [rsvp, setRsvp] = useState<{ title: string; subtitle: string; verses: LoadedVerse[] } | null>(null);
@@ -84,60 +98,25 @@ export function OfficeView() {
     registerOffline();
   }, []);
 
-  const date = parseIsoDate(store.dateIso);
   const resolved = useMemo(
-    () =>
-      resolveOffice(date, store.office, {
-        translation: store.translation,
-        lectionary: store.lectionary,
-        psalter: store.psalter,
-        psalmText: store.psalmText,
-        propers: store.propers,
-        useProperPsalms: store.useProperPsalms,
-        devotionalKalendar: store.devotionalKalendar,
-        showRubrics: store.showRubrics,
-        extraPrayers: store.extraPrayers,
-        marianAnthems: store.marianAnthems,
-        hymns: store.hymns,
-        creed: store.creed,
-        afterCollects: store.afterCollects,
-        fontSize: store.fontSize,
-        rsvpWpm: store.rsvpWpm,
-        rsvpTheme: store.rsvpTheme,
-      }),
-    [
-      store.dateIso,
-      store.office,
-      store.translation,
-      store.lectionary,
-      store.psalter,
-      store.psalmText,
-      store.propers,
-      store.useProperPsalms,
-      store.devotionalKalendar,
-      store.fontSize,
-      store.showRubrics,
-      store.extraPrayers,
-      store.creed,
-      store.afterCollects,
-      date,
-    ],
+    () => resolveOffice(date, office, settings),
+    [date, office, settings],
   );
 
-  const hymnsOn = store.hymns !== false;
-  const isMp = store.office === "mp";
+  const hymnsOn = settings.hymns !== false;
+  const isMp = office === "mp";
   const cal = resolved.calendar;
-  const devotion = store.devotionalKalendar ? devotionalOn(date.getMonth() + 1, date.getDate()) : null;
+  const devotion = settings.devotionalKalendar ? devotionalOn(date.getMonth() + 1, date.getDate()) : null;
   const collect = getCollect(resolved.collectId);
-  const sentences = L.sentencesFor(store.office, sentenceOccasion(cal));
-  const sentence = sentences[L.rotateIndex(`${cal.date}:${store.office}`, sentences.length)] ?? sentences[0]!;
+  const sentences = L.sentencesFor(office, sentenceOccasion(cal));
+  const sentence = sentences[L.rotateIndex(`${cal.date}:${office}`, sentences.length)] ?? sentences[0]!;
   const antiphon = isMp ? veniteAntiphon(cal) : null;
   const easter = isEasterDay(cal);
   const omitVenite = mayOmitVenite(cal);
-  const fs = store.fontSize === "sm" ? "fs-sm" : store.fontSize === "lg" ? "fs-lg" : "";
+  const fs = settings.fontSize === "sm" ? "fs-sm" : settings.fontSize === "lg" ? "fs-lg" : "";
 
   function shift(days: number) {
-    store.setDateIso(isoDate(addDays(date, days)));
+    onDateChange(isoDate(addDays(date, days)));
   }
 
   return (
@@ -168,7 +147,7 @@ export function OfficeView() {
         <div className="mx-auto flex max-w-3xl justify-center px-4 pb-3">
           <button
             type="button"
-            onClick={() => store.devotionalKalendar && setKalendarOpen(true)}
+            onClick={() => settings.devotionalKalendar && setKalendarOpen(true)}
             className="inline-flex items-center gap-2 font-ui text-sm text-ink-soft"
           >
             <CalendarDays className="size-4" />
@@ -176,8 +155,8 @@ export function OfficeView() {
           </button>
         </div>
         <div className="mx-auto flex max-w-3xl gap-2 px-4 pb-3">
-          <OfficeToggle id="mp" active={isMp} onClick={() => store.setOffice("mp")} />
-          <OfficeToggle id="ep" active={!isMp} onClick={() => store.setOffice("ep")} />
+          <OfficeToggle id="mp" active={isMp} onClick={() => onOfficeChange("mp")} />
+          <OfficeToggle id="ep" active={!isMp} onClick={() => onOfficeChange("ep")} />
         </div>
       </header>
 
@@ -195,7 +174,7 @@ export function OfficeView() {
         <p className="mt-1 text-sm italic text-ink-soft">{sentence.ref}</p>
 
         <Rubric>Then the Minister shall say,</Rubric>
-        <p className="drop">{store.extraPrayers ? L.EXHORTATION : L.SHORT_EXHORTATION}</p>
+        <p className="drop">{settings.extraPrayers ? L.EXHORTATION : L.SHORT_EXHORTATION}</p>
         <Rubric>A General Confession, to be said by the whole Congregation, after the Minister, all kneeling.</Rubric>
         <p className="drop whitespace-pre-wrap">{L.CONFESSION}</p>
         <Rubric>The Declaration of Absolution, or Remission of Sins. To be made by the Priest alone, standing.</Rubric>
@@ -245,8 +224,8 @@ export function OfficeView() {
 
         <PsalmSection
           psalms={resolved.psalms}
-          translation={store.translation}
-          psalmText={store.psalmText ?? "bcp1928"}
+          translation={settings.translation}
+          psalmText={settings.psalmText ?? "bcp1928"}
           onRsvp={(verses) =>
             setRsvp({
               title: resolved.psalms.map(formatPsalmRef).join("; "),
@@ -269,7 +248,7 @@ export function OfficeView() {
         <ScriptureLesson
           heading="The First Lesson"
           reference={resolved.first}
-          translation={store.translation}
+          translation={settings.translation}
           id="first-lesson"
           onRsvp={(verses) => setRsvp({ title: resolved.first, subtitle: "The First Lesson", verses })}
         />
@@ -323,7 +302,7 @@ export function OfficeView() {
         <ScriptureLesson
           heading="The Second Lesson"
           reference={resolved.second}
-          translation={store.translation}
+          translation={settings.translation}
           id="second-lesson"
           onRsvp={(verses) => setRsvp({ title: resolved.second, subtitle: "The Second Lesson", verses })}
         />
@@ -376,14 +355,14 @@ export function OfficeView() {
           Creed commonly called the Nicene.
         </Rubric>
         <OptionToggle
-          value={(store.creed ?? "apostles") === "apostles" ? "apostles" : "nicene"}
-          onChange={(v) => store.patch({ creed: v })}
+          value={(settings.creed ?? "apostles") === "apostles" ? "apostles" : "nicene"}
+          onChange={(v) => patch({ creed: v })}
           options={[
             { id: "apostles", label: "Apostles’ Creed" },
             { id: "nicene", label: "Nicene Creed" },
           ]}
         />
-        <Speaker>{store.creed === "nicene" ? L.NICENE_CREED : L.APOSTLES_CREED}</Speaker>
+        <Speaker>{settings.creed === "nicene" ? L.NICENE_CREED : L.APOSTLES_CREED}</Speaker>
 
         <Rubric>And after that, these Prayers following, the People devoutly kneeling; the Minister first pronouncing,</Rubric>
         <Dialogue rows={[{ min: "The Lord be with you.", ans: "And with thy spirit." }]} />
@@ -430,12 +409,12 @@ export function OfficeView() {
           </>
         )}
 
-        {store.marianAnthems ? <MarianAnthem date={date} /> : null}
+        {settings.marianAnthems ? <MarianAnthem date={date} /> : null}
 
         <AfterCollects
-          office={store.office}
-          value={store.afterCollects ?? "prayers"}
-          onChange={(afterCollects) => store.patch({ afterCollects })}
+          office={office}
+          value={settings.afterCollects ?? "prayers"}
+          onChange={(afterCollects) => patch({ afterCollects })}
         />
 
         <p className="drop my-8">{L.GRACE}</p>
@@ -444,11 +423,11 @@ export function OfficeView() {
 
       <SettingsPanel open={settingsOpen} onClose={() => setSettingsOpen(false)} />
       <KalendarSheet
-        open={kalendarOpen && !!store.devotionalKalendar}
+        open={kalendarOpen && !!settings.devotionalKalendar}
         date={date}
         onClose={() => setKalendarOpen(false)}
         onPick={(d) => {
-          store.setDateIso(isoDate(d));
+          onDateChange(isoDate(d));
           setKalendarOpen(false);
         }}
       />

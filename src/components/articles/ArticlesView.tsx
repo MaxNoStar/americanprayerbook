@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { Settings2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { HomiliesView } from "@/components/articles/HomiliesView";
@@ -6,22 +7,29 @@ import { ConfessionsView } from "@/components/articles/ConfessionsView";
 import { SettingsPanel } from "@/components/office/SettingsPanel";
 import { ARTICLES, ARTICLES_PREFACE } from "@/data/articles";
 import { roman } from "@/lib/office/homilies";
-import { useOfficeStore } from "@/lib/office/settings";
+import { useFontSizeClass } from "@/lib/office/use-font-size";
 import type { ArticlesPane } from "@/lib/office/types";
 import { cn } from "@/lib/utils";
 
-export function ArticlesView() {
-  const fontSize = useOfficeStore((s) => s.fontSize);
-  const pane = useOfficeStore((s) => s.articlesPane);
-  const setPane = useOfficeStore((s) => s.setArticlesPane);
+const noop = () => {};
+
+export function ArticlesView({
+  pane,
+  homilyId,
+  confessionId,
+  onOpenHomily,
+  onOpenConfession,
+}: {
+  pane: ArticlesPane;
+  homilyId?: string | null;
+  confessionId?: string | null;
+  onOpenHomily?: (id: string | null) => void;
+  onOpenConfession?: (id: string | null) => void;
+}) {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [active, setActive] = useState<number | null>(null);
 
-  useEffect(() => {
-    void useOfficeStore.persist.rehydrate();
-  }, []);
-
-  const fs = fontSize === "sm" ? "fs-sm" : fontSize === "lg" ? "fs-lg" : "";
+  const fs = useFontSizeClass();
   const onHomilies = pane === "homilies";
   const onConfessions = pane === "confessions";
   const heading = onHomilies
@@ -45,9 +53,9 @@ export function ArticlesView() {
           </Button>
         </div>
         <div className="mx-auto max-w-3xl px-4 pb-3 grid grid-cols-3 gap-2">
-          <PaneToggle id="articles" active={pane === "articles"} onClick={() => setPane("articles")} />
-          <PaneToggle id="homilies" active={onHomilies} onClick={() => setPane("homilies")} />
-          <PaneToggle id="confessions" active={onConfessions} onClick={() => setPane("confessions")} />
+          <PaneLink id="articles" to="/articles" active={pane === "articles"} />
+          <PaneLink id="homilies" to="/homilies" active={onHomilies} />
+          <PaneLink id="confessions" to="/confessions" active={onConfessions} />
         </div>
         {pane === "articles" ? (
           <div className="mx-auto max-w-3xl px-3 pb-3 overflow-x-auto">
@@ -71,9 +79,13 @@ export function ArticlesView() {
       </header>
 
       {onHomilies ? (
-        <HomiliesView fontClass={fs} />
+        <HomiliesView fontClass={fs} homilyId={homilyId ?? null} onOpen={onOpenHomily ?? noop} />
       ) : onConfessions ? (
-        <ConfessionsView fontClass={fs} />
+        <ConfessionsView
+          fontClass={fs}
+          confessionId={confessionId ?? null}
+          onOpen={onOpenConfession ?? noop}
+        />
       ) : (
         <main className={cn("office-prose mx-auto max-w-2xl px-5 py-10 pb-32", fs)}>
           <p className="text-center font-ui text-xs tracking-widest uppercase text-rubric mb-3">
@@ -106,25 +118,24 @@ export function ArticlesView() {
   );
 }
 
-function PaneToggle({
+function PaneLink({
   id,
+  to,
   active,
-  onClick,
 }: {
   id: ArticlesPane;
+  to: "/articles" | "/homilies" | "/confessions";
   active: boolean;
-  onClick: () => void;
 }) {
   return (
-    <button
-      type="button"
-      onClick={onClick}
+    <Link
+      to={to}
       className={cn(
         "min-h-11 w-full rounded-[var(--radius-md)] font-ui text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors duration-150",
         active ? "bg-ink text-paper" : "bg-paper-deep text-ink-soft",
       )}
     >
       {id === "articles" ? "Articles" : id === "homilies" ? "Homilies" : "Confessions"}
-    </button>
+    </Link>
   );
 }

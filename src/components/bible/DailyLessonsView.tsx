@@ -7,8 +7,9 @@ import { longDate } from "@/lib/office/calendar";
 import { loadLesson, type LoadedVerse } from "@/lib/office/bible";
 import { LECTIONARY_LABEL, resolveOffice } from "@/lib/office/lectionary";
 import { useOfficeStore } from "@/lib/office/settings";
+import { useFontSizeClass } from "@/lib/office/use-font-size";
 import type { LectionaryId, Translation } from "@/lib/office/types";
-import { addDays, cn, isoDate, parseIsoDate } from "@/lib/utils";
+import { addDays, cn, isoDate } from "@/lib/utils";
 
 const TRANSLATION_LABEL: Record<Translation, string> = {
   kjv: "King James Version",
@@ -69,9 +70,15 @@ function LessonCard({
   );
 }
 
-export function DailyLessonToolbar() {
+export function DailyLessonToolbar({
+  date,
+  onDateChange,
+}: {
+  date: Date;
+  onDateChange: (iso: string) => void;
+}) {
   const store = useOfficeStore();
-  const date = parseIsoDate(store.dateIso);
+  const dateIso = isoDate(date);
   const lectionary: LectionaryId =
     store.lectionary === "1662" || store.lectionary === "1871" ? store.lectionary : "1928";
   const cal = resolveOffice(date, "mp", store).calendar;
@@ -104,7 +111,7 @@ export function DailyLessonToolbar() {
           variant="outline"
           size="icon"
           aria-label="Previous day"
-          onClick={() => store.setDateIso(isoDate(addDays(date, -1)))}
+          onClick={() => onDateChange(isoDate(addDays(date, -1)))}
         >
           <ChevronLeft className="size-5" />
         </Button>
@@ -116,16 +123,16 @@ export function DailyLessonToolbar() {
           variant="outline"
           size="icon"
           aria-label="Next day"
-          onClick={() => store.setDateIso(isoDate(addDays(date, 1)))}
+          onClick={() => onDateChange(isoDate(addDays(date, 1)))}
         >
           <ChevronRight className="size-5" />
         </Button>
       </div>
-      {store.dateIso !== todayKey ? (
+      {dateIso !== todayKey ? (
         <button
           type="button"
           className="min-h-11 w-full rounded-[var(--radius-md)] bg-paper-deep px-3 font-ui text-sm text-ink"
-          onClick={() => store.setDateIso(todayKey)}
+          onClick={() => onDateChange(todayKey)}
         >
           Today
         </button>
@@ -134,15 +141,14 @@ export function DailyLessonToolbar() {
   );
 }
 
-export function DailyLessonsView() {
+export function DailyLessonsView({ date }: { date: Date }) {
   const store = useOfficeStore();
-  const date = parseIsoDate(store.dateIso);
   const lectionary: LectionaryId =
     store.lectionary === "1662" || store.lectionary === "1871" ? store.lectionary : "1928";
   const mp = resolveOffice(date, "mp", store);
   const ep = resolveOffice(date, "ep", store);
   const [rsvp, setRsvp] = useState<{ title: string; subtitle: string; verses: LoadedVerse[] } | null>(null);
-  const fs = store.fontSize === "sm" ? "fs-sm" : store.fontSize === "lg" ? "fs-lg" : "";
+  const fs = useFontSizeClass();
 
   return (
     <>

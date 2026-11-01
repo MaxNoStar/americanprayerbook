@@ -1,7 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import type { AppSection, ArticlesPane, BiblePane, OfficeId, RosaryKind, RosarySet, Settings } from "./types";
-import { suggestedSet } from "@/data/rosary";
+import type { Settings } from "./types";
 
 const DEFAULTS: Settings = {
   translation: "kjv",
@@ -22,74 +21,43 @@ const DEFAULTS: Settings = {
   rsvpTheme: "parchment",
 };
 
+/**
+ * Preferences only. Where you are in the app — the office, the date, the book
+ * and chapter, which homily is open — lives in the URL, so it can be linked,
+ * bookmarked and walked back through with the browser's own Back button.
+ *
+ * `rsvpOpen` is transient UI state and is deliberately not persisted.
+ */
 type Store = Settings & {
-  office: OfficeId;
-  dateIso: string;
-  section: AppSection;
-  articlesPane: ArticlesPane;
-  biblePane: BiblePane;
-  homilyId: string;
-  confessionId: string;
-  rosaryKind: RosaryKind;
-  rosarySet: RosarySet;
   seenGuide: boolean;
-  bibleBook: string;
-  bibleChapter: number;
   rsvpOpen: boolean;
-  setOffice: (o: OfficeId) => void;
-  setDateIso: (d: string) => void;
-  setSection: (section: AppSection) => void;
-  setArticlesPane: (articlesPane: ArticlesPane) => void;
-  setBiblePane: (biblePane: BiblePane) => void;
-  setHomilyId: (homilyId: string) => void;
-  setConfessionId: (confessionId: string) => void;
-  setRosaryKind: (rosaryKind: RosaryKind) => void;
-  setRosarySet: (rosarySet: RosarySet) => void;
-  setBiblePlace: (bibleBook: string, bibleChapter: number) => void;
   setRsvpOpen: (rsvpOpen: boolean) => void;
   markGuideSeen: () => void;
   patch: (p: Partial<Settings>) => void;
 };
 
-function todayIso() {
-  const d = new Date();
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  return `${y}-${m}-${day}`;
+const SETTINGS_KEYS = [
+  "translation", "lectionary", "psalter", "psalmText", "propers", "useProperPsalms",
+  "devotionalKalendar", "showRubrics", "extraPrayers", "marianAnthems", "hymns",
+  "creed", "afterCollects", "fontSize", "rsvpWpm", "rsvpTheme",
+] as const satisfies readonly (keyof Settings)[];
+
+/**
+ * The settings slice on its own. Pair with zustand's `useShallow` so a view
+ * re-renders when a preference changes and not when unrelated state does.
+ */
+export function selectSettings(s: Store): Settings {
+  const out = {} as Record<string, unknown>;
+  for (const k of SETTINGS_KEYS) out[k] = s[k];
+  return out as Settings;
 }
 
 export const useOfficeStore = create<Store>()(
   persist(
     (set) => ({
       ...DEFAULTS,
-      office: "mp",
-      dateIso: todayIso(),
-      section: "office",
-      articlesPane: "articles",
-      biblePane: "lessons",
-      homilyId: "",
-      confessionId: "",
-      rosaryKind: "anglican",
-      rosarySet: suggestedSet(new Date().getDay()),
       seenGuide: false,
-      bibleBook: "gen",
-      bibleChapter: 1,
       rsvpOpen: false,
-      setOffice: (office) => set({ office }),
-      setDateIso: (dateIso) => set({ dateIso }),
-      setSection: (section) =>
-        set((s) => ({
-          section,
-          seenGuide: section === "guide" ? s.seenGuide : true,
-        })),
-      setArticlesPane: (articlesPane) => set({ articlesPane }),
-      setBiblePane: (biblePane) => set({ biblePane }),
-      setHomilyId: (homilyId) => set({ homilyId }),
-      setConfessionId: (confessionId) => set({ confessionId }),
-      setRosaryKind: (rosaryKind) => set({ rosaryKind }),
-      setRosarySet: (rosarySet) => set({ rosarySet }),
-      setBiblePlace: (bibleBook, bibleChapter) => set({ bibleBook, bibleChapter }),
       setRsvpOpen: (rsvpOpen) => set({ rsvpOpen }),
       markGuideSeen: () => set({ seenGuide: true }),
       patch: (p) => set(p),
@@ -97,42 +65,16 @@ export const useOfficeStore = create<Store>()(
     {
       name: "daily-office-1928",
       skipHydration: true,
-      version: 2,
-      migrate: (persisted, version) => {
-        const s = { ...(persisted as Record<string, unknown>) };
-        delete s.homilyEnglish;
-        if (version < 2) s.rosaryKind = "anglican";
-        return s as Store;
+      version: 3,
+      migrate: (persisted) => {
+        // v3 moved navigation into the URL; anything not a known preference is
+        // dropped rather than carried forward.
+        const old = (persisted ?? {}) as Record<string, unknown>;
+        const next: Record<string, unknown> = { seenGuide: old.seenGuide === true };
+        for (const k of SETTINGS_KEYS) if (k in old) next[k] = old[k];
+        return next as Store;
       },
-      partialize: (s) => ({
-        translation: s.translation,
-        lectionary: s.lectionary,
-        psalter: s.psalter,
-        psalmText: s.psalmText,
-        propers: s.propers,
-        useProperPsalms: s.useProperPsalms,
-        devotionalKalendar: s.devotionalKalendar,
-        showRubrics: s.showRubrics,
-        extraPrayers: s.extraPrayers,
-        marianAnthems: s.marianAnthems,
-        hymns: s.hymns,
-        creed: s.creed,
-        afterCollects: s.afterCollects,
-        fontSize: s.fontSize,
-        rsvpWpm: s.rsvpWpm,
-        rsvpTheme: s.rsvpTheme,
-        office: s.office,
-        section: s.section,
-        articlesPane: s.articlesPane,
-        biblePane: s.biblePane,
-        homilyId: s.homilyId,
-        confessionId: s.confessionId,
-        rosaryKind: s.rosaryKind,
-        rosarySet: s.rosarySet,
-        seenGuide: s.seenGuide,
-        bibleBook: s.bibleBook,
-        bibleChapter: s.bibleChapter,
-      }),
+      partialize: (s) => ({ ...selectSettings(s), seenGuide: s.seenGuide }) as Store,
     },
   ),
 );

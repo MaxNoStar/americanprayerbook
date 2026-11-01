@@ -16,8 +16,9 @@ import {
 } from "@/lib/office/bible";
 import { longDate } from "@/lib/office/calendar";
 import { useOfficeStore } from "@/lib/office/settings";
+import { useFontSizeClass } from "@/lib/office/use-font-size";
 import type { BiblePane, Translation } from "@/lib/office/types";
-import { cn, parseIsoDate } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 
 const TESTAMENT_LABEL = {
   ot: "Old Testament",
@@ -30,42 +31,66 @@ const TRANSLATION_LABEL: Record<Translation, string> = {
   web: "World English Bible",
 };
 
-export function BibleView() {
-  const store = useOfficeStore();
+export function BibleView({
+  pane,
+  bookId,
+  chapter,
+  lessonsDate,
+  onDateChange,
+  onPlaceChange,
+  onPaneChange,
+}: {
+  pane: BiblePane;
+  bookId: string;
+  chapter: number;
+  lessonsDate: Date;
+  onDateChange: (iso: string) => void;
+  onPlaceChange: (bookId: string, chapter: number) => void;
+  onPaneChange: (pane: BiblePane) => void;
+}) {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [controlsOpen, setControlsOpen] = useState(true);
   const [books, setBooks] = useState<BibleBookMeta[] | null>(null);
   const [verses, setVerses] = useState<LoadedVerse[] | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [rsvpOpen, setRsvpOpen] = useState(false);
-  const pane: BiblePane = store.biblePane === "browse" ? "browse" : "lessons";
 
-  const translation = store.translation;
+  const translation = useOfficeStore((s) => s.translation);
+  const lectionary = useOfficeStore((s) => s.lectionary);
+  const patch = useOfficeStore((s) => s.patch);
   const place = useMemo(
-    () => resolvePlace(books ?? [], store.bibleBook, store.bibleChapter),
-    [books, store.bibleBook, store.bibleChapter],
+    () => resolvePlace(books ?? [], bookId, chapter),
+    [books, bookId, chapter],
   );
   const groups = useMemo(() => groupBooks(books ?? []), [books]);
   const prev = books ? adjacentChapter(books, place.book.id, place.chapter, -1) : null;
   const next = books ? adjacentChapter(books, place.book.id, place.chapter, 1) : null;
 
-  useEffect(() => {
-    void useOfficeStore.persist.rehydrate();
-  }, []);
 
   useEffect(() => {
     let live = true;
-    loadManifest(translation).then((list) => {
-      if (!live) return;
-      setBooks(list);
-      const resolved = resolvePlace(list, store.bibleBook, store.bibleChapter);
-      if (resolved.book.id !== store.bibleBook || resolved.chapter !== store.bibleChapter) {
-        store.setBiblePlace(resolved.book.id, resolved.chapter);
-      }
-    });
+    setLoadError(null);
+    loadManifest(translation)
+      .then((list) => {
+        if (!live) return;
+        if (!list.length) {
+          setLoadError("This translation could not be loaded. It may not be saved for offline use yet.");
+          return;
+        }
+        setBooks(list);
+        const resolved = resolvePlace(list, bookId, chapter);
+        if (resolved.book.id !== bookId || resolved.chapter !== chapter) {
+          onPlaceChange(resolved.book.id, resolved.chapter);
+        }
+      })
+      .catch(() => {
+        if (live) setLoadError("This translation could not be loaded. It may not be saved for offline use yet.");
+      });
     return () => {
       live = false;
     };
-    // Re-resolve when the translation changes; place is corrected after the new manifest loads.
+    // Re-resolve when the translation changes; the place is corrected once the
+    // new manifest arrives.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [translation]);
 
@@ -83,7 +108,7 @@ export function BibleView() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [place.book.id, place.chapter, pane, store.dateIso, store.lectionary]);
+  }, [place.book.id, place.chapter, pane, lectionary]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -92,22 +117,22 @@ export function BibleView() {
       if (rsvpOpen || pane !== "browse") return;
       if (e.key === "ArrowLeft" && prev) {
         e.preventDefault();
-        store.setBiblePlace(prev.book, prev.chapter);
+        onPlaceChange(prev.book, prev.chapter);
       }
       if (e.key === "ArrowRight" && next) {
         e.preventDefault();
-        store.setBiblePlace(next.book, next.chapter);
+        onPlaceChange(next.book, next.chapter);
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [prev, next, store, rsvpOpen, pane]);
+  }, [prev, next, onPlaceChange, rsvpOpen, pane]);
 
-  const fs = store.fontSize === "sm" ? "fs-sm" : store.fontSize === "lg" ? "fs-lg" : "";
+  const fs = useFontSizeClass();
   const chapters = Array.from({ length: place.book.chapters }, (_, i) => i + 1);
 
-  function go(bookId: string, chapter: number) {
-    store.setBiblePlace(bookId, chapter);
+  function go(nextBook: string, nextChapter: number) {
+    onPlaceChange(nextBook, nextChapter);
   }
 
   return (
@@ -137,7 +162,7 @@ export function BibleView() {
         {!controlsOpen ? (
           <p className="sm:hidden mx-auto max-w-3xl px-4 pb-3 text-center font-ui text-sm text-ink truncate">
             {pane === "lessons"
-              ? `${longDate(parseIsoDate(store.dateIso))} · ${translation.toUpperCase()}`
+              ? `${longDate(lessonsDate)} · ${translation.toUpperCase()}`
               : `${place.book.name} ${place.chapter} · ${translation.toUpperCase()}`}
           </p>
         ) : null}
@@ -159,7 +184,7 @@ export function BibleView() {
               <button
                 key={o.id}
                 type="button"
-                onClick={() => store.setBiblePane(o.id)}
+                onClick={() => onPaneChange(o.id)}
                 className={cn(
                   "flex-1 min-h-11 px-2 text-sm rounded-[var(--radius-sm)] font-ui uppercase tracking-wide",
                   pane === o.id ? "bg-paper text-ink shadow-[var(--shadow-border)]" : "text-muted",
@@ -175,7 +200,7 @@ export function BibleView() {
               <button
                 key={id}
                 type="button"
-                onClick={() => store.patch({ translation: id })}
+                onClick={() => patch({ translation: id })}
                 className={cn(
                   "flex-1 min-h-11 px-2 text-sm rounded-[var(--radius-sm)] font-ui uppercase tracking-wide",
                   translation === id ? "bg-paper text-ink shadow-[var(--shadow-border)]" : "text-muted",
@@ -186,7 +211,9 @@ export function BibleView() {
             ))}
           </div>
 
-          {pane === "lessons" ? <DailyLessonToolbar /> : null}
+          {pane === "lessons" ? (
+            <DailyLessonToolbar date={lessonsDate} onDateChange={onDateChange} />
+          ) : null}
 
           {pane === "browse" ? (
             <>
@@ -259,7 +286,7 @@ export function BibleView() {
       </header>
 
       {pane === "lessons" ? (
-        <DailyLessonsView />
+        <DailyLessonsView date={lessonsDate} />
       ) : (
         <main className={cn("office-prose mx-auto max-w-2xl px-5 py-8 pb-32", fs)}>
           <p className="text-center font-ui text-xs tracking-widest uppercase text-rubric mb-2">
@@ -267,7 +294,9 @@ export function BibleView() {
           </p>
           <h2 className="font-display text-center text-3xl tracking-tight mb-8">Chapter {place.chapter}</h2>
 
-          {verses === null ? (
+          {loadError ? (
+              <p className="text-rubric text-center font-ui text-sm">{loadError}</p>
+            ) : verses === null ? (
             <p className="text-muted text-center font-ui text-sm">Loading Holy Scripture…</p>
           ) : verses.length === 0 ? (
             <p className="text-muted text-center font-ui text-sm">

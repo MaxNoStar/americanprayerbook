@@ -10,33 +10,206 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ArticlesRouteImport } from './routes/articles'
+import { Route as GuideRouteImport } from './routes/guide'
+import { Route as RosaryRouteImport } from './routes/rosary'
+import { Route as BibleIndexRouteImport } from './routes/bible.index'
+import { Route as ConfessionsIndexRouteImport } from './routes/confessions.index'
+import { Route as ConfessionsIdRouteImport } from './routes/confessions.$id'
+import { Route as HomiliesIndexRouteImport } from './routes/homilies.index'
+import { Route as HomiliesIdRouteImport } from './routes/homilies.$id'
+import { Route as HymnalIndexRouteImport } from './routes/hymnal.index'
+import { Route as HymnalNumberRouteImport } from './routes/hymnal.$number'
+import { Route as OfficeIndexRouteImport } from './routes/office.index'
+import { Route as OfficeDateRouteImport } from './routes/office.$date'
+import { Route as BibleBookChapterRouteImport } from './routes/bible.$book.$chapter'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ArticlesRoute = ArticlesRouteImport.update({
+  id: '/articles',
+  path: '/articles',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuideRoute = GuideRouteImport.update({
+  id: '/guide',
+  path: '/guide',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RosaryRoute = RosaryRouteImport.update({
+  id: '/rosary',
+  path: '/rosary',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BibleIndexRoute = BibleIndexRouteImport.update({
+  id: '/bible/',
+  path: '/bible/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConfessionsIndexRoute = ConfessionsIndexRouteImport.update({
+  id: '/confessions/',
+  path: '/confessions/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConfessionsIdRoute = ConfessionsIdRouteImport.update({
+  id: '/confessions/$id',
+  path: '/confessions/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HomiliesIndexRoute = HomiliesIndexRouteImport.update({
+  id: '/homilies/',
+  path: '/homilies/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HomiliesIdRoute = HomiliesIdRouteImport.update({
+  id: '/homilies/$id',
+  path: '/homilies/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HymnalIndexRoute = HymnalIndexRouteImport.update({
+  id: '/hymnal/',
+  path: '/hymnal/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HymnalNumberRoute = HymnalNumberRouteImport.update({
+  id: '/hymnal/$number',
+  path: '/hymnal/$number',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OfficeIndexRoute = OfficeIndexRouteImport.update({
+  id: '/office/',
+  path: '/office/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OfficeDateRoute = OfficeDateRouteImport.update({
+  id: '/office/$date',
+  path: '/office/$date',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BibleBookChapterRoute = BibleBookChapterRouteImport.update({
+  id: '/bible/$book/$chapter',
+  path: '/bible/$book/$chapter',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/articles': typeof ArticlesRoute
+  '/guide': typeof GuideRoute
+  '/rosary': typeof RosaryRoute
+  '/confessions/$id': typeof ConfessionsIdRoute
+  '/homilies/$id': typeof HomiliesIdRoute
+  '/hymnal/$number': typeof HymnalNumberRoute
+  '/office/$date': typeof OfficeDateRoute
+  '/bible/': typeof BibleIndexRoute
+  '/confessions/': typeof ConfessionsIndexRoute
+  '/homilies/': typeof HomiliesIndexRoute
+  '/hymnal/': typeof HymnalIndexRoute
+  '/office/': typeof OfficeIndexRoute
+  '/bible/$book/$chapter': typeof BibleBookChapterRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/articles': typeof ArticlesRoute
+  '/guide': typeof GuideRoute
+  '/rosary': typeof RosaryRoute
+  '/confessions/$id': typeof ConfessionsIdRoute
+  '/homilies/$id': typeof HomiliesIdRoute
+  '/hymnal/$number': typeof HymnalNumberRoute
+  '/office/$date': typeof OfficeDateRoute
+  '/bible': typeof BibleIndexRoute
+  '/confessions': typeof ConfessionsIndexRoute
+  '/homilies': typeof HomiliesIndexRoute
+  '/hymnal': typeof HymnalIndexRoute
+  '/office': typeof OfficeIndexRoute
+  '/bible/$book/$chapter': typeof BibleBookChapterRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/articles': typeof ArticlesRoute
+  '/guide': typeof GuideRoute
+  '/rosary': typeof RosaryRoute
+  '/confessions/$id': typeof ConfessionsIdRoute
+  '/homilies/$id': typeof HomiliesIdRoute
+  '/hymnal/$number': typeof HymnalNumberRoute
+  '/office/$date': typeof OfficeDateRoute
+  '/bible/': typeof BibleIndexRoute
+  '/confessions/': typeof ConfessionsIndexRoute
+  '/homilies/': typeof HomiliesIndexRoute
+  '/hymnal/': typeof HymnalIndexRoute
+  '/office/': typeof OfficeIndexRoute
+  '/bible/$book/$chapter': typeof BibleBookChapterRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/articles'
+    | '/guide'
+    | '/rosary'
+    | '/confessions/$id'
+    | '/homilies/$id'
+    | '/hymnal/$number'
+    | '/office/$date'
+    | '/bible/'
+    | '/confessions/'
+    | '/homilies/'
+    | '/hymnal/'
+    | '/office/'
+    | '/bible/$book/$chapter'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/articles'
+    | '/guide'
+    | '/rosary'
+    | '/confessions/$id'
+    | '/homilies/$id'
+    | '/hymnal/$number'
+    | '/office/$date'
+    | '/bible'
+    | '/confessions'
+    | '/homilies'
+    | '/hymnal'
+    | '/office'
+    | '/bible/$book/$chapter'
+  id:
+    | '__root__'
+    | '/'
+    | '/articles'
+    | '/guide'
+    | '/rosary'
+    | '/confessions/$id'
+    | '/homilies/$id'
+    | '/hymnal/$number'
+    | '/office/$date'
+    | '/bible/'
+    | '/confessions/'
+    | '/homilies/'
+    | '/hymnal/'
+    | '/office/'
+    | '/bible/$book/$chapter'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ArticlesRoute: typeof ArticlesRoute
+  GuideRoute: typeof GuideRoute
+  RosaryRoute: typeof RosaryRoute
+  ConfessionsIdRoute: typeof ConfessionsIdRoute
+  HomiliesIdRoute: typeof HomiliesIdRoute
+  HymnalNumberRoute: typeof HymnalNumberRoute
+  OfficeDateRoute: typeof OfficeDateRoute
+  BibleIndexRoute: typeof BibleIndexRoute
+  ConfessionsIndexRoute: typeof ConfessionsIndexRoute
+  HomiliesIndexRoute: typeof HomiliesIndexRoute
+  HymnalIndexRoute: typeof HymnalIndexRoute
+  OfficeIndexRoute: typeof OfficeIndexRoute
+  BibleBookChapterRoute: typeof BibleBookChapterRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +221,115 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/articles': {
+      id: '/articles'
+      path: '/articles'
+      fullPath: '/articles'
+      preLoaderRoute: typeof ArticlesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guide': {
+      id: '/guide'
+      path: '/guide'
+      fullPath: '/guide'
+      preLoaderRoute: typeof GuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rosary': {
+      id: '/rosary'
+      path: '/rosary'
+      fullPath: '/rosary'
+      preLoaderRoute: typeof RosaryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bible/': {
+      id: '/bible/'
+      path: '/bible'
+      fullPath: '/bible/'
+      preLoaderRoute: typeof BibleIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/confessions/': {
+      id: '/confessions/'
+      path: '/confessions'
+      fullPath: '/confessions/'
+      preLoaderRoute: typeof ConfessionsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/confessions/$id': {
+      id: '/confessions/$id'
+      path: '/confessions/$id'
+      fullPath: '/confessions/$id'
+      preLoaderRoute: typeof ConfessionsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/homilies/': {
+      id: '/homilies/'
+      path: '/homilies'
+      fullPath: '/homilies/'
+      preLoaderRoute: typeof HomiliesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/homilies/$id': {
+      id: '/homilies/$id'
+      path: '/homilies/$id'
+      fullPath: '/homilies/$id'
+      preLoaderRoute: typeof HomiliesIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hymnal/': {
+      id: '/hymnal/'
+      path: '/hymnal'
+      fullPath: '/hymnal/'
+      preLoaderRoute: typeof HymnalIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hymnal/$number': {
+      id: '/hymnal/$number'
+      path: '/hymnal/$number'
+      fullPath: '/hymnal/$number'
+      preLoaderRoute: typeof HymnalNumberRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/office/': {
+      id: '/office/'
+      path: '/office'
+      fullPath: '/office/'
+      preLoaderRoute: typeof OfficeIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/office/$date': {
+      id: '/office/$date'
+      path: '/office/$date'
+      fullPath: '/office/$date'
+      preLoaderRoute: typeof OfficeDateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bible/$book/$chapter': {
+      id: '/bible/$book/$chapter'
+      path: '/bible/$book/$chapter'
+      fullPath: '/bible/$book/$chapter'
+      preLoaderRoute: typeof BibleBookChapterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ArticlesRoute: ArticlesRoute,
+  GuideRoute: GuideRoute,
+  RosaryRoute: RosaryRoute,
+  ConfessionsIdRoute: ConfessionsIdRoute,
+  HomiliesIdRoute: HomiliesIdRoute,
+  HymnalNumberRoute: HymnalNumberRoute,
+  OfficeDateRoute: OfficeDateRoute,
+  BibleIndexRoute: BibleIndexRoute,
+  ConfessionsIndexRoute: ConfessionsIndexRoute,
+  HomiliesIndexRoute: HomiliesIndexRoute,
+  HymnalIndexRoute: HymnalIndexRoute,
+  OfficeIndexRoute: OfficeIndexRoute,
+  BibleBookChapterRoute: BibleBookChapterRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

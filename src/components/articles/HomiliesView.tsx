@@ -7,7 +7,6 @@ import { HOMILIES_PREFACE, HOMILY_BOOKS, type Homily, type HomilyMeta } from "@/
 import { homilyToVerses, loadHomily, loadHomilyCatalog, partParagraphs, partTitle, roman } from "@/lib/office/homilies";
 import { registerOffline } from "@/lib/office/offline";
 import type { LoadedVerse } from "@/lib/office/bible";
-import { useOfficeStore } from "@/lib/office/settings";
 import { cn } from "@/lib/utils";
 
 type RsvpTarget = {
@@ -16,9 +15,15 @@ type RsvpTarget = {
   verses: LoadedVerse[];
 };
 
-export function HomiliesView({ fontClass }: { fontClass: string }) {
-  const homilyId = useOfficeStore((s) => s.homilyId);
-  const setHomilyId = useOfficeStore((s) => s.setHomilyId);
+export function HomiliesView({
+  fontClass,
+  homilyId,
+  onOpen,
+}: {
+  fontClass: string;
+  homilyId: string | null;
+  onOpen: (id: string | null) => void;
+}) {
   const [catalog, setCatalog] = useState<HomilyMeta[] | null>(null);
   const [homily, setHomily] = useState<Homily | null>(null);
   const [rsvp, setRsvp] = useState<RsvpTarget | null>(null);
@@ -55,7 +60,7 @@ export function HomiliesView({ fontClass }: { fontClass: string }) {
         <HomilyReader
           fontClass={fontClass}
           homily={homily}
-          onBack={() => setHomilyId("")}
+          onBack={() => onOpen(null)}
           onRsvp={setRsvp}
         />
         <RsvpReader
@@ -92,7 +97,7 @@ export function HomiliesView({ fontClass }: { fontClass: string }) {
                   <button
                     key={h.id}
                     type="button"
-                    onClick={() => setHomilyId(h.id)}
+                    onClick={() => onOpen(h.id)}
                     className="w-full text-left min-h-11 px-3 py-2 rounded-[var(--radius-md)] hover:bg-paper-deep"
                   >
                     <span className="font-ui text-xs tracking-[0.14em] uppercase text-rubric mr-2">
