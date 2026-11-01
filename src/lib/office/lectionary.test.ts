@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { liturgicalDay } from "./calendar.ts";
+import { isJanuary13Sunday, JANUARY_13_FIRST_LESSON, tableRow } from "./dated-rows.ts";
 import { parseLesson } from "./scripture.ts";
 import type { DayOffice } from "./types.ts";
 
@@ -234,4 +236,88 @@ test("the rows that had slid read as the 1945 table prints them", () => {
 
   // The Third Week in Advent had no psalms at all.
   assert.deepEqual(row("advent-3", "wed").mp.psalms, ["Ps 1", "Ps 15"]);
+});
+
+// ---- Christmastide reads by date ------------------------------------------------
+
+const WEEKS_1928 = lect1928.weeks as Record<string, Record<string, DayOffice>>;
+
+function rowOn(y: number, m: number, d: number): DayOffice {
+  const date = new Date(y, m - 1, d);
+  const [week, row] = tableRow(date, liturgicalDay(date));
+  return WEEKS_1928[week]![row]!;
+}
+
+test("the days after Christmas read the row that bears their date", () => {
+  // Christmas 2026 is a Friday, so these fall on every kind of weekday. Each of
+  // them used to read a row chosen by its weekday: 29 December read "January 3".
+  assert.equal(rowOn(2026, 12, 29).title, "December 29");
+  assert.equal(rowOn(2026, 12, 29).mp.first, "Isaiah 56:1-8");
+  assert.equal(rowOn(2026, 12, 31).title, "December 31");
+  assert.equal(rowOn(2027, 1, 2).title, "January 2");
+  assert.equal(rowOn(2027, 1, 4).title, "January 4");
+  assert.equal(rowOn(2027, 1, 5).title, "January 5");
+  assert.equal(rowOn(2027, 1, 5).ep.first, "Isaiah 49:1-7", "its evening is Epiphany Eve");
+  assert.equal(rowOn(2027, 1, 7).title, "January 7");
+  assert.equal(rowOn(2027, 1, 9).title, "January 9");
+});
+
+test("the Sundays between Christmas and the Epiphany read their own rows", () => {
+  assert.equal(rowOn(2027, 1, 3).title, "2nd Sunday after Christmas");
+  assert.equal(rowOn(2023, 12, 31).title, "1st Sunday after Christmas");
+  assert.equal(rowOn(2021, 12, 26).title, "1st Sunday after Christmas", "St. Stephen overlays this");
+  assert.equal(rowOn(2022, 1, 2).title, "2nd Sunday after Christmas");
+  assert.equal(rowOn(2022, 12, 25).title, "Christmas Day");
+  assert.equal(rowOn(2030, 1, 6).title, "Epiphany");
+});
+
+test("the dated days after the Epiphany are used only until the following Sunday", () => {
+  // The Epiphany 2027 is a Wednesday, so the First Sunday after it is January 10.
+  assert.equal(rowOn(2027, 1, 8).title, "January 8");
+  assert.equal(rowOn(2027, 1, 10).title, "First Sunday after Epiphany");
+  assert.equal(rowOn(2027, 1, 11).title, "Monday", "and from it, the week's Monday");
+  assert.equal(rowOn(2027, 1, 12).title, "Tuesday", "not the row for January 12");
+
+  // The Epiphany 2030 is itself the Sunday, so every dated day is reached.
+  assert.equal(rowOn(2030, 1, 12).title, "January 12");
+  assert.equal(rowOn(2030, 1, 13).title, "First Sunday after Epiphany");
+});
+
+test("On January 13, read Isa. 60:10", () => {
+  const sunday = new Date(2030, 0, 13);
+  assert.ok(isJanuary13Sunday(sunday, liturgicalDay(sunday)));
+  assert.equal(JANUARY_13_FIRST_LESSON, "Isaiah 60:10-22");
+  assert.deepEqual(parseLesson(JANUARY_13_FIRST_LESSON).map((r) => [r.book, r.chapter, r.from, r.to]), [["isa", 60, 10, 22]]);
+
+  // Only when it is that Sunday: in 2027 it is a Wednesday.
+  const wednesday = new Date(2027, 0, 13);
+  assert.ok(!isJanuary13Sunday(wednesday, liturgicalDay(wednesday)));
+});
+
+test("every day from Christmas to the Sunday after the Epiphany reads its row, for sixteen years", () => {
+  const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  let reached = 0;
+  for (let year = 2021; year <= 2036; year++) {
+    for (let d = new Date(year, 11, 29); d <= new Date(year + 1, 0, 12); d.setDate(d.getDate() + 1)) {
+      const day = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+      const n = day.getDate();
+      const cal = liturgicalDay(day);
+      const row = rowOn(day.getFullYear(), day.getMonth() + 1, n);
+      const named = `${day.toDateString()} read "${row.title}"`;
+      if (cal.isSunday) {
+        assert.match(row.title, /Sunday|Epiphany/, named);
+      } else if (day.getMonth() === 0 && n === 1) {
+        assert.match(row.title, /Circumcision/, named);
+      } else if (day.getMonth() === 0 && n === 6) {
+        assert.equal(row.title, "Epiphany", named);
+      } else if (day.getMonth() === 0 && n > 6 && cal.collectId !== "epiphany") {
+        assert.equal(row, WEEKS_1928[cal.weekKey]![cal.weekdayKey], `${named}, in the week again`);
+      } else {
+        assert.equal(row.title, `${MONTHS[day.getMonth()]} ${n}`, named);
+        reached++;
+      }
+    }
+  }
+  // January 8 to 12 used to be unreachable; assert that they are not skipped now.
+  assert.ok(reached > 100, `${reached} dated days`);
 });

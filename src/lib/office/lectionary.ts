@@ -14,6 +14,7 @@ import lect1871 from "@/data/lectionary-1871.json";
 import { PROPERS_1662 } from "@/data/propers-1662";
 import { psalmsFor30Day } from "@/data/psalter-30";
 import { liturgicalDay } from "./calendar";
+import { isJanuary13Sunday, JANUARY_13_FIRST_LESSON, mmdd, tableRow } from "./dated-rows";
 import { parsePsalmStrings } from "./scripture";
 import type {
   DayOffice,
@@ -46,17 +47,19 @@ function weekOffice(weekKey: string, weekdayKey: string): DayOffice | null {
   return week[weekdayKey] ?? week.sun ?? null;
 }
 
+function tableOffice(date: Date, cal: LiturgicalDay): DayOffice | null {
+  const [week, row] = tableRow(date, cal);
+  const office = weekOffice(week, row);
+  return office && isJanuary13Sunday(date, cal)
+    ? { ...office, mp: { ...office.mp, first: JANUARY_13_FIRST_LESSON } }
+    : office;
+}
+
 function holyOffice(month: number, day: number): DayOffice | null {
   const found = HOLY.filter((h) => h.month === month && h.day === day);
   if (!found.length) return null;
   const best = found.find((h) => h.mp.first || h.ep.first) ?? found[0]!;
   return { title: best.name, mp: best.mp, ep: best.ep };
-}
-
-function mmdd(date: Date): string {
-  const m = String(date.getMonth() + 1).padStart(2, "0");
-  const d = String(date.getDate()).padStart(2, "0");
-  return `${m}-${d}`;
 }
 
 function mergeLessons(base: OfficeLessons, overlay?: OfficeLessons | null): OfficeLessons {
@@ -68,8 +71,8 @@ function mergeLessons(base: OfficeLessons, overlay?: OfficeLessons | null): Offi
   };
 }
 
-function psalmsFrom1928(cal: LiturgicalDay, office: OfficeId): { refs: PsalmRef[]; source: string } {
-  const week = weekOffice(cal.weekKey, cal.weekdayKey);
+function psalmsFrom1928(date: Date, cal: LiturgicalDay, office: OfficeId): { refs: PsalmRef[]; source: string } {
+  const week = tableOffice(date, cal);
   let strings = week?.[office]?.psalms ?? [];
   let source = "1928 lectionary psalter";
   if (cal.holyDay) {
@@ -92,7 +95,7 @@ export function resolveOffice(date: Date, office: OfficeId, settings: Settings):
   let lessonSource = "";
 
   if (settings.lectionary === "1928") {
-    const week = weekOffice(cal.weekKey, cal.weekdayKey);
+    const week = tableOffice(date, cal);
     lessons = week?.[office] ?? EMPTY;
     lessonSource = `1928 lectionary · ${cal.weekKey}`;
   } else if (settings.lectionary === "1871") {
@@ -143,7 +146,7 @@ export function resolveOffice(date: Date, office: OfficeId, settings: Settings):
     psalms = psalmsFor30Day(day, office);
     psalmSource = `30-day psalter · Day ${day === 31 ? 30 : day}`;
   } else {
-    const from1928 = psalmsFrom1928(cal, office);
+    const from1928 = psalmsFrom1928(date, cal, office);
     psalms = from1928.refs;
     psalmSource = from1928.source;
     if (!psalms.length) {
@@ -161,7 +164,7 @@ export function resolveOffice(date: Date, office: OfficeId, settings: Settings):
         psalmSource = `1662 proper psalms · ${properKey}`;
       }
     } else {
-      const from1928 = psalmsFrom1928(cal, office);
+      const from1928 = psalmsFrom1928(date, cal, office);
       if (from1928.refs.length) {
         psalms = from1928.refs;
         psalmSource = from1928.source.includes("proper") ? from1928.source : "1928 proper psalms";

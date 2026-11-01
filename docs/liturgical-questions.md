@@ -209,6 +209,19 @@ its psalms and both lessons, and tests the rubric that "the Old Testament is app
 for the First Lessons, and the New Testament for the Second Lessons", which a row
 that has slid across a column breaks first.
 
+### 9. Christmastide read its dated rows by weekday — *fixed*
+
+From Christmas until the First Sunday after the Epiphany the 1945 table's rows are
+dated, "December 29" to "January 12", but the app looked them up as if the table were
+weekly, and so it served the row whose position matched the weekday: Tuesday 29 December
+2026 read the lessons for January 3, and the rows for January 8 to 12 could never be
+reached at all. Now each of those days reads its own row. The Sundays keep their
+own, the Holy Days still overlay, and the two notes in the table are followed: "the
+Psalms and Lessons for the dated days after the Epiphany are to be used only until
+the following Sunday", and "On January 13, read Isa. 60:10".
+
+`src/lib/office/lectionary.ts`, pinned by `lectionary.test.ts` over sixteen years.
+
 ---
 
 ## Open
