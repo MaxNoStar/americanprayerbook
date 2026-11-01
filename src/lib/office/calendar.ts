@@ -183,12 +183,19 @@ export function liturgicalDay(input: Date): LiturgicalDay {
     season = "christmas";
     color = "white";
     const sundayAfter = addDays(christmas, (7 - christmas.getDay()) % 7 || 7);
+    // The next Sunday is the Second after Christmas if it comes before the Epiphany,
+    // which it does in the years it falls from January 2 to 5.
+    const secondSunday = addDays(sundayAfter, 7);
     if (date < sundayAfter || sameDay(date, christmas)) {
-      weekKey = "christmas-1";
+      weekKey = "christmas-week";
       sundayName = "Christmas";
       collectId = "christmas";
-    } else {
+    } else if (date >= secondSunday) {
       weekKey = "christmas-2";
+      sundayName = "The Second Sunday after Christmas";
+      collectId = "christmas-2";
+    } else {
+      weekKey = "christmas-1";
       sundayName = "The First Sunday after Christmas";
       collectId = "christmas-1";
     }

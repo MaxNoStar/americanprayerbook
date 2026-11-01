@@ -166,17 +166,19 @@ const NEW_TESTAMENT = new Set([
   "1ti", "2ti", "tit", "phm", "heb", "jas", "1pe", "2pe", "1jn", "2jn", "3jn", "jud", "rev",
 ]);
 
-const ROWS_1928 = Object.entries(lect1928.weeks).flatMap(([week, days]) =>
-  Object.entries(days as Record<string, DayOffice>).map(([day, row]) => ({ week, day, row })),
+const WEEKS_1928 = (lect1928 as unknown as { weeks: Record<string, Record<string, DayOffice>> }).weeks;
+
+const ROWS_1928 = Object.entries(WEEKS_1928).flatMap(([week, days]) =>
+  Object.entries(days).map(([day, row]) => ({ week, day, row })),
 );
 
 test("every week of the American table has all seven days, and only them", () => {
   // Christmastide alone is dated rather than weekly.
   const DATED = new Set(["christmas-week", "christmas-1", "christmas-2"]);
   const SEVEN = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
-  for (const [week, days] of Object.entries(lect1928.weeks)) {
+  for (const [week, days] of Object.entries(WEEKS_1928)) {
     if (DATED.has(week)) continue;
-    assert.deepEqual(Object.keys(days as object), SEVEN, week);
+    assert.deepEqual(Object.keys(days), SEVEN, week);
   }
 });
 
@@ -216,7 +218,7 @@ test("the Old Testament for First Lessons, the New for Second", () => {
 });
 
 test("the rows that had slid read as the 1945 table prints them", () => {
-  const row = (week: string, day: string) => (lect1928.weeks as Record<string, Record<string, DayOffice>>)[week]![day]!;
+  const row = (week: string, day: string) => WEEKS_1928[week]![day]!;
 
   // Rogation Monday to the Saturday after Ascension Day.
   assert.deepEqual(row("easter-5", "mon").mp, { psalms: ["Ps 104"], first: "Deuteronomy 8:1-11, 17-20", second: "Matthew 6:5-15" });
@@ -239,8 +241,6 @@ test("the rows that had slid read as the 1945 table prints them", () => {
 });
 
 // ---- Christmastide reads by date ------------------------------------------------
-
-const WEEKS_1928 = lect1928.weeks as Record<string, Record<string, DayOffice>>;
 
 function rowOn(y: number, m: number, d: number): DayOffice {
   const date = new Date(y, m - 1, d);
@@ -305,9 +305,9 @@ test("every day from Christmas to the Sunday after the Epiphany reads its row, f
       const row = rowOn(day.getFullYear(), day.getMonth() + 1, n);
       const named = `${day.toDateString()} read "${row.title}"`;
       if (cal.isSunday) {
-        assert.match(row.title, /Sunday|Epiphany/, named);
+        assert.match(row.title ?? "", /Sunday|Epiphany/, named);
       } else if (day.getMonth() === 0 && n === 1) {
-        assert.match(row.title, /Circumcision/, named);
+        assert.match(row.title ?? "", /Circumcision/, named);
       } else if (day.getMonth() === 0 && n === 6) {
         assert.equal(row.title, "Epiphany", named);
       } else if (day.getMonth() === 0 && n > 6 && cal.collectId !== "epiphany") {

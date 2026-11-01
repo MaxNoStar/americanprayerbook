@@ -27,6 +27,10 @@ export const COLLECTS: Record<string, Collect> = {
     "The First Sunday after Christmas",
     "ALMIGHTY God, who hast given us thy only-begotten Son to take our nature upon him, and as at this time to be born of a pure virgin; Grant that we being regenerate, and made thy children by adoption and grace, may daily be renewed by thy Holy Spirit; through the same our Lord Jesus Christ, who liveth and reigneth with thee and the same Spirit ever, one God, world without end. Amen.",
   ),
+  "christmas-2": A(
+    "The Second Sunday after Christmas",
+    "ALMIGHTY God, who hast poured upon us the new light of thine incarnate Word; Grant that the same light enkindled in our hearts may shine forth in our lives; through Jesus Christ our Lord. Amen.",
+  ),
   circumcision: A(
     "The Circumcision of Christ",
     "ALMIGHTY God, who madest thy blessed Son to be circumcised, and obedient to the law for man; Grant us the true circumcision of the Spirit; that, our hearts, and all our members, being mortified from all worldly and carnal lusts, we may in all things obey thy blessed will; through the same thy Son Jesus Christ our Lord. Amen.",

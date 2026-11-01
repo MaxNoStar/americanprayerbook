@@ -277,3 +277,36 @@ test("every year's Sundays after Trinity run in order, for twenty years", () => 
     assert.deepEqual(ignoringFeasts, expected, `${year} (${total} Sundays)`);
   }
 });
+
+test("the Second Sunday after Christmas Day has its own name and collect", () => {
+  // The Prayer Book gives it a collect, "ALMIGHTY God, who hast poured upon us the
+  // new light of thine incarnate Word". Christmas 2026 is a Friday, so the First
+  // Sunday is St. John's Day and the Second is January 3.
+  assert.equal(day("2027-01-03").sundayName, "The Second Sunday after Christmas");
+  assert.equal(day("2027-01-03").collectId, "christmas-2");
+  assert.equal(day("2027-01-04").collectId, "christmas-2", "and through to the Epiphany");
+  assert.equal(day("2027-01-05").collectId, "christmas-2");
+  assert.equal(day("2027-01-06").collectId, "epiphany");
+
+  // Between the two Sundays it is still the First's.
+  assert.equal(day("2026-12-29").sundayName, "The First Sunday after Christmas");
+  assert.equal(day("2026-12-29").collectId, "christmas-1");
+  assert.equal(day("2027-01-02").collectId, "christmas-1");
+
+  // January 2 is the earliest it can be, January 5 the latest.
+  assert.equal(day("2022-01-02").collectId, "christmas-2");
+  assert.equal(day("2020-01-05").collectId, "christmas-2");
+
+  // In a year whose next Sunday is the Epiphany or later, there is none.
+  for (let year = 2021; year <= 2040; year++) {
+    const sundays = [2, 3, 4, 5]
+      .map((n) => new Date(year, 0, n))
+      .filter((d) => d.getDay() === 0);
+    for (const d of [1, 2, 3, 4, 5].map((n) => new Date(year, 0, n))) {
+      const cal = liturgicalDay(d);
+      if (cal.holyDay) continue;
+      const hasPassedIt = sundays.some((s) => s <= d);
+      assert.equal(cal.collectId, hasPassedIt ? "christmas-2" : "christmas-1", d.toDateString());
+    }
+  }
+});

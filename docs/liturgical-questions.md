@@ -246,6 +246,19 @@ Advent" is counted back from Advent and read every year, as the code already did
 `src/lib/office/calendar.ts` (`sundayAfterTrinity`), pinned by `calendar.test.ts` for
 every year from 2021 to 2040.
 
+### 11. There was no Second Sunday after Christmas — *fixed*
+
+Sundays from January 2 to 5 were named "The First Sunday after Christmas" and read its
+collect, though the Prayer Book gives them their own, printed between the Circumcision
+and the Epiphany in `Propers.pdf` and transcribed here from the page image:
+
+> ALMIGHTY God, who hast poured upon us the new light of thine incarnate Word; Grant
+> that the same light enkindled in our hearts may shine forth in our lives; through
+> Jesus Christ our Lord. *Amen.*
+
+It serves through to the Epiphany. `src/lib/office/calendar.ts`, `src/data/collects.ts`,
+pinned by `calendar.test.ts`.
+
 ---
 
 ## Open
