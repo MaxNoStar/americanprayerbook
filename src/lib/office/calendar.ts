@@ -95,7 +95,11 @@ export function liturgicalDay(input: Date): LiturgicalDay {
   const easter = easterSunday(year);
   const adventThis = adventSunday(year);
   const churchAdvent = date >= adventThis ? adventThis : adventSunday(year - 1);
-  const easterForSeason = date >= churchAdvent && date.getMonth() >= 10 ? easterSunday(year + 1) : easter;
+  // The church year that opened on `churchAdvent` runs through the NEXT civil
+  // year's Easter: Advent Y -> Christmas Y -> Epiphany Y+1 -> Easter Y+1 -> Advent Y+1.
+  // Deriving this from the civil month instead swept every November day before
+  // Advent into Epiphany, which served Epiphany lessons for a month each year.
+  const easterForSeason = easterSunday(churchAdvent.getFullYear() + 1);
   const nextAdvent = date >= adventThis ? adventSunday(year + 1) : adventThis;
 
   const christmas = new Date(churchAdvent.getFullYear(), 11, 25);

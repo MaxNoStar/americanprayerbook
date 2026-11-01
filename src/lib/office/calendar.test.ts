@@ -5,6 +5,10 @@ import { adventSunday, easterSunday, liturgicalDay } from "./calendar.ts";
 import { saintMemorialCollect } from "../../data/collects.ts";
 import { DEVOTIONAL_KALENDAR, devotionalOn } from "../../data/sanctorale.ts";
 
+function isoOf(d: Date) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
 function day(iso: string) {
   const [y, m, d] = iso.split("-").map(Number);
   return liturgicalDay(new Date(y!, m! - 1, d));
@@ -163,4 +167,49 @@ test("the devotional kalendar names one commemoration a day and does not replace
   const lucian = devotionalOn(1, 8)!;
   assert.match(saintMemorialCollect(lucian.memorial, lucian.plural), /thy servant Saint Lucian/);
   assert.doesNotMatch(saintMemorialCollect(lucian.memorial, lucian.plural), /thy servants/);
+});
+
+test("November belongs to Trinity, never to Epiphany", () => {
+  // The liturgical year is derived from the Advent Sunday that began it. Reading
+  // it off the civil month instead put every November day before Advent into
+  // Epiphany, so the office served Epiphany lessons for a month each year.
+  for (let year = 2024; year <= 2040; year += 1) {
+    const advent = adventSunday(year);
+    for (let d = new Date(year, 10, 1); d < advent; d = addDays(d, 1)) {
+      const got = liturgicalDay(d);
+      assert.equal(
+        got.season,
+        "trinity",
+        `${isoOf(d)} should be in Trinity, got ${got.season} (${got.weekKey})`,
+      );
+    }
+  }
+});
+
+test("the Sundays next before Advent are reachable", () => {
+  // lectionary-1928.json ships tables for these three keys; before the fix
+  // nothing could ever select them.
+  assert.equal(day("2026-11-08").weekKey, "3-before-advent");
+  assert.equal(day("2026-11-15").weekKey, "2-before-advent");
+  assert.equal(day("2026-11-22").weekKey, "next-before-advent");
+  assert.equal(day("2026-11-22").sundayName, "The Sunday next before Advent");
+  assert.equal(day("2026-11-29").season, "advent");
+  assert.equal(day("2026-11-29").weekKey, "advent-1");
+
+  // A late Advent year, where the bug also reached into December.
+  assert.equal(day("2028-12-01").season, "trinity");
+  assert.equal(day("2028-12-03").season, "advent");
+});
+
+test("every Sunday from Trinity to Advent gets a distinct, ordered week", () => {
+  // Walk a whole year's Sundays and assert the Trinity count never goes
+  // backwards before handing off to the pre-Advent keys.
+  const seen: string[] = [];
+  const advent = adventSunday(2026);
+  for (let d = addDays(easterSunday(2026), 56); d < advent; d = addDays(d, 7)) {
+    seen.push(liturgicalDay(d).weekKey);
+  }
+  assert.equal(seen[0], "trinity");
+  assert.deepEqual(seen.slice(-3), ["3-before-advent", "2-before-advent", "next-before-advent"]);
+  assert.equal(new Set(seen).size, seen.length, `weeks repeat: ${seen.join(", ")}`);
 });
