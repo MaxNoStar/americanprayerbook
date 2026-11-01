@@ -9,7 +9,9 @@ import sys
 import urllib.request
 from pathlib import Path
 
-ROOT = Path("/workspace")
+REPO = Path(__file__).resolve().parents[2]
+
+ROOT = Path(REPO)
 BIBLE_SRC = Path("/tmp/bibles")
 OUT_BIBLE = ROOT / "public" / "bible"
 OUT_DATA = ROOT / "src" / "data"

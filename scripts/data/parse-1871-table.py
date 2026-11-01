@@ -12,14 +12,16 @@ from html import unescape
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlparse
 
+REPO = Path(__file__).resolve().parents[2]
+
 MONTHS = [
     "january", "february", "march", "april", "may", "june",
     "july", "august", "september", "october", "november", "december",
 ]
 DAYS_IN_MONTH = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
 SRC = Path("/tmp/lect1871")
-OUT = Path("/workspace/src/data/lectionary-1871.json")
-KJV = Path("/workspace/public/bible/kjv")
+OUT = REPO / "src/data/lectionary-1871.json"
+KJV = REPO / "public/bible/kjv"
 
 APOC_BOOK = {
     "wisdom": "Wisdom",

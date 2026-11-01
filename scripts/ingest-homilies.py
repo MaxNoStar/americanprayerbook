@@ -9,6 +9,8 @@ import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+REPO = Path(__file__).resolve().parents[1]
+
 NS = "{http://www.tei-c.org/ns/1.0}"
 
 BOOK1_TITLES = [
@@ -254,7 +256,7 @@ def pack(book: int, n: int, title: str, full_title: str, parts: list[dict]) -> d
 
 def main() -> None:
     src = Path(sys.argv[1] if len(sys.argv) > 1 else "/tmp/homilies/A32977.xml")
-    out_dir = Path(sys.argv[2] if len(sys.argv) > 2 else "/workspace/public/homilies")
+    out_dir = Path(sys.argv[2] if len(sys.argv) > 2 else "public/homilies")
     out_dir.mkdir(parents=True, exist_ok=True)
     library = build_library(*extract_raw(src))
     catalog = []

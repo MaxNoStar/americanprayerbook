@@ -7,8 +7,10 @@ from pathlib import Path
 
 from PIL import Image, ImageEnhance, ImageFilter
 
-ROOT = Path("/workspace/public")
-MASTER = Path("/workspace/artifacts/imagine_images/c7fa432b-95fb-4c60-aa92-47935c4ea672.jpg")
+REPO = Path(__file__).resolve().parents[2]
+
+ROOT = REPO / "public"
+MASTER = REPO / "artifacts/imagine_images/c7fa432b-95fb-4c60-aa92-47935c4ea672.jpg"
 
 
 def load_master() -> Image.Image:

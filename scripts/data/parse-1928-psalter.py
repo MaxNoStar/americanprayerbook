@@ -7,8 +7,10 @@ import json
 import re
 from pathlib import Path
 
+REPO = Path(__file__).resolve().parents[2]
+
 SRC = Path("/tmp/psalter")
-OUT = Path("/workspace/public/bible/bcp1928/psa.json")
+OUT = REPO / "public/bible/bcp1928/psa.json"
 URLS = [
     "http://justus.anglican.org/resources/bcp/1928/Psalms1.htm",
     "http://justus.anglican.org/resources/bcp/1928/Psalms2.htm",

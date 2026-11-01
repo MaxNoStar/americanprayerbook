@@ -1,0 +1,52 @@
+# Deploys dist/ to GitHub Pages.
+#
+# DISABLED until a host is chosen: the `if: false` below stops it running.
+# To turn it on:
+#   1. Settings -> Pages -> Source: "GitHub Actions".
+#   2. Delete the `if: false` line.
+#   3. If the site will live at https://<user>.github.io/<repo>/ rather than
+#      at the root of a domain, set BASE_PATH below to "/<repo>/".
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    if: false
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build
+        env:
+          # Root of a custom domain. For a project page, use "/<repo>/".
+          BASE_PATH: /
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: deployment
+        uses: actions/deploy-pages@v4

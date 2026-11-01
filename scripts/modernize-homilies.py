@@ -12,6 +12,8 @@ import json
 import re
 from pathlib import Path
 
+REPO = Path(__file__).resolve().parents[1]
+
 # Longer phrases first. Applied case-insensitively with match_case.
 PHRASES: list[tuple[str, str]] = [
     (r"\bgood devout Christian people\b", "dear Christians"),
@@ -1169,7 +1171,7 @@ def modernize_homily(data: dict) -> dict:
 
 
 def main() -> None:
-    root = Path("/workspace/public/homilies")
+    root = REPO / "public/homilies"
     for path in sorted(root.glob("*.json")):
         if path.name == "manifest.json":
             continue

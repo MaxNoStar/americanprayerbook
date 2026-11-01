@@ -13,7 +13,9 @@ import json
 import re
 from pathlib import Path
 
-ROOT = Path("/workspace/public/confessions")
+REPO = Path(__file__).resolve().parents[1]
+
+ROOT = REPO / "public/confessions"
 CREEDS = Path("/tmp/creeds")
 AUGS = Path("/tmp/augs")
 

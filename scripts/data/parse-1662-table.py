@@ -8,8 +8,10 @@ from pathlib import Path
 
 from pypdf import PdfReader
 
+REPO = Path(__file__).resolve().parents[2]
+
 PDF = Path("/tmp/lect/1662.pdf")
-OUT = Path("/workspace/src/data/lectionary-1662.json")
+OUT = REPO / "src/data/lectionary-1662.json"
 
 MONTHS = [
     "January", "February", "March", "April", "May", "June",
