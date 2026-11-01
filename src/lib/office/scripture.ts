@@ -7,12 +7,17 @@ export type VerseRef = {
   to: number;
 };
 
-/** The WEB files repeat a verse’s own chapter:verse, sometimes with stray semicolons or “LXX”. */
+/**
+ * The WEB files repeat a verse’s own chapter:verse, sometimes with stray semicolons, “LXX”
+ * or the “See” of a cross-reference that has lost its target.
+ * The KJV file keeps a space where a marked-up LORD or GOD ended: “of the LORD , make”.
+ */
 export function cleanVerseText(chapter: number, verse: number, text: string): string {
   const ref = `${chapter}:${verse}`.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   return text
-    .replace(new RegExp(`\\s*\\b${ref}\\b(?:\\s*;)*(?:\\s+LXX)?`, "g"), " ")
+    .replace(new RegExp(`\\s*\\b${ref}\\b(?:\\s+See\\b)?(?:\\s*;)*(?:\\s+LXX)?`, "g"), " ")
     .replace(/[ \t]{2,}/g, " ")
+    .replace(/\s+([,;:.?!])/g, "$1")
     .trim();
 }
 

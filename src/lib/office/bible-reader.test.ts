@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
+import { fileURLToPath } from "node:url";
 import { adjacentChapter, groupBooks, resolvePlace, type BibleBookMeta } from "./bible-catalog.ts";
 import { cleanVerseText } from "./scripture.ts";
 
@@ -77,4 +78,33 @@ test("WEB verse text drops the repeated chapter and verse marks", () => {
   assert.doesNotMatch(co513, /5:13/);
   assert.doesNotMatch(co513, /;/);
   assert.match(co513, /amongst yourselves\.”$/);
+});
+
+test("no verse leaves a space before its punctuation", () => {
+  // The KJV file keeps a space where a marked-up LORD or GOD ended, 2,800 times over:
+  // "Prepare ye the way of the LORD , make straight". It read wrongly, and the
+  // one-word reader flashed the comma as a word of its own.
+  const isa = JSON.parse(
+    readFileSync(fileURLToPath(new URL("../../../public/bible/kjv/isa.json", import.meta.url)), "utf8"),
+  ) as Record<string, Record<string, string>>;
+  assert.equal(
+    cleanVerseText(40, 3, isa["40"]!["3"]!),
+    "The voice of him that crieth in the wilderness, Prepare ye the way of the LORD, make straight in the desert a highway for our God.",
+  );
+
+  for (const translation of ["kjv", "web"]) {
+    const dir = fileURLToPath(new URL(`../../../public/bible/${translation}/`, import.meta.url));
+    for (const file of readdirSync(dir)) {
+      if (file === "manifest.json" || !file.endsWith(".json")) continue;
+      const chapters = JSON.parse(readFileSync(`${dir}${file}`, "utf8")) as Record<string, Record<string, string>>;
+      for (const [chapter, verses] of Object.entries(chapters)) {
+        for (const [verse, text] of Object.entries(verses)) {
+          const cleaned = cleanVerseText(Number(chapter), Number(verse), text);
+          assert.doesNotMatch(cleaned, /\s[,;:.?!]/, `${translation} ${file} ${chapter}:${verse}: ${cleaned}`);
+          // Four WEB verses end in the stump of a cross-reference: "it was calm. 8:24 See".
+          assert.doesNotMatch(cleaned, /\bSee$/, `${translation} ${file} ${chapter}:${verse}: ${cleaned}`);
+        }
+      }
+    }
+  }
 });
