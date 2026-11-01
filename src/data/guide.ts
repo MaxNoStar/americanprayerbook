@@ -1,0 +1,71 @@
+export type GuideSection = {
+  kicker?: string;
+  title: string;
+  body: string[];
+};
+
+export const GUIDE_INTRO = {
+  kicker: "First time here",
+  title: "A companion to the Prayer Book",
+  lead: "This book is for praying Morning and Evening Prayer according to the 1928 American Book of Common Prayer. Everything you need is on this device: the office, the Holy Bible, a rosary, the Hymnal of 1916, the Articles of Religion, the Books of Homilies, and other confessions of the Reformation.",
+};
+
+export const GUIDE_SECTIONS: GuideSection[] = [
+  {
+    title: "The Daily Office",
+    body: [
+      "The Office tab is Morning Prayer and Evening Prayer. Choose the office at the top; today’s date is already set. The arrows turn the day, so you may pray yesterday’s or tomorrow’s office if you need to catch up.",
+      "On a feast of a saint who has a collect in the 1928 book, that collect is the Collect of the Day. It is not said again afterwards. The lessons and psalms appointed for the feast are read that day. The common collect, with a blank for a saint’s name, is used only when a saint is remembered and the day is not already that feast.",
+      "Hymns, turned on, are read from The Hymnal of 1916: one before Benedictus at Morning Prayer, and one before Magnificat at Evening Prayer. A red-letter day has a hymn for that feast. A memorial day, when the common collect is said, has a hymn for that kind of saint. Any other day follows the season, so Lent is lenten and a green weekday is a morning or an evening hymn.",
+    ],
+  },
+  {
+    title: "What the settings do",
+    body: [
+      "The gear opens the settings. They stay on this device only.",
+      "Bible — the King James Version, or the World English Bible. Both include the Apocrypha.",
+      "Daily lessons — the 1928 Christian-year lectionary, Cranmer’s original 1662 table, or the 1871 revised tables printed in later 1662 books. The last two run by the civil year.",
+      "Psalm cycle — which psalms are appointed: the thirty-day Psalter printed in the Prayer Book, or the 1928 lectionary tables.",
+      "Psalm text — the Coverdale Psalter as printed in 1928, or the psalms from the Bible you have selected.",
+      "Sundays & holy days — 1928 or 1662 propers for red-letter days. You may keep or omit the proper psalms.",
+      "Devotional kalendar — an optional year of Eastern, Western, and old English saints, with the English Reformation martyrs. Turned on, the saint is named under the date, and the common collect follows the Collect of the Day. A red-letter feast is not replaced.",
+      "Marian anthems — turned on, the anthem of the season is said after the third collect: Alma Redemptoris Mater until the Purification, Ave Regina caelorum until Wednesday in Holy Week, Regina caeli from Easter to the Saturday after Pentecost, and Salve Regina from Trinity Sunday to Advent. None is said in the Triduum.",
+      "Office text — show or hide the rubrics (the italic directions), include the long exhortation before Confession, and choose the type size.",
+      "RSVP reading — one word at a time. Choose 200 to 500 words a minute, and parchment, night, or lamplight.",
+    ],
+  },
+  {
+    title: "The Bible",
+    body: [
+      "The Bible tab opens on the lessons appointed for the day: morning and evening, first and second, from whichever table you have chosen. Each reading has RSVP. Browse any book and chapter if you would rather read straight through.",
+      "The translation you pick here is the same one used for the lessons at Morning and Evening Prayer.",
+      "RSVP opens a word-by-word reader for the chapter, or for a lesson or psalm in the Office. Tap the word to play or pause. Drag the bar to move through the reading, or skip a verse at a time.",
+    ],
+  },
+  {
+    title: "The Rosary",
+    body: [
+      "The Anglican rosary is the usual form here: thirty-three beads, the Trisagion on the cruciforms and the Jesus Prayer on the weeks.",
+      "The Pre-Trent rosary uses the older Hail Mary, ending at the Holy Name, and Joyful, Sorrowful, Glorious, and Luminous mysteries. The Glorious mysteries keep the Communion of Saints and the New Heaven and the New Earth in the last two decades.",
+      "The Rosary of Trent uses the full Hail Mary. The Glorious mysteries close with the Assumption and the Coronation, and the Luminous mysteries may be said as well. The Fatima prayer follows the Glory be of each decade. Hail, holy Queen follows the decades, and the prayer to Saint Michael is said before the Sign of the Cross. You may reset or jump to a mystery as you pray.",
+      "The Prayer Rule of Saint Pachomius is also here, as the angel gave it: the Trisagion, the Lord’s Prayer, the fiftieth Psalm, the Creed, and the Jesus Prayer one hundred times.",
+    ],
+  },
+  {
+    title: "The Articles of Religion",
+    body: [
+      "The Thirty-nine Articles as printed in the 1928 book. Article XXI is omitted, as in the American Prayer Book, with the historic note.",
+      "The same tab holds the two Books of Homilies appointed in Article XXXV: twelve sermons from the time of Edward the Sixth, and twenty-one from the reign of Elizabeth, in the historic 1687 English. Jump to a part of a long homily, and use RSVP on that part, one word at a time.",
+      "Beside them are other Reformation confessions: the Augsburg Confession, the Scots Confession, the Heidelberg Catechism, the Canons of Dort, and both Westminster standards—the Confession of Faith and the Shorter Catechism.",
+    ],
+  },
+  {
+    title: "On this device",
+    body: [
+      "After the office has loaded once, the Prayer Book and the Bible remain here and may be prayed without an internet connection.",
+      "You may pin this book to the Home Screen, so it opens as its own app with the parchment cross.",
+      "On an iPhone or iPad, open this page in Safari (not inside another app). Tap the Share button — the square with the arrow pointing up — then Add to Home Screen. Leave Open as Web App turned on, and tap Add. If an older icon is already there, delete it first, then add it again so the cross appears.",
+      "On Android, open this page in Chrome, tap the menu, and choose Add to Home screen or Install app.",
+    ],
+  },
+];

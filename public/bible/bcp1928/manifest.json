@@ -1,0 +1,9 @@
+[
+  {
+    "id": "psa",
+    "name": "The Psalter",
+    "chapters": 150,
+    "verses": 2508,
+    "apocrypha": false
+  }
+]

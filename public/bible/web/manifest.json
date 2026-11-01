@@ -1,0 +1,583 @@
+[
+  {
+    "id": "gen",
+    "name": "Genesis",
+    "chapters": 50,
+    "verses": 1533,
+    "apocrypha": false
+  },
+  {
+    "id": "exo",
+    "name": "Exodus",
+    "chapters": 40,
+    "verses": 1213,
+    "apocrypha": false
+  },
+  {
+    "id": "lev",
+    "name": "Leviticus",
+    "chapters": 27,
+    "verses": 859,
+    "apocrypha": false
+  },
+  {
+    "id": "num",
+    "name": "Numbers",
+    "chapters": 36,
+    "verses": 1288,
+    "apocrypha": false
+  },
+  {
+    "id": "deu",
+    "name": "Deuteronomy",
+    "chapters": 34,
+    "verses": 959,
+    "apocrypha": false
+  },
+  {
+    "id": "jos",
+    "name": "Joshua",
+    "chapters": 24,
+    "verses": 658,
+    "apocrypha": false
+  },
+  {
+    "id": "jdg",
+    "name": "Judges",
+    "chapters": 21,
+    "verses": 618,
+    "apocrypha": false
+  },
+  {
+    "id": "rut",
+    "name": "Ruth",
+    "chapters": 4,
+    "verses": 85,
+    "apocrypha": false
+  },
+  {
+    "id": "1sa",
+    "name": "1 Samuel",
+    "chapters": 31,
+    "verses": 810,
+    "apocrypha": false
+  },
+  {
+    "id": "2sa",
+    "name": "2 Samuel",
+    "chapters": 24,
+    "verses": 695,
+    "apocrypha": false
+  },
+  {
+    "id": "1ki",
+    "name": "1 Kings",
+    "chapters": 22,
+    "verses": 816,
+    "apocrypha": false
+  },
+  {
+    "id": "2ki",
+    "name": "2 Kings",
+    "chapters": 25,
+    "verses": 719,
+    "apocrypha": false
+  },
+  {
+    "id": "1ch",
+    "name": "1 Chronicles",
+    "chapters": 29,
+    "verses": 942,
+    "apocrypha": false
+  },
+  {
+    "id": "2ch",
+    "name": "2 Chronicles",
+    "chapters": 36,
+    "verses": 822,
+    "apocrypha": false
+  },
+  {
+    "id": "ezr",
+    "name": "Ezra",
+    "chapters": 10,
+    "verses": 280,
+    "apocrypha": false
+  },
+  {
+    "id": "neh",
+    "name": "Nehemiah",
+    "chapters": 13,
+    "verses": 406,
+    "apocrypha": false
+  },
+  {
+    "id": "est",
+    "name": "Esther",
+    "chapters": 10,
+    "verses": 167,
+    "apocrypha": false
+  },
+  {
+    "id": "job",
+    "name": "Job",
+    "chapters": 42,
+    "verses": 1070,
+    "apocrypha": false
+  },
+  {
+    "id": "psa",
+    "name": "Psalms",
+    "chapters": 150,
+    "verses": 2461,
+    "apocrypha": false
+  },
+  {
+    "id": "pro",
+    "name": "Proverbs",
+    "chapters": 31,
+    "verses": 915,
+    "apocrypha": false
+  },
+  {
+    "id": "ecc",
+    "name": "Ecclesiastes",
+    "chapters": 12,
+    "verses": 222,
+    "apocrypha": false
+  },
+  {
+    "id": "sng",
+    "name": "Song of Songs",
+    "chapters": 8,
+    "verses": 117,
+    "apocrypha": false
+  },
+  {
+    "id": "isa",
+    "name": "Isaiah",
+    "chapters": 66,
+    "verses": 1292,
+    "apocrypha": false
+  },
+  {
+    "id": "jer",
+    "name": "Jeremiah",
+    "chapters": 52,
+    "verses": 1364,
+    "apocrypha": false
+  },
+  {
+    "id": "lam",
+    "name": "Lamentations",
+    "chapters": 5,
+    "verses": 154,
+    "apocrypha": false
+  },
+  {
+    "id": "ezk",
+    "name": "Ezekiel",
+    "chapters": 48,
+    "verses": 1273,
+    "apocrypha": false
+  },
+  {
+    "id": "dan",
+    "name": "Daniel",
+    "chapters": 12,
+    "verses": 357,
+    "apocrypha": false
+  },
+  {
+    "id": "hos",
+    "name": "Hosea",
+    "chapters": 14,
+    "verses": 197,
+    "apocrypha": false
+  },
+  {
+    "id": "jol",
+    "name": "Joel",
+    "chapters": 3,
+    "verses": 73,
+    "apocrypha": false
+  },
+  {
+    "id": "amo",
+    "name": "Amos",
+    "chapters": 9,
+    "verses": 146,
+    "apocrypha": false
+  },
+  {
+    "id": "oba",
+    "name": "Obadiah",
+    "chapters": 1,
+    "verses": 21,
+    "apocrypha": false
+  },
+  {
+    "id": "jon",
+    "name": "Jonah",
+    "chapters": 4,
+    "verses": 48,
+    "apocrypha": false
+  },
+  {
+    "id": "mic",
+    "name": "Micah",
+    "chapters": 7,
+    "verses": 105,
+    "apocrypha": false
+  },
+  {
+    "id": "nam",
+    "name": "Nahum",
+    "chapters": 3,
+    "verses": 47,
+    "apocrypha": false
+  },
+  {
+    "id": "hab",
+    "name": "Habakkuk",
+    "chapters": 3,
+    "verses": 56,
+    "apocrypha": false
+  },
+  {
+    "id": "zep",
+    "name": "Zephaniah",
+    "chapters": 3,
+    "verses": 53,
+    "apocrypha": false
+  },
+  {
+    "id": "hag",
+    "name": "Haggai",
+    "chapters": 2,
+    "verses": 38,
+    "apocrypha": false
+  },
+  {
+    "id": "zec",
+    "name": "Zechariah",
+    "chapters": 14,
+    "verses": 211,
+    "apocrypha": false
+  },
+  {
+    "id": "mal",
+    "name": "Malachi",
+    "chapters": 4,
+    "verses": 55,
+    "apocrypha": false
+  },
+  {
+    "id": "tob",
+    "name": "Tobit",
+    "chapters": 14,
+    "verses": 244,
+    "apocrypha": true
+  },
+  {
+    "id": "jdt",
+    "name": "Judith",
+    "chapters": 16,
+    "verses": 339,
+    "apocrypha": true
+  },
+  {
+    "id": "esg",
+    "name": "Greek Esther",
+    "chapters": 10,
+    "verses": 205,
+    "apocrypha": true
+  },
+  {
+    "id": "wis",
+    "name": "Wisdom",
+    "chapters": 19,
+    "verses": 436,
+    "apocrypha": true
+  },
+  {
+    "id": "sir",
+    "name": "Ecclesiasticus",
+    "chapters": 51,
+    "verses": 1359,
+    "apocrypha": true
+  },
+  {
+    "id": "bar",
+    "name": "Baruch",
+    "chapters": 6,
+    "verses": 213,
+    "apocrypha": true
+  },
+  {
+    "id": "1ma",
+    "name": "1 Maccabees",
+    "chapters": 16,
+    "verses": 924,
+    "apocrypha": true
+  },
+  {
+    "id": "2ma",
+    "name": "2 Maccabees",
+    "chapters": 15,
+    "verses": 555,
+    "apocrypha": true
+  },
+  {
+    "id": "1es",
+    "name": "1 Esdras",
+    "chapters": 9,
+    "verses": 448,
+    "apocrypha": true
+  },
+  {
+    "id": "man",
+    "name": "Prayer of Manasseh",
+    "chapters": 1,
+    "verses": 15,
+    "apocrypha": true
+  },
+  {
+    "id": "2es",
+    "name": "2 Esdras",
+    "chapters": 16,
+    "verses": 944,
+    "apocrypha": true
+  },
+  {
+    "id": "ps2",
+    "name": "Psalm 151",
+    "chapters": 1,
+    "verses": 7,
+    "apocrypha": true
+  },
+  {
+    "id": "3ma",
+    "name": "3 Maccabees",
+    "chapters": 7,
+    "verses": 228,
+    "apocrypha": true
+  },
+  {
+    "id": "4ma",
+    "name": "4 Maccabees",
+    "chapters": 18,
+    "verses": 483,
+    "apocrypha": true
+  },
+  {
+    "id": "dag",
+    "name": "Daniel (Greek)",
+    "chapters": 14,
+    "verses": 530,
+    "apocrypha": true
+  },
+  {
+    "id": "sus",
+    "name": "Susanna",
+    "chapters": 1,
+    "verses": 64,
+    "apocrypha": true
+  },
+  {
+    "id": "bel",
+    "name": "Bel and the Dragon",
+    "chapters": 1,
+    "verses": 42,
+    "apocrypha": true
+  },
+  {
+    "id": "mat",
+    "name": "Matthew",
+    "chapters": 28,
+    "verses": 1071,
+    "apocrypha": false
+  },
+  {
+    "id": "mrk",
+    "name": "Mark",
+    "chapters": 16,
+    "verses": 678,
+    "apocrypha": false
+  },
+  {
+    "id": "luk",
+    "name": "Luke",
+    "chapters": 24,
+    "verses": 1150,
+    "apocrypha": false
+  },
+  {
+    "id": "jhn",
+    "name": "John",
+    "chapters": 21,
+    "verses": 879,
+    "apocrypha": false
+  },
+  {
+    "id": "act",
+    "name": "Acts",
+    "chapters": 28,
+    "verses": 1004,
+    "apocrypha": false
+  },
+  {
+    "id": "rom",
+    "name": "Romans",
+    "chapters": 16,
+    "verses": 433,
+    "apocrypha": false
+  },
+  {
+    "id": "1co",
+    "name": "1 Corinthians",
+    "chapters": 16,
+    "verses": 437,
+    "apocrypha": false
+  },
+  {
+    "id": "2co",
+    "name": "2 Corinthians",
+    "chapters": 13,
+    "verses": 257,
+    "apocrypha": false
+  },
+  {
+    "id": "gal",
+    "name": "Galatians",
+    "chapters": 6,
+    "verses": 149,
+    "apocrypha": false
+  },
+  {
+    "id": "eph",
+    "name": "Ephesians",
+    "chapters": 6,
+    "verses": 155,
+    "apocrypha": false
+  },
+  {
+    "id": "php",
+    "name": "Philippians",
+    "chapters": 4,
+    "verses": 104,
+    "apocrypha": false
+  },
+  {
+    "id": "col",
+    "name": "Colossians",
+    "chapters": 4,
+    "verses": 95,
+    "apocrypha": false
+  },
+  {
+    "id": "1th",
+    "name": "1 Thessalonians",
+    "chapters": 5,
+    "verses": 89,
+    "apocrypha": false
+  },
+  {
+    "id": "2th",
+    "name": "2 Thessalonians",
+    "chapters": 3,
+    "verses": 47,
+    "apocrypha": false
+  },
+  {
+    "id": "1ti",
+    "name": "1 Timothy",
+    "chapters": 6,
+    "verses": 113,
+    "apocrypha": false
+  },
+  {
+    "id": "2ti",
+    "name": "2 Timothy",
+    "chapters": 4,
+    "verses": 83,
+    "apocrypha": false
+  },
+  {
+    "id": "tit",
+    "name": "Titus",
+    "chapters": 3,
+    "verses": 46,
+    "apocrypha": false
+  },
+  {
+    "id": "phm",
+    "name": "Philemon",
+    "chapters": 1,
+    "verses": 25,
+    "apocrypha": false
+  },
+  {
+    "id": "heb",
+    "name": "Hebrews",
+    "chapters": 13,
+    "verses": 303,
+    "apocrypha": false
+  },
+  {
+    "id": "jas",
+    "name": "James",
+    "chapters": 5,
+    "verses": 108,
+    "apocrypha": false
+  },
+  {
+    "id": "1pe",
+    "name": "1 Peter",
+    "chapters": 5,
+    "verses": 105,
+    "apocrypha": false
+  },
+  {
+    "id": "2pe",
+    "name": "2 Peter",
+    "chapters": 3,
+    "verses": 61,
+    "apocrypha": false
+  },
+  {
+    "id": "1jn",
+    "name": "1 John",
+    "chapters": 5,
+    "verses": 105,
+    "apocrypha": false
+  },
+  {
+    "id": "2jn",
+    "name": "2 John",
+    "chapters": 1,
+    "verses": 13,
+    "apocrypha": false
+  },
+  {
+    "id": "3jn",
+    "name": "3 John",
+    "chapters": 1,
+    "verses": 14,
+    "apocrypha": false
+  },
+  {
+    "id": "jud",
+    "name": "Jude",
+    "chapters": 1,
+    "verses": 25,
+    "apocrypha": false
+  },
+  {
+    "id": "rev",
+    "name": "Revelation",
+    "chapters": 22,
+    "verses": 404,
+    "apocrypha": false
+  }
+]

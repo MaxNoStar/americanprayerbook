@@ -1,0 +1,26 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+.vite/
+.tanstack/
+
+# old host's build artefacts — never commit these
+.vercel/
+.output/
+.nitro/
+
+# tooling
+__pycache__/
+*.pyc
+.eslintcache
+
+# local env
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db

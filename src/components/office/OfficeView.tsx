@@ -1,0 +1,607 @@
+import { useEffect, useMemo, useState } from "react";
+import { CalendarDays, ChevronLeft, ChevronRight, Settings2, Sunrise, Sunset } from "lucide-react";
+import { AfterCollects } from "./AfterCollects";
+import { MarianAnthem } from "./MarianAnthem";
+import { Rubric } from "./Rubric";
+import { SettingsPanel } from "./SettingsPanel";
+import { KalendarSheet } from "./KalendarSheet";
+import { HymnText } from "@/components/hymnal/HymnText";
+import { RsvpLaunch } from "@/components/rsvp/RsvpLaunch";
+import { RsvpReader } from "@/components/rsvp/RsvpReader";
+import { getCollect, saintMemorialCollect } from "@/data/collects";
+import { hymnFor } from "@/data/hymnal";
+import { devotionalOn } from "@/data/sanctorale";
+import * as L from "@/data/liturgy";
+import { longDate } from "@/lib/office/calendar";
+import { loadLesson, loadPsalms, type LoadedVerse } from "@/lib/office/bible";
+import { resolveOffice } from "@/lib/office/lectionary";
+import { registerOffline } from "@/lib/office/offline";
+import { isEasterDay, mayOmitVenite, sentenceOccasion, veniteAntiphon } from "@/lib/office/seasonal";
+import { useOfficeStore } from "@/lib/office/settings";
+import { formatPsalmRef } from "@/lib/office/scripture";
+import type { OfficeId, PsalmRef, PsalmTextId, Translation } from "@/lib/office/types";
+import { addDays, cn, isoDate, parseIsoDate } from "@/lib/utils";
+
+function Speaker({ who, children }: { who?: string; children: React.ReactNode }) {
+  return (
+    <div className="my-4">
+      {who ? (
+        <p className="mb-1 font-ui text-[0.7rem] uppercase tracking-[0.14em] text-muted">{who}</p>
+      ) : null}
+      <p className="drop whitespace-pre-wrap">{children}</p>
+    </div>
+  );
+}
+
+function Canticle({
+  title,
+  lines,
+  gloria = true,
+}: {
+  title: string;
+  lines: string[];
+  gloria?: boolean;
+}) {
+  return (
+    <section className="my-8">
+      <h3 className="mb-3 text-center font-display text-lg">{title}</h3>
+      <div className="space-y-2">
+        {lines.map((line, i) => (
+          <p key={i} className="whitespace-pre-wrap">
+            {line}
+          </p>
+        ))}
+      </div>
+      {gloria ? <p className="mt-4 italic text-ink-soft">{L.GLORIA_PATRI}</p> : null}
+    </section>
+  );
+}
+
+function Dialogue({ rows }: { rows: { min: string; ans: string }[] }) {
+  return (
+    <div className="my-4 space-y-3">
+      {rows.map((row) => (
+        <div key={row.min}>
+          <p>{row.min}</p>
+          <p className="mt-1 italic text-ink-soft">{row.ans}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function OfficeView() {
+  const store = useOfficeStore();
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [kalendarOpen, setKalendarOpen] = useState(false);
+  const [rsvp, setRsvp] = useState<{ title: string; subtitle: string; verses: LoadedVerse[] } | null>(null);
+  const [mpCanticle, setMpCanticle] = useState<"te-deum" | "benedictus-es" | "benedicite">("te-deum");
+  const [mpGospelCanticle, setMpGospelCanticle] = useState<"benedictus" | "jubilate">("benedictus");
+  const [epCanticle, setEpCanticle] = useState<"magnificat" | "cantate" | "bonum">("magnificat");
+  const [epGospelCanticle, setEpGospelCanticle] = useState<"nunc" | "deus" | "benedic">("nunc");
+
+  useEffect(() => {
+    registerOffline();
+  }, []);
+
+  const date = parseIsoDate(store.dateIso);
+  const resolved = useMemo(
+    () =>
+      resolveOffice(date, store.office, {
+        translation: store.translation,
+        lectionary: store.lectionary,
+        psalter: store.psalter,
+        psalmText: store.psalmText,
+        propers: store.propers,
+        useProperPsalms: store.useProperPsalms,
+        devotionalKalendar: store.devotionalKalendar,
+        showRubrics: store.showRubrics,
+        extraPrayers: store.extraPrayers,
+        marianAnthems: store.marianAnthems,
+        hymns: store.hymns,
+        creed: store.creed,
+        afterCollects: store.afterCollects,
+        fontSize: store.fontSize,
+        rsvpWpm: store.rsvpWpm,
+        rsvpTheme: store.rsvpTheme,
+      }),
+    [
+      store.dateIso,
+      store.office,
+      store.translation,
+      store.lectionary,
+      store.psalter,
+      store.psalmText,
+      store.propers,
+      store.useProperPsalms,
+      store.devotionalKalendar,
+      store.fontSize,
+      store.showRubrics,
+      store.extraPrayers,
+      store.creed,
+      store.afterCollects,
+      date,
+    ],
+  );
+
+  const hymnsOn = store.hymns !== false;
+  const isMp = store.office === "mp";
+  const cal = resolved.calendar;
+  const devotion = store.devotionalKalendar ? devotionalOn(date.getMonth() + 1, date.getDate()) : null;
+  const collect = getCollect(resolved.collectId);
+  const sentences = L.sentencesFor(store.office, sentenceOccasion(cal));
+  const sentence = sentences[L.rotateIndex(`${cal.date}:${store.office}`, sentences.length)] ?? sentences[0]!;
+  const antiphon = isMp ? veniteAntiphon(cal) : null;
+  const easter = isEasterDay(cal);
+  const omitVenite = mayOmitVenite(cal);
+  const fs = store.fontSize === "sm" ? "fs-sm" : store.fontSize === "lg" ? "fs-lg" : "";
+
+  function shift(days: number) {
+    store.setDateIso(isoDate(addDays(date, days)));
+  }
+
+  return (
+    <div className="min-h-dvh">
+      <header className="sticky top-0 z-30 border-b border-rule/80 bg-paper/90 backdrop-blur-sm">
+        <div className="mx-auto flex max-w-3xl items-start gap-1 px-2 py-3">
+          <button type="button" aria-label="Previous day" onClick={() => shift(-1)} className="mt-1 min-h-11 min-w-11 text-ink-soft">
+            <ChevronLeft className="mx-auto size-5" />
+          </button>
+          <div className="min-w-0 flex-1 text-center">
+            <h1 className="font-display text-2xl leading-tight text-balance">{cal.sundayName}</h1>
+            {devotion ? (
+              <p className="font-display text-sm italic leading-tight text-balance text-rubric">{devotion.name}</p>
+            ) : null}
+          </div>
+          <button type="button" aria-label="Next day" onClick={() => shift(1)} className="mt-1 min-h-11 min-w-11 text-ink-soft">
+            <ChevronRight className="mx-auto size-5" />
+          </button>
+          <button
+            type="button"
+            aria-label="Settings"
+            onClick={() => setSettingsOpen(true)}
+            className="mt-1 min-h-11 min-w-11 text-ink-soft"
+          >
+            <Settings2 className="mx-auto size-5" />
+          </button>
+        </div>
+        <div className="mx-auto flex max-w-3xl justify-center px-4 pb-3">
+          <button
+            type="button"
+            onClick={() => store.devotionalKalendar && setKalendarOpen(true)}
+            className="inline-flex items-center gap-2 font-ui text-sm text-ink-soft"
+          >
+            <CalendarDays className="size-4" />
+            {longDate(date)}
+          </button>
+        </div>
+        <div className="mx-auto flex max-w-3xl gap-2 px-4 pb-3">
+          <OfficeToggle id="mp" active={isMp} onClick={() => store.setOffice("mp")} />
+          <OfficeToggle id="ep" active={!isMp} onClick={() => store.setOffice("ep")} />
+        </div>
+      </header>
+
+      <main className={cn("office-prose mx-auto max-w-3xl px-5 pb-28 pt-6", fs)}>
+        <p className="mb-6 text-center font-ui text-xs uppercase tracking-[0.16em] text-muted">
+          {isMp ? "Daily Morning Prayer" : "Daily Evening Prayer"}
+        </p>
+
+        <Rubric>
+          {isMp
+            ? "The Minister shall begin the Morning Prayer by reading one or more of the following Sentences of Scripture."
+            : "The Minister shall begin the Evening Prayer by reading one or more of the following Sentences of Scripture."}
+        </Rubric>
+        <p className="drop">{sentence.text}</p>
+        <p className="mt-1 text-sm italic text-ink-soft">{sentence.ref}</p>
+
+        <Rubric>Then the Minister shall say,</Rubric>
+        <p className="drop">{store.extraPrayers ? L.EXHORTATION : L.SHORT_EXHORTATION}</p>
+        <Rubric>A General Confession, to be said by the whole Congregation, after the Minister, all kneeling.</Rubric>
+        <p className="drop whitespace-pre-wrap">{L.CONFESSION}</p>
+        <Rubric>The Declaration of Absolution, or Remission of Sins. To be made by the Priest alone, standing.</Rubric>
+        <p className="drop whitespace-pre-wrap">{L.ABSOLUTION}</p>
+        <Rubric>The People shall answer here, and at the end of all other prayers, Amen.</Rubric>
+        <Rubric>Then the Minister shall kneel, and say the Lord’s Prayer with an audible voice; the People kneeling, and repeating it with him.</Rubric>
+        <p className="drop whitespace-pre-wrap">{L.LORDS_PRAYER}</p>
+
+        {isMp ? (
+          <>
+            <Dialogue
+              rows={[
+                { min: "O Lord, open thou our lips.", ans: "And our mouth shall show forth thy praise." },
+                { min: "Glory be to the Father, and to the Son, and to the Holy Ghost;", ans: "As it was in the beginning, is now, and ever shall be, world without end. Amen." },
+                { min: "Praise ye the Lord.", ans: "The Lord’s Name be praised." },
+              ]}
+            />
+            {omitVenite ? (
+              <Rubric>Then shall be said the Psalm or Psalms for the day. The Venite may be omitted.</Rubric>
+            ) : easter ? (
+              <>
+                <Rubric>On Easter Day, instead of the Venite, the following shall be said.</Rubric>
+                <Canticle title="Christ our Passover" lines={L.PASCHA_NOSTRUM} />
+              </>
+            ) : (
+              <>
+                {antiphon ? (
+                  <>
+                    <Rubric>{antiphon.occasion}</Rubric>
+                    <p className="text-center italic">{antiphon.text}</p>
+                  </>
+                ) : null}
+                <Rubric>Then shall be said or sung the Invitatory Psalm.</Rubric>
+                <Canticle title="Venite, exultemus Domino" lines={L.VENITE} />
+              </>
+            )}
+          </>
+        ) : (
+          <Dialogue
+            rows={[
+              { min: "O Lord, open thou our lips.", ans: "And our mouth shall show forth thy praise." },
+              { min: "Glory be to the Father, and to the Son, and to the Holy Ghost;", ans: "As it was in the beginning, is now, and ever shall be, world without end. Amen." },
+              { min: "Praise ye the Lord.", ans: "The Lord’s Name be praised." },
+            ]}
+          />
+        )}
+
+        <PsalmSection
+          psalms={resolved.psalms}
+          translation={store.translation}
+          psalmText={store.psalmText ?? "bcp1928"}
+          onRsvp={(verses) =>
+            setRsvp({
+              title: resolved.psalms.map(formatPsalmRef).join("; "),
+              subtitle: "The Psalms",
+              verses,
+            })
+          }
+        />
+
+        {!isMp ? (
+          <>
+            <Rubric>
+              At the end of the whole portion or Selection of Psalms for the day, shall be sung or said the Gloria
+              Patri, or else the Gloria in excelsis.
+            </Rubric>
+            <Canticle title="Gloria in excelsis" lines={L.GLORIA_IN_EXCELSIS} gloria={false} />
+          </>
+        ) : null}
+
+        <ScriptureLesson
+          heading="The First Lesson"
+          reference={resolved.first}
+          translation={store.translation}
+          id="first-lesson"
+          onRsvp={(verses) => setRsvp({ title: resolved.first, subtitle: "The First Lesson", verses })}
+        />
+
+        {isMp ? (
+          <>
+            <OptionToggle
+              value={mpCanticle}
+              onChange={setMpCanticle}
+              options={[
+                { id: "te-deum", label: "Te Deum" },
+                { id: "benedictus-es", label: "Benedictus es" },
+                { id: "benedicite", label: "Benedicite" },
+              ]}
+            />
+            {mpCanticle === "te-deum" ? (
+              <Canticle title="Te Deum laudamus" lines={L.TE_DEUM} gloria={false} />
+            ) : mpCanticle === "benedictus-es" ? (
+              <Canticle title="Benedictus es, Domine" lines={L.BENEDICTUS_ES} />
+            ) : (
+              <Canticle title="Benedicite, omnia opera Domini" lines={L.BENEDICITE} />
+            )}
+          </>
+        ) : (
+          <>
+            {hymnsOn ? (
+              <HymnText
+                hymn={hymnFor(date, "ep", cal, devotion)}
+                rubric="Here may be sung a Hymn, before Magnificat."
+              />
+            ) : null}
+            <OptionToggle
+              value={epCanticle}
+              onChange={setEpCanticle}
+              options={[
+                { id: "magnificat", label: "Magnificat" },
+                { id: "cantate", label: "Cantate Domino" },
+                { id: "bonum", label: "Bonum est" },
+              ]}
+            />
+            {epCanticle === "magnificat" ? (
+              <Canticle title="Magnificat" lines={L.MAGNIFICAT} />
+            ) : epCanticle === "cantate" ? (
+              <Canticle title="Cantate Domino" lines={L.CANTATE} />
+            ) : (
+              <Canticle title="Bonum est confiteri" lines={L.BONUM_EST} />
+            )}
+          </>
+        )}
+
+        <ScriptureLesson
+          heading="The Second Lesson"
+          reference={resolved.second}
+          translation={store.translation}
+          id="second-lesson"
+          onRsvp={(verses) => setRsvp({ title: resolved.second, subtitle: "The Second Lesson", verses })}
+        />
+
+        {isMp ? (
+          <>
+            {hymnsOn ? (
+              <HymnText
+                hymn={hymnFor(date, "mp", cal, devotion)}
+                rubric="Here may be sung a Hymn, before Benedictus."
+              />
+            ) : null}
+            <OptionToggle
+              value={mpGospelCanticle}
+              onChange={setMpGospelCanticle}
+              options={[
+                { id: "benedictus", label: "Benedictus" },
+                { id: "jubilate", label: "Jubilate Deo" },
+              ]}
+            />
+            {mpGospelCanticle === "benedictus" ? (
+              <Canticle title="Benedictus" lines={L.BENEDICTUS} />
+            ) : (
+              <Canticle title="Jubilate Deo" lines={L.JUBILATE} />
+            )}
+          </>
+        ) : (
+          <>
+            <OptionToggle
+              value={epGospelCanticle}
+              onChange={setEpGospelCanticle}
+              options={[
+                { id: "nunc", label: "Nunc dimittis" },
+                { id: "deus", label: "Deus misereatur" },
+                { id: "benedic", label: "Benedic, anima mea" },
+              ]}
+            />
+            {epGospelCanticle === "nunc" ? (
+              <Canticle title="Nunc dimittis" lines={L.NUNC_DIMITTIS} />
+            ) : epGospelCanticle === "deus" ? (
+              <Canticle title="Deus misereatur" lines={L.DEUS_MISEREATUR} />
+            ) : (
+              <Canticle title="Benedic, anima mea" lines={L.BENEDIC_ANIMA_MEA} />
+            )}
+          </>
+        )}
+
+        <Rubric>
+          Then shall be said the Apostles’ Creed by the Minister and the People, standing. Or the
+          Creed commonly called the Nicene.
+        </Rubric>
+        <OptionToggle
+          value={(store.creed ?? "apostles") === "apostles" ? "apostles" : "nicene"}
+          onChange={(v) => store.patch({ creed: v })}
+          options={[
+            { id: "apostles", label: "Apostles’ Creed" },
+            { id: "nicene", label: "Nicene Creed" },
+          ]}
+        />
+        <Speaker>{store.creed === "nicene" ? L.NICENE_CREED : L.APOSTLES_CREED}</Speaker>
+
+        <Rubric>And after that, these Prayers following, the People devoutly kneeling; the Minister first pronouncing,</Rubric>
+        <Dialogue rows={[{ min: "The Lord be with you.", ans: "And with thy spirit." }]} />
+        <p className="my-3">Let us pray.</p>
+        <Rubric>Here, if it hath not already been said, shall follow the Lord’s Prayer.</Rubric>
+        <Rubric>Then the Minister shall say,</Rubric>
+        <Dialogue rows={isMp ? L.SUFFRAGES_MP : L.SUFFRAGES_EP} />
+
+        <section className="my-8" id="prayers">
+          <h3 className="mb-3 text-center font-display text-lg">The Collect of the Day</h3>
+          <p className="mb-4 text-center font-ui text-sm text-muted">{collect.title}</p>
+          <p className="drop whitespace-pre-wrap">{collect.text}</p>
+        </section>
+
+        {devotion ? (
+          <section className="my-8" id="saint">
+            <p className="rubric mb-2 text-center">A Saint’s Day</p>
+            <h3 className="mb-4 text-center font-display text-xl">{devotion.name}</h3>
+            <p className="drop whitespace-pre-wrap">{saintMemorialCollect(devotion.memorial, devotion.plural)}</p>
+          </section>
+        ) : null}
+
+        {isMp ? (
+          <>
+            <section className="my-8">
+              <h3 className="mb-3 text-center font-display text-lg">A Collect for Peace</h3>
+              <p className="drop">{L.COLLECT_PEACE_MP}</p>
+            </section>
+            <section className="my-8">
+              <h3 className="mb-3 text-center font-display text-lg">A Collect for Grace</h3>
+              <p className="drop">{L.COLLECT_GRACE}</p>
+            </section>
+          </>
+        ) : (
+          <>
+            <section className="my-8">
+              <h3 className="mb-3 text-center font-display text-lg">A Collect for Peace</h3>
+              <p className="drop">{L.COLLECT_PEACE_EP}</p>
+            </section>
+            <section className="my-8">
+              <h3 className="mb-3 text-center font-display text-lg">A Collect for Aid against Perils</h3>
+              <p className="drop">{L.COLLECT_AID}</p>
+            </section>
+          </>
+        )}
+
+        {store.marianAnthems ? <MarianAnthem date={date} /> : null}
+
+        <AfterCollects
+          office={store.office}
+          value={store.afterCollects ?? "prayers"}
+          onChange={(afterCollects) => store.patch({ afterCollects })}
+        />
+
+        <p className="drop my-8">{L.GRACE}</p>
+        <p className="rubric mt-10 text-center">Here endeth the Order of {isMp ? "Morning" : "Evening"} Prayer.</p>
+      </main>
+
+      <SettingsPanel open={settingsOpen} onClose={() => setSettingsOpen(false)} />
+      <KalendarSheet
+        open={kalendarOpen && !!store.devotionalKalendar}
+        date={date}
+        onClose={() => setKalendarOpen(false)}
+        onPick={(d) => {
+          store.setDateIso(isoDate(d));
+          setKalendarOpen(false);
+        }}
+      />
+      <RsvpReader
+        open={!!rsvp}
+        onClose={() => setRsvp(null)}
+        title={rsvp?.title ?? ""}
+        subtitle={rsvp?.subtitle}
+        verses={rsvp?.verses ?? []}
+      />
+    </div>
+  );
+}
+
+function OfficeToggle({ id, active, onClick }: { id: OfficeId; active: boolean; onClick: () => void }) {
+  const Icon = id === "mp" ? Sunrise : Sunset;
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={cn(
+        "flex min-h-11 flex-1 items-center justify-center gap-2 rounded-[var(--radius-md)] font-ui text-sm transition-colors duration-150",
+        active ? "bg-ink text-paper" : "bg-paper-deep text-ink-soft",
+      )}
+    >
+      <Icon className="size-4" />
+      {id === "mp" ? "Morning Prayer" : "Evening Prayer"}
+    </button>
+  );
+}
+
+function OptionToggle<T extends string>({
+  options,
+  value,
+  onChange,
+}: {
+  options: { id: T; label: string }[];
+  value: T;
+  onChange: (v: T) => void;
+}) {
+  return (
+    <div className="my-4">
+      <div
+        className="grid gap-0.5 rounded-full bg-paper-deep p-1"
+        style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }}
+      >
+        {options.map((o) => (
+          <button
+            key={o.id}
+            type="button"
+            onClick={() => onChange(o.id)}
+            className={cn(
+              "min-h-11 whitespace-nowrap rounded-full px-1 text-center font-ui text-[0.7rem] leading-none tracking-tight sm:px-3 sm:text-sm",
+              value === o.id ? "bg-paper text-ink shadow-[var(--shadow-border)]" : "text-muted",
+            )}
+          >
+            {o.label}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function ScriptureLesson({
+  heading,
+  reference,
+  translation,
+  id,
+  onRsvp,
+}: {
+  heading: string;
+  reference: string;
+  translation: Translation;
+  id: string;
+  onRsvp: (verses: LoadedVerse[]) => void;
+}) {
+  const [verses, setVerses] = useState<LoadedVerse[]>([]);
+  useEffect(() => {
+    let live = true;
+    setVerses([]);
+    if (!reference) return;
+    loadLesson(reference, translation).then((v) => {
+      if (live) setVerses(v);
+    });
+    return () => {
+      live = false;
+    };
+  }, [reference, translation]);
+
+  return (
+    <section className="my-8" id={id}>
+      <div className="mb-3 flex items-end justify-between gap-3">
+        <div>
+          <h3 className="font-display text-lg">{heading}</h3>
+          <p className="font-ui text-sm text-muted">{reference}</p>
+        </div>
+        <RsvpLaunch disabled={!verses.length} onClick={() => onRsvp(verses)} />
+      </div>
+      {verses.map((v) => (
+        <p key={`${v.chapter}-${v.verse}`} className="my-3">
+          <span className="mr-2 font-ui text-sm text-rubric">{v.verse}</span>
+          {v.text}
+        </p>
+      ))}
+    </section>
+  );
+}
+
+function PsalmSection({
+  psalms,
+  translation,
+  psalmText,
+  onRsvp,
+}: {
+  psalms: PsalmRef[];
+  translation: Translation;
+  psalmText: PsalmTextId;
+  onRsvp: (verses: LoadedVerse[]) => void;
+}) {
+  const [groups, setGroups] = useState<{ heading: string; verses: LoadedVerse[]; latin?: string }[]>([]);
+  const key = psalms.map(formatPsalmRef).join("|");
+  useEffect(() => {
+    let live = true;
+    setGroups([]);
+    loadPsalms(psalms, translation, psalmText).then((v) => {
+      if (live) setGroups(v);
+    });
+    return () => {
+      live = false;
+    };
+  }, [key, translation, psalmText, psalms]);
+
+  const all = groups.flatMap((g) => g.verses);
+  return (
+    <section className="my-8" id="psalms">
+      <div className="mb-3 flex items-end justify-between gap-3">
+        <h3 className="font-display text-lg">The Psalms</h3>
+        <RsvpLaunch disabled={!all.length} onClick={() => onRsvp(all)} />
+      </div>
+      {groups.map((g) => (
+        <div key={g.heading} className="my-6">
+          <h4 className="text-center font-display text-base">{g.heading}</h4>
+          {g.latin ? <p className="mb-3 text-center text-sm italic text-ink-soft">{g.latin}</p> : null}
+          {g.verses.map((v) => (
+            <p key={`${g.heading}-${v.verse}`} className="my-2">
+              <span className="mr-2 font-ui text-sm text-rubric">{v.verse}</span>
+              {v.text}
+            </p>
+          ))}
+          <p className="mt-3 italic text-ink-soft">{L.GLORIA_PATRI}</p>
+        </div>
+      ))}
+    </section>
+  );
+}

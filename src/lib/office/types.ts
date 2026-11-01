@@ -1,0 +1,96 @@
+export type Translation = "kjv" | "web";
+export type LectionaryId = "1662" | "1871" | "1928";
+export type PsalterId = "30day" | "1928";
+export type PsalmTextId = "bcp1928" | "bible";
+export type ProperId = "1662" | "1928";
+export type OfficeId = "mp" | "ep";
+
+export type PsalmRef = {
+  psalm: number;
+  from?: number;
+  to?: number;
+};
+
+export type OfficeLessons = {
+  psalms: string[];
+  first: string;
+  second: string;
+};
+
+export type DayOffice = {
+  title?: string;
+  mp: OfficeLessons;
+  ep: OfficeLessons;
+};
+
+export type Season =
+  | "advent"
+  | "christmas"
+  | "epiphany"
+  | "pre-lent"
+  | "lent"
+  | "holy-week"
+  | "easter"
+  | "whitsun"
+  | "trinity";
+
+export type LiturgicalDay = {
+  date: string;
+  weekday: number; // 0 Sun
+  weekdayKey: "sun" | "mon" | "tue" | "wed" | "thu" | "fri" | "sat";
+  season: Season;
+  weekKey: string;
+  sundayName: string;
+  holyDay: { id: string; name: string; month: number; day: number } | null;
+  /** 1928 “A Saint’s Day”, when the calendar names a saint. Null on other days. */
+  saint: { name: string; memorial: string } | null;
+  collectId: string;
+  color: "violet" | "white" | "green" | "red" | "black" | "rose";
+  isFast: boolean;
+  isSunday: boolean;
+  isProperDay: boolean;
+};
+
+export type ResolvedOffice = {
+  calendar: LiturgicalDay;
+  office: OfficeId;
+  psalms: PsalmRef[];
+  psalmSource: string;
+  first: string;
+  second: string;
+  lessonSource: string;
+  collectId: string;
+  sentenceSeason: Season | "any";
+};
+
+export type CreedId = "apostles" | "nicene";
+export type AfterCollectsId = "prayers" | "litany" | "penitential" | "both";
+export type RsvpTheme = "parchment" | "night" | "lamp";
+
+export type AppSection = "office" | "bible" | "rosary" | "hymnal" | "articles" | "guide";
+export type ArticlesPane = "articles" | "homilies" | "confessions";
+export type BiblePane = "lessons" | "browse";
+export type RosaryKind = "five-decade" | "anglican" | "trent" | "pachomius";
+export type RosarySet = "joyful" | "sorrowful" | "glorious" | "luminous";
+
+export type Settings = {
+  translation: Translation;
+  lectionary: LectionaryId;
+  psalter: PsalterId;
+  psalmText: PsalmTextId;
+  propers: ProperId;
+  useProperPsalms: boolean;
+  /** Optional East, West, and old English kalendar. Does not displace a red-letter collect. */
+  devotionalKalendar: boolean;
+  showRubrics: boolean;
+  extraPrayers: boolean;
+  /** The seasonal anthem of the Blessed Virgin, after the third collect. */
+  marianAnthems: boolean;
+  /** A hymn from the 1916 Hymnal, before Benedictus and before Magnificat. */
+  hymns: boolean;
+  creed: CreedId;
+  afterCollects: AfterCollectsId;
+  fontSize: "sm" | "md" | "lg";
+  rsvpWpm: number;
+  rsvpTheme: RsvpTheme;
+};

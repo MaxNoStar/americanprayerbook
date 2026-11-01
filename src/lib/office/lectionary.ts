@@ -1,0 +1,173 @@
+import lect1928 from "@/data/lectionary-1928.json";
+import lect1662 from "@/data/lectionary-1662.json";
+import lect1871 from "@/data/lectionary-1871.json";
+import { PROPERS_1662 } from "@/data/propers-1662";
+import { psalmsFor30Day } from "@/data/psalter-30";
+import { liturgicalDay } from "./calendar";
+import { parsePsalmStrings } from "./scripture";
+import type {
+  DayOffice,
+  LectionaryId,
+  LiturgicalDay,
+  OfficeId,
+  OfficeLessons,
+  PsalmRef,
+  ResolvedOffice,
+  Settings,
+} from "./types";
+
+type WeekTable = Record<string, DayOffice>;
+const WEEKS = (lect1928 as { weeks: Record<string, WeekTable> }).weeks;
+const HOLY = (lect1928 as { holyDays: Array<{ month: number; day: number | null; name: string; mp: OfficeLessons; ep: OfficeLessons }> }).holyDays;
+const DAILY_1662 = lect1662 as Record<string, DayOffice>;
+const DAILY_1871 = lect1871 as Record<string, DayOffice>;
+
+export const LECTIONARY_LABEL: Record<LectionaryId, string> = {
+  "1928": "1928 lectionary",
+  "1662": "1662 Table of Lessons (civil year)",
+  "1871": "1871 Revised Tables (civil year)",
+};
+
+const EMPTY: OfficeLessons = { psalms: [], first: "", second: "" };
+
+function weekOffice(weekKey: string, weekdayKey: string): DayOffice | null {
+  const week = WEEKS[weekKey];
+  if (!week) return null;
+  return week[weekdayKey] ?? week.sun ?? null;
+}
+
+function holyOffice(month: number, day: number): DayOffice | null {
+  const found = HOLY.filter((h) => h.month === month && h.day === day);
+  if (!found.length) return null;
+  const best = found.find((h) => h.mp.first || h.ep.first) ?? found[0]!;
+  return { title: best.name, mp: best.mp, ep: best.ep };
+}
+
+function mmdd(date: Date): string {
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  return `${m}-${d}`;
+}
+
+function mergeLessons(base: OfficeLessons, overlay?: OfficeLessons | null): OfficeLessons {
+  if (!overlay) return base;
+  return {
+    psalms: overlay.psalms?.length ? overlay.psalms : base.psalms,
+    first: overlay.first || base.first,
+    second: overlay.second || base.second,
+  };
+}
+
+function psalmsFrom1928(cal: LiturgicalDay, office: OfficeId): { refs: PsalmRef[]; source: string } {
+  const week = weekOffice(cal.weekKey, cal.weekdayKey);
+  let strings = week?.[office]?.psalms ?? [];
+  let source = "1928 lectionary psalter";
+  if (cal.holyDay) {
+    const h = holyOffice(cal.holyDay.month, cal.holyDay.day);
+    if (h?.[office]?.psalms?.length) {
+      strings = h[office].psalms;
+      source = `1928 proper psalms · ${cal.holyDay.name}`;
+    }
+  }
+  return { refs: parsePsalmStrings(strings), source };
+}
+
+export function resolveOffice(date: Date, office: OfficeId, settings: Settings): ResolvedOffice {
+  const cal = liturgicalDay(date);
+  const properKey = cal.holyDay?.id ?? cal.collectId;
+  const isProper = cal.isProperDay;
+
+  // --- lessons ---
+  let lessons: OfficeLessons = EMPTY;
+  let lessonSource = "";
+
+  if (settings.lectionary === "1928") {
+    const week = weekOffice(cal.weekKey, cal.weekdayKey);
+    lessons = week?.[office] ?? EMPTY;
+    lessonSource = `1928 lectionary · ${cal.weekKey}`;
+  } else if (settings.lectionary === "1871") {
+    const daily = DAILY_1871[mmdd(date)];
+    lessons = daily?.[office] ?? EMPTY;
+    lessonSource = "1871 Revised Tables (civil year)";
+  } else {
+    const daily = DAILY_1662[mmdd(date)];
+    lessons = daily?.[office] ?? EMPTY;
+    lessonSource = "1662 Table of Lessons (civil year)";
+  }
+
+  if (isProper) {
+    if (settings.propers === "1662") {
+      const p = PROPERS_1662[properKey] ?? PROPERS_1662[cal.collectId];
+      if (p) {
+        lessons = mergeLessons(lessons, p[office]);
+        lessonSource = `1662 proper · ${properKey}`;
+      }
+    } else {
+      // 1928 propers: Sunday is already in the week table; holy days overlay
+      if (cal.holyDay) {
+        const h = holyOffice(cal.holyDay.month, cal.holyDay.day);
+        if (h && (h[office].first || h[office].second)) {
+          lessons = mergeLessons(lessons, h[office]);
+          lessonSource = `1928 proper · ${cal.holyDay.name}`;
+        }
+      }
+      // Christmas Day: fill from the Christmas-week Sunday table when the holy-day scrape is thin
+      if (cal.holyDay?.id === "christmas") {
+        const w = WEEKS["christmas-week"]?.sun;
+        if (w) {
+          lessons = mergeLessons(lessons, w[office]);
+          if (!lessonSource.startsWith("1928 proper")) {
+            lessonSource = "1928 proper · Christmas Day";
+          }
+        }
+      }
+    }
+  }
+
+  // --- psalms (independent of which lectionary supplies the lessons) ---
+  let psalms: PsalmRef[] = [];
+  let psalmSource = "";
+
+  if (settings.psalter === "30day") {
+    const day = date.getDate();
+    psalms = psalmsFor30Day(day, office);
+    psalmSource = `30-day psalter · Day ${day === 31 ? 30 : day}`;
+  } else {
+    const from1928 = psalmsFrom1928(cal, office);
+    psalms = from1928.refs;
+    psalmSource = from1928.source;
+    if (!psalms.length) {
+      psalms = psalmsFor30Day(date.getDate(), office);
+      psalmSource = "30-day psalter (fallback)";
+    }
+  }
+
+  if (isProper && settings.useProperPsalms) {
+    if (settings.propers === "1662") {
+      const p = PROPERS_1662[properKey] ?? PROPERS_1662[cal.collectId];
+      const properPs = p ? parsePsalmStrings(p[office].psalms) : [];
+      if (properPs.length) {
+        psalms = properPs;
+        psalmSource = `1662 proper psalms · ${properKey}`;
+      }
+    } else {
+      const from1928 = psalmsFrom1928(cal, office);
+      if (from1928.refs.length) {
+        psalms = from1928.refs;
+        psalmSource = from1928.source.includes("proper") ? from1928.source : "1928 proper psalms";
+      }
+    }
+  }
+
+  return {
+    calendar: cal,
+    office,
+    psalms,
+    psalmSource,
+    first: lessons.first,
+    second: lessons.second,
+    lessonSource,
+    collectId: cal.collectId,
+    sentenceSeason: cal.season,
+  };
+}

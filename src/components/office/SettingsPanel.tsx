@@ -1,0 +1,277 @@
+import { X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useOfficeStore } from "@/lib/office/settings";
+import type { LectionaryId, PsalmTextId, PsalterId, ProperId, RsvpTheme, Translation } from "@/lib/office/types";
+import { cn } from "@/lib/utils";
+
+function Row({
+  label,
+  hint,
+  children,
+}: {
+  label: string;
+  hint?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="flex flex-col gap-2 py-4 border-b border-rule/70">
+      <div>
+        <p className="font-ui text-sm font-medium text-ink">{label}</p>
+        {hint ? <p className="text-xs text-muted mt-0.5 leading-snug">{hint}</p> : null}
+      </div>
+      {children}
+    </div>
+  );
+}
+
+function Seg<T extends string>({
+  value,
+  options,
+  onChange,
+}: {
+  value: T;
+  options: { id: T; label: string }[];
+  onChange: (v: T) => void;
+}) {
+  return (
+    <div className="flex rounded-[var(--radius-md)] bg-paper-deep p-1 gap-1">
+      {options.map((o) => (
+        <button
+          key={o.id}
+          type="button"
+          onClick={() => onChange(o.id)}
+          className={cn(
+            "flex-1 min-h-10 px-2 text-sm rounded-[var(--radius-sm)] transition-colors duration-150",
+            value === o.id ? "bg-paper text-ink shadow-[var(--shadow-border)]" : "text-muted",
+          )}
+        >
+          {o.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export function SettingsPanel({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const s = useOfficeStore();
+  return (
+    <>
+      <div
+        className={cn(
+          "fixed inset-0 z-50 bg-ink/30 transition-opacity duration-200",
+          open ? "opacity-100" : "opacity-0 pointer-events-none",
+        )}
+        onClick={onClose}
+        aria-hidden
+      />
+      <aside
+        className={cn(
+          "fixed top-0 right-0 z-50 h-full w-full max-w-md bg-paper shadow-[var(--shadow-border)] flex flex-col transition-transform duration-200 ease-out",
+          open ? "translate-x-0" : "translate-x-full",
+        )}
+        role="dialog"
+        aria-label="Office settings"
+        aria-hidden={!open}
+        inert={!open ? true : undefined}
+      >
+        <header className="flex items-center justify-between px-5 py-4 border-b border-rule">
+          <h2 className="font-display text-xl text-ink">Settings</h2>
+          <Button variant="ghost" size="icon" onClick={onClose} aria-label="Close settings">
+            <X className="size-5" />
+          </Button>
+        </header>
+        <div className="flex-1 overflow-y-auto px-5 pb-10">
+          <Row label="Bible" hint="Both public-domain translations include the Apocrypha.">
+            <Seg<Translation>
+              value={s.translation}
+              onChange={(translation) => s.patch({ translation })}
+              options={[
+                { id: "kjv", label: "King James" },
+                { id: "web", label: "World English" },
+              ]}
+            />
+          </Row>
+          <Row
+            label="Daily lessons"
+            hint="Cranmer’s original 1662 table (civil year), the 1871 revised tables printed in later 1662 books, or the 1928 Christian-year lectionary."
+          >
+            <Seg<LectionaryId>
+              value={s.lectionary === "1871" || s.lectionary === "1662" ? s.lectionary : "1928"}
+              onChange={(lectionary) => s.patch({ lectionary })}
+              options={[
+                { id: "1928", label: "1928" },
+                { id: "1662", label: "1662" },
+                { id: "1871", label: "1871" },
+              ]}
+            />
+          </Row>
+          <Row
+            label="Psalm cycle"
+            hint="Which Psalms are appointed: the thirty-day cycle, or the 1928 lectionary tables."
+          >
+            <Seg<PsalterId>
+              value={s.psalter}
+              onChange={(psalter) => s.patch({ psalter })}
+              options={[
+                { id: "30day", label: "30-day" },
+                { id: "1928", label: "1928 lectionary" },
+              ]}
+            />
+          </Row>
+          <Row
+            label="Psalm text"
+            hint="The Coverdale Psalter printed in the 1928 Prayer Book, or the Psalms from the Bible you have selected."
+          >
+            <Seg<PsalmTextId>
+              value={s.psalmText ?? "bcp1928"}
+              onChange={(psalmText) => s.patch({ psalmText })}
+              options={[
+                { id: "bcp1928", label: "1928 Prayer Book" },
+                { id: "bible", label: "Selected Bible" },
+              ]}
+            />
+          </Row>
+          <Row
+            label="Sundays & holy days"
+            hint="Proper lessons and psalms for red-letter days, from either tradition."
+          >
+            <Seg<ProperId>
+              value={s.propers}
+              onChange={(propers) => s.patch({ propers })}
+              options={[
+                { id: "1928", label: "1928 propers" },
+                { id: "1662", label: "1662 propers" },
+              ]}
+            />
+            <label className="flex items-center gap-3 min-h-11 text-sm text-ink-soft">
+              <input
+                type="checkbox"
+                className="size-4 accent-rubric"
+                checked={s.useProperPsalms}
+                onChange={(e) => s.patch({ useProperPsalms: e.target.checked })}
+              />
+              Use proper psalms on Sundays and holy days
+            </label>
+          </Row>
+          <div className="my-4 rounded-[var(--radius-lg)] border border-rule bg-paper-deep/70 px-4 py-4">
+            <p className="font-ui text-[0.65rem] uppercase tracking-[0.16em] text-rubric">Optional</p>
+            <p className="mt-1 font-display text-2xl leading-tight text-ink">Devotional kalendar</p>
+            <p className="mt-2 text-sm leading-snug text-ink-soft">
+              Saints of the East, the West, and the old English black-letter days, with Cranmer, Luther,
+              Calvin, and the English martyrs. A red-letter day keeps its own collect. The common collect
+              is said after it, and names everyone the day remembers.
+            </p>
+            <div className="mt-3">
+              <Seg<"on" | "off">
+                value={s.devotionalKalendar ? "on" : "off"}
+                onChange={(v) => s.patch({ devotionalKalendar: v === "on" })}
+                options={[
+                  { id: "off", label: "Off" },
+                  { id: "on", label: "On" },
+                ]}
+              />
+            </div>
+          </div>
+          <Row label="Office text">
+            <label className="flex items-center gap-3 min-h-11 text-sm">
+              <input
+                type="checkbox"
+                className="size-4 accent-rubric"
+                checked={s.showRubrics}
+                onChange={(e) => s.patch({ showRubrics: e.target.checked })}
+              />
+              Show rubrics
+            </label>
+            <label className="flex items-center gap-3 min-h-11 text-sm">
+              <input
+                type="checkbox"
+                className="size-4 accent-rubric"
+                checked={s.extraPrayers}
+                onChange={(e) => s.patch({ extraPrayers: e.target.checked })}
+              />
+              Full exhortation before the Confession
+            </label>
+            <label className="flex items-center gap-3 min-h-11 text-sm">
+              <input
+                type="checkbox"
+                className="size-4 accent-rubric"
+                checked={!!s.marianAnthems}
+                onChange={(e) => s.patch({ marianAnthems: e.target.checked })}
+              />
+              Marian anthem after the third collect
+            </label>
+            <p className="pl-7 text-xs leading-snug text-ink-soft">
+              Alma Redemptoris Mater, Ave Regina caelorum, Regina caeli, or Salve Regina, according to
+              the season. None is said from Maundy Thursday until Easter Day.
+            </p>
+            <label className="flex items-center gap-3 min-h-11 text-sm">
+              <input
+                type="checkbox"
+                className="size-4 accent-rubric"
+                checked={s.hymns !== false}
+                onChange={(e) => s.patch({ hymns: e.target.checked })}
+              />
+              Hymn before Benedictus and Magnificat
+            </label>
+            <p className="pl-7 text-xs leading-snug text-ink-soft">
+              From The Hymnal, 1916. A red-letter day has its own hymn. A memorial day has a hymn for
+              that saint. Other days follow the season, and a green weekday is a morning or evening hymn.
+            </p>
+            <Seg<"sm" | "md" | "lg">
+              value={s.fontSize}
+              onChange={(fontSize) => s.patch({ fontSize })}
+              options={[
+                { id: "sm", label: "Small" },
+                { id: "md", label: "Medium" },
+                { id: "lg", label: "Large" },
+              ]}
+            />
+          </Row>
+          <Row
+            label="RSVP reading"
+            hint="One word at a time, for a Bible chapter, a daily lesson, or a homily part. Speed is words a minute."
+          >
+            <Seg<"200" | "300" | "400" | "500">
+              value={String(s.rsvpWpm ?? 300) as "200" | "300" | "400" | "500"}
+              onChange={(v) => s.patch({ rsvpWpm: Number(v) })}
+              options={[
+                { id: "200", label: "200" },
+                { id: "300", label: "300" },
+                { id: "400", label: "400" },
+                { id: "500", label: "500" },
+              ]}
+            />
+            <Seg<RsvpTheme>
+              value={s.rsvpTheme ?? "parchment"}
+              onChange={(rsvpTheme) => s.patch({ rsvpTheme })}
+              options={[
+                { id: "parchment", label: "Parchment" },
+                { id: "night", label: "Night" },
+                { id: "lamp", label: "Lamp" },
+              ]}
+            />
+          </Row>
+          <p className="mt-6 text-xs text-muted leading-relaxed">
+            The Daily Office according to the 1928 Book of Common Prayer. Psalms may be read from the
+            Prayer Book Psalter or from the public-domain King James Version and World English Bible
+            (with Apocrypha). Preferences stay on this device. Nothing is collected or sent anywhere.
+          </p>
+          <p className="mt-3 text-xs text-muted leading-relaxed">
+            After the office has loaded once, the Prayer Book and the Bible remain on this device and can
+            be prayed without an internet connection. Add the page to your Home Screen to keep it at hand.
+          </p>
+          <button
+            type="button"
+            className="mt-6 min-h-11 w-full rounded-[var(--radius-md)] bg-paper-deep px-3 font-ui text-sm text-ink"
+            onClick={() => {
+              s.setSection("guide");
+              onClose();
+            }}
+          >
+            Open the first-time guide
+          </button>
+        </div>
+      </aside>
+    </>
+  );
+}

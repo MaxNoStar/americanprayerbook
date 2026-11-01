@@ -1,0 +1,62 @@
+[
+  {
+    "id": "augsburg",
+    "title": "The Augsburg Confession",
+    "year": 1530,
+    "kicker": "Lutheran · 1530",
+    "blurb": "Presented to Charles V at the Diet of Augsburg. English from the 1921 Triglotta (Bente and Dau), public domain.",
+    "parts": 30,
+    "paragraphs": 135,
+    "words": 14243
+  },
+  {
+    "id": "scots",
+    "title": "The Scots Confession",
+    "year": 1560,
+    "kicker": "Church of Scotland · 1560",
+    "blurb": "The confession of the Scottish Reformation, written chiefly by John Knox and five other Johns.",
+    "parts": 25,
+    "paragraphs": 25,
+    "words": 7284
+  },
+  {
+    "id": "heidelberg",
+    "title": "The Heidelberg Catechism",
+    "year": 1563,
+    "kicker": "Reformed · 1563",
+    "blurb": "Written for the Palatinate. One hundred twenty-nine questions in three parts: misery, deliverance, and thankfulness.",
+    "parts": 3,
+    "paragraphs": 129,
+    "words": 8415
+  },
+  {
+    "id": "dort",
+    "title": "The Canons of Dort",
+    "year": 1619,
+    "kicker": "Dutch Reformed · 1619",
+    "blurb": "The five heads of doctrine of the Synod of Dort, with the rejection of errors under each head.",
+    "parts": 4,
+    "paragraphs": 97,
+    "words": 11356
+  },
+  {
+    "id": "westminster",
+    "title": "The Westminster Confession of Faith",
+    "year": 1647,
+    "kicker": "Westminster Assembly · 1647",
+    "blurb": "Thirty-three chapters advised by the Assembly of Divines at Westminster, in the original English of 1647.",
+    "parts": 33,
+    "paragraphs": 172,
+    "words": 11860
+  },
+  {
+    "id": "westminster-shorter",
+    "title": "The Westminster Shorter Catechism",
+    "year": 1647,
+    "kicker": "Westminster Assembly · 1647",
+    "blurb": "One hundred seven questions, from “What is the chief end of man?” through the Lord’s Prayer.",
+    "parts": 3,
+    "paragraphs": 107,
+    "words": 4471
+  }
+]

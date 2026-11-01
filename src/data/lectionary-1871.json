@@ -1,0 +1,4394 @@
+{
+  "01-01": {
+    "mp": {
+      "psalms": [],
+      "first": "Genesis 17:19-27",
+      "second": "Romans 2:17-29"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Deuteronomy 10:12-22",
+      "second": "Colossians 2:8-18"
+    }
+  },
+  "01-02": {
+    "mp": {
+      "psalms": [],
+      "first": "Genesis 1:1-20",
+      "second": "Matthew 1:18-25"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Genesis 1:20-2:4",
+      "second": "Acts 1"
+    }
+  },
+  "01-03": {
+    "mp": {
+      "psalms": [],
+      "first": "Genesis 2:4-25",
+      "second": "Matthew 2"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Genesis 3:1-20",
+      "second": "Acts 2:1-22"
+    }
+  },
+  "01-04": {
+    "mp": {
+      "psalms": [],
+      "first": "Genesis 3:20-4:16",
+      "second": "Matthew 3"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Genesis 4:16-26",
+      "second": "Acts 2:22-47"
+    }
+  },
+  "01-05": {
+    "mp": {
+      "psalms": [],
+      "first": "Genesis 5:1-28",
+      "second": "Matthew 4:1-23"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Genesis 5:28-6:9",
+      "second": "Acts 3"
+    }
+  },
+  "01-06": {
+    "mp": {
+      "psalms": [],
+      "first": "Isaiah 60",
+      "second": "Luke 3:15-23"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Isaiah 49:13-24",
+      "second": "John 2:1-12"
+    }
+  },
+  "01-07": {
+    "mp": {
+      "psalms": [],
+      "first": "Genesis 6:9-22",
+      "second": "Matthew 4:23-5:13"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Genesis 7",
+      "second": "Acts 4:1-32"
+    }
+  },
+  "01-08": {
+    "mp": {
+      "psalms": [],
+      "first": "Genesis 8",
+      "second": "Matthew 5:13-33"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Genesis 9:1-20",
+      "second": "Acts 4:32-5:17"
+    }
+  },
+  "01-09": {
+    "mp": {
+      "psalms": [],
+      "first": "Genesis 11:1-10",
+      "second": "Matthew 5:33-48"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Genesis 12",
+      "second": "Acts 5:17-42"
+    }
+  },
+  "01-10": {
+    "mp": {
+      "psalms": [],
+      "first": "Genesis 13",
+      "second": "Matthew 6:1-19"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Genesis 14",
+      "second": "Acts 6"
+    }
+  },
+  "01-11": {
+    "mp": {
+      "psalms": [],
+      "first": "Genesis 15",
+      "second": "Matthew 6:19-7:7"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Genesis 16",
+      "second": "Acts 7:1-35"
+    }
+  },
+  "01-12": {
+    "mp": {
+      "psalms": [],
+      "first": "Genesis 17:1-23",
+      "second": "Matthew 7:7-29"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Genesis 18:1-17",
+      "second": "Acts 7:35-8:5"
+    }
+  },
+  "01-13": {
+    "mp": {
+      "psalms": [],
+      "first": "Genesis 18:17-33",
+      "second": "Matthew 8:1-18"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Genesis 19:12-30",
+      "second": "Acts 8:5-26"
+    }
+  },
+  "01-14": {
+    "mp": {
+      "psalms": [],
+      "first": "Genesis 20",
+      "second": "Matthew 8:18-34"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Genesis 21:1-22",
+      "second": "Acts 8:26-40"
+    }
+  },
+  "01-15": {
+    "mp": {
+      "psalms": [],
+      "first": "Genesis 21:33-22:20",
+      "second": "Matthew 9:1-18"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Genesis 23",
+      "second": "Acts 9:1-23"
+    }
+  },
+  "01-16": {
+    "mp": {
+      "psalms": [],
+      "first": "Genesis 24:1-29",
+      "second": "Matthew 9:18-38"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Genesis 24:29-52",
+      "second": "Acts 9:23-43"
+    }
+  },
+  "01-17": {
+    "mp": {
+      "psalms": [],
+      "first": "Genesis 24:52-67",
+      "second": "Matthew 10:1-24"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Genesis 25:5-19",
+      "second": "Acts 10:1-24"
+    }
+  },
+  "01-18": {
+    "mp": {
+      "psalms": [],
+      "first": "Genesis 25:19-34",
+      "second": "Matthew 10:24-42"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Genesis 26:1-18",
+      "second": "Acts 10:24-48"
+    }
+  },
+  "01-19": {
+    "mp": {
+      "psalms": [],
+      "first": "Genesis 26:18-35",
+      "second": "Matthew 11"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Genesis 27:1-30",
+      "second": "Acts 11"
+    }
+  },
+  "01-20": {
+    "mp": {
+      "psalms": [],
+      "first": "Genesis 27:30-46",
+      "second": "Matthew 12:1-22"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Genesis 28",
+      "second": "Acts 12"
+    }
+  },
+  "01-21": {
+    "mp": {
+      "psalms": [],
+      "first": "Genesis 29:1-21",
+      "second": "Matthew 12:22-50"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Genesis 31:1-25",
+      "second": "Acts 13:1-26"
+    }
+  },
+  "01-22": {
+    "mp": {
+      "psalms": [],
+      "first": "Genesis 31:36-55",
+      "second": "Matthew 13:1-24"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Genesis 32:1-22",
+      "second": "Acts 13:26-52"
+    }
+  },
+  "01-23": {
+    "mp": {
+      "psalms": [],
+      "first": "Genesis 32:22-32",
+      "second": "Matthew 13:24-53"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Genesis 33",
+      "second": "Acts 14"
+    }
+  },
+  "01-24": {
+    "mp": {
+      "psalms": [],
+      "first": "Genesis 35:1-21",
+      "second": "Matthew 13:53-14:13"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Genesis 37:1-12",
+      "second": "Acts 15:1-30"
+    }
+  },
+  "01-25": {
+    "mp": {
+      "psalms": [],
+      "first": "Isaiah 49:1-13",
+      "second": "Galatians 1:11-24"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Jeremiah 1:1-11",
+      "second": "Acts 26:1-21"
+    }
+  },
+  "01-26": {
+    "mp": {
+      "psalms": [],
+      "first": "Genesis 37:12-36",
+      "second": "Matthew 14:13-36"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Genesis 39",
+      "second": "Acts 15:30-16:16"
+    }
+  },
+  "01-27": {
+    "mp": {
+      "psalms": [],
+      "first": "Genesis 40",
+      "second": "Matthew 15:1-21"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Genesis 49:1-17",
+      "second": "Acts 16:16-40"
+    }
+  },
+  "01-28": {
+    "mp": {
+      "psalms": [],
+      "first": "Genesis 41:17-53",
+      "second": "Matthew 15:21-39"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Genesis 41:53-42:25",
+      "second": "Acts 17:1-16"
+    }
+  },
+  "01-29": {
+    "mp": {
+      "psalms": [],
+      "first": "Genesis 42:25-38",
+      "second": "Matthew 16:1-24"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Genesis 43:1-25",
+      "second": "Acts 17:16-34"
+    }
+  },
+  "01-30": {
+    "mp": {
+      "psalms": [],
+      "first": "Genesis 43:25-44:14",
+      "second": "Matthew 16:24-17:14"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Genesis 44:14-34",
+      "second": "Acts 18:1-24"
+    }
+  },
+  "01-31": {
+    "mp": {
+      "psalms": [],
+      "first": "Genesis 45:1-25",
+      "second": "Matthew 17:14-27"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Genesis 45:25-46:8",
+      "second": "Acts 18:24-19:21"
+    }
+  },
+  "02-01": {
+    "mp": {
+      "psalms": [],
+      "first": "Genesis 46:26-47:13",
+      "second": "Matthew 18:1-21"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Genesis 47:13-31",
+      "second": "Acts 19:21-41"
+    }
+  },
+  "02-02": {
+    "mp": {
+      "psalms": [],
+      "first": "Exodus 13:1-17",
+      "second": "Matthew 18:21-19:3"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Haggai 2:1-10",
+      "second": "Acts 20:1-17"
+    }
+  },
+  "02-03": {
+    "mp": {
+      "psalms": [],
+      "first": "Genesis 48",
+      "second": "Matthew 19:3-27"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Genesis 49",
+      "second": "Acts 20:17-38"
+    }
+  },
+  "02-04": {
+    "mp": {
+      "psalms": [],
+      "first": "Genesis 50",
+      "second": "Matthew 19:27-20:17"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Exodus 1",
+      "second": "Acts 21:1-17"
+    }
+  },
+  "02-05": {
+    "mp": {
+      "psalms": [],
+      "first": "Exodus 2",
+      "second": "Matthew 20:17-34"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Exodus 3",
+      "second": "Acts 21:17-37"
+    }
+  },
+  "02-06": {
+    "mp": {
+      "psalms": [],
+      "first": "Exodus 4:1-24",
+      "second": "Matthew 21:1-23"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Exodus 4:27-5:15",
+      "second": "Acts 21:37-22:23"
+    }
+  },
+  "02-07": {
+    "mp": {
+      "psalms": [],
+      "first": "Exodus 5:15-6:14",
+      "second": "Matthew 21:23-46"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Exodus 6:28-7:14",
+      "second": "Acts 22:23-23:12"
+    }
+  },
+  "02-08": {
+    "mp": {
+      "psalms": [],
+      "first": "Exodus 7:14-25",
+      "second": "Matthew 22:1-15"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Exodus 8:1-20",
+      "second": "Acts 23:12-35"
+    }
+  },
+  "02-09": {
+    "mp": {
+      "psalms": [],
+      "first": "Exodus 8:20-9:13",
+      "second": "Matthew 22:15-41"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Exodus 9:13-35",
+      "second": "Acts 24"
+    }
+  },
+  "02-10": {
+    "mp": {
+      "psalms": [],
+      "first": "Exodus 10:1-21",
+      "second": "Matthew 22:41-23:13"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Exodus 10:21-11:10",
+      "second": "Acts 25"
+    }
+  },
+  "02-11": {
+    "mp": {
+      "psalms": [],
+      "first": "Exodus 12:1-21",
+      "second": "Matthew 23:13-39"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Exodus 12:21-43",
+      "second": "Acts 26"
+    }
+  },
+  "02-12": {
+    "mp": {
+      "psalms": [],
+      "first": "Exodus 12:43-13:17",
+      "second": "Matthew 24:1-29"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Exodus 13:17-14:10",
+      "second": "Acts 27:1-18"
+    }
+  },
+  "02-13": {
+    "mp": {
+      "psalms": [],
+      "first": "Exodus 14:10-31",
+      "second": "Matthew 24:29-51"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Exodus 115:1-22",
+      "second": "Acts 27:18-44"
+    }
+  },
+  "02-14": {
+    "mp": {
+      "psalms": [],
+      "first": "Exodus 15:22-16:11",
+      "second": "Matthew 25:1-31"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Exodus 16:11-36",
+      "second": "Acts 28:1-17"
+    }
+  },
+  "02-15": {
+    "mp": {
+      "psalms": [],
+      "first": "Exodus 17",
+      "second": "Matthew 25:3-46"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Exodus 18",
+      "second": "Acts 28:17-31"
+    }
+  },
+  "02-16": {
+    "mp": {
+      "psalms": [],
+      "first": "Exodus 19",
+      "second": "Matthew 26:1-31"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Exodus 20:1-22",
+      "second": "Romans 1"
+    }
+  },
+  "02-17": {
+    "mp": {
+      "psalms": [],
+      "first": "Exodus 21:1-18",
+      "second": "Matthew 26:31-57"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Exodus 22:21-23:10",
+      "second": "Romans 2:1-17"
+    }
+  },
+  "02-18": {
+    "mp": {
+      "psalms": [],
+      "first": "Exodus 23:14-33",
+      "second": "Matthew 26:57-75"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Exodus 24",
+      "second": "Romans 2:17-29"
+    }
+  },
+  "02-19": {
+    "mp": {
+      "psalms": [],
+      "first": "Exodus 25:1-23",
+      "second": "Matthew 27:1-27"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Exodus 28:1-13",
+      "second": "Romans 3"
+    }
+  },
+  "02-20": {
+    "mp": {
+      "psalms": [],
+      "first": "Exodus 28:29-42",
+      "second": "Matthew 27:27-57"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Exodus 29:35-30:11",
+      "second": "Romans 4"
+    }
+  },
+  "02-21": {
+    "mp": {
+      "psalms": [],
+      "first": "Exodus 31",
+      "second": "Matthew 27:57-66"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Exodus 32:1-15",
+      "second": "Romans 5"
+    }
+  },
+  "02-22": {
+    "mp": {
+      "psalms": [],
+      "first": "Exodus 32:15-35",
+      "second": "Matthew 28"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Exodus 33:1-12",
+      "second": "Romans 6"
+    }
+  },
+  "02-23": {
+    "mp": {
+      "psalms": [],
+      "first": "Exodus 33:12-34:10",
+      "second": "Mark 1:1-21"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Exodus 34:10-27",
+      "second": "Romans 7"
+    }
+  },
+  "02-24": {
+    "mp": {
+      "psalms": [],
+      "first": "1 Samuel 2:27-36",
+      "second": "Mark 1:21-45"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Isaiah 22:15-25",
+      "second": "Romans 8:1-18"
+    }
+  },
+  "02-25": {
+    "mp": {
+      "psalms": [],
+      "first": "Exodus 34:27-35",
+      "second": "Mark 2:1-23"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Exodus 35:29-36:8",
+      "second": "Romans 8:18-39"
+    }
+  },
+  "02-26": {
+    "mp": {
+      "psalms": [],
+      "first": "Exodus 39:30-43",
+      "second": "Mark 2:23-3:13"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Exodus 40:1-17",
+      "second": "Romans 9:1-19"
+    }
+  },
+  "02-27": {
+    "mp": {
+      "psalms": [],
+      "first": "Exodus 40:17-38",
+      "second": "Mark 3:13-35"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Leviticus 9:22-10:12",
+      "second": "Romans 9:19-33"
+    }
+  },
+  "02-28": {
+    "mp": {
+      "psalms": [],
+      "first": "Leviticus 14:1-23",
+      "second": "Mark 4:1-35"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Leviticus 16:1-23",
+      "second": "Romans 10"
+    }
+  },
+  "02-29": {
+    "mp": {
+      "psalms": [],
+      "first": "Leviticus 19:1-19",
+      "second": "Matthew 7"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Leviticus 19:30-20:9",
+      "second": "Romans 12"
+    }
+  },
+  "03-01": {
+    "mp": {
+      "psalms": [],
+      "first": "Leviticus 25:1-18",
+      "second": "Mark 4:35-5:21"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Leviticus 25:18-44",
+      "second": "Romans 11:1-25"
+    }
+  },
+  "03-02": {
+    "mp": {
+      "psalms": [],
+      "first": "Leviticus 26:1-21",
+      "second": "Mark 5:21-43"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Leviticus 26:21-46",
+      "second": "Romans 11:25-36"
+    }
+  },
+  "03-03": {
+    "mp": {
+      "psalms": [],
+      "first": "Numbers 6",
+      "second": "Mark 6:1-14"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Numbers 9:15-10:11",
+      "second": "Romans 12"
+    }
+  },
+  "03-04": {
+    "mp": {
+      "psalms": [],
+      "first": "Numbers 10:11-36",
+      "second": "Mark 6:14-30"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Numbers 11:1-24",
+      "second": "Romans 13"
+    }
+  },
+  "03-05": {
+    "mp": {
+      "psalms": [],
+      "first": "Numbers 11:24-36",
+      "second": "Mark 6:30-56"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Numbers 12",
+      "second": "Romans 14:1-15:8"
+    }
+  },
+  "03-06": {
+    "mp": {
+      "psalms": [],
+      "first": "Numbers 13:17-33",
+      "second": "Mark 7:1-24"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Numbers 14:1-26",
+      "second": "Romans 15:8-33"
+    }
+  },
+  "03-07": {
+    "mp": {
+      "psalms": [],
+      "first": "Numbers 14:26-45",
+      "second": "Mark 7:24-8:10"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Numbers 16:1-23",
+      "second": "Romans 16"
+    }
+  },
+  "03-08": {
+    "mp": {
+      "psalms": [],
+      "first": "Numbers 16:23-50",
+      "second": "Mark 8:10-9:2"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Numbers 17",
+      "second": "1 Corinthians 1:1-26"
+    }
+  },
+  "03-09": {
+    "mp": {
+      "psalms": [],
+      "first": "Numbers 20:1-14",
+      "second": "Mark 9:2-30"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Numbers 20:14-29",
+      "second": "1 Corinthians 1:26-2:16"
+    }
+  },
+  "03-10": {
+    "mp": {
+      "psalms": [],
+      "first": "Numbers 21:1-10",
+      "second": "Mark 9:30-50"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Numbers 21:10-32",
+      "second": "1 Corinthians 3"
+    }
+  },
+  "03-11": {
+    "mp": {
+      "psalms": [],
+      "first": "Numbers 22:1-22",
+      "second": "Mark 10:1-32"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Numbers 22:22-41",
+      "second": "1 Corinthians 4:1-18"
+    }
+  },
+  "03-12": {
+    "mp": {
+      "psalms": [],
+      "first": "Numbers 23",
+      "second": "Mark 10:32-52"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Numbers 24",
+      "second": "1 Corinthians 4:18-5:13"
+    }
+  },
+  "03-13": {
+    "mp": {
+      "psalms": [],
+      "first": "Numbers 25",
+      "second": "Mark 11:1-27"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Numbers 27:12-23",
+      "second": "1 Corinthians 6"
+    }
+  },
+  "03-14": {
+    "mp": {
+      "psalms": [],
+      "first": "Deuteronomy 1:1-19",
+      "second": "Mark 11:27-12:13"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Deuteronomy 1:19-46",
+      "second": "1 Corinthians 7:1-25"
+    }
+  },
+  "03-15": {
+    "mp": {
+      "psalms": [],
+      "first": "Deuteronomy 2:1-26",
+      "second": "Mark 12:13-35"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Deuteronomy 2:26-3:18",
+      "second": "1 Corinthians 7:25-40"
+    }
+  },
+  "03-16": {
+    "mp": {
+      "psalms": [],
+      "first": "Deuteronomy 3:18-29",
+      "second": "Mark 12:35-13:14"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Deuteronomy 4:1-25",
+      "second": "1 Corinthians 8"
+    }
+  },
+  "03-17": {
+    "mp": {
+      "psalms": [],
+      "first": "Deuteronomy 4:25-41",
+      "second": "Mark 13:14-37"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Deuteronomy 5:1-22",
+      "second": "1 Corinthians 9"
+    }
+  },
+  "03-18": {
+    "mp": {
+      "psalms": [],
+      "first": "Deuteronomy 5:22-33",
+      "second": "Mark 14:1-27"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Deuteronomy 6",
+      "second": "1 Corinthians 10:1-11:1"
+    }
+  },
+  "03-19": {
+    "mp": {
+      "psalms": [],
+      "first": "Deuteronomy 7:1-12",
+      "second": "Mark 14:27-53"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Deuteronomy 7:12-26",
+      "second": "1 Corinthians 11:2-17"
+    }
+  },
+  "03-20": {
+    "mp": {
+      "psalms": [],
+      "first": "Deuteronomy 8",
+      "second": "Mark 14:53-72"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Deuteronomy 10:8-22",
+      "second": "1 Corinthians 11:17-34"
+    }
+  },
+  "03-21": {
+    "mp": {
+      "psalms": [],
+      "first": "Deuteronomy 11:1-18",
+      "second": "Mark 15:1-42"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Deuteronomy 11:18-32",
+      "second": "1 Corinthians 12:1-28"
+    }
+  },
+  "03-22": {
+    "mp": {
+      "psalms": [],
+      "first": "Deuteronomy 15:1-16",
+      "second": "Mark 15:42-16:20"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Deuteronomy 17:8-20",
+      "second": "1 Corinthians 12:28-13:13"
+    }
+  },
+  "03-23": {
+    "mp": {
+      "psalms": [],
+      "first": "Deuteronomy 18:9-22",
+      "second": "Luke 1:1-26"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Deuteronomy 24:5-22",
+      "second": "1 Corinthians 14:1-20"
+    }
+  },
+  "03-24": {
+    "mp": {
+      "psalms": [],
+      "first": "Deuteronomy 26",
+      "second": "Luke 1:26-46"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Deuteronomy 27",
+      "second": "1 Corinthians 14:20-40"
+    }
+  },
+  "03-25": {
+    "mp": {
+      "psalms": [],
+      "first": "Genesis 3:1-16",
+      "second": "Luke 1:46-80"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Isaiah 52:7-13",
+      "second": "1 Corinthians 15:1-35"
+    }
+  },
+  "03-26": {
+    "mp": {
+      "psalms": [],
+      "first": "Deuteronomy 28:1-15",
+      "second": "Luke 2:1-21"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Deuteronomy 28:15-47",
+      "second": "1 Corinthians 15:35-58"
+    }
+  },
+  "03-27": {
+    "mp": {
+      "psalms": [],
+      "first": "Deuteronomy 28:47-68",
+      "second": "Luke 2:21-52"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Deuteronomy 29:9-29",
+      "second": "1 Corinthians 16"
+    }
+  },
+  "03-28": {
+    "mp": {
+      "psalms": [],
+      "first": "Deuteronomy 30",
+      "second": "Luke 3:23-38"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Deuteronomy 31:1-14",
+      "second": "2 Corinthians 1:1-23"
+    }
+  },
+  "03-29": {
+    "mp": {
+      "psalms": [],
+      "first": "Deuteronomy 31:14-30",
+      "second": "Luke 4:1-16"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Deuteronomy 31:30-32:44",
+      "second": "2 Corinthians 1:23-2:14"
+    }
+  },
+  "03-30": {
+    "mp": {
+      "psalms": [],
+      "first": "Deuteronomy 32:44-52",
+      "second": "Luke 4:16-44"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Deuteronomy 33",
+      "second": "2 Corinthians 2:14-3:18"
+    }
+  },
+  "03-31": {
+    "mp": {
+      "psalms": [],
+      "first": "Deuteronomy 34",
+      "second": "Luke 5:1-17"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Joshua 1",
+      "second": "2 Corinthians 4"
+    }
+  },
+  "04-01": {
+    "mp": {
+      "psalms": [],
+      "first": "Joshua 2",
+      "second": "Luke 5:17-39"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Joshua 3",
+      "second": "2 Corinthians 5"
+    }
+  },
+  "04-02": {
+    "mp": {
+      "psalms": [],
+      "first": "Joshua 4",
+      "second": "Luke 6:1-20"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Joshua 5",
+      "second": "2 Corinthians 6:1-7:1"
+    }
+  },
+  "04-03": {
+    "mp": {
+      "psalms": [],
+      "first": "Joshua 6",
+      "second": "Luke 6:20-49"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Joshua 7",
+      "second": "2 Corinthians 7:2-16"
+    }
+  },
+  "04-04": {
+    "mp": {
+      "psalms": [],
+      "first": "Joshua 9:3-27",
+      "second": "Luke 7:1-24"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Joshua 10:1-16",
+      "second": "2 Corinthians 8"
+    }
+  },
+  "04-05": {
+    "mp": {
+      "psalms": [],
+      "first": "Joshua 21:43-22:11",
+      "second": "Luke 7:24-50"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Joshua 22:11-34",
+      "second": "2 Corinthians 9"
+    }
+  },
+  "04-06": {
+    "mp": {
+      "psalms": [],
+      "first": "Joshua 23",
+      "second": "Luke 8:1-26"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Joshua 24",
+      "second": "2 Corinthians 10"
+    }
+  },
+  "04-07": {
+    "mp": {
+      "psalms": [],
+      "first": "Judges 2",
+      "second": "Luke 8:26-56"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Judges 4",
+      "second": "2 Corinthians 11:1-30"
+    }
+  },
+  "04-08": {
+    "mp": {
+      "psalms": [],
+      "first": "Judges 5",
+      "second": "Luke 9:1-28"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Judges 6:1-24",
+      "second": "2 Corinthians 11:30-12:14"
+    }
+  },
+  "04-09": {
+    "mp": {
+      "psalms": [],
+      "first": "Judges 6:24-40",
+      "second": "Luke 9:28-51"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Judges 7",
+      "second": "2 Corinthians 12:14-13:14"
+    }
+  },
+  "04-10": {
+    "mp": {
+      "psalms": [],
+      "first": "Judges 8:32-9:25",
+      "second": "Luke 9:51-10:17"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Judges 10",
+      "second": "Galatians 1"
+    }
+  },
+  "04-11": {
+    "mp": {
+      "psalms": [],
+      "first": "Judges 11:1-29",
+      "second": "Luke 10:17-42"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Judges 11:29-40",
+      "second": "Galatians 2"
+    }
+  },
+  "04-12": {
+    "mp": {
+      "psalms": [],
+      "first": "Judges 13",
+      "second": "Luke 11:1-29"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Judges 14",
+      "second": "Galatians 3"
+    }
+  },
+  "04-13": {
+    "mp": {
+      "psalms": [],
+      "first": "Judges 15",
+      "second": "Luke 11:29-54"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Judges 16",
+      "second": "Galatians 4:1-21"
+    }
+  },
+  "04-14": {
+    "mp": {
+      "psalms": [],
+      "first": "Ruth 1",
+      "second": "Luke 12:1-35"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Ruth 2",
+      "second": "Galatians 4:21-5:13"
+    }
+  },
+  "04-15": {
+    "mp": {
+      "psalms": [],
+      "first": "Ruth 3",
+      "second": "Luke 12:35-59"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Ruth 4",
+      "second": "Galatians 2:13-21"
+    }
+  },
+  "04-16": {
+    "mp": {
+      "psalms": [],
+      "first": "1 Samuel 1",
+      "second": "Luke 13:1-18"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "1 Samuel 2",
+      "second": "Galatians 6"
+    }
+  },
+  "04-17": {
+    "mp": {
+      "psalms": [],
+      "first": "1 Samuel 2:21-36",
+      "second": "Luke 13:18-35"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "1 Samuel 3",
+      "second": "Ephesians 1"
+    }
+  },
+  "04-18": {
+    "mp": {
+      "psalms": [],
+      "first": "1 Samuel 4",
+      "second": "Luke 14:1-25"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "1 Samuel 5",
+      "second": "Ephesians 2"
+    }
+  },
+  "04-19": {
+    "mp": {
+      "psalms": [],
+      "first": "1 Samuel 6",
+      "second": "Luke 14:25-15:11"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "1 Samuel 7",
+      "second": "Ephesians 3"
+    }
+  },
+  "04-20": {
+    "mp": {
+      "psalms": [],
+      "first": "1 Samuel 8",
+      "second": "Luke 15:11-32"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "1 Samuel 9",
+      "second": "Ephesians 4:1-25"
+    }
+  },
+  "04-21": {
+    "mp": {
+      "psalms": [],
+      "first": "1 Samuel 10",
+      "second": "Luke 16"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "1 Samuel 11",
+      "second": "Ephesians 4:25-5:22"
+    }
+  },
+  "04-22": {
+    "mp": {
+      "psalms": [],
+      "first": "1 Samuel 12",
+      "second": "Luke 17:1-20"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "1 Samuel 13",
+      "second": "Ephesians 5:22-6:10"
+    }
+  },
+  "04-23": {
+    "mp": {
+      "psalms": [],
+      "first": "1 Samuel 14:1-24",
+      "second": "Luke 17:20-37"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "1 Samuel 14:24-47",
+      "second": "Ephesians 6:10-24"
+    }
+  },
+  "04-24": {
+    "mp": {
+      "psalms": [],
+      "first": "1 Samuel 15",
+      "second": "Luke 18:1-31"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "1 Samuel 16",
+      "second": "Philippians 1"
+    }
+  },
+  "04-25": {
+    "mp": {
+      "psalms": [],
+      "first": "Isaiah 62:6-12",
+      "second": "Luke 18:31-19:11"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Ezekiel 1:1-15",
+      "second": "Philippians 2"
+    }
+  },
+  "04-26": {
+    "mp": {
+      "psalms": [],
+      "first": "1 Samuel 17:1-31",
+      "second": "Luke 19:11-28"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "1 Samuel 17:31-55",
+      "second": "Philippians 3"
+    }
+  },
+  "04-27": {
+    "mp": {
+      "psalms": [],
+      "first": "1 Samuel 17:55-18:17",
+      "second": "Luke 19:28-48"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "1 Samuel 19",
+      "second": "Philippians 4"
+    }
+  },
+  "04-28": {
+    "mp": {
+      "psalms": [],
+      "first": "1 Samuel 20:1-18",
+      "second": "Luke 20:1-27"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "1 Samuel 20:18-42",
+      "second": "Colossians 1:1-21"
+    }
+  },
+  "04-29": {
+    "mp": {
+      "psalms": [],
+      "first": "1 Samuel 21",
+      "second": "Luke 20:27-21:5"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "1 Samuel 22",
+      "second": "Colossians 1:21-2:8"
+    }
+  },
+  "04-30": {
+    "mp": {
+      "psalms": [],
+      "first": "1 Samuel 23",
+      "second": "Luke 21:5-38"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "1 Samuel 24:1-25:1",
+      "second": "Colossians 2:8-23"
+    }
+  },
+  "05-01": {
+    "mp": {
+      "psalms": [],
+      "first": "Isaiah 61",
+      "second": "John 1:43-51"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Zechariah 4",
+      "second": "Colossians 3:1-18"
+    }
+  },
+  "05-02": {
+    "mp": {
+      "psalms": [],
+      "first": "1 Samuel 26",
+      "second": "Luke 22:1-31"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "1 Samuel 28:3-25",
+      "second": "Colossians 3:18-4:7"
+    }
+  },
+  "05-03": {
+    "mp": {
+      "psalms": [],
+      "first": "1 Samuel 31",
+      "second": "Luke 22:31-54"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "2 Samuel 1",
+      "second": "Colossians 4:7-18"
+    }
+  },
+  "05-04": {
+    "mp": {
+      "psalms": [],
+      "first": "2 Samuel 3:17-39",
+      "second": "Luke 22:54-71"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "2 Samuel 4",
+      "second": "1 Thessalonians 1"
+    }
+  },
+  "05-05": {
+    "mp": {
+      "psalms": [],
+      "first": "2 Samuel 6",
+      "second": "Luke 23:1-26"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "2 Samuel 7:1-18",
+      "second": "1 Thessalonians 2"
+    }
+  },
+  "05-06": {
+    "mp": {
+      "psalms": [],
+      "first": "2 Samuel 7:18-29",
+      "second": "Luke 23:26-50"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "2 Samuel 9",
+      "second": "1 Thessalonians 3"
+    }
+  },
+  "05-07": {
+    "mp": {
+      "psalms": [],
+      "first": "2 Samuel 11",
+      "second": "Luke 23:50-24:13"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "2 Samuel 12:1-24",
+      "second": "1 Thessalonians 4"
+    }
+  },
+  "05-08": {
+    "mp": {
+      "psalms": [],
+      "first": "2 Samuel 13:38-14:26",
+      "second": "Luke 24:13-53"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "2 Samuel 15:1-16",
+      "second": "1 Thessalonians 5"
+    }
+  },
+  "05-09": {
+    "mp": {
+      "psalms": [],
+      "first": "2 Samuel 15:16-37",
+      "second": "John 1:1-29"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "2 Samuel 16:1-15",
+      "second": "2 Thessalonians 1"
+    }
+  },
+  "05-10": {
+    "mp": {
+      "psalms": [],
+      "first": "2 Samuel 16:15-17:24",
+      "second": "John 1:29-51"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "2 Samuel 17:24-18:18",
+      "second": "2 Thessalonians 2"
+    }
+  },
+  "05-11": {
+    "mp": {
+      "psalms": [],
+      "first": "2 Samuel 18:18-33",
+      "second": "John 2"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "2 Samuel 19:1-24",
+      "second": "2 Thessalonians 3"
+    }
+  },
+  "05-12": {
+    "mp": {
+      "psalms": [],
+      "first": "2 Samuel 19:24-43",
+      "second": "John 3:1-22"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "2 Samuel 21:1-15",
+      "second": "1 Timothy 1:1-17"
+    }
+  },
+  "05-13": {
+    "mp": {
+      "psalms": [],
+      "first": "2 Samuel 23:1-24",
+      "second": "John 3:22-36"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "2 Samuel 24",
+      "second": "1 Timothy 1:18-2:15"
+    }
+  },
+  "05-14": {
+    "mp": {
+      "psalms": [],
+      "first": "1 Kings 1:1-28",
+      "second": "John 4:1-31"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "1 Kings 1:28-49",
+      "second": "1 Timothy 3"
+    }
+  },
+  "05-15": {
+    "mp": {
+      "psalms": [],
+      "first": "1 Chronicles 29:10-30",
+      "second": "John 4:31-54"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "1 Kings 3",
+      "second": "1 Timothy 4"
+    }
+  },
+  "05-16": {
+    "mp": {
+      "psalms": [],
+      "first": "1 Kings 4:20-34",
+      "second": "John 5:1-24"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "1 Kings 5",
+      "second": "1 Timothy 5"
+    }
+  },
+  "05-17": {
+    "mp": {
+      "psalms": [],
+      "first": "1 Kings 6:1-15",
+      "second": "John 5:24-47"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "1 Kings 8:1-22",
+      "second": "1 Timothy 6"
+    }
+  },
+  "05-18": {
+    "mp": {
+      "psalms": [],
+      "first": "1 Kings 8:22-54",
+      "second": "John 6:1-22"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "1 Kings 8:54-9:10",
+      "second": "2 Timothy 1"
+    }
+  },
+  "05-19": {
+    "mp": {
+      "psalms": [],
+      "first": "1 Kings 10",
+      "second": "John 6:22-41"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "1 Kings 11:1-26",
+      "second": "2 Timothy 2"
+    }
+  },
+  "05-20": {
+    "mp": {
+      "psalms": [],
+      "first": "1 Kings 11:26-43",
+      "second": "John 6:41-71"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "1 Kings 12:1-25",
+      "second": "2 Timothy 3"
+    }
+  },
+  "05-21": {
+    "mp": {
+      "psalms": [],
+      "first": "1 Kings 12:25-13:11",
+      "second": "John 7:1-25"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "1 Kings 13:11-34",
+      "second": "2 Timothy 4"
+    }
+  },
+  "05-22": {
+    "mp": {
+      "psalms": [],
+      "first": "1 Kings 14:1-21",
+      "second": "John 7:25-53"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "1 Kings 15:25-16:8",
+      "second": "Titus 1"
+    }
+  },
+  "05-23": {
+    "mp": {
+      "psalms": [],
+      "first": "1 Kings 16:8-34",
+      "second": "John 8:1-31"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "1 Kings 17",
+      "second": "Titus 2"
+    }
+  },
+  "05-24": {
+    "mp": {
+      "psalms": [],
+      "first": "1 Kings 18:1-17",
+      "second": "John 8:31-59"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "1 Kings 18:17-46",
+      "second": "Titus 3"
+    }
+  },
+  "05-25": {
+    "mp": {
+      "psalms": [],
+      "first": "1 Kings 19",
+      "second": "John 9:1-39"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "1 Kings 21",
+      "second": "Philemon"
+    }
+  },
+  "05-26": {
+    "mp": {
+      "psalms": [],
+      "first": "1 Kings 22:1-41",
+      "second": "John 9:39-10:22"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "2 Kings 1",
+      "second": "Hebrews 1"
+    }
+  },
+  "05-27": {
+    "mp": {
+      "psalms": [],
+      "first": "2 Kings 2",
+      "second": "John 10:22-42"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "2 Kings 4:8-44",
+      "second": "Hebrews 2:1-3:7"
+    }
+  },
+  "05-28": {
+    "mp": {
+      "psalms": [],
+      "first": "2 Kings 5",
+      "second": "John 11:1-17"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "2 Kings 6:1-24",
+      "second": "Hebrews 3:7-4:14"
+    }
+  },
+  "05-29": {
+    "mp": {
+      "psalms": [],
+      "first": "2 Kings 6:24-33",
+      "second": "John 11:17-47"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "2 Kings 7",
+      "second": "Hebrews 4:14-5:14"
+    }
+  },
+  "05-30": {
+    "mp": {
+      "psalms": [],
+      "first": "2 Kings 8:1-16",
+      "second": "John 11:47-12:20"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "2 Kings 9",
+      "second": "Hebrews 6"
+    }
+  },
+  "05-31": {
+    "mp": {
+      "psalms": [],
+      "first": "2 Kings 10:1-18",
+      "second": "John 12:20-50"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "2 Kings 10:18-36",
+      "second": "Hebrews 7"
+    }
+  },
+  "06-01": {
+    "mp": {
+      "psalms": [],
+      "first": "2 Kings 13",
+      "second": "John 13:1-21"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "2 Kings 17:1-24",
+      "second": "Hebrews 8"
+    }
+  },
+  "06-02": {
+    "mp": {
+      "psalms": [],
+      "first": "2 Kings 17:24-41",
+      "second": "John 13:21-38"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "2 Chronicles 12",
+      "second": "Hebrews 9"
+    }
+  },
+  "06-03": {
+    "mp": {
+      "psalms": [],
+      "first": "2 Chronicles 13",
+      "second": "John 14"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "2 Chronicles 14",
+      "second": "Hebrews 10:1-19"
+    }
+  },
+  "06-04": {
+    "mp": {
+      "psalms": [],
+      "first": "2 Chronicles 15",
+      "second": "John 15"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "2 Chronicles 16:1-17:14",
+      "second": "Hebrews 10:19-39"
+    }
+  },
+  "06-05": {
+    "mp": {
+      "psalms": [],
+      "first": "2 Chronicles 19",
+      "second": "John 16:1-16"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "2 Chronicles 20:1-31",
+      "second": "Hebrews 11:1-17"
+    }
+  },
+  "06-06": {
+    "mp": {
+      "psalms": [],
+      "first": "2 Chronicles 20:31-21:20",
+      "second": "John 16:16-33"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "2 Chronicles 22",
+      "second": "Hebrews 11:17-40"
+    }
+  },
+  "06-07": {
+    "mp": {
+      "psalms": [],
+      "first": "2 Chronicles 23",
+      "second": "John 17"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "2 Chronicles 24",
+      "second": "Hebrews 12"
+    }
+  },
+  "06-08": {
+    "mp": {
+      "psalms": [],
+      "first": "2 Chronicles 25",
+      "second": "John 18:1-28"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "2 Chronicles 26-27",
+      "second": "Hebrews 13"
+    }
+  },
+  "06-09": {
+    "mp": {
+      "psalms": [],
+      "first": "2 Chronicles 28",
+      "second": "John 18:28-40"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "2 Kings 18:1-9",
+      "second": "James 1"
+    }
+  },
+  "06-10": {
+    "mp": {
+      "psalms": [],
+      "first": "2 Chronicles 29:3-21",
+      "second": "John 19:1-25"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "2 Chronicles 30-31",
+      "second": "James 2"
+    }
+  },
+  "06-11": {
+    "mp": {
+      "psalms": [],
+      "first": "Deuteronomy 33:1-12",
+      "second": "John 4:31-54"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Nahum 1",
+      "second": "Acts 14:8-28"
+    }
+  },
+  "06-12": {
+    "mp": {
+      "psalms": [],
+      "first": "2 Kings 18:13-37",
+      "second": "John 19:25-42"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "2 Kings 19:1-20",
+      "second": "James 3"
+    }
+  },
+  "06-13": {
+    "mp": {
+      "psalms": [],
+      "first": "2 Kings 19:20-37",
+      "second": "John 20:1-19"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "2 Kings 20",
+      "second": "James 4"
+    }
+  },
+  "06-14": {
+    "mp": {
+      "psalms": [],
+      "first": "Isaiah 38:9-21",
+      "second": "John 20:19-31"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "2 Chronicles 33",
+      "second": "James 5"
+    }
+  },
+  "06-15": {
+    "mp": {
+      "psalms": [],
+      "first": "2 Kings 22",
+      "second": "John 21"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "2 Kings 23:1-21",
+      "second": "1 Peter 1:1-22"
+    }
+  },
+  "06-16": {
+    "mp": {
+      "psalms": [],
+      "first": "2 Kings 23:21-24:8",
+      "second": "Acts 1"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "2 Kings 24:8-25:8",
+      "second": "1 Peter 1:22-2:11"
+    }
+  },
+  "06-17": {
+    "mp": {
+      "psalms": [],
+      "first": "2 Kings 25:8-30",
+      "second": "Acts 2:1-22"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Ezra 1-3",
+      "second": "1 Peter 2:11-3:8"
+    }
+  },
+  "06-18": {
+    "mp": {
+      "psalms": [],
+      "first": "Ezra 4",
+      "second": "Acts 2:22-47"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Ezra 5",
+      "second": "1 Peter 3:8-4:7"
+    }
+  },
+  "06-19": {
+    "mp": {
+      "psalms": [],
+      "first": "Ezra 7",
+      "second": "Acts 3"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Ezra 8:15-36",
+      "second": "1 Peter 4:7-19"
+    }
+  },
+  "06-20": {
+    "mp": {
+      "psalms": [],
+      "first": "Ezra 9",
+      "second": "Acts 4:1-32"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Ezra 10:1-20",
+      "second": "1 Peter 5"
+    }
+  },
+  "06-21": {
+    "mp": {
+      "psalms": [],
+      "first": "Nehemiah 1",
+      "second": "Acts 4:32-5:17"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Nehemiah 2",
+      "second": "2 Peter 1"
+    }
+  },
+  "06-22": {
+    "mp": {
+      "psalms": [],
+      "first": "Nehemiah 4",
+      "second": "Acts 5:17-42"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Nehemiah 5",
+      "second": "2 Peter 2"
+    }
+  },
+  "06-23": {
+    "mp": {
+      "psalms": [],
+      "first": "Nehemiah 6:1-7:5",
+      "second": "Acts 6"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Nehemiah 7:73-8:18",
+      "second": "2 Peter 3"
+    }
+  },
+  "06-24": {
+    "mp": {
+      "psalms": [],
+      "first": "Malachi 3:1-7",
+      "second": "Matthew 3"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Malachi 4",
+      "second": "Matthew 14:1-13"
+    }
+  },
+  "06-25": {
+    "mp": {
+      "psalms": [],
+      "first": "Nehemiah 13:1-15",
+      "second": "Acts 7:1-35"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Nehemiah 13:15-31",
+      "second": "1 John 1"
+    }
+  },
+  "06-26": {
+    "mp": {
+      "psalms": [],
+      "first": "Esther 1",
+      "second": "Acts 7:35-8:5"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Esther 2:15-3:15",
+      "second": "1 John 2:1-15"
+    }
+  },
+  "06-27": {
+    "mp": {
+      "psalms": [],
+      "first": "Esther 4",
+      "second": "Acts 8:5-26"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Esther 5",
+      "second": "1 John 2:15-29"
+    }
+  },
+  "06-28": {
+    "mp": {
+      "psalms": [],
+      "first": "Esther 6",
+      "second": "Acts 8:26-40"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Esther 7",
+      "second": "1 John 3:1-16"
+    }
+  },
+  "06-29": {
+    "mp": {
+      "psalms": [],
+      "first": "Ezekiel 3:4-15",
+      "second": "John 21:15-23"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Zechariah 3",
+      "second": "Acts 4:8-23"
+    }
+  },
+  "06-30": {
+    "mp": {
+      "psalms": [],
+      "first": "Job 1",
+      "second": "Acts 9:1-23"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Job 2",
+      "second": "1 John 3:16-4:7"
+    }
+  },
+  "07-01": {
+    "mp": {
+      "psalms": [],
+      "first": "Job 3",
+      "second": "Acts 9:23-43"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Job 4",
+      "second": "1 John 4:7-21"
+    }
+  },
+  "07-02": {
+    "mp": {
+      "psalms": [],
+      "first": "Job 5",
+      "second": "Acts 10:1-24"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Job 6",
+      "second": "1 John 5"
+    }
+  },
+  "07-03": {
+    "mp": {
+      "psalms": [],
+      "first": "Job 7",
+      "second": "Acts 10:24-48"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Job 9",
+      "second": "2 John"
+    }
+  },
+  "07-04": {
+    "mp": {
+      "psalms": [],
+      "first": "Job 10",
+      "second": "Acts 11"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Job 11",
+      "second": "3 John"
+    }
+  },
+  "07-05": {
+    "mp": {
+      "psalms": [],
+      "first": "Job 12",
+      "second": "Acts 12"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Job 13",
+      "second": "Jude"
+    }
+  },
+  "07-06": {
+    "mp": {
+      "psalms": [],
+      "first": "Job 14",
+      "second": "Acts 13:1-26"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Job 16",
+      "second": "Matthew 1:18-25"
+    }
+  },
+  "07-07": {
+    "mp": {
+      "psalms": [],
+      "first": "Job 17",
+      "second": "Acts 13:26-52"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Job 19",
+      "second": "Matthew 2"
+    }
+  },
+  "07-08": {
+    "mp": {
+      "psalms": [],
+      "first": "Job 21",
+      "second": "Acts 14"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Job 22:12-29",
+      "second": "Matthew 3"
+    }
+  },
+  "07-09": {
+    "mp": {
+      "psalms": [],
+      "first": "Job 23",
+      "second": "Acts 15:1-30"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Job 24",
+      "second": "Matthew 4:1-23"
+    }
+  },
+  "07-10": {
+    "mp": {
+      "psalms": [],
+      "first": "Job 25-26",
+      "second": "Acts 15:30-16:16"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Job 27",
+      "second": "Matthew 4:23-5:13"
+    }
+  },
+  "07-11": {
+    "mp": {
+      "psalms": [],
+      "first": "Job 28",
+      "second": "Acts 16:16-40"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Job 29-30",
+      "second": "Matthew 5:13-33"
+    }
+  },
+  "07-12": {
+    "mp": {
+      "psalms": [],
+      "first": "Job 30:12-27",
+      "second": "Acts 17:1-16"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Job 34:13-37",
+      "second": "Matthew 5:33-48"
+    }
+  },
+  "07-13": {
+    "mp": {
+      "psalms": [],
+      "first": "Job 32",
+      "second": "Acts 17:16-34"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Job 38:1-39",
+      "second": "Matthew 6:1-19"
+    }
+  },
+  "07-14": {
+    "mp": {
+      "psalms": [],
+      "first": "Job 38:39-39:30",
+      "second": "Acts 18:1-24"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Job 40",
+      "second": "Matthew 6:19-7:7"
+    }
+  },
+  "07-15": {
+    "mp": {
+      "psalms": [],
+      "first": "Job 41",
+      "second": "Acts 18:24-19:41"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Job 42",
+      "second": "Matthew 7:7-29"
+    }
+  },
+  "07-16": {
+    "mp": {
+      "psalms": [],
+      "first": "Proverbs 1:1-20",
+      "second": "Acts 19:21-41"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Proverbs 1:20-33",
+      "second": "Matthew 8:1-18"
+    }
+  },
+  "07-17": {
+    "mp": {
+      "psalms": [],
+      "first": "Proverbs 2",
+      "second": "Acts 20:1-17"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Proverbs 3:1-27",
+      "second": "Matthew 8:18-34"
+    }
+  },
+  "07-18": {
+    "mp": {
+      "psalms": [],
+      "first": "Proverbs 3:27-4:20",
+      "second": "Acts 20:17-38"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Proverbs 4:20-5:23",
+      "second": "Matthew 9:1-18"
+    }
+  },
+  "07-19": {
+    "mp": {
+      "psalms": [],
+      "first": "Proverbs 5:15-23",
+      "second": "Acts 21:1-17"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Proverbs 6:1-20",
+      "second": "Matthew 9:18-38"
+    }
+  },
+  "07-20": {
+    "mp": {
+      "psalms": [],
+      "first": "Proverbs 7",
+      "second": "Acts 21:17-37"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Proverbs 8",
+      "second": "Matthew 10:1-24"
+    }
+  },
+  "07-21": {
+    "mp": {
+      "psalms": [],
+      "first": "Proverbs 9",
+      "second": "Acts 21:37-22:23"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Proverbs 10:16-32",
+      "second": "Matthew 10:24-42"
+    }
+  },
+  "07-22": {
+    "mp": {
+      "psalms": [],
+      "first": "Proverbs 11:1-15",
+      "second": "Acts 22:23-23:34"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Proverbs 11:15-31",
+      "second": "Matthew 11"
+    }
+  },
+  "07-23": {
+    "mp": {
+      "psalms": [],
+      "first": "Proverbs 12:10-28",
+      "second": "Acts 23:12-35"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Proverbs 13",
+      "second": "Matthew 12:1-22"
+    }
+  },
+  "07-24": {
+    "mp": {
+      "psalms": [],
+      "first": "Proverbs 14:9-28",
+      "second": "Acts 24"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Proverbs 14:28-15:33",
+      "second": "Matthew 12:22-50"
+    }
+  },
+  "07-25": {
+    "mp": {
+      "psalms": [],
+      "first": "2 Kings 1:1-16",
+      "second": "Luke 9:51-57"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Jeremiah 26:8-16",
+      "second": "Matthew 13:1-24"
+    }
+  },
+  "07-26": {
+    "mp": {
+      "psalms": [],
+      "first": "Proverbs 15:18-33",
+      "second": "Acts 25"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Proverbs 16:1-20",
+      "second": "Matthew 13:24-53"
+    }
+  },
+  "07-27": {
+    "mp": {
+      "psalms": [],
+      "first": "Proverbs 16:31-17:18",
+      "second": "Acts 26"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Proverbs 18:10-24",
+      "second": "Matthew 13:53-14:13"
+    }
+  },
+  "07-28": {
+    "mp": {
+      "psalms": [],
+      "first": "Proverbs 19:13-29",
+      "second": "Acts 27"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Proverbs 20:1-23",
+      "second": "Matthew 14:13-36"
+    }
+  },
+  "07-29": {
+    "mp": {
+      "psalms": [],
+      "first": "Proverbs 21:1-17",
+      "second": "Acts 28:1-17"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Proverbs 22:1-17",
+      "second": "Matthew 15:1-21"
+    }
+  },
+  "07-30": {
+    "mp": {
+      "psalms": [],
+      "first": "Proverbs 23:10-35",
+      "second": "Acts 28:17-31"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Proverbs 24:21-34",
+      "second": "Matthew 15:21-39"
+    }
+  },
+  "07-31": {
+    "mp": {
+      "psalms": [],
+      "first": "Proverbs 25",
+      "second": "Romans 1"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Proverbs 26:1-21",
+      "second": "Matthew 16:1-24"
+    }
+  },
+  "08-01": {
+    "mp": {
+      "psalms": [],
+      "first": "Proverbs 27:1-23",
+      "second": "Romans 2:1-17"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Proverbs 28:1-15",
+      "second": "Matthew 16:24-17:14"
+    }
+  },
+  "08-02": {
+    "mp": {
+      "psalms": [],
+      "first": "Proverbs 30:1-18",
+      "second": "Romans 2:17-29"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Proverbs 31:10-31",
+      "second": "Matthew 17:14-27"
+    }
+  },
+  "08-03": {
+    "mp": {
+      "psalms": [],
+      "first": "Ecclesiastes 1",
+      "second": "Romans 3"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Ecclesiastes 2:1-12",
+      "second": "Matthew 18:1-21"
+    }
+  },
+  "08-04": {
+    "mp": {
+      "psalms": [],
+      "first": "Ecclesiastes 3",
+      "second": "Romans 4"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Ecclesiastes 4",
+      "second": "Matthew 18:21-19:30"
+    }
+  },
+  "08-05": {
+    "mp": {
+      "psalms": [],
+      "first": "Ecclesiastes 5",
+      "second": "Romans 5"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Ecclesiastes 6",
+      "second": "Matthew 19:3-27"
+    }
+  },
+  "08-06": {
+    "mp": {
+      "psalms": [],
+      "first": "Ecclesiastes 7",
+      "second": "Romans 6"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Ecclesiastes 8",
+      "second": "Matthew 19:27-20:17"
+    }
+  },
+  "08-07": {
+    "mp": {
+      "psalms": [],
+      "first": "Ecclesiastes 9",
+      "second": "Romans 7"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Ecclesiastes 11",
+      "second": "Matthew 20:17-34"
+    }
+  },
+  "08-08": {
+    "mp": {
+      "psalms": [],
+      "first": "Ecclesiastes 12",
+      "second": "Romans 8:1-18"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Jeremiah 1",
+      "second": "Matthew 21:1-23"
+    }
+  },
+  "08-09": {
+    "mp": {
+      "psalms": [],
+      "first": "Jeremiah 2:1-14",
+      "second": "Romans 8:18-39"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Jeremiah 5:1-19",
+      "second": "Matthew 21:23-46"
+    }
+  },
+  "08-10": {
+    "mp": {
+      "psalms": [],
+      "first": "Jeremiah 5:19-31",
+      "second": "Romans 9:1-19"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Jeremiah 6:1-22",
+      "second": "Matthew 22:1-15"
+    }
+  },
+  "08-11": {
+    "mp": {
+      "psalms": [],
+      "first": "Ezekiel 7:1-17",
+      "second": "Romans 9:19-33"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Jeremiah 8:4-22",
+      "second": "Matthew 22:15-41"
+    }
+  },
+  "08-12": {
+    "mp": {
+      "psalms": [],
+      "first": "Ezekiel 9:1-17",
+      "second": "Romans 10"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Jeremiah 13:8-24",
+      "second": "Matthew 22:41-23:13"
+    }
+  },
+  "08-13": {
+    "mp": {
+      "psalms": [],
+      "first": "Ezekiel 15",
+      "second": "Romans 11:25-36"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Jeremiah 17:1-19",
+      "second": "Matthew 23:13-39"
+    }
+  },
+  "08-14": {
+    "mp": {
+      "psalms": [],
+      "first": "Ezekiel 18:1-18",
+      "second": "Romans 11:25-36"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Jeremiah 19",
+      "second": "Matthew 24:1-29"
+    }
+  },
+  "08-15": {
+    "mp": {
+      "psalms": [],
+      "first": "Ezekiel 21",
+      "second": "Romans 12"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Jeremiah 22:1-13",
+      "second": "Matthew 24:29-51"
+    }
+  },
+  "08-16": {
+    "mp": {
+      "psalms": [],
+      "first": "Ezekiel 22:13-31",
+      "second": "Romans 13"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Jeremiah 23:1-16",
+      "second": "Matthew 25:1-31"
+    }
+  },
+  "08-17": {
+    "mp": {
+      "psalms": [],
+      "first": "Ezekiel 24",
+      "second": "Romans 14:1-15:8"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Jeremiah 25:1-15",
+      "second": "Matthew 25:31-46"
+    }
+  },
+  "08-18": {
+    "mp": {
+      "psalms": [],
+      "first": "Ezekiel 26",
+      "second": "Romans 15:8-33"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Jeremiah 28",
+      "second": "Matthew 26:1-31"
+    }
+  },
+  "08-19": {
+    "mp": {
+      "psalms": [],
+      "first": "Ezekiel 29:4-20",
+      "second": "Romans 16"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Jeremiah 30",
+      "second": "Matthew 26:31-57"
+    }
+  },
+  "08-20": {
+    "mp": {
+      "psalms": [],
+      "first": "Ezekiel 31:1-15",
+      "second": "1 Corinthians 1:1-26"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Jeremiah 31:15-38",
+      "second": "Matthew 26:57-75"
+    }
+  },
+  "08-21": {
+    "mp": {
+      "psalms": [],
+      "first": "Ezekiel 33:1-14",
+      "second": "1 Corinthians 1:26-2:16"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Jeremiah 33:14-26",
+      "second": "Matthew 27:1-27"
+    }
+  },
+  "08-22": {
+    "mp": {
+      "psalms": [],
+      "first": "Ezekiel 35",
+      "second": "1 Corinthians 3"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Jeremiah 36:1-14",
+      "second": "Matthew 27:27-57"
+    }
+  },
+  "08-23": {
+    "mp": {
+      "psalms": [],
+      "first": "Ezekiel 36:14-38",
+      "second": "1 Corinthians 4:1-18"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Jeremiah 38:1-14",
+      "second": "Matthew 27:57-66"
+    }
+  },
+  "08-24": {
+    "mp": {
+      "psalms": [],
+      "first": "Genesis 28:10-18",
+      "second": "1 Corinthians 4:18-5:13"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Deuteronomy 18:15-22",
+      "second": "Matthew 28"
+    }
+  },
+  "08-25": {
+    "mp": {
+      "psalms": [],
+      "first": "Jeremiah 38:14-28",
+      "second": "1 Corinthians 6"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Jeremiah 39",
+      "second": "Mark 1:1-21"
+    }
+  },
+  "08-26": {
+    "mp": {
+      "psalms": [],
+      "first": "Jeremiah 50:1-21",
+      "second": "1 Corinthians 7:1-25"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Jeremiah 51:54-64",
+      "second": "Mark 1:21-45"
+    }
+  },
+  "08-27": {
+    "mp": {
+      "psalms": [],
+      "first": "Ezekiel 1:1-15",
+      "second": "1 Corinthians 7:25-40"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Ezekiel 1:15-28",
+      "second": "Mark 2:1-23"
+    }
+  },
+  "08-28": {
+    "mp": {
+      "psalms": [],
+      "first": "Ezekiel 2",
+      "second": "1 Corinthians 8"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Ezekiel 3:1-15",
+      "second": "Mark 2:23-3:13"
+    }
+  },
+  "08-29": {
+    "mp": {
+      "psalms": [],
+      "first": "Ezekiel 3:15-27",
+      "second": "1 Corinthians 9"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Ezekiel 8",
+      "second": "Mark 3:13-35"
+    }
+  },
+  "08-30": {
+    "mp": {
+      "psalms": [],
+      "first": "Ezekiel 9",
+      "second": "1 Corinthians 10-11"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Ezekiel 11:14-25",
+      "second": "Mark 4:1-35"
+    }
+  },
+  "08-31": {
+    "mp": {
+      "psalms": [],
+      "first": "Ezekiel 12:17-28",
+      "second": "1 Corinthians 11:2-17"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Ezekiel 13:1-17",
+      "second": "Mark 4:35-5:21"
+    }
+  },
+  "09-01": {
+    "mp": {
+      "psalms": [],
+      "first": "Ezekiel 13:17-23",
+      "second": "1 Corinthians 11:17-34"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Ezekiel 14:1-12",
+      "second": "Mark 5:21-43"
+    }
+  },
+  "09-02": {
+    "mp": {
+      "psalms": [],
+      "first": "Ezekiel 14:12-23",
+      "second": "1 Corinthians 12:1-28"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Ezekiel 16:44-63",
+      "second": "Mark 6:1-14"
+    }
+  },
+  "09-03": {
+    "mp": {
+      "psalms": [],
+      "first": "Ezekiel 18:1-19",
+      "second": "1 Corinthians 12:28-13:13"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Ezekiel 18:19-32",
+      "second": "Mark 6:14-30"
+    }
+  },
+  "09-04": {
+    "mp": {
+      "psalms": [],
+      "first": "Ezekiel 20:1-18",
+      "second": "1 Corinthians 14:1-20"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Ezekiel 20:18-33",
+      "second": "Mark 6:30-56"
+    }
+  },
+  "09-05": {
+    "mp": {
+      "psalms": [],
+      "first": "Ezekiel 20:33-44",
+      "second": "1 Corinthians 14:20-40"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Ezekiel 22:23-31",
+      "second": "Mark 7:1-24"
+    }
+  },
+  "09-06": {
+    "mp": {
+      "psalms": [],
+      "first": "Ezekiel 24:15-27",
+      "second": "1 Corinthians 15:1-35"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Ezekiel 26",
+      "second": "Mark 7:24-8:10"
+    }
+  },
+  "09-07": {
+    "mp": {
+      "psalms": [],
+      "first": "Ezekiel 27:1-26",
+      "second": "1 Corinthians 15:35-58"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Ezekiel 27:26-21",
+      "second": "Mark 8:10-9:2"
+    }
+  },
+  "09-08": {
+    "mp": {
+      "psalms": [],
+      "first": "Ezekiel 28:1-20",
+      "second": "1 Corinthians 16"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Ezekiel 31",
+      "second": "Mark 9:2-30"
+    }
+  },
+  "09-09": {
+    "mp": {
+      "psalms": [],
+      "first": "Ezekiel 32:1-17",
+      "second": "2 Corinthians 1:1-23"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Ezekiel 33:1-21",
+      "second": "Mark 9:30-50"
+    }
+  },
+  "09-10": {
+    "mp": {
+      "psalms": [],
+      "first": "Ezekiel 33:21-33",
+      "second": "2 Corinthians 1:23-2:14"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Ezekiel 34:1-17",
+      "second": "Mark 10:1-32"
+    }
+  },
+  "09-11": {
+    "mp": {
+      "psalms": [],
+      "first": "Ezekiel 34:17-31",
+      "second": "2 Corinthians 2:14-3:18"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Ezekiel 36:16-33",
+      "second": "Mark 10:32-52"
+    }
+  },
+  "09-12": {
+    "mp": {
+      "psalms": [],
+      "first": "Ezekiel 37:1-15",
+      "second": "2 Corinthians 4"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Ezekiel 37:15-28",
+      "second": "Mark 11:1-27"
+    }
+  },
+  "09-13": {
+    "mp": {
+      "psalms": [],
+      "first": "Ezekiel 47:1-13",
+      "second": "2 Corinthians 5"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Daniel 1",
+      "second": "Mark 11:27-12:13"
+    }
+  },
+  "09-14": {
+    "mp": {
+      "psalms": [],
+      "first": "Daniel 2:1-24",
+      "second": "2 Corinthians 6:1-7:1"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Daniel 2:24-49",
+      "second": "Mark 12:13-35"
+    }
+  },
+  "09-15": {
+    "mp": {
+      "psalms": [],
+      "first": "Daniel 3",
+      "second": "2 Corinthians 7:2-16"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Daniel 4:1-19",
+      "second": "Mark 12:35-13:14"
+    }
+  },
+  "09-16": {
+    "mp": {
+      "psalms": [],
+      "first": "Daniel 4:19-37",
+      "second": "2 Corinthians 8"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Daniel 5:1-17",
+      "second": "Mark 13:14-37"
+    }
+  },
+  "09-17": {
+    "mp": {
+      "psalms": [],
+      "first": "Daniel 5:17-31",
+      "second": "2 Corinthians 9"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Daniel 6",
+      "second": "Mark 14:1-27"
+    }
+  },
+  "09-18": {
+    "mp": {
+      "psalms": [],
+      "first": "Daniel 7:1-15",
+      "second": "2 Corinthians 10"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Daniel 7:15-28",
+      "second": "Mark 14:27-53"
+    }
+  },
+  "09-19": {
+    "mp": {
+      "psalms": [],
+      "first": "Daniel 9:1-20",
+      "second": "2 Corinthians 11:1-30"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Daniel 9:20-27",
+      "second": "Mark 14:53-72"
+    }
+  },
+  "09-20": {
+    "mp": {
+      "psalms": [],
+      "first": "Daniel 10:1-20",
+      "second": "2 Corinthians 11:30-12:14"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Daniel 12",
+      "second": "Mark 15:1-42"
+    }
+  },
+  "09-21": {
+    "mp": {
+      "psalms": [],
+      "first": "1 Kings 19:15-21",
+      "second": "2 Corinthians 12:14-13:14"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "1 Chronicles 29:1-20",
+      "second": "Mark 15:42-16:20"
+    }
+  },
+  "09-22": {
+    "mp": {
+      "psalms": [],
+      "first": "Hosea 2:14-23",
+      "second": "Galatians 1"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Hosea 4:1-13",
+      "second": "Luke 1:1-26"
+    }
+  },
+  "09-23": {
+    "mp": {
+      "psalms": [],
+      "first": "Hosea 5:8-6:7",
+      "second": "Galatians 2"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Hosea 7:8-16",
+      "second": "Luke 1:26-57"
+    }
+  },
+  "09-24": {
+    "mp": {
+      "psalms": [],
+      "first": "Hosea 8",
+      "second": "Galatians 3"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Hosea 9",
+      "second": "Luke 1:57-80"
+    }
+  },
+  "09-25": {
+    "mp": {
+      "psalms": [],
+      "first": "Hosea 10",
+      "second": "Galatians 4:1-21"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Hosea 11:1-12:7",
+      "second": "Luke 2:1-21"
+    }
+  },
+  "09-26": {
+    "mp": {
+      "psalms": [],
+      "first": "Hosea 13:1-15",
+      "second": "Galatians 4:21-5:13"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Hosea 14",
+      "second": "Luke 2:21-52"
+    }
+  },
+  "09-27": {
+    "mp": {
+      "psalms": [],
+      "first": "Joel 1",
+      "second": "Galatians 5:13-26"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Joel 2:1-15",
+      "second": "Luke 3:1-23"
+    }
+  },
+  "09-28": {
+    "mp": {
+      "psalms": [],
+      "first": "Joel 2:15-28",
+      "second": "Galatians 6"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Joel 2:28-3:9",
+      "second": "Luke 4:1-16"
+    }
+  },
+  "09-29": {
+    "mp": {
+      "psalms": [],
+      "first": "Genesis 32",
+      "second": "Acts 12:5-18"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Daniel 10:4-21",
+      "second": "Revelation 14:14-20"
+    }
+  },
+  "09-30": {
+    "mp": {
+      "psalms": [],
+      "first": "Joel 3:9-21",
+      "second": "Ephesians 1"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Amos 1:1-2:4",
+      "second": "Luke 4:16-44"
+    }
+  },
+  "10-01": {
+    "mp": {
+      "psalms": [],
+      "first": "Amos 2:4-3:9",
+      "second": "Ephesians 2"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Amos 4:4-13",
+      "second": "Luke 5:1-17"
+    }
+  },
+  "10-02": {
+    "mp": {
+      "psalms": [],
+      "first": "Amos 5:1-18",
+      "second": "Ephesians 3"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Amos 5:18-6:9",
+      "second": "Luke 5:17-39"
+    }
+  },
+  "10-03": {
+    "mp": {
+      "psalms": [],
+      "first": "Amos 7",
+      "second": "Ephesians 4:1-25"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Amos 8",
+      "second": "Luke 6:1-20"
+    }
+  },
+  "10-04": {
+    "mp": {
+      "psalms": [],
+      "first": "Amos 9",
+      "second": "Ephesians 4:25-5:22"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Obadiah",
+      "second": "Luke 6:20-49"
+    }
+  },
+  "10-05": {
+    "mp": {
+      "psalms": [],
+      "first": "Jonah 1",
+      "second": "Ephesians 5:22-6:10"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Jonah 2",
+      "second": "Luke 7:1-24"
+    }
+  },
+  "10-06": {
+    "mp": {
+      "psalms": [],
+      "first": "Jonah 3",
+      "second": "Ephesians 6:10-24"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Jonah 4",
+      "second": "Luke 7:24-50"
+    }
+  },
+  "10-07": {
+    "mp": {
+      "psalms": [],
+      "first": "Micah 1:1-10",
+      "second": "Philippians 1"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Micah 2",
+      "second": "Luke 8:1-26"
+    }
+  },
+  "10-08": {
+    "mp": {
+      "psalms": [],
+      "first": "Micah 3",
+      "second": "Philippians 2"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Micah 4",
+      "second": "Luke 8:26-56"
+    }
+  },
+  "10-09": {
+    "mp": {
+      "psalms": [],
+      "first": "Micah 5",
+      "second": "Philippians 3"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Micah 6",
+      "second": "Luke 9:1-28"
+    }
+  },
+  "10-10": {
+    "mp": {
+      "psalms": [],
+      "first": "Micah 7",
+      "second": "Philippians 4"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Nahum 1",
+      "second": "Luke 9:28-51"
+    }
+  },
+  "10-11": {
+    "mp": {
+      "psalms": [],
+      "first": "Nahum 2",
+      "second": "Colossians 1:1-21"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Nahum 3",
+      "second": "Luke 9:51-10:17"
+    }
+  },
+  "10-12": {
+    "mp": {
+      "psalms": [],
+      "first": "Habakkuk 1",
+      "second": "Colossians 1:21-2:8"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Habakkuk 3",
+      "second": "Luke 10:17-42"
+    }
+  },
+  "10-13": {
+    "mp": {
+      "psalms": [],
+      "first": "Habakkuk 3",
+      "second": "Colossians 2:8-23"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Zephaniah 1:1-14",
+      "second": "Luke 11:1-29"
+    }
+  },
+  "10-14": {
+    "mp": {
+      "psalms": [],
+      "first": "Zephaniah 1:14-2:4",
+      "second": "Colossians 3:1-18"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Haggai 2:4-23",
+      "second": "Luke 11:1-29"
+    }
+  },
+  "10-15": {
+    "mp": {
+      "psalms": [],
+      "first": "Zephaniah 3",
+      "second": "Colossians 3:18-4:18"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Zechariah 1",
+      "second": "Luke 12:1-35"
+    }
+  },
+  "10-16": {
+    "mp": {
+      "psalms": [],
+      "first": "Haggai 2:1-10",
+      "second": "1 Thessalonians 1"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Ecclesiasticus 2:10-18",
+      "second": "Luke 12:35-59"
+    }
+  },
+  "10-17": {
+    "mp": {
+      "psalms": [],
+      "first": "Zechariah 1:1-18",
+      "second": "1 Thessalonians 2"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Zechariah 1:18-2:13",
+      "second": "Luke 13:1-18"
+    }
+  },
+  "10-18": {
+    "mp": {
+      "psalms": [],
+      "first": "Isaiah 55",
+      "second": "1 Thessalonians 3"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Zechariah 38:1-15",
+      "second": "Luke 13:18-35"
+    }
+  },
+  "10-19": {
+    "mp": {
+      "psalms": [],
+      "first": "Zechariah 3",
+      "second": "1 Thessalonians 4"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Zechariah 4",
+      "second": "Luke 14:1-25"
+    }
+  },
+  "10-20": {
+    "mp": {
+      "psalms": [],
+      "first": "Zechariah 5",
+      "second": "1 Thessalonians 5"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Zechariah 6",
+      "second": "Luke 14:25-15:11"
+    }
+  },
+  "10-21": {
+    "mp": {
+      "psalms": [],
+      "first": "Zechariah 7",
+      "second": "2 Thessalonians 1"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Zechariah 8:1-14",
+      "second": "Luke 15:11-32"
+    }
+  },
+  "10-22": {
+    "mp": {
+      "psalms": [],
+      "first": "Zechariah 8:14-23",
+      "second": "2 Thessalonians 2"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Zechariah 9:9-17",
+      "second": "Luke 16"
+    }
+  },
+  "10-23": {
+    "mp": {
+      "psalms": [],
+      "first": "Zechariah 10",
+      "second": "2 Thessalonians 3"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Zechariah 11",
+      "second": "Luke 17:1-20"
+    }
+  },
+  "10-24": {
+    "mp": {
+      "psalms": [],
+      "first": "Zechariah 12",
+      "second": "1 Timothy 1:1-18"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Zechariah 13",
+      "second": "Luke 17:20-37"
+    }
+  },
+  "10-25": {
+    "mp": {
+      "psalms": [],
+      "first": "Zechariah 14",
+      "second": "1 Timothy 1:18-2:15"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Malachi 1",
+      "second": "Luke 18:1-31"
+    }
+  },
+  "10-26": {
+    "mp": {
+      "psalms": [],
+      "first": "Malachi 2",
+      "second": "1 Timothy 3"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Malachi 3:1-13",
+      "second": "Luke 18:31-19:11"
+    }
+  },
+  "10-27": {
+    "mp": {
+      "psalms": [],
+      "first": "Malachi 3:13-4:6",
+      "second": "1 Timothy 4"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Wisdom 1",
+      "second": "Luke 19:11-28"
+    }
+  },
+  "10-28": {
+    "mp": {
+      "psalms": [],
+      "first": "Isaiah 28:9-17",
+      "second": "1 Timothy 5"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Jeremiah 3:12-19",
+      "second": "Luke 19:28-48"
+    }
+  },
+  "10-29": {
+    "mp": {
+      "psalms": [],
+      "first": "Wisdom 2",
+      "second": "1 Timothy 6"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Wisdom 4:7-20",
+      "second": "Luke 20:1-27"
+    }
+  },
+  "10-30": {
+    "mp": {
+      "psalms": [],
+      "first": "Wisdom 6:1-22",
+      "second": "2 Timothy 1"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Wisdom 6:22-7",
+      "second": "Luke 20:27-21:5"
+    }
+  },
+  "10-31": {
+    "mp": {
+      "psalms": [],
+      "first": "Wisdom 7:15-30",
+      "second": "2 Timothy 2"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Wisdom 8:1-19",
+      "second": "Luke 21:5-38"
+    }
+  },
+  "11-01": {
+    "mp": {
+      "psalms": [],
+      "first": "Wisdom 3:1-10",
+      "second": "Hebrews 11:38-12:7"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Wisdom 5:1-17",
+      "second": "Revelation 19:1-17"
+    }
+  },
+  "11-02": {
+    "mp": {
+      "psalms": [],
+      "first": "Wisdom 9",
+      "second": "2 Timothy 3"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Wisdom 11:1-15",
+      "second": "Luke 22:1-31"
+    }
+  },
+  "11-03": {
+    "mp": {
+      "psalms": [],
+      "first": "Wisdom 11:15-12:3",
+      "second": "2 Timothy 4"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Ecclesiasticus 17",
+      "second": "Luke 22:31-54"
+    }
+  },
+  "11-04": {
+    "mp": {
+      "psalms": [],
+      "first": "Ecclesiasticus 1:1-14",
+      "second": "Titus 1"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Ecclesiasticus 2",
+      "second": "Luke 22:54-71"
+    }
+  },
+  "11-05": {
+    "mp": {
+      "psalms": [],
+      "first": "Ecclesiasticus 3:17-30",
+      "second": "Titus 2"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Ecclesiasticus 4:10-31",
+      "second": "Luke 23:1-26"
+    }
+  },
+  "11-06": {
+    "mp": {
+      "psalms": [],
+      "first": "Ecclesiasticus 5",
+      "second": "Titus 3"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Ecclesiasticus 7:27-36",
+      "second": "Luke 23:26-50"
+    }
+  },
+  "11-07": {
+    "mp": {
+      "psalms": [],
+      "first": "Ecclesiasticus 10:18-31",
+      "second": "Philemon"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Ecclesiasticus 14:1-20",
+      "second": "Luke 23:50-24:13"
+    }
+  },
+  "11-08": {
+    "mp": {
+      "psalms": [],
+      "first": "Ecclesiasticus 15:9-20",
+      "second": "Hebrews 1"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Ecclesiasticus 16:17-30",
+      "second": "Luke 24:13-53"
+    }
+  },
+  "11-09": {
+    "mp": {
+      "psalms": [],
+      "first": "Ecclesiasticus 18:1-15",
+      "second": "Hebrews 2:1-3:7"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Ecclesiasticus 18:15-33",
+      "second": "John 1:1-29"
+    }
+  },
+  "11-10": {
+    "mp": {
+      "psalms": [],
+      "first": "Ecclesiasticus 19:13-30",
+      "second": "Hebrews 3:17-4:14"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Ecclesiasticus 22:6-24",
+      "second": "John 1:29-51"
+    }
+  },
+  "11-11": {
+    "mp": {
+      "psalms": [],
+      "first": "Ecclesiasticus 24:1-24",
+      "second": "Hebrews 4:14-5:14"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Ecclesiasticus 24:24-34",
+      "second": "John 2"
+    }
+  },
+  "11-12": {
+    "mp": {
+      "psalms": [],
+      "first": "Ecclesiasticus 33:7-23",
+      "second": "Hebrews 6"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Ecclesiasticus 34:15-26",
+      "second": "John 3:1-22"
+    }
+  },
+  "11-13": {
+    "mp": {
+      "psalms": [],
+      "first": "Ecclesiasticus 35",
+      "second": "Hebrews 7"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Ecclesiasticus 37:8-19",
+      "second": "John 3:22-36"
+    }
+  },
+  "11-14": {
+    "mp": {
+      "psalms": [],
+      "first": "Ecclesiasticus 39:1-13",
+      "second": "Hebrews 8"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Ecclesiasticus 39:13-35",
+      "second": "John 4:1-31"
+    }
+  },
+  "11-15": {
+    "mp": {
+      "psalms": [],
+      "first": "Ecclesiasticus 41:1-14",
+      "second": "Hebrews 9"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Ecclesiasticus 42:15-25",
+      "second": "John 4:31-54"
+    }
+  },
+  "11-16": {
+    "mp": {
+      "psalms": [],
+      "first": "Ecclesiasticus 44:1-16",
+      "second": "Hebrews 10:1-19"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Ecclesiasticus 50:1-25",
+      "second": "John 5:1-24"
+    }
+  },
+  "11-17": {
+    "mp": {
+      "psalms": [],
+      "first": "Ecclesiasticus 51:10-30",
+      "second": "Hebrews 10:19-39"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Baruch 4:1-21",
+      "second": "John 5:24-47"
+    }
+  },
+  "11-18": {
+    "mp": {
+      "psalms": [],
+      "first": "Baruch 4:36-5:9",
+      "second": "Hebrews 11:1-17"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Isaiah 1:1-21",
+      "second": "John 6:1-22"
+    }
+  },
+  "11-19": {
+    "mp": {
+      "psalms": [],
+      "first": "Isaiah 1:21-31",
+      "second": "Hebrews 11:17-40"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Isaiah 2",
+      "second": "John 6:22-41"
+    }
+  },
+  "11-20": {
+    "mp": {
+      "psalms": [],
+      "first": "Isaiah 3:1-16",
+      "second": "Hebrews 12"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Isaiah 4:2-6",
+      "second": "John 6:41-71"
+    }
+  },
+  "11-21": {
+    "mp": {
+      "psalms": [],
+      "first": "Isaiah 5:1-18",
+      "second": "Hebrews 13"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Isaiah 5:18-30",
+      "second": "John 7:1-25"
+    }
+  },
+  "11-22": {
+    "mp": {
+      "psalms": [],
+      "first": "Isaiah 6",
+      "second": "James 1"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Isaiah 7:1-17",
+      "second": "John 7:25-53"
+    }
+  },
+  "11-23": {
+    "mp": {
+      "psalms": [],
+      "first": "Isaiah 8:5-18",
+      "second": "James 2"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Isaiah 8:18-9:8",
+      "second": "John 8:1-31"
+    }
+  },
+  "11-24": {
+    "mp": {
+      "psalms": [],
+      "first": "Isaiah 9:8-10:5",
+      "second": "James 3"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Isaiah 10:5-20",
+      "second": "John 8:31-59"
+    }
+  },
+  "11-25": {
+    "mp": {
+      "psalms": [],
+      "first": "Isaiah 10:20-34",
+      "second": "James 4"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Isaiah 11:1-10",
+      "second": "John 9:1-39"
+    }
+  },
+  "11-26": {
+    "mp": {
+      "psalms": [],
+      "first": "Isaiah 11:10-16",
+      "second": "James 5"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Isaiah 12",
+      "second": "John 9:39-10:22"
+    }
+  },
+  "11-27": {
+    "mp": {
+      "psalms": [],
+      "first": "Isaiah 13",
+      "second": "1 Peter 1:1-22"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Isaiah 14:1-24",
+      "second": "John 10:22-42"
+    }
+  },
+  "11-28": {
+    "mp": {
+      "psalms": [],
+      "first": "Isaiah 17",
+      "second": "1 Peter 1:22-2:11"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Isaiah 18",
+      "second": "John 11:1-17"
+    }
+  },
+  "11-29": {
+    "mp": {
+      "psalms": [],
+      "first": "Isaiah 19:1-16",
+      "second": "1 Peter 2:11-3:8"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Isaiah 19:16-25",
+      "second": "John 11:17-47"
+    }
+  },
+  "11-30": {
+    "mp": {
+      "psalms": [],
+      "first": "Isaiah 54",
+      "second": "John 1:35-43"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Isaiah 65:1-17",
+      "second": "John 12:20-42"
+    }
+  },
+  "12-01": {
+    "mp": {
+      "psalms": [],
+      "first": "Isaiah 21:1-13",
+      "second": "1 Peter 3:8-4:7"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Isaiah 22:1-15",
+      "second": "John 11:47-12:20"
+    }
+  },
+  "12-02": {
+    "mp": {
+      "psalms": [],
+      "first": "Isaiah 22:15-25",
+      "second": "1 Peter 4:7-19"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Isaiah 23",
+      "second": "John 12:20-50"
+    }
+  },
+  "12-03": {
+    "mp": {
+      "psalms": [],
+      "first": "Isaiah 24",
+      "second": "1 Peter 5"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Isaiah 25",
+      "second": "John 13:1-21"
+    }
+  },
+  "12-04": {
+    "mp": {
+      "psalms": [],
+      "first": "Isaiah 26:1-20",
+      "second": "2 Peter 1"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Isaiah 26:20-27:13",
+      "second": "John 13:21-38"
+    }
+  },
+  "12-05": {
+    "mp": {
+      "psalms": [],
+      "first": "Isaiah 28:1-14",
+      "second": "2 Peter 2"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Isaiah 28:14-29",
+      "second": "John 14"
+    }
+  },
+  "12-06": {
+    "mp": {
+      "psalms": [],
+      "first": "Isaiah 29:1-9",
+      "second": "2 Peter 3"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Isaiah 29:9-24",
+      "second": "John 15"
+    }
+  },
+  "12-07": {
+    "mp": {
+      "psalms": [],
+      "first": "Isaiah 30:1-18",
+      "second": "1 John 1"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Isaiah 30:18-33",
+      "second": "John 16:1-16"
+    }
+  },
+  "12-08": {
+    "mp": {
+      "psalms": [],
+      "first": "Isaiah 31",
+      "second": "1 John 2:1-15"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Isaiah 32",
+      "second": "John 16:16-33"
+    }
+  },
+  "12-09": {
+    "mp": {
+      "psalms": [],
+      "first": "Isaiah 33",
+      "second": "1 John 2:15-29"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Isaiah 34",
+      "second": "John 17"
+    }
+  },
+  "12-10": {
+    "mp": {
+      "psalms": [],
+      "first": "Isaiah 35",
+      "second": "1 John 3:1-16"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Isaiah 40:1-12",
+      "second": "John 18:1-28"
+    }
+  },
+  "12-11": {
+    "mp": {
+      "psalms": [],
+      "first": "Isaiah 40:12-31",
+      "second": "1 John 3:16-4:7"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Isaiah 41:1-17",
+      "second": "John 18:28-40"
+    }
+  },
+  "12-12": {
+    "mp": {
+      "psalms": [],
+      "first": "Isaiah 41:17-29",
+      "second": "1 John 4:7-21"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Isaiah 42:1-18",
+      "second": "John 19:1-25"
+    }
+  },
+  "12-13": {
+    "mp": {
+      "psalms": [],
+      "first": "Isaiah 42:18-43:8",
+      "second": "1 John 5"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Isaiah 43:8-28",
+      "second": "John 19:25-42"
+    }
+  },
+  "12-14": {
+    "mp": {
+      "psalms": [],
+      "first": "Isaiah 44:1-21",
+      "second": "2 John"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Isaiah 44:21-45:8",
+      "second": "John 20:1-19"
+    }
+  },
+  "12-15": {
+    "mp": {
+      "psalms": [],
+      "first": "Isaiah 45:8-25",
+      "second": "3 John"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Isaiah 46",
+      "second": "John 20:19-31"
+    }
+  },
+  "12-16": {
+    "mp": {
+      "psalms": [],
+      "first": "Isaiah 47",
+      "second": "Jude"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Isaiah 48",
+      "second": "John 21"
+    }
+  },
+  "12-17": {
+    "mp": {
+      "psalms": [],
+      "first": "Isaiah 49:1-13",
+      "second": "Revelation 1"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Isaiah 49:13-26",
+      "second": "Revelation 2:1-18"
+    }
+  },
+  "12-18": {
+    "mp": {
+      "psalms": [],
+      "first": "Isaiah 50",
+      "second": "Revelation 2:18-3:7"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Isaiah 51:1-9",
+      "second": "Revelation 3:7-22"
+    }
+  },
+  "12-19": {
+    "mp": {
+      "psalms": [],
+      "first": "Isaiah 51:9-23",
+      "second": "Revelation 4"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Isaiah 52:1-13",
+      "second": "Revelation 5"
+    }
+  },
+  "12-20": {
+    "mp": {
+      "psalms": [],
+      "first": "Isaiah 52:13-53:12",
+      "second": "Revelation 6"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Isaiah 54",
+      "second": "Revelation 7"
+    }
+  },
+  "12-21": {
+    "mp": {
+      "psalms": [],
+      "first": "Job 42:1-7",
+      "second": "John 19:1-24"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Isaiah 35",
+      "second": "John 14:1-8"
+    }
+  },
+  "12-22": {
+    "mp": {
+      "psalms": [],
+      "first": "Isaiah 55",
+      "second": "Revelation 8"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Isaiah 56",
+      "second": "Revelation 10"
+    }
+  },
+  "12-23": {
+    "mp": {
+      "psalms": [],
+      "first": "Isaiah 57",
+      "second": "Revelation 11"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Isaiah 58",
+      "second": "Revelation 12"
+    }
+  },
+  "12-24": {
+    "mp": {
+      "psalms": [],
+      "first": "Isaiah 59",
+      "second": "Revelation 14"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Isaiah 60",
+      "second": "Revelation 15"
+    }
+  },
+  "12-25": {
+    "mp": {
+      "psalms": [],
+      "first": "Isaiah 9:1-8",
+      "second": "Luke 2:1-15"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Isaiah 7:10-17",
+      "second": "Titus 3:4-9"
+    }
+  },
+  "12-26": {
+    "mp": {
+      "psalms": [],
+      "first": "Genesis 4:1-11",
+      "second": "Acts 6"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "2 Chronicles 24:15-23",
+      "second": "Acts 8:1-9"
+    }
+  },
+  "12-27": {
+    "mp": {
+      "psalms": [],
+      "first": "Exodus 33:9-23",
+      "second": "John 23:1-36"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Isaiah 6",
+      "second": "Revelation 1"
+    }
+  },
+  "12-28": {
+    "mp": {
+      "psalms": [],
+      "first": "Jeremiah 31:1-18",
+      "second": "Revelation 16"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Baruch 4:21-31",
+      "second": "Revelation 18"
+    }
+  },
+  "12-29": {
+    "mp": {
+      "psalms": [],
+      "first": "Isaiah 61",
+      "second": "Revelation 19:1-11"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Isaiah 62",
+      "second": "Revelation 19:11-21"
+    }
+  },
+  "12-30": {
+    "mp": {
+      "psalms": [],
+      "first": "Isaiah 63",
+      "second": "Revelation 20"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Isaiah 64:1-65:8",
+      "second": "Revelation 21:1-15"
+    }
+  },
+  "12-31": {
+    "mp": {
+      "psalms": [],
+      "first": "Isaiah 65:8-25",
+      "second": "Revelation 21:15-22:6"
+    },
+    "ep": {
+      "psalms": [],
+      "first": "Isaiah 66",
+      "second": "Revelation 22:6-21"
+    }
+  }
+}

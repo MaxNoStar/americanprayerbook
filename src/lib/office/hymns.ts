@@ -1,0 +1,124 @@
+import type { LiturgicalDay, OfficeId } from "./types";
+
+export type Hymn = {
+  n: string;
+  title: string;
+  section: string;
+  tune: string;
+  author: string;
+  verses: string[];
+};
+
+/** Longer than this, a hymn stays in the book and is not read at the office. */
+const OFFICE_VERSES = 9;
+
+const FEAST_SECTION: Record<string, string> = {
+  christmas: "Christmas",
+  stephen: "St. Stephen",
+  john: "St. John the Evangelist",
+  innocents: "Holy Innocents",
+  circumcision: "Circumcision",
+  epiphany: "Epiphany",
+  purification: "The Presentation of Christ, or Purification of St. Mary",
+  annunciation: "The Annunciation",
+  paul: "Conversion of St. Paul",
+  matthias: "St. Matthias",
+  mark: "St. Mark",
+  "philip-james": "St. Philip and St. James",
+  barnabas: "St. Barnabas",
+  baptist: "St. John Baptist",
+  peter: "St. Peter",
+  james: "St. James",
+  transfiguration: "The Transfiguration",
+  bartholomew: "St. Bartholomew",
+  matthew: "St. Matthew",
+  michael: "St. Michael and All Angels",
+  luke: "St. Luke",
+  "simon-jude": "St. Simon and St. Jude",
+  andrew: "St. Andrew",
+  thomas: "St. Thomas",
+  "all-saints": "All Saints",
+};
+
+function dayOfYear(date: Date): number {
+  const start = new Date(date.getFullYear(), 0, 0);
+  return Math.round((date.getTime() - start.getTime()) / 86400000);
+}
+
+/** A day that has its own hymns. A season is not one of these: Lent still yields to a memorial. */
+function occasionSections(day: LiturgicalDay): string[] | null {
+  const feast = day.holyDay ? FEAST_SECTION[day.holyDay.id] : undefined;
+  if (feast) return [feast];
+  if (day.sundayName === "Thanksgiving Day" || day.collectId === "thanksgiving") return ["Thanksgiving Day"];
+  if (day.collectId === "ascension") return ["Ascension Day"];
+  if (day.collectId === "ash-wednesday") return ["Ash Wednesday and Lent"];
+  if (day.collectId === "good-friday" || day.collectId === "maundy-thursday") return ["Holy Week"];
+  if (day.collectId === "easter-even") return ["Easter Even"];
+  if (day.isSunday && day.weekKey === "easter") return ["Easter Day"];
+  if (day.isSunday && day.season === "holy-week") return ["Holy Week"];
+  if (day.isSunday && day.weekKey === "whitsun") return ["Whitsunday"];
+  if (day.isSunday && day.weekKey === "trinity" && day.collectId === "trinity") return ["Trinity Sunday"];
+  return null;
+}
+
+function memorialSections(name: string, memorial: string): string[] {
+  const s = `${name} ${memorial}`.toLowerCase();
+  if (/mary the virgin|blessed virgin|our lady|theotokos/.test(s)) return ["The Annunciation"];
+  if (/john baptist|the forerunner|beheading of st\.? john/.test(s)) return ["St. John Baptist"];
+  if (/\b(saint|st\.?) paul\b/.test(s)) return ["Conversion of St. Paul"];
+  if (/latin gate|john the evangelist/.test(s)) return ["St. John the Evangelist"];
+  if (/archangel|\b(michael|gabriel|raphael|uriel)\b|\bangel/.test(s)) return ["St. Michael and All Angels"];
+  if (/martyr/.test(s)) return ["St. Stephen", "All Saints"];
+  return ["All Saints"];
+}
+
+function seasonSections(day: LiturgicalDay, office: OfficeId): string[] {
+  switch (day.season) {
+    case "advent":
+      return ["Advent"];
+    case "christmas":
+      return ["Christmas"];
+    case "epiphany":
+      return day.weekKey === "epiphany-1" ? ["Epiphany"] : ["Sundays after Epiphany"];
+    case "pre-lent":
+      return ["Septuagesima"];
+    case "lent":
+      return ["Ash Wednesday and Lent"];
+    case "holy-week":
+      return day.weekday === 6 ? ["Easter Even"] : ["Holy Week"];
+    case "easter":
+      return day.weekKey === "ascension-week" ? ["Ascension Day"] : ["Easter Day"];
+    case "whitsun":
+      return ["Whitsunday"];
+    default:
+      if (day.weekKey === "trinity") return ["Trinity Sunday"];
+      if (day.isSunday) return ["The Lord's Day"];
+      if (day.weekday === 5) return ["Friday"];
+      return office === "mp" ? ["Morning", "Through the Week"] : ["Evening"];
+  }
+}
+
+function pick(hymns: Hymn[], sections: string[], salt: number): Hymn {
+  const inSection = hymns.filter((h) => sections.includes(h.section) && h.verses.length > 0);
+  const short = inSection.filter((h) => h.verses.length <= OFFICE_VERSES);
+  const list = short.length ? short : inSection;
+  const fallback = list.length
+    ? list
+    : hymns.filter((h) => h.section === "Morning" && h.verses.length <= OFFICE_VERSES);
+  return fallback[Math.abs(salt) % fallback.length]!;
+}
+
+/** The hymn appointed before Benedictus or Magnificat. Red-letter days win, then memorials, then the season. */
+export function appointedHymn(
+  hymns: Hymn[],
+  date: Date,
+  office: OfficeId,
+  day: LiturgicalDay,
+  devotion: { name: string; memorial: string } | null,
+): Hymn {
+  const sections =
+    occasionSections(day) ??
+    (devotion ? memorialSections(devotion.name, devotion.memorial) : seasonSections(day, office));
+  const salt = dayOfYear(date) + date.getFullYear() + (office === "ep" ? 17 : 0);
+  return pick(hymns, sections, salt);
+}
