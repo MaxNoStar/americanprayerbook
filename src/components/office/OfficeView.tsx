@@ -103,6 +103,16 @@ export function OfficeView({
   const isMp = office === "mp";
   const cal = resolved.calendar;
   const devotion = settings.devotionalKalendar ? devotionalOn(date.getMonth() + 1, date.getDate()) : null;
+  // The 1928 Table of Fasts, named. Ember and Rogation Days are the more
+  // particular observance, so they are what the day is called when it is one;
+  // Ember Days are fasts too, which the name itself carries.
+  const observance = cal.isEmberDay
+    ? "Ember Day"
+    : cal.isRogationDay
+      ? "Rogation Day"
+      : cal.isFast
+        ? "Fast"
+        : null;
   const collect = getCollect(resolved.collectId);
   const sentences = L.sentencesFor(office, sentenceOccasion(cal));
   const sentence = sentences[L.rotateIndex(`${cal.date}:${office}`, sentences.length)] ?? sentences[0]!;
@@ -126,6 +136,11 @@ export function OfficeView({
             <h1 className="font-display text-2xl leading-tight text-balance">{cal.sundayName}</h1>
             {devotion ? (
               <p className="font-display text-sm italic leading-tight text-balance text-rubric">{devotion.name}</p>
+            ) : null}
+            {observance ? (
+              <p className="font-ui text-[0.65rem] uppercase leading-tight tracking-[0.16em] text-rubric">
+                {observance}
+              </p>
             ) : null}
           </div>
           <button type="button" aria-label="Next day" onClick={() => shift(1)} className="mt-1 min-h-11 min-w-11 text-ink-soft">

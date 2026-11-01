@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { addDays } from "../utils.ts";
-import { adventSunday, easterSunday, liturgicalDay } from "./calendar.ts";
+import { adventSunday, easterSunday, liturgicalDay, longDate } from "./calendar.ts";
 import { saintMemorialCollect } from "../../data/collects.ts";
 import { DEVOTIONAL_KALENDAR, devotionalOn } from "../../data/sanctorale.ts";
 
@@ -212,4 +212,11 @@ test("every Sunday from Trinity to Advent gets a distinct, ordered week", () => 
   assert.equal(seen[0], "trinity");
   assert.deepEqual(seen.slice(-3), ["3-before-advent", "2-before-advent", "next-before-advent"]);
   assert.equal(new Set(seen).size, seen.length, `weeks repeat: ${seen.join(", ")}`);
+});
+
+test("dates read as American, not British", () => {
+  // An American daily office rendering "Saturday, 31 October 2026" was simply
+  // the wrong locale.
+  assert.equal(longDate(new Date(2026, 9, 31)), "Saturday, October 31, 2026");
+  assert.equal(longDate(new Date(2027, 0, 6)), "Wednesday, January 6, 2027");
 });

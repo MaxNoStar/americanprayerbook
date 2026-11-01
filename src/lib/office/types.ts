@@ -46,7 +46,12 @@ export type LiturgicalDay = {
   saint: { name: string; memorial: string } | null;
   collectId: string;
   color: "violet" | "white" | "green" | "red" | "black" | "rose";
+  /** A fast or day of abstinence in the 1928 Table of Fasts. */
   isFast: boolean;
+  /** One of the twelve Ember Days. Also a fast. */
+  isEmberDay: boolean;
+  /** A Rogation Day: a Day of Solemn Supplication, and not a fast. */
+  isRogationDay: boolean;
   isSunday: boolean;
   isProperDay: boolean;
 };

@@ -26,7 +26,7 @@ export function KalendarSheet({
   const year = view.getFullYear();
   const month = view.getMonth();
   const dim = new Date(year, month + 1, 0).getDate();
-  const monthLabel = view.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+  const monthLabel = view.toLocaleDateString("en-US", { month: "long", year: "numeric" });
 
   const wasOpen = useRef(false);
 

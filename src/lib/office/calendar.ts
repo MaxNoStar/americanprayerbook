@@ -81,6 +81,32 @@ function sameDay(a: Date, b: Date): boolean {
   return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
 }
 
+/**
+ * The twelve Ember Days, per the 1928 Table of Fasts: "the Wednesday, Friday,
+ * and Saturday after the First Sunday in Lent, the Feast of Pentecost,
+ * September 14, and December 13."
+ *
+ * The Lent and Whitsun sets are reckoned from their Sunday. The September and
+ * December sets take the first Wednesday *strictly* after the stated day,
+ * together with that same week's Friday and Saturday — so when the 14th or the
+ * 13th is itself a Wednesday the set falls in the following week. That is the
+ * plain reading of "after"; see docs/liturgical-questions.md, which keeps it
+ * open pending a printed copy.
+ */
+function emberDays(firstSundayInLent: Date, pentecost: Date, year: number): Date[] {
+  const fromSunday = (sunday: Date) => [addDays(sunday, 3), addDays(sunday, 5), addDays(sunday, 6)];
+  const afterFixedDay = (d: Date) => {
+    const wed = addDays(d, (3 - d.getDay() + 7) % 7 || 7);
+    return [wed, addDays(wed, 2), addDays(wed, 3)];
+  };
+  return [
+    ...fromSunday(firstSundayInLent),
+    ...fromSunday(pentecost),
+    ...afterFixedDay(new Date(year, 8, 14)),
+    ...afterFixedDay(new Date(year, 11, 13)),
+  ];
+}
+
 function dayNumber(d: Date): number {
   return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
 }
@@ -308,11 +334,31 @@ export function liturgicalDay(input: Date): LiturgicalDay {
     isThanksgiving;
   const observeHoly = holy !== null && !greaterDay;
 
+  // The 1928 Table of Fasts (BCP p. l). Ash Wednesday and Good Friday are the
+  // two Fasts proper. Then the other days of fasting: "The Forty Days of Lent"
+  // — which do not count the six Sundays, and which run through Holy Week to
+  // Easter Even — the Ember Days, and "All the Fridays in the Year, except
+  // Christmas Day, and The Epiphany, or any Friday which may intervene between
+  // these Feasts."
+  //
+  // Two things the previous reading got wrong: Advent carries no fast of its
+  // own in the American book (its Fridays are fasts only under the general
+  // Friday rule), and the one exception to that Friday rule is Christmastide,
+  // not Eastertide — a Friday between Christmas and the Epiphany is not a
+  // fast, but every Friday after Easter is.
+  const firstSundayInLent = addDays(ash, 4);
+  const isEmberDay = emberDays(firstSundayInLent, pentecost, year).some((d) => sameDay(date, d));
+  // The three Rogation Days are Days of Solemn Supplication, not fasts.
+  const isRogationDay = [3, 2, 1].some((n) => sameDay(date, addDays(ascension, -n)));
+  const inChristmastide =
+    (date.getMonth() === 11 && date.getDate() >= 25) || (date.getMonth() === 0 && date.getDate() <= 6);
+
   const isFast =
-    season === "lent" ||
-    weekday === 5 ||
     sameDay(date, ash) ||
-    (season === "advent" && (weekday === 3 || weekday === 5));
+    collectId === "good-friday" ||
+    ((season === "lent" || season === "holy-week") && !isSunday) ||
+    isEmberDay ||
+    (weekday === 5 && !inChristmastide);
 
   const isProperDay =
     isSunday ||
@@ -338,6 +384,8 @@ export function liturgicalDay(input: Date): LiturgicalDay {
     collectId: isThanksgiving ? "thanksgiving" : observeHoly && holy ? holy.collectId : collectId,
     color: isThanksgiving ? "white" : observeHoly && holy ? holy.color : color,
     isFast,
+    isEmberDay,
+    isRogationDay,
     isSunday,
     isProperDay,
   };
@@ -354,7 +402,7 @@ function ordinal(n: number): string {
 }
 
 export function longDate(d: Date): string {
-  return d.toLocaleDateString("en-GB", {
+  return d.toLocaleDateString("en-US", {
     weekday: "long",
     day: "numeric",
     month: "long",
