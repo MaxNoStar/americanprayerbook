@@ -20,6 +20,12 @@ The HTML paths under `/1928/` (`Tables.htm`, `Lectionary.htm`, `BCP1928.htm`)
 all 404; the contents page links only PDFs. `Propers.pdf` from the same page holds
 the Collects, Epistles and Gospels.
 
+Two transcriptions in HTML were used for the review in items 13 to 15, because they can
+be compared by machine: [episcopalnet.org/1928bcp](http://www.episcopalnet.org/1928bcp/index.html)
+for the Propers, the offices and the Psalter, and the tables page of commonprayer.org as
+[archived in 2021](https://web.archive.org/web/20210512012328/http://commonprayer.org/offices/tables.cfm).
+Both have typing slips of their own (the second prints "September 13" for the Ember Days).
+
 **Read the page images, not the text layer.** `pdftotext -layout` interleaves the
 Morning and Evening columns of the 1945 table wherever their rows are not level,
 and that is how the table in item 8 came to be wrong. Morning is on the left of
@@ -290,6 +296,86 @@ reading has a twin; the First Lessons run in order, each ending where the next b
 `src/data/lectionary-1871.test.ts` holds the table to that pattern. Running the
 parser again undoes all of this. The cells the pattern cannot reach are open item B.
 
+### 13. Holy Days were kept on days that outrank them — *fixed*
+
+A fixed Holy Day was kept wherever its date fell, except on five days the code named. So
+St. Andrew displaced Advent Sunday in 2025, and the Annunciation would have displaced
+Maundy Thursday in 2027. The Tables of Precedence (BCP p. li), checked against the
+transcription archived from commonprayer.org:
+
+> The following Holy Days have precedence of any other Sunday or Holy Day: The Sundays in
+> Advent. Christmas Day. The Epiphany. Septuagesima Sunday. Sexagesima Sunday.
+> Quinquagesima Sunday. Ash Wednesday. The Sundays in Lent. All the days of Holy Week.
+> Easter Day, and the seven following days. Rogation Sunday. The Ascension Day, and the
+> Sunday after Ascension Day. Whitsunday, and the six following days. Trinity Sunday.
+>
+> If any other Holy Day fall on any day noted in the preceding Table, the observance of
+> such Holy Day shall be transferred to the first convenient open day.
+>
+> The following Holy Days have precedence of days not noted in the foregoing Table: [the
+> other Holy Days]. On these Holy Days the Collect, Epistle and Gospel for the Feast shall
+> be used; but on Sundays the Collect for the Feast shall be followed by the Collect for
+> the Sunday.
+
+"The first convenient open day" is read as the next day that is not in the first table and
+has no Holy Day of its own. When Easter is April 25, St. Mark and SS. Philip and James are
+both displaced and are kept on the Monday and Tuesday after Low Sunday, in that order. The
+kalendar sheet shows a Holy Day on the day it is kept, marked "transferred".
+
+`src/lib/office/calendar.ts` (`daysWithPrecedence`, `observedHolyDays`), pinned by
+`calendar.test.ts`, which also checks that every Holy Day is kept exactly once in each of
+two hundred years.
+
+### 14. Only one Collect was ever said — *fixed*
+
+The office printed a single Collect of the day. The Prayer Book orders more, and the
+day now carries them in order as `collects`:
+
+| Rubric (Propers) | What is said |
+|---|---|
+| Advent I: "to be repeated every day, after the other Collects in Advent, until Christmas Day" | the day's, then Advent I's |
+| Christmas, the Epiphany, All Saints: "to be said daily throughout the Octave" | the day's, then the feast's |
+| Ash Wednesday: "shall serve for every day after, unto the next Sunday, except upon the Feast of St. Matthias", and "every day in Lent, after the Collect appointed for the day, until Palm Sunday" | Ash Wednesday's alone to Saturday (it had been Quinquagesima's); then the day's and Ash Wednesday's |
+| Palm Sunday: "every day, after the Collect appointed for the day, until Good Friday" | Monday, Tuesday and Wednesday before Easter and Maundy Thursday read their own Collect, then Palm Sunday's |
+| Good Friday: "The Collects" | all three |
+| Easter: "daily throughout Easter Week"; Whitsunday: "daily throughout Whitsun Week" | Monday and Tuesday read their own, then the feast's |
+| Ascension Day: "daily throughout the Octave", and "shall serve for every day after, unto the next Sunday, except upon the Feast of St. Philip and St. James" | Friday and Saturday read Ascension Day's (it had been Easter V's) |
+| Tables of Precedence: "on Sundays the Collect for the Feast shall be followed by the Collect for the Sunday" | both |
+
+The Collects that were missing are added from the Propers: Monday, Tuesday and Wednesday
+before Easter, the second and third of Good Friday, Monday and Tuesday in Easter Week and
+in Whitsun Week, the Ember Days, the Rogation Days, and Independence Day.
+
+Two judgments, said here so they can be overruled. **An Ember Day or Rogation Day reads its
+own Collect as the Collect of the day**, in place of the Sunday's, because the book appoints
+one and the Sunday's serves the week only "where it is not in this Book otherwise ordered";
+a Holy Day on an Ember Day is the Holy Day. **Independence Day** is not in the Tables of
+Precedence, so on a weekday its Collect is the day's and on a Sunday it follows the Sunday's.
+Its Lessons are not in the app's table and the week's are read.
+
+### 15. Slips in the text of the office — *fixed*
+
+Every Collect, canticle, versicle, prayer and Sentence in `collects.ts`, `liturgy.ts` and
+`litany.ts`, and all 2,508 verses of the Psalter, were compared word for word with the
+text at episcopalnet.org/1928bcp, and Morning and Evening Prayer with justus.anglican.org's
+`MP.htm` and `EP.htm` as well. The differences that were the app's:
+
+| Where | Was | Now |
+|---|---|---|
+| Collect of St. John | "illumined by the teaching of" | "illumined by the doctrine of" |
+| Collect of the Transfiguration | "white and glistening" | "white and glistering" |
+| Benedicite | ended "O Ananias, Azarias, and Misael", with a Gloria Patri | ends "Let us bless the Father, and the Son, and the Holy Ghost", as the American book has it, with none |
+| Christ our Passover | "Not with the old leaven" | "Not with old leaven" |
+| Rubric before the Lord's Prayer | "with an audible voice; the People kneeling" (1892) | "the People still kneeling, and repeating it with him, both here, and wheresoever else it is used in Divine Service" at Morning, and without the last clause at Evening |
+| Rubric after the Absolution | "The People shall answer here, and at the end of all other prayers, Amen." (1892) | not in the 1928 book; removed |
+| Thanksgiving Day | the Venite | "Instead of the Venite, the following shall be said or sung": O praise the Lord, from Psalm 147 |
+| Psalter, 25 verses | `&#8217;`, `&aelig;`, `&euml;` printed as written | ’, æ, ë |
+| Psalms 76, 122, 129 | the Latin title ran into verse 1 | it is the title |
+| Psalm 29:4, 40:10, 50:23 | "LORDd"; "the volume of the t is written"; a page footer in the verse | mended |
+
+Where the two sites differ from each other and the app agrees with one, the app is left
+alone: "And the Gentiles shall come" (Evening Sentence), "peoples" in the Venite.
+
 ## Open
 
 ### A. Ember Days when the anchor date is itself a Wednesday
@@ -302,7 +388,9 @@ the 21st, 23rd and 24th) and 2023 (December 13 is a Wednesday → the 20th, 22nd
 and 23rd).
 
 Some traditions instead treat the anchor day as satisfying "after" and keep the
-Ember Days in that same week. Nothing in the 1928 tables settles it.
+Ember Days in that same week. Nothing in the 1928 tables settles it. The older Western
+reckoning agrees with the code: the Ember Wednesday is the Wednesday *after* Holy Cross
+Day and after St. Lucy, so a 14th or 13th that is itself a Wednesday puts them a week on.
 
 **What would settle it:** a printed 1928 BCP, an almanac, or an *ordo* for 2022
 or 2023 showing the September or December Ember Days.
