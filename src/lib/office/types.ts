@@ -41,10 +41,13 @@ export type LiturgicalDay = {
   season: Season;
   weekKey: string;
   sundayName: string;
-  holyDay: { id: string; name: string; month: number; day: number } | null;
+  /** A Holy Day kept today. `month` and `day` are its own date; `transferred` says it has been moved from it. */
+  holyDay: { id: string; name: string; month: number; day: number; transferred: boolean } | null;
   /** 1928 “A Saint’s Day”, when the calendar names a saint. Null on other days. */
   saint: { name: string; memorial: string } | null;
   collectId: string;
+  /** Every Collect the rubrics order for the day, in the order said. The first is the Collect of the day. */
+  collects: string[];
   color: "violet" | "white" | "green" | "red" | "black" | "rose";
   /** A fast or day of abstinence in the 1928 Table of Fasts. */
   isFast: boolean;

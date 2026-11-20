@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { addDays } from "../utils.ts";
-import { adventSunday, easterSunday, liturgicalDay, longDate } from "./calendar.ts";
+import { adventSunday, easterSunday, HOLY_DAYS, liturgicalDay, longDate } from "./calendar.ts";
 import { saintMemorialCollect } from "../../data/collects.ts";
 import { DEVOTIONAL_KALENDAR, devotionalOn } from "../../data/sanctorale.ts";
 
@@ -308,5 +308,176 @@ test("the Second Sunday after Christmas Day has its own name and collect", () =>
       const hasPassedIt = sundays.some((s) => s <= d);
       assert.equal(cal.collectId, hasPassedIt ? "christmas-2" : "christmas-1", d.toDateString());
     }
+  }
+});
+
+// --- The Tables of Precedence (BCP p. li) ---
+//
+//   The following Holy Days have precedence of any other Sunday or Holy Day: The Sundays
+//   in Advent. Christmas Day. The Epiphany. Septuagesima Sunday. Sexagesima Sunday.
+//   Quinquagesima Sunday. Ash Wednesday. The Sundays in Lent. All the days of Holy Week.
+//   Easter Day, and the seven following days. Rogation Sunday. The Ascension Day, and the
+//   Sunday after Ascension Day. Whitsunday, and the six following days. Trinity Sunday.
+//
+//   If any other Holy Day fall on any day noted in the preceding Table, the observance of
+//   such Holy Day shall be transferred to the first convenient open day.
+
+function kept(iso: string): string {
+  const d = day(iso);
+  return d.holyDay ? `${d.holyDay.id}${d.holyDay.transferred ? " (transferred)" : ""}` : d.sundayName;
+}
+
+test("a Holy Day gives way to a day in the first Table of Precedence, and is kept on the next open day", () => {
+  // St. Andrew on Advent Sunday; St. Thomas on the Fourth Sunday in Advent.
+  assert.equal(kept("2025-11-30"), "The First Sunday in Advent");
+  assert.equal(kept("2025-12-01"), "andrew (transferred)");
+  assert.equal(kept("2025-12-21"), "The Fourth Sunday in Advent");
+  assert.equal(kept("2025-12-22"), "thomas (transferred)");
+  // The Purification on Septuagesima.
+  assert.equal(kept("2042-02-02"), "Septuagesima");
+  assert.equal(kept("2042-02-03"), "purification (transferred)");
+  // St. Matthias on Ash Wednesday.
+  assert.equal(kept("1993-02-24"), "Ash Wednesday");
+  assert.equal(kept("1993-02-25"), "matthias (transferred)");
+  // The Annunciation on Maundy Thursday waits out Holy Week, Easter Week and Low Sunday.
+  assert.equal(kept("2027-03-25"), "Maundy Thursday");
+  assert.equal(kept("2027-04-04"), "The First Sunday after Easter");
+  assert.equal(kept("2027-04-05"), "annunciation (transferred)");
+  // St. Barnabas in Whitsun Week waits for the Monday after Trinity Sunday.
+  assert.equal(kept("2025-06-11"), "Whitsunday");
+  assert.equal(kept("2025-06-15"), "Trinity Sunday");
+  assert.equal(kept("2025-06-16"), "barnabas (transferred)");
+});
+
+test("two Holy Days displaced together are kept in the order of their dates", () => {
+  // Easter on April 25: St. Mark is Easter Day, and SS. Philip and James the Saturday after.
+  assert.equal(kept("2038-04-25"), "Easter Day");
+  assert.equal(kept("2038-05-01"), "Easter Day");
+  assert.equal(kept("2038-05-03"), "mark (transferred)");
+  assert.equal(kept("2038-05-04"), "philip-james (transferred)");
+});
+
+test("no Holy Day is ever kept on a day in the first Table, or lost, in two centuries", () => {
+  for (let year = 1900; year < 2100; year++) {
+    const seen = new Map<string, number>();
+    for (let d = new Date(year, 0, 1); d.getFullYear() === year; d = addDays(d, 1)) {
+      const day = liturgicalDay(d);
+      if (!day.holyDay) continue;
+      seen.set(day.holyDay.id, (seen.get(day.holyDay.id) ?? 0) + 1);
+      if (!day.holyDay.transferred) continue;
+      // A transferred feast never lands on a Sunday or in Lent's own greater days.
+      assert.notEqual(day.weekday, 0, `${day.date} ${day.holyDay.id}`);
+    }
+    assert.equal(seen.size, HOLY_DAYS.length, `${year}: every Holy Day is kept`);
+    for (const [id, n] of seen) assert.equal(n, 1, `${year}: ${id} is kept once`);
+  }
+});
+
+test("a Holy Day on a Sunday outside that Table is kept, and the Sunday's Collect follows", () => {
+  // "On these Holy Days the Collect, Epistle and Gospel for the Feast shall be used; but
+  // on Sundays the Collect for the Feast shall be followed by the Collect for the Sunday."
+  const allSaints = day("2026-11-01");
+  assert.equal(allSaints.sundayName, "All Saints' Day");
+  assert.deepEqual(allSaints.collects, ["all-saints", "trinity-22"]);
+  const stJohn = day("2026-12-27");
+  assert.equal(stJohn.holyDay?.id, "john");
+  assert.deepEqual(stJohn.collects, ["john", "christmas-1"]);
+});
+
+// --- The Collects the rubrics add to the Collect of the day (Propers) ---
+
+function collects(iso: string): string[] {
+  return day(iso).collects;
+}
+
+test("Advent: the first Collect is repeated every day until Christmas Day", () => {
+  // "This Collect is to be repeated every day, after the other Collects in Advent, until Christmas Day."
+  assert.deepEqual(collects("2026-12-02"), ["advent-1"]);
+  assert.deepEqual(collects("2026-12-09"), ["advent-2", "advent-1"]);
+  assert.deepEqual(collects("2025-12-01"), ["andrew", "advent-1"]);
+  assert.deepEqual(collects("2026-12-24"), ["advent-4", "advent-1"]);
+  assert.deepEqual(collects("2026-12-25"), ["christmas"]);
+});
+
+test("the Collects of Christmas, the Epiphany and All Saints are said through their Octaves", () => {
+  // "This Collect is to be said daily throughout the Octave."
+  assert.deepEqual(collects("2026-12-26"), ["stephen", "christmas"]);
+  assert.deepEqual(collects("2026-12-30"), ["christmas-1"]); // the same Collect as Christmas Day's
+  assert.deepEqual(collects("2027-01-01"), ["circumcision", "christmas"]);
+  assert.deepEqual(collects("2027-01-03"), ["christmas-2"]);
+  assert.deepEqual(collects("2027-01-08"), ["epiphany"]);
+  assert.deepEqual(collects("2027-01-10"), ["epiphany-1", "epiphany"]);
+  assert.deepEqual(collects("2027-01-13"), ["epiphany-1", "epiphany"]);
+  assert.deepEqual(collects("2027-01-14"), ["epiphany-1"]);
+  assert.deepEqual(collects("2026-11-03"), ["trinity-22", "all-saints"]);
+  assert.deepEqual(collects("2026-11-08"), ["trinity-23", "all-saints"]);
+  assert.deepEqual(collects("2026-11-09"), ["trinity-23"]);
+});
+
+test("Lent: Ash Wednesday's Collect serves to the Sunday, and follows the day's until Palm Sunday", () => {
+  // "The same Collect, Epistle, and Gospel shall serve for every day after, unto the next
+  // Sunday, except upon the Feast of St. Matthias." And: "This Collect is to be said every day
+  // in Lent, after the Collect appointed for the day, until Palm Sunday."
+  assert.deepEqual(collects("2027-02-10"), ["ash-wednesday"]);
+  assert.deepEqual(collects("2027-02-11"), ["ash-wednesday"]);
+  assert.deepEqual(collects("1993-02-25"), ["matthias", "ash-wednesday"]);
+  assert.deepEqual(collects("2027-02-14"), ["lent-1", "ash-wednesday"]);
+  assert.deepEqual(collects("2027-03-20"), ["lent-5", "ash-wednesday"]);
+  assert.deepEqual(collects("2027-03-21"), ["palm-sunday"]);
+});
+
+test("Holy Week and Easter Week have their own Collects, with the Sunday's after them", () => {
+  // Palm Sunday: "This Collect is to be said every day, after the Collect appointed for the
+  // day, until Good Friday." Easter: "to be said daily throughout Easter Week."
+  assert.deepEqual(collects("2027-03-22"), ["holy-monday", "palm-sunday"]);
+  assert.deepEqual(collects("2027-03-23"), ["holy-tuesday", "palm-sunday"]);
+  assert.deepEqual(collects("2027-03-24"), ["holy-wednesday", "palm-sunday"]);
+  assert.deepEqual(collects("2027-03-25"), ["maundy-thursday", "palm-sunday"]);
+  assert.deepEqual(collects("2027-03-26"), ["good-friday", "good-friday-2", "good-friday-3"]);
+  assert.deepEqual(collects("2027-03-27"), ["easter-even"]);
+  assert.deepEqual(collects("2027-03-28"), ["easter"]);
+  assert.deepEqual(collects("2027-03-29"), ["easter-monday", "easter"]);
+  assert.deepEqual(collects("2027-03-30"), ["easter-tuesday", "easter"]);
+  assert.deepEqual(collects("2027-03-31"), ["easter"]);
+  assert.deepEqual(collects("2027-04-04"), ["easter-1"]);
+  assert.equal(day("2027-03-22").sundayName, "Monday before Easter");
+  assert.equal(day("2027-03-30").sundayName, "Tuesday in Easter Week");
+});
+
+test("Ascensiontide and Whitsun Week", () => {
+  // Ascension Day: "to be said daily throughout the Octave", and "shall serve for every day
+  // after, unto the next Sunday, except upon the Feast of St. Philip and St. James."
+  assert.deepEqual(collects("2027-05-06"), ["ascension"]);
+  assert.deepEqual(collects("2027-05-07"), ["ascension"]);
+  assert.deepEqual(collects("2027-05-09"), ["ascension-sunday", "ascension"]);
+  assert.deepEqual(collects("2027-05-13"), ["ascension-sunday", "ascension"]);
+  assert.deepEqual(collects("2027-05-14"), ["ascension-sunday"]);
+  // Whitsunday: "to be said daily throughout Whitsun Week."
+  assert.deepEqual(collects("2027-05-16"), ["whitsunday"]);
+  assert.deepEqual(collects("2027-05-17"), ["whit-monday", "whitsunday"]);
+  assert.deepEqual(collects("2027-05-18"), ["whit-tuesday", "whitsunday"]);
+  assert.deepEqual(collects("2027-05-20"), ["whitsunday"]);
+  assert.deepEqual(collects("2027-05-23"), ["trinity"]);
+});
+
+test("the Ember Days, the Rogation Days, Independence Day and Thanksgiving Day read their own Collects", () => {
+  assert.deepEqual(collects("2026-09-16"), ["ember"]);
+  assert.deepEqual(collects("2027-02-17"), ["ember", "ash-wednesday"]);
+  assert.deepEqual(collects("2027-05-19"), ["ember", "whitsunday"]);
+  assert.deepEqual(collects("2026-12-16"), ["ember", "advent-1"]);
+  assert.deepEqual(collects("2027-05-03"), ["rogation"]);
+  assert.deepEqual(collects("2026-07-04"), ["independence"]);
+  assert.equal(day("2026-07-04").sundayName, "Independence Day");
+  // It is not in the Tables of Precedence, so on a Sunday the Sunday comes first.
+  assert.deepEqual(collects("2027-07-04"), ["trinity-6", "independence"]);
+  assert.deepEqual(collects("2026-11-26"), ["thanksgiving"]);
+  // A Holy Day on an Ember Day is the Holy Day.
+  assert.deepEqual(collects("2027-09-21"), ["matthew"]);
+});
+
+test("every Collect the calendar can name is in the book of Collects", async () => {
+  const { COLLECTS } = await import("../../data/collects.ts");
+  for (let d = new Date(2020, 0, 1); d.getFullYear() < 2045; d = addDays(d, 1)) {
+    for (const id of liturgicalDay(d).collects) assert.ok(COLLECTS[id], `${isoOf(d)}: ${id}`);
   }
 });

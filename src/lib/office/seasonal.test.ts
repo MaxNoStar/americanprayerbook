@@ -51,7 +51,9 @@ test("Venite antiphons follow the 1928 occasions", () => {
   assert.equal(adventSun?.id, "advent");
   assert.match(adventSun!.text, /King and Saviour/);
 
-  const adventWeekday = veniteAntiphon(day("2025-12-22"));
+  // St. Thomas fell on the Fourth Sunday in Advent in 2025 and was kept on the Monday.
+  assert.equal(veniteAntiphon(day("2025-12-22"))?.id, "saints");
+  const adventWeekday = veniteAntiphon(day("2025-12-23"));
   assert.equal(adventWeekday, null);
 
   assert.equal(veniteAntiphon(day("2025-12-25"))?.id, "christmas");

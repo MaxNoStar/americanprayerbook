@@ -2,13 +2,14 @@ import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { devotionalOn } from "@/data/sanctorale";
-import { HOLY_DAYS } from "@/lib/office/calendar";
+import { liturgicalDay } from "@/lib/office/calendar";
 import { cn } from "@/lib/utils";
 
 const WEEK = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
-function holyOn(month: number, day: number) {
-  return HOLY_DAYS.find((h) => h.month === month && h.day === day) ?? null;
+/** The Holy Day kept on this date, which the Tables of Precedence may have moved here. */
+function holyOn(date: Date) {
+  return liturgicalDay(date).holyDay;
 }
 
 export function KalendarSheet({
@@ -105,7 +106,7 @@ export function KalendarSheet({
         <div className="flex-1 overflow-y-auto">
           {Array.from({ length: dim }, (_, i) => i + 1).map((day) => {
             const cell = new Date(year, month, day);
-            const holy = holyOn(month + 1, day);
+            const holy = holyOn(cell);
             const devotion = devotionalOn(month + 1, day);
             const selected =
               date.getFullYear() === year && date.getMonth() === month && date.getDate() === day;
@@ -126,7 +127,10 @@ export function KalendarSheet({
                     {WEEK[cell.getDay()]}
                   </span>
                   {holy ? (
-                    <span className="block font-display text-lg leading-snug text-rubric">{holy.name}</span>
+                    <span className="block font-display text-lg leading-snug text-rubric">
+                      {holy.name}
+                      {holy.transferred ? <span className="font-ui text-xs text-muted"> · transferred</span> : null}
+                    </span>
                   ) : null}
                   {devotion ? (
                     <span
