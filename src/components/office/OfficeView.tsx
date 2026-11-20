@@ -113,7 +113,8 @@ export function OfficeView({
       : cal.isFast
         ? "Fast"
         : null;
-  const collect = getCollect(resolved.collectId);
+  const collects = cal.collects.map(getCollect);
+  const thanksgiving = cal.collectId === "thanksgiving";
   const sentences = L.sentencesFor(office, sentenceOccasion(cal));
   const sentence = sentences[L.rotateIndex(`${cal.date}:${office}`, sentences.length)] ?? sentences[0]!;
   const antiphon = isMp ? veniteAntiphon(cal) : null;
@@ -190,12 +191,15 @@ export function OfficeView({
 
         <Rubric>Then the Minister shall say,</Rubric>
         <p className="drop">{settings.extraPrayers ? L.EXHORTATION : L.SHORT_EXHORTATION}</p>
-        <Rubric>A General Confession, to be said by the whole Congregation, after the Minister, all kneeling.</Rubric>
+        <Rubric>A General Confession. To be said by the whole Congregation, after the Minister, all kneeling.</Rubric>
         <p className="drop whitespace-pre-wrap">{L.CONFESSION}</p>
-        <Rubric>The Declaration of Absolution, or Remission of Sins. To be made by the Priest alone, standing.</Rubric>
+        <Rubric>The Declaration of Absolution, or Remission of Sins. To be made by the Priest alone, standing; the People still kneeling.</Rubric>
         <p className="drop whitespace-pre-wrap">{L.ABSOLUTION}</p>
-        <Rubric>The People shall answer here, and at the end of all other prayers, Amen.</Rubric>
-        <Rubric>Then the Minister shall kneel, and say the Lord’s Prayer with an audible voice; the People kneeling, and repeating it with him.</Rubric>
+        <Rubric>
+          {isMp
+            ? "Then the Minister shall kneel, and say the Lord’s Prayer; the People still kneeling, and repeating it with him, both here, and wheresoever else it is used in Divine Service."
+            : "Then the Minister shall kneel, and say the Lord’s Prayer; the People still kneeling, and repeating it with him."}
+        </Rubric>
         <p className="drop whitespace-pre-wrap">{L.LORDS_PRAYER}</p>
 
         {isMp ? (
@@ -208,10 +212,15 @@ export function OfficeView({
               ]}
             />
             {omitVenite ? (
-              <Rubric>Then shall be said the Psalm or Psalms for the day. The Venite may be omitted.</Rubric>
+              <Rubric>On Ash Wednesday and Good Friday the Venite may be omitted.</Rubric>
+            ) : thanksgiving ? (
+              <>
+                <Rubric>Instead of the Venite, the following shall be said or sung.</Rubric>
+                <Canticle title="O praise the Lord" lines={L.THANKSGIVING_CANTICLE} />
+              </>
             ) : easter ? (
               <>
-                <Rubric>On Easter Day, instead of the Venite, the following shall be said.</Rubric>
+                <Rubric>At Morning Prayer, instead of the Venite, the following shall be said, and may be said throughout the Octave.</Rubric>
                 <Canticle title="Christ our Passover" lines={L.PASCHA_NOSTRUM} />
               </>
             ) : (
@@ -222,7 +231,7 @@ export function OfficeView({
                     <p className="text-center italic">{antiphon.text}</p>
                   </>
                 ) : null}
-                <Rubric>Then shall be said or sung the Invitatory Psalm.</Rubric>
+                <Rubric>Then shall be said or sung the following Canticle.</Rubric>
                 <Canticle title="Venite, exultemus Domino" lines={L.VENITE} />
               </>
             )}
@@ -284,7 +293,7 @@ export function OfficeView({
             ) : mpCanticle === "benedictus-es" ? (
               <Canticle title="Benedictus es, Domine" lines={L.BENEDICTUS_ES} />
             ) : (
-              <Canticle title="Benedicite, omnia opera Domini" lines={L.BENEDICITE} />
+              <Canticle title="Benedicite, omnia opera Domini" lines={L.BENEDICITE} gloria={false} />
             )}
           </>
         ) : (
@@ -388,8 +397,12 @@ export function OfficeView({
 
         <section className="my-8" id="prayers">
           <h3 className="mb-3 text-center font-display text-lg">The Collect of the Day</h3>
-          <p className="mb-4 text-center font-ui text-sm text-muted">{collect.title}</p>
-          <p className="drop whitespace-pre-wrap">{collect.text}</p>
+          {collects.map((collect, i) => (
+            <div key={cal.collects[i]} className={i ? "mt-6" : undefined}>
+              <p className="mb-4 text-center font-ui text-sm text-muted">{collect.title}</p>
+              <p className="drop whitespace-pre-wrap">{collect.text}</p>
+            </div>
+          ))}
         </section>
 
         {devotion ? (

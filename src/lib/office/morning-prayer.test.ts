@@ -23,3 +23,28 @@ test("both 1928 prayers for the President and civil authority are present", () =
   assert.match(PRAYER_PRESIDENT_GOVERNOR, /O LORD our Governor/);
   assert.notEqual(PRAYER_PRESIDENT, PRAYER_PRESIDENT_GOVERNOR);
 });
+
+test("the Benedicite ends as the American book has it", async () => {
+  // 1928 drops "O Ananias, Azarias, and Misael" and closes with its own doxology, which
+  // is why no Gloria Patri follows it.
+  assert.equal(BENEDICITE.length, 32);
+  assert.doesNotMatch(BENEDICITE.join(" "), /Ananias/);
+  assert.equal(
+    BENEDICITE.at(-1),
+    "LET us bless the Father, and the Son, and the Holy Ghost: * praise him, and magnify him for ever.",
+  );
+});
+
+test("the Easter and Thanksgiving canticles read as the Prayer Book prints them", async () => {
+  const { PASCHA_NOSTRUM, THANKSGIVING_CANTICLE } = await import("../../data/liturgy.ts");
+  assert.match(PASCHA_NOSTRUM[1]!, /^Not with old leaven, neither with the leaven of malice/);
+  assert.equal(THANKSGIVING_CANTICLE.length, 9);
+  assert.match(THANKSGIVING_CANTICLE[0]!, /^O PRAISE the LORD, for it is a good thing to sing praises/);
+  assert.match(THANKSGIVING_CANTICLE[8]!, /filleth thee with the flour of wheat\.$/);
+});
+
+test("two Collects read the Prayer Book's word", async () => {
+  const { COLLECTS } = await import("../../data/collects.ts");
+  assert.match(COLLECTS.john!.text, /illumined by the doctrine of thy blessed Apostle/);
+  assert.match(COLLECTS.transfiguration!.text, /in raiment white and glistering;/);
+});

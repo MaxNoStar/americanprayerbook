@@ -211,13 +211,26 @@ export const VENITE_ANTIPHONS: Record<string, VeniteAntiphon> = {
 
 export const PASCHA_NOSTRUM = [
   "CHRIST our Passover is sacrificed for us: * therefore let us keep the feast,",
-  "Not with the old leaven, neither with the leaven of malice and wickedness; * but with the unleavened bread of sincerity and truth.  1 Cor. v. 7.",
+  "Not with old leaven, neither with the leaven of malice and wickedness; * but with the unleavened bread of sincerity and truth.  1 Cor. v. 7.",
   "CHRIST being raised from the dead dieth no more; * death hath no more dominion over him.",
   "For in that he died, he died unto sin once: * but in that he liveth, he liveth unto God.",
   "Likewise reckon ye also yourselves to be dead indeed unto sin, * but alive unto God through Jesus Christ our Lord.  Rom. vi. 9.",
   "CHRIST is risen from the dead, * and become the first-fruits of them that slept.",
   "For since by man came death, * by man came also the resurrection of the dead.",
   "For as in Adam all die, * even so in Christ shall all be made alive.  1 Cor. xv. 20.",
+];
+
+/** 1928 BCP, Thanksgiving Day: "Instead of the Venite, the following shall be said or sung." */
+export const THANKSGIVING_CANTICLE = [
+  "O PRAISE the LORD, for it is a good thing to sing praises unto our God; * yea, a joyful and pleasant thing it is to be thankful.",
+  "The LORD doth build up Jerusalem, * and gather together the outcasts of Israel.",
+  "He healeth those that are broken in heart, * and giveth medicine to heal their sickness.",
+  "O sing unto the LORD with thanksgiving; * sing praises upon the harp unto our God:",
+  "Who covereth the heaven with clouds, and prepareth rain for the earth; * and maketh the grass to grow upon the mountains, and herb for the use of men;",
+  "Who giveth fodder unto the cattle, * and feedeth the young ravens that call upon him.",
+  "Praise the LORD, O Jerusalem; * praise thy God, O Sion.",
+  "For he hath made fast the bars of thy gates, * and hath blessed thy children within thee.",
+  "He maketh peace in thy borders, * and filleth thee with the flour of wheat.",
 ];
 
 export const TE_DEUM = [
@@ -254,7 +267,7 @@ export const TE_DEUM = [
 export const BENEDICTUS_ES = [
   "BLESSED art thou, O Lord God of our fathers; * praised and exalted above all for ever.",
   "Blessed art thou for the Name of thy Majesty; * praised and exalted above all for ever.",
-  "Blessed art thou in the temple of thy holiness; * Praised and exalted above all for ever.",
+  "Blessed art thou in the temple of thy holiness; * praised and exalted above all for ever.",
   "Blessed art thou that beholdest the depths, and dwellest between the Cherubim: * praised and exalted above all for ever.",
   "Blessed art thou on the glorious throne of thy Kingdom: * praised and exalted above all for ever.",
   "Blessed art thou in the firmament of heaven: * praised and exalted above all for ever.",
@@ -292,7 +305,7 @@ export const BENEDICITE = [
   "O ye Servants of the Lord, bless ye the Lord: * praise him, and magnify him for ever.",
   "O ye Spirits and Souls of the Righteous, bless ye the Lord: * praise him, and magnify him for ever.",
   "O ye holy and humble Men of heart, bless ye the Lord: * praise him, and magnify him for ever.",
-  "O Ananias, Azarias, and Misael, bless ye the Lord: * praise him, and magnify him for ever.",
+  "LET us bless the Father, and the Son, and the Holy Ghost: * praise him, and magnify him for ever.",
 ];
 
 export const BENEDICTUS = [
