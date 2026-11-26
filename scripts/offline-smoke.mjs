@@ -66,9 +66,12 @@ try {
   check("deep link opens offline", deep.includes("EVENING PRAYER") || deep.length > 500);
 
   const heading = await page.locator("h1").first().innerText();
+  // 2026 has twenty-five Sundays after Trinity, so by the rubric 8 November is
+  // Trinity XXIII, not "the Third Sunday before Advent". The regression this
+  // guards is November falling back to the Epiphany season.
   check(
-    "November resolves to the pre-Advent Sundays offline",
-    heading.includes("before Advent"),
+    "November resolves to the Sundays after Trinity offline",
+    heading.includes("Twenty-third Sunday after Trinity") && !heading.includes("Epiphany"),
     heading,
   );
 
