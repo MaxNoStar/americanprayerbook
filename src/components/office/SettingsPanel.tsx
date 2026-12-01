@@ -229,7 +229,8 @@ export function SettingsPanel({ open, onClose }: { open: boolean; onClose: () =>
             </label>
             <p className="pl-7 text-xs leading-snug text-ink-soft">
               Alma Redemptoris Mater, Ave Regina caelorum, Regina caeli, or Salve Regina, according to
-              the season. None is said from Maundy Thursday until Easter Day.
+              the season, each beginning at Evening Prayer on the eve of its season. None is said from
+              Maundy Thursday until Evening Prayer on Easter Even.
             </p>
             <label className="flex items-center gap-3 min-h-11 text-sm">
               <input

@@ -376,6 +376,31 @@ text at episcopalnet.org/1928bcp, and Morning and Evening Prayer with justus.ang
 Where the two sites differ from each other and the app agrees with one, the app is left
 alone: "And the Gentiles shall come" (Evening Sentence), "peoples" in the Venite.
 
+### 16. Evening Prayer on the eve of a Feast — *fixed*
+
+The second rubric at the head of the Collects reads: "The Collect appointed for any Sunday
+or other Feast may be used at the Evening Service of the day before." The app never used
+it, so Saturday evening read the past week's Collect, and the eve of Advent Sunday kept
+Trinity-tide's. Evening Prayer now takes the morrow's Collects when the morrow is in the
+Table of Feasts (all Sundays, the red-letter days, the Ascension, and Monday and Tuesday in
+Easter and Whitsun Weeks) and of greater dignity than the day. Dignity follows the first
+Table of Precedence, its Sundays before its weekdays, with Christmas, the Epiphany, Easter,
+the Ascension, Whitsunday and Trinity Sunday first; then the red-letter days; then the
+Sundays. So Christmas Eve, Easter Even and the eve of Trinity Sunday take the feast's
+Collect, and Advent Sunday keeps its own on the eve of St. Andrew. A fast is not a Feast,
+so Ash Wednesday has no eve.
+
+Two judgments, said here so they can be overruled. **The rubric says "may"**; the app
+always uses it. **An ordinary Sunday that gives way to a Holy Day keeps its own Collect
+after the Feast's**, as the Tables of Precedence order when the two fall on one day.
+
+The Marian anthems, the app's own addition, begin as of old at the first Evensong of their
+seasons: Alma Redemptoris on the eve of Advent Sunday, its Christmas versicle on Christmas
+Eve, Regina caeli at Evening Prayer on Easter Even, Salve Regina on the eve of Trinity
+Sunday. Ave Regina still begins the morning after the Purification. The hymn follows the
+eve's feast or season. The Friday and Saturday after Ascension Day, which read Ascension
+Day's Collect, had been given Easter hymns; they now have the Ascension's.
+
 ## Open
 
 ### A. Ember Days when the anchor date is itself a Wednesday
