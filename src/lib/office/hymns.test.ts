@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { liturgicalDay } from "./calendar.ts";
+import { eveOf, liturgicalDay } from "./calendar.ts";
 import { appointedHymn, type Hymn } from "./hymns.ts";
 
 const file = JSON.parse(
@@ -62,4 +62,30 @@ test("the 1916 hymnal appoints a hymn for the feast, the saint, or the season", 
   assert.equal(on("2026-06-15", "mp").n, morning.n);
   assert.ok(morning.verses.length <= 9);
   assert.ok(!morning.verses.some((v) => v.trim().toLowerCase() === "amen."));
+});
+
+function sectionAt(iso: string, office: "mp" | "ep") {
+  const [y, m, d] = iso.split("-").map(Number);
+  const date = new Date(y!, m! - 1, d);
+  const eve = office === "ep" ? eveOf(date) : null;
+  return appointedHymn(hymns, date, office, liturgicalDay(date), null, eve)?.section;
+}
+
+test("the Friday and Saturday after Ascension Day sing of the Ascension", () => {
+  // Ascension Day 2027 is 6 May; its Collect serves until the Sunday after.
+  assert.equal(sectionAt("2027-05-07", "mp"), "Ascension Day");
+  assert.equal(sectionAt("2027-05-08", "mp"), "Ascension Day");
+  assert.equal(sectionAt("2027-05-04", "mp"), "Easter Day");
+});
+
+test("Evening Prayer on the eve of a greater Feast sings the Feast's hymns", () => {
+  assert.equal(sectionAt("2026-12-24", "ep"), "Christmas");
+  assert.equal(sectionAt("2026-12-24", "mp"), "Advent");
+  assert.equal(sectionAt("2026-11-28", "ep"), "Advent");
+  assert.equal(sectionAt("2027-03-27", "ep"), "Easter Day");
+  assert.equal(sectionAt("2027-03-27", "mp"), "Easter Even");
+  assert.equal(sectionAt("2027-05-22", "ep"), "Trinity Sunday");
+  assert.equal(sectionAt("2027-02-01", "ep"), "The Presentation of Christ, or Purification of St. Mary");
+  // An ordinary Saturday keeps the Evening hymns.
+  assert.equal(sectionAt("2026-07-11", "ep"), "Evening");
 });

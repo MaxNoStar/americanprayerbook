@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { addDays } from "../utils.ts";
-import { adventSunday, easterSunday, HOLY_DAYS, liturgicalDay, longDate } from "./calendar.ts";
+import { adventSunday, easterSunday, eveOf, HOLY_DAYS, liturgicalDay, longDate, officeCollects } from "./calendar.ts";
 import { saintMemorialCollect } from "../../data/collects.ts";
 import { DEVOTIONAL_KALENDAR, devotionalOn } from "../../data/sanctorale.ts";
 
@@ -480,4 +480,67 @@ test("every Collect the calendar can name is in the book of Collects", async () 
   for (let d = new Date(2020, 0, 1); d.getFullYear() < 2045; d = addDays(d, 1)) {
     for (const id of liturgicalDay(d).collects) assert.ok(COLLECTS[id], `${isoOf(d)}: ${id}`);
   }
+});
+
+// --- "The Collect appointed for any Sunday or other Feast may be used at the Evening
+// Service of the day before." (the second rubric at the head of the Collects) ---
+
+function at(iso: string, office: "mp" | "ep"): string[] {
+  const [y, m, d] = iso.split("-").map(Number);
+  return officeCollects(new Date(y!, m! - 1, d), office).collects;
+}
+
+test("Saturday evening takes the Sunday's Collect, with its season's", () => {
+  // The eve of Advent Sunday
+  assert.deepEqual(at("2026-11-28", "mp"), ["next-before-advent"]);
+  assert.deepEqual(at("2026-11-28", "ep"), ["advent-1"]);
+  // An ordinary Saturday in Trinity-tide
+  assert.deepEqual(at("2026-07-11", "ep"), collects("2026-07-12"));
+  // A Saturday in Lent: the Sunday's Collect, then Ash Wednesday's
+  assert.deepEqual(at("2027-02-20", "ep"), ["lent-2", "ash-wednesday"]);
+  // An Ember Saturday in Advent
+  assert.deepEqual(at("2026-12-19", "mp"), ["ember", "advent-1"]);
+  assert.deepEqual(at("2026-12-19", "ep"), ["advent-4", "advent-1"]);
+});
+
+test("the great Feasts begin at Evening Prayer on their eves", () => {
+  assert.deepEqual(at("2026-12-24", "ep"), ["christmas"]);
+  assert.deepEqual(at("2027-01-05", "ep"), ["epiphany"]);
+  assert.deepEqual(at("2027-03-27", "mp"), ["easter-even"]);
+  assert.deepEqual(at("2027-03-27", "ep"), ["easter"]);
+  assert.deepEqual(at("2027-05-05", "ep"), ["ascension"]);
+  assert.deepEqual(at("2027-05-15", "ep"), ["whitsunday"]);
+  assert.deepEqual(at("2027-05-22", "ep"), ["trinity"]);
+  // The Saturday in Easter Week gives way to the First Sunday after Easter.
+  assert.deepEqual(at("2027-04-03", "ep"), ["easter-1"]);
+  // Advent IV on Christmas Eve gives way to Christmas Day.
+  assert.deepEqual(at("2023-12-24", "ep"), ["christmas"]);
+});
+
+test("a Holy Day's eve takes its Collect, but a greater day keeps its own", () => {
+  // The eve of the Purification, and of St. Thomas in Advent
+  assert.deepEqual(at("2027-02-01", "ep"), ["purification"]);
+  assert.deepEqual(at("2027-12-20", "ep"), ["thomas", "advent-1"]);
+  // Advent Sunday keeps its Collect on the eve of St. Andrew
+  assert.deepEqual(at("2026-11-29", "ep"), ["advent-1"]);
+  // Christmas Day keeps its Collect on the eve of St. Stephen
+  assert.deepEqual(at("2026-12-25", "ep"), ["christmas"]);
+  // Easter Day is not displaced by Easter Monday
+  assert.deepEqual(at("2027-03-28", "ep"), ["easter"]);
+  // An ordinary Sunday gives way to the Holy Day, and its own Collect follows
+  // (St. Bartholomew, Monday 24 August 2026).
+  assert.deepEqual(at("2026-08-23", "ep"), ["bartholomew", "trinity-12"]);
+  // A Holy Day on a Saturday keeps its Collect before an ordinary Sunday.
+  assert.deepEqual(at("2026-07-25", "ep"), ["james"]);
+});
+
+test("fasts and weekdays have no eve", () => {
+  // Shrove Tuesday: Ash Wednesday is a fast, not a Feast.
+  assert.equal(eveOf(new Date(2027, 1, 9)), null);
+  // Wednesday in Holy Week: Maundy Thursday is not a Feast.
+  assert.equal(eveOf(new Date(2027, 2, 24)), null);
+  // An ordinary weekday
+  assert.equal(eveOf(new Date(2026, 6, 14)), null);
+  // Morning Prayer never takes the morrow's Collect.
+  assert.deepEqual(at("2026-12-24", "mp"), collects("2026-12-24"));
 });

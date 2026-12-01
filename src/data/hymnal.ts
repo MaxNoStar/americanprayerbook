@@ -1,4 +1,5 @@
 import raw from "./hymnal1916.json";
+import { eveOf } from "@/lib/office/calendar";
 import { appointedHymn, type Hymn } from "@/lib/office/hymns";
 import type { LiturgicalDay, OfficeId } from "@/lib/office/types";
 
@@ -14,5 +15,5 @@ export function hymnFor(
   day: LiturgicalDay,
   devotion: { name: string; memorial: string } | null,
 ): Hymn | null {
-  return appointedHymn(HYMNS, date, office, day, devotion);
+  return appointedHymn(HYMNS, date, office, day, devotion, office === "ep" ? eveOf(date) : null);
 }

@@ -556,6 +556,68 @@ export function liturgicalDay(input: Date): LiturgicalDay {
   };
 }
 
+// --- The Evening Service of the day before ---
+
+/**
+ * Besides All Sundays and the red-letter Holy Days, the Table of Feasts names
+ * "The Ascension", and "Monday and Tuesday in Easter Week" and "in Whitsun Week".
+ */
+const FEASTS_BY_COLLECT = new Set(["ascension", "easter-monday", "easter-tuesday", "whit-monday", "whit-tuesday"]);
+
+function isFeast(day: LiturgicalDay): boolean {
+  return day.isSunday || day.holyDay !== null || FEASTS_BY_COLLECT.has(day.collectId);
+}
+
+/**
+ * Which of two days gives way at the Evening Service between them. The first Table of
+ * Precedence decides, its Sundays before its weekdays; then the Holy Days, which the
+ * Prayer Book keeps before an ordinary Sunday ("on Sundays the Collect for the Feast
+ * shall be followed by the Collect for the Sunday"); then the Sundays.
+ */
+function dignity(date: Date, day: LiturgicalDay): number {
+  if (day.holyDay?.id === "christmas" || day.holyDay?.id === "epiphany" || day.collectId === "ascension") return 6;
+  if (day.isSunday && (day.collectId === "easter" || day.collectId === "whitsunday" || day.collectId === "trinity")) return 6;
+  if (daysWithPrecedence(date.getFullYear()).has(dayNumber(date))) return day.isSunday ? 5 : 4;
+  if (day.holyDay) return 3;
+  if (day.isSunday) return 2;
+  return 1;
+}
+
+/**
+ * The day whose Collects are said at Evening Prayer on `input`, when that is not the
+ * day itself. The second rubric at the head of the Collects:
+ *
+ *   The Collect appointed for any Sunday or other Feast may be used at the Evening
+ *   Service of the day before.
+ *
+ * It is used when the morrow is a Feast of greater dignity than the day, so Saturday
+ * evening takes Sunday's Collect, Christmas Eve takes Christmas Day's, and Easter Even
+ * takes Easter Day's, while Advent Sunday keeps its own Collect on the eve of St. Andrew.
+ */
+export function eveOf(input: Date): LiturgicalDay | null {
+  const date = startOfDay(input);
+  const morrow = addDays(date, 1);
+  const tomorrow = liturgicalDay(morrow);
+  if (!isFeast(tomorrow)) return null;
+  return dignity(morrow, tomorrow) > dignity(date, liturgicalDay(date)) ? tomorrow : null;
+}
+
+/**
+ * The Collects of the day as said at one office: the day's own, except at Evening
+ * Prayer on the eve of a greater Feast, which has the Feast's. An ordinary Sunday
+ * giving way to a Holy Day keeps its Collect after the Feast's, as it would on the day.
+ */
+export function officeCollects(input: Date, office: "mp" | "ep"): { collects: string[]; eve: LiturgicalDay | null } {
+  const day = liturgicalDay(input);
+  const eve = office === "ep" ? eveOf(input) : null;
+  if (!eve) return { collects: day.collects, eve: null };
+  // Independence Day is not in the Table of Feasts, so its Collect waits for the day.
+  const collects = eve.collects.filter((id) => id !== "independence");
+  const ordinarySunday = dignity(startOfDay(input), day) === 2;
+  if (ordinarySunday && eve.holyDay && !collects.includes(day.collectId)) collects.push(day.collectId);
+  return { collects, eve };
+}
+
 function ordinal(n: number): string {
   const names = [
     "", "First", "Second", "Third", "Fourth", "Fifth", "Sixth", "Seventh", "Eighth",

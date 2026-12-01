@@ -12,7 +12,7 @@ import { getCollect, saintMemorialCollect } from "@/data/collects";
 import { hymnFor } from "@/data/hymnal";
 import { devotionalOn } from "@/data/sanctorale";
 import * as L from "@/data/liturgy";
-import { longDate } from "@/lib/office/calendar";
+import { longDate, officeCollects } from "@/lib/office/calendar";
 import { loadLesson, loadPsalms, type LoadedVerse } from "@/lib/office/bible";
 import { resolveOffice } from "@/lib/office/lectionary";
 import { isEasterDay, mayOmitVenite, sentenceOccasion, veniteAntiphon } from "@/lib/office/seasonal";
@@ -113,7 +113,8 @@ export function OfficeView({
       : cal.isFast
         ? "Fast"
         : null;
-  const collects = cal.collects.map(getCollect);
+  const officeDay = officeCollects(date, office);
+  const collects = officeDay.collects.map(getCollect);
   const thanksgiving = cal.collectId === "thanksgiving";
   const sentences = L.sentencesFor(office, sentenceOccasion(cal));
   const sentence = sentences[L.rotateIndex(`${cal.date}:${office}`, sentences.length)] ?? sentences[0]!;
@@ -397,8 +398,13 @@ export function OfficeView({
 
         <section className="my-8" id="prayers">
           <h3 className="mb-3 text-center font-display text-lg">The Collect of the Day</h3>
+          {officeDay.eve ? (
+            <Rubric>
+              The Collect appointed for any Sunday or other Feast may be used at the Evening Service of the day before.
+            </Rubric>
+          ) : null}
           {collects.map((collect, i) => (
-            <div key={cal.collects[i]} className={i ? "mt-6" : undefined}>
+            <div key={officeDay.collects[i]} className={i ? "mt-6" : undefined}>
               <p className="mb-4 text-center font-ui text-sm text-muted">{collect.title}</p>
               <p className="drop whitespace-pre-wrap">{collect.text}</p>
             </div>
@@ -437,7 +443,7 @@ export function OfficeView({
           </>
         )}
 
-        {settings.marianAnthems ? <MarianAnthem date={date} /> : null}
+        {settings.marianAnthems ? <MarianAnthem date={date} office={office} /> : null}
 
         <AfterCollects
           office={office}

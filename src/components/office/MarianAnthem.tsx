@@ -1,12 +1,13 @@
 import { marianAnthem } from "@/data/marian";
+import type { OfficeId } from "@/lib/office/types";
 import { Rubric } from "./Rubric";
 
-export function MarianAnthem({ date }: { date: Date }) {
-  const anthem = marianAnthem(date);
+export function MarianAnthem({ date, office }: { date: Date; office: OfficeId }) {
+  const anthem = marianAnthem(date, office);
   if (!anthem) {
     return (
       <Rubric>
-        The anthem of the Blessed Virgin Mary is not said from Maundy Thursday until Easter Day.
+        The anthem of the Blessed Virgin Mary is not said from Maundy Thursday until Evening Prayer on Easter Even.
       </Rubric>
     );
   }

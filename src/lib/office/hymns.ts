@@ -87,7 +87,9 @@ function seasonSections(day: LiturgicalDay, office: OfficeId): string[] {
     case "holy-week":
       return day.weekday === 6 ? ["Easter Even"] : ["Holy Week"];
     case "easter":
-      return day.weekKey === "ascension-week" ? ["Ascension Day"] : ["Easter Day"];
+      // The Friday and Saturday after Ascension Day belong to the fifth week after Easter
+      // by their Sunday, but say the Ascension Collect: their hymns are the Ascension's too.
+      return day.weekKey === "ascension-week" || day.collects.includes("ascension") ? ["Ascension Day"] : ["Easter Day"];
     case "whitsun":
       return ["Whitsunday"];
     default:
@@ -112,6 +114,16 @@ function pick(hymns: Hymn[], sections: string[], salt: number): Hymn | null {
   return pool[Math.abs(salt) % pool.length] ?? null;
 }
 
+/**
+ * At Evening Prayer on the eve of a greater Feast, whose Collect is then said, the
+ * Feast's own hymns, or its season's when the season turns with it, as on the eve of
+ * Advent Sunday. An ordinary Saturday keeps the Evening hymns.
+ */
+function eveSections(day: LiturgicalDay, eve: LiturgicalDay | null): string[] | null {
+  if (!eve) return null;
+  return occasionSections(eve) ?? (eve.season !== day.season ? seasonSections(eve, "ep") : null);
+}
+
 /** The hymn appointed before Benedictus or Magnificat. Red-letter days win, then memorials, then the season. */
 export function appointedHymn(
   hymns: Hymn[],
@@ -119,8 +131,10 @@ export function appointedHymn(
   office: OfficeId,
   day: LiturgicalDay,
   devotion: { name: string; memorial: string } | null,
+  eve: LiturgicalDay | null = null,
 ): Hymn | null {
   const sections =
+    (office === "ep" ? eveSections(day, eve) : null) ??
     occasionSections(day) ??
     (devotion ? memorialSections(devotion.name, devotion.memorial) : seasonSections(day, office));
   const salt = dayOfYear(date) + date.getFullYear() + (office === "ep" ? 17 : 0);

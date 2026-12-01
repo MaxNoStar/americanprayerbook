@@ -1,4 +1,5 @@
 import { adventSunday, easterSunday } from "../lib/office/calendar.ts";
+import type { OfficeId } from "../lib/office/types";
 import { addDays, startOfDay } from "../lib/utils.ts";
 import { HAIL_HOLY_QUEEN } from "./rosary.ts";
 
@@ -29,7 +30,7 @@ const ANNUNCIATION_COLLECT =
 const ALMA_ADVENT: MarianAnthem = {
   id: "alma-advent",
   title: "Alma Redemptoris Mater",
-  season: "From Advent Sunday to Christmas Eve.",
+  season: "From Evening Prayer on the eve of Advent Sunday until Evening Prayer on Christmas Eve.",
   text: ALMA,
   versicle: "The Angel of the Lord announced unto Mary.",
   response: "And she conceived by the Holy Ghost.",
@@ -39,7 +40,7 @@ const ALMA_ADVENT: MarianAnthem = {
 const ALMA_CHRISTMAS: MarianAnthem = {
   id: "alma-christmas",
   title: "Alma Redemptoris Mater",
-  season: "From Christmas Day to the Purification.",
+  season: "From Evening Prayer on Christmas Eve to the Purification.",
   text: ALMA,
   versicle: "After childbirth, O Virgin, thou didst remain inviolate.",
   response: "O Mother of God, intercede for us.",
@@ -61,7 +62,7 @@ const AVE_ANTHEM: MarianAnthem = {
 const REGINA_ANTHEM: MarianAnthem = {
   id: "regina",
   title: "Regina caeli",
-  season: "From Easter Day to the Saturday after Pentecost.",
+  season: "From Evening Prayer on Easter Even until Evening Prayer on the eve of Trinity Sunday.",
   text: REGINA,
   versicle: "Rejoice and be glad, O Virgin Mary, alleluia.",
   response: "For the Lord hath risen indeed, alleluia.",
@@ -72,7 +73,7 @@ const REGINA_ANTHEM: MarianAnthem = {
 const SALVE: MarianAnthem = {
   id: "salve",
   title: "Salve Regina",
-  season: "From Trinity Sunday to Advent.",
+  season: "From Evening Prayer on the eve of Trinity Sunday until Evening Prayer on the eve of Advent Sunday.",
   text: HAIL_HOLY_QUEEN,
   versicle: "Pray for us, O holy Mother of God.",
   response: "That we may be made worthy of the promises of Christ.",
@@ -84,8 +85,8 @@ function time(d: Date): number {
   return startOfDay(d).getTime();
 }
 
-/** The anthem of the Blessed Virgin after the third collect. None is said in the Triduum. */
-export function marianAnthem(input: Date): MarianAnthem | null {
+/** The anthem said on a day, reckoned by the day alone. */
+function anthemOn(input: Date): MarianAnthem | null {
   const date = startOfDay(input);
   const y = date.getFullYear();
   const t = date.getTime();
@@ -105,4 +106,20 @@ export function marianAnthem(input: Date): MarianAnthem | null {
   if (t <= time(purification)) return ALMA_CHRISTMAS;
   if (t <= time(spyWednesday)) return AVE_ANTHEM;
   return null;
+}
+
+/**
+ * Alma Redemptoris, Regina caeli and Salve Regina begin, as of old, at the first
+ * Evensong of the day that opens their season: the eve of Advent Sunday, Christmas Eve,
+ * Easter Even and the eve of Trinity Sunday. Ave Regina waits for the morning after the
+ * Purification, and the Triduum ends at Evening Prayer on Easter Even.
+ */
+const FIRST_EVENSONG = new Set<MarianAnthemId>(["alma-advent", "alma-christmas", "regina", "salve"]);
+
+/** The anthem of the Blessed Virgin after the third collect. None is said in the Triduum. */
+export function marianAnthem(input: Date, office: OfficeId = "mp"): MarianAnthem | null {
+  const today = anthemOn(input);
+  if (office !== "ep") return today;
+  const tomorrow = anthemOn(addDays(startOfDay(input), 1));
+  return tomorrow && tomorrow.id !== today?.id && FIRST_EVENSONG.has(tomorrow.id) ? tomorrow : today;
 }
