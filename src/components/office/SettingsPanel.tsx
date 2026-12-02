@@ -312,7 +312,7 @@ export function SettingsPanel({ open, onClose }: { open: boolean; onClose: () =>
           </Row>
           <Row
             label="Prayer lists"
-            hint="Printed under the Prayer for all Conditions of Men and the General Thanksgiving, in place of the note in italics. The prayers keep their 1928 words. The lists stay in this browser."
+            hint="Said in the Prayer for all Conditions of Men and the General Thanksgiving, in place of the words in brackets. The rest of each prayer stays as printed in 1928. The lists stay in this browser."
           >
             <ListEditor
               label="Those for whom prayers are desired"

@@ -86,6 +86,13 @@ test("the two prayers keep the 1928 bracketed clauses and their notes", () => {
     /to all men; \[particularly to those .* unto them\.\] We bless thee for our creation/,
   );
   assert.match(prayerText(PRAYER_ALL_CONDITIONS), /estate; \[especially those .* desired;\] that it may please thee/);
+  // With a list kept, the lead and the list stand where the clause was, and end as it did.
+  assert.equal(PRAYER_ALL_CONDITIONS.lead, "especially");
+  assert.equal(GENERAL_THANKSGIVING.lead, "particularly for");
+  for (const p of [PRAYER_ALL_CONDITIONS, GENERAL_THANKSGIVING]) {
+    assert.ok(p.clause.startsWith(p.lead.split(" ")[0]!));
+    assert.match(p.clause, /[;.]$/);
+  }
 });
 
 test("the shorter office rests on the 1928 rubrics", () => {

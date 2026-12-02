@@ -114,9 +114,16 @@ export function officePsalms(psalms: PsalmRef[], parts: Pick<OfficeParts, "psalm
   return parts.psalmLimit === null ? psalms : psalms.slice(0, parts.psalmLimit);
 }
 
-/** A prayer list as the line printed where the note was: "For Anna; the harvest." */
-export function namesLine(names: string[]): string {
-  if (!names.length) return "";
-  const line = `For ${names.join("; ")}`;
-  return /[.!?]$/.test(line) ? line : `${line}.`;
+/**
+ * A prayer list as it is said within the brackets: "Anna, John, and the harvest".
+ * Each entry loses the stop it may have been typed with, since the prayer runs on
+ * after it. Entries that hold a comma of their own are parted by semicolons.
+ */
+export function namesPhrase(names: string[]): string {
+  const said = names.map((name) => name.replace(/[\s.,;:!?]+$/, "")).filter(Boolean);
+  if (said.length < 2) return said[0] ?? "";
+  const mark = said.some((name) => /[,;]/.test(name)) ? ";" : ",";
+  const last = said[said.length - 1];
+  if (said.length === 2 && mark === ",") return `${said[0]} and ${last}`;
+  return `${said.slice(0, -1).join(`${mark} `)}${mark} and ${last}`;
 }

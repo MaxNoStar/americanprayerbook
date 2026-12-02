@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { psalmsFor30Day } from "../../data/psalter-30.ts";
 import { easterSunday, liturgicalDay } from "./calendar.ts";
-import { namesLine, officeParts, officePsalms } from "./compact-office.ts";
+import { namesPhrase, officeParts, officePsalms } from "./compact-office.ts";
 import { sanitizeSettings } from "./settings.ts";
 
 const addDays = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
@@ -120,9 +120,16 @@ test("the shorter office says the first appointed psalm; a Psalm 119 portion is 
   assert.deepEqual(officePsalms([], one), []);
 });
 
-test("a prayer list prints as one line where the note was", () => {
-  assert.equal(namesLine([]), "");
-  assert.equal(namesLine(["Anna"]), "For Anna.");
-  assert.equal(namesLine(["Anna", "the harvest", "a safe journey home"]), "For Anna; the harvest; a safe journey home.");
-  assert.equal(namesLine(["a son born!"]), "For a son born!");
+test("a prayer list is said as one phrase within the brackets", () => {
+  assert.equal(namesPhrase([]), "");
+  assert.equal(namesPhrase(["Anna"]), "Anna");
+  assert.equal(namesPhrase(["Anna", "John"]), "Anna and John");
+  assert.equal(namesPhrase(["Anna", "the harvest", "a safe journey home"]), "Anna, the harvest, and a safe journey home");
+  // An entry with its own comma would run into the next one.
+  assert.equal(namesPhrase(["Anna, my sister", "John"]), "Anna, my sister; and John");
+  assert.equal(namesPhrase(["Anna, my sister", "John", "Mary"]), "Anna, my sister; John; and Mary");
+  // The prayer goes on after the list, so a stop typed at the end of an entry is dropped.
+  assert.equal(namesPhrase(["a son born!", "the harvest."]), "a son born and the harvest");
+  assert.equal(namesPhrase(["...", "Anna"]), "Anna");
+  assert.equal(namesPhrase(["..."]), "");
 });
