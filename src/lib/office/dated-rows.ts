@@ -43,6 +43,10 @@ export function mmdd(date: Date): string {
  */
 export function tableRow(date: Date, cal: LiturgicalDay): [week: string, row: string] {
   const key = mmdd(date);
+  // The Fourth Week in Advent runs Monday to Friday and then "Christmas Eve", which is
+  // stored as its Saturday: 24 December reads it whatever day it falls on. When it is
+  // the Sunday, the Sunday keeps its row, and its evening is the Eve (see eves.ts).
+  if (key === "12-24" && !cal.isSunday) return ["advent-4", "sat"];
   const dated = DATED_ROWS[key];
   if (dated && (cal.season === "christmas" || cal.collectId === "epiphany")) {
     if (cal.isSunday && key !== "12-25" && key !== "01-06") {

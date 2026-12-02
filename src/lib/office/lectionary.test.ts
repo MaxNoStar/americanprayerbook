@@ -84,6 +84,8 @@ const lect1928 = JSON.parse(
     name: string;
     mp: { psalms: string[]; first: string; second: string };
     ep: { psalms: string[]; first: string; second: string };
+    eve?: { title: string; psalms: string[]; first: string; second: string };
+    notes?: Array<{ office: "mp" | "ep" | "eve"; lesson: "first" | "second"; read: string }>;
   }>;
 };
 
@@ -122,13 +124,19 @@ test("every 1928 holy-day lesson parses", () => {
   const failures: string[] = [];
   for (const h of lect1928.holyDays) {
     assert.equal(typeof h.day, "number", h.name);
-    for (const office of ["mp", "ep"] as const) {
+    for (const office of ["mp", "ep", "eve"] as const) {
+      const o = h[office];
+      if (!o) continue;
       for (const field of ["first", "second"] as const) {
-        const ref = h[office][field];
+        const ref = o[field];
         if (!ref) failures.push(`${h.name} ${office} ${field} empty`);
         else if (!parseLesson(ref).length) failures.push(`${h.name} ${office} ${field}: ${ref}`);
       }
-      if (!h[office].psalms.length) failures.push(`${h.name} ${office} psalms empty`);
+      if (!o.psalms.length) failures.push(`${h.name} ${office} psalms empty`);
+    }
+    for (const note of h.notes ?? []) {
+      if (!h[note.office]) failures.push(`${h.name}: a note to its ${note.office}, which it has not`);
+      if (!parseLesson(note.read).length) failures.push(`${h.name} note: ${note.read}`);
     }
   }
   assert.deepEqual(failures, []);
@@ -213,6 +221,11 @@ test("the Old Testament for First Lessons, the New for Second", () => {
   for (const h of lect1928.holyDays) {
     check(`${h.name} mp`, h.mp);
     check(`${h.name} ep`, h.ep);
+    if (h.eve) check(`${h.name} eve`, h.eve);
+    for (const note of h.notes ?? []) {
+      const o = h[note.office]!;
+      check(`${h.name} ${note.office} note`, { ...o, [note.lesson]: note.read });
+    }
   }
   assert.deepEqual(wrong, []);
 });
@@ -260,6 +273,17 @@ test("the days after Christmas read the row that bears their date", () => {
   assert.equal(rowOn(2027, 1, 5).ep.first, "Isaiah 49:1-7", "its evening is Epiphany Eve");
   assert.equal(rowOn(2027, 1, 7).title, "January 7");
   assert.equal(rowOn(2027, 1, 9).title, "January 9");
+});
+
+test("24 December reads the Christmas Eve row whatever day it falls on", () => {
+  // Thursday, Monday, Saturday; the Fourth Sunday in Advent keeps its own.
+  assert.equal(rowOn(2026, 12, 24).title, "Christmas Eve");
+  assert.equal(rowOn(2029, 12, 24).title, "Christmas Eve");
+  assert.equal(rowOn(2033, 12, 24).title, "Christmas Eve");
+  assert.equal(new Date(2028, 11, 24).getDay(), 0);
+  assert.equal(rowOn(2028, 12, 24), WEEKS_1928["advent-4"]!.sun);
+  // And the days before it are still the week's.
+  assert.equal(rowOn(2026, 12, 23), WEEKS_1928["advent-4"]!.wed);
 });
 
 test("the Sundays between Christmas and the Epiphany read their own rows", () => {

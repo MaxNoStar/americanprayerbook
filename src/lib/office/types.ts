@@ -69,6 +69,8 @@ export type ResolvedOffice = {
   lessonSource: string;
   collectId: string;
   sentenceSeason: Season | "any";
+  /** At Evening Prayer on the eve of a Feast with an Eve in the table, its title ("Eve of St. Andrew"). */
+  eve: string | null;
 };
 
 export type CreedId = "apostles" | "nicene";

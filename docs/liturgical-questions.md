@@ -206,9 +206,10 @@ sits between 14:1-11 and 18:1-4 and is read as 14:12-20; Isa. 10:1-11 sits befor
 and is read as 40:1-11; Rev. 19:1-46 is 19:1-16; Pet. 1:1-9 on January 11 is I Peter.
 
 What the table still does not do, deliberately left alone: it prints a second set
-of lessons for most Sundays, and the app takes the first; and it prints an Eve row
-for each Fixed Holy Day, with footnotes moving a few lessons in particular seasons,
-none of which the app reads. Those are features to add, not errors in what is there.
+of lessons for most Sundays, and the app takes the first. That is a feature to add, not
+an error in what is there. The Eve rows of the Fixed Holy Days, and the footnotes that
+move a few of their lessons in particular seasons, were left out here and are now read
+(item 17).
 
 `lectionary.test.ts` now checks that every week has its seven days and every office
 its psalms and both lessons, and tests the rubric that "the Old Testament is appointed
@@ -400,6 +401,53 @@ Eve, Regina caeli at Evening Prayer on Easter Even, Salve Regina on the eve of T
 Sunday. Ave Regina still begins the morning after the Purification. The hymn follows the
 eve's feast or season. The Friday and Saturday after Ascension Day, which read Ascension
 Day's Collect, had been given Easter hymns; they now have the Ascension's.
+
+### 17. The Eves of the Holy Days, and the table's footnotes — *fixed*
+
+The 1945 table opens: "On the following days, and their eves, if any, the Proper Psalms
+appointed in the Tables shall be used: Christmas, Epiphany, Purification, Ash Wednesday,
+Annunciation, Good Friday, Easter Day, Ascension Day, Whitsunday, Trinity Sunday,
+Transfiguration, All Saints, and Thanksgiving Day." Its table of the Fixed Holy Days prints
+an Eve row, for Evening Prayer only, above nineteen of them, from St. Andrew to All Saints.
+Christmas Eve and Epiphany Eve are rows of the Christian Year's own table ("Christmas Eve"
+and "January 5"); St. Stephen, St. John, the Innocents and the Circumcision have none. The
+app read none of the nineteen.
+
+**Evening Prayer now reads the Eve** whenever it belongs to the morrow by the rule of item
+16 and the table prints an Eve for the morrow: its psalms, its lessons, and its title under
+the day's name. So St. Andrew's Eve is read on 29 November except when that is Advent
+Sunday, which keeps its own evening; Ash Wednesday keeps its own on the eve of St. Matthias;
+and an ordinary Sunday before a Holy Day gives its evening to the Eve, as it gives its
+Collect. The Eve's lessons go with the 1928 propers, whichever table supplies the other
+days, as a Holy Day's own lessons do; its psalms with the 1928 psalter, or with the
+thirty-day psalter when proper psalms are on. Ascension Eve, Whitsun Eve and the eve of
+Trinity Sunday needed nothing: they always fall on the weekday the table prints them as.
+
+**Christmas Eve was read only on a Saturday.** The table's Fourth Week in Advent runs
+Monday to Friday and then "Christmas Eve", which the app stored as the week's Saturday.
+24 December now reads it whatever day it falls on. When it is the Fourth Sunday in Advent
+the Sunday keeps its morning, and Christmas Eve has the evening.
+
+**The footnotes** move seven lessons of the Fixed Holy Days in a part of the year, so that
+they do not repeat what the Christian Year is reading then:
+
+| Day | Service | Footnote | Read |
+|---|---|---|---|
+| Purification | Morning | After Septuagesima | Rom. 8:14-21 |
+| St. Paul | Eve | After Septuagesima | Acts 22:1-21 |
+| Annunciation | Morning | After Easter | 1 John 4:7-14 |
+| St. Barnabas | Morning | In the week of Trinity I | Luke 14:25-35 |
+| St. Barnabas | Evening | After Trinity III | Rom. 10:1-15 |
+| St. John Baptist | Eve | In the week after Trinity | Matt. 21:23-27 |
+| St. Peter | Morning | Before Trinity III | Acts 3 |
+
+Judgments, said so they can be overruled. "After Septuagesima" and "after Trinity III"
+include the Sunday itself; "before Trinity III" ends on the Saturday before it. "The week
+of Trinity I" is that Sunday and the six days after it; "the week after Trinity" is the six
+days after Trinity Sunday. The table's "Luke 14:25" is read to the end of the chapter. The
+Annunciation is after Easter only when Holy Week or Easter Week has moved it there. The
+footnotes are kept on the day the feast is actually kept, so a moved feast reads the
+footnote of the day it moved to.
 
 ## Open
 

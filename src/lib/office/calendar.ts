@@ -85,6 +85,11 @@ function dayNumber(d: Date): number {
   return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
 }
 
+/** Days from Easter Day of the same year: Septuagesima is -63, Trinity Sunday 56. */
+export function daysFromEaster(date: Date): number {
+  return dayNumber(date) - dayNumber(easterSunday(date.getFullYear()));
+}
+
 /**
  * The first of the Prayer Book's Tables of Precedence (p. li):
  *

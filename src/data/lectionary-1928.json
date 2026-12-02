@@ -7395,7 +7395,25 @@
         ],
         "first": "Jeremiah 1:4-10",
         "second": "Acts 26:1-23"
-      }
+      },
+      "eve": {
+        "title": "Eve of St. Paul",
+        "psalms": [
+          "Ps 1",
+          "Ps 19"
+        ],
+        "first": "Ecclesiasticus 39:1-10",
+        "second": "Galatians 1:1-5, 11-24"
+      },
+      "notes": [
+        {
+          "office": "eve",
+          "lesson": "second",
+          "read": "Acts 22:1-21",
+          "from": -63,
+          "rubric": "After Septuagesima, read Acts 22:1-21."
+        }
+      ]
     },
     {
       "month": 2,
@@ -7415,7 +7433,25 @@
         ],
         "first": "Haggai 2:1-9",
         "second": "1 John 3:1-8"
-      }
+      },
+      "eve": {
+        "title": "Eve of the Purification",
+        "psalms": [
+          "Ps 113",
+          "Ps 122"
+        ],
+        "first": "Exodus 13:11-16",
+        "second": "Hebrews 10:1-10"
+      },
+      "notes": [
+        {
+          "office": "mp",
+          "lesson": "second",
+          "read": "Romans 8:14-21",
+          "from": -63,
+          "rubric": "After Septuagesima, read Rom. 8:14-21."
+        }
+      ]
     },
     {
       "month": 2,
@@ -7435,6 +7471,14 @@
         ],
         "first": "1 Samuel 12:1-5",
         "second": "Acts 20:17-35"
+      },
+      "eve": {
+        "title": "Eve of St. Matthias",
+        "psalms": [
+          "Ps 33"
+        ],
+        "first": "1 Samuel 16:1-13",
+        "second": "1 John 2:15-29"
       }
     },
     {
@@ -7456,7 +7500,25 @@
         ],
         "first": "1 Samuel 2:1-10",
         "second": "Matthew 1:18-23"
-      }
+      },
+      "eve": {
+        "title": "Eve of the Annunciation",
+        "psalms": [
+          "Ps 111",
+          "Ps 131"
+        ],
+        "first": "Genesis 3:1-15",
+        "second": "Romans 5:12-21"
+      },
+      "notes": [
+        {
+          "office": "mp",
+          "lesson": "second",
+          "read": "1 John 4:7-14",
+          "from": 1,
+          "rubric": "After Easter, read 1 John 4:7-14."
+        }
+      ]
     },
     {
       "month": 4,
@@ -7476,6 +7538,15 @@
         ],
         "first": "Ecclesiasticus 2:1-11",
         "second": "2 Timothy 4:1-11, 16-18"
+      },
+      "eve": {
+        "title": "Eve of St. Mark",
+        "psalms": [
+          "Ps 67",
+          "Ps 96"
+        ],
+        "first": "Ecclesiasticus 51:13-22",
+        "second": "Acts 12:25-13:3"
       }
     },
     {
@@ -7495,6 +7566,14 @@
         ],
         "first": "Isaiah 30:18-21",
         "second": "John 17:1-8"
+      },
+      "eve": {
+        "title": "Eve of St. Philip and St. James",
+        "psalms": [
+          "Ps 119:33-48"
+        ],
+        "first": "Proverbs 4:7-18",
+        "second": "John 12:20-26"
       }
     },
     {
@@ -7516,7 +7595,33 @@
         ],
         "first": "Isaiah 42:5-12",
         "second": "Acts 14:8-28"
-      }
+      },
+      "eve": {
+        "title": "Eve of St. Barnabas",
+        "psalms": [
+          "Ps 112",
+          "Ps 146"
+        ],
+        "first": "Ecclesiasticus 31:3-11",
+        "second": "Acts 4:32-37"
+      },
+      "notes": [
+        {
+          "office": "mp",
+          "lesson": "second",
+          "read": "Luke 14:25-35",
+          "from": 63,
+          "to": 69,
+          "rubric": "In the week of Trinity I, read Luke 14:25."
+        },
+        {
+          "office": "ep",
+          "lesson": "second",
+          "read": "Romans 10:1-15",
+          "from": 77,
+          "rubric": "After Trinity III, read Rom. 10:1-15."
+        }
+      ]
     },
     {
       "month": 6,
@@ -7537,7 +7642,25 @@
         ],
         "first": "Malachi 4",
         "second": "Matthew 11:2-19"
-      }
+      },
+      "eve": {
+        "title": "Eve of St. John Baptist",
+        "psalms": [
+          "Ps 103"
+        ],
+        "first": "Ecclesiasticus 48:1-10",
+        "second": "Luke 1:5-23"
+      },
+      "notes": [
+        {
+          "office": "eve",
+          "lesson": "second",
+          "read": "Matthew 21:23-27",
+          "from": 57,
+          "to": 62,
+          "rubric": "In the week after Trinity, read Matt. 21:23-27."
+        }
+      ]
     },
     {
       "month": 6,
@@ -7558,7 +7681,24 @@
         ],
         "first": "Ezekiel 34:11-16",
         "second": "John 21:15-22"
-      }
+      },
+      "eve": {
+        "title": "Eve of St. Peter",
+        "psalms": [
+          "Ps 118"
+        ],
+        "first": "Ezekiel 3:4-11",
+        "second": "Acts 4:8-20"
+      },
+      "notes": [
+        {
+          "office": "mp",
+          "lesson": "second",
+          "read": "Acts 3",
+          "to": 76,
+          "rubric": "Before Trinity III, read Acts 3."
+        }
+      ]
     },
     {
       "month": 7,
@@ -7577,6 +7717,15 @@
         ],
         "first": "Jeremiah 26:8-15",
         "second": "Matthew 10:16-32"
+      },
+      "eve": {
+        "title": "Eve of St. James",
+        "psalms": [
+          "Ps 112",
+          "Ps 113"
+        ],
+        "first": "Exodus 3:1-15",
+        "second": "Mark 1:14-20"
       }
     },
     {
@@ -7597,6 +7746,15 @@
         ],
         "first": "Exodus 24:12-18",
         "second": "Philippians 3:13-21"
+      },
+      "eve": {
+        "title": "Eve of the Transfiguration",
+        "psalms": [
+          "Ps 97",
+          "Ps 99"
+        ],
+        "first": "1 Kings 19:1-12",
+        "second": "2 Corinthians 4:1-6"
       }
     },
     {
@@ -7617,6 +7775,15 @@
         ],
         "first": "Isaiah 66:1-2, 18-23",
         "second": "1 Peter 5:1-11"
+      },
+      "eve": {
+        "title": "Eve of St. Bartholomew",
+        "psalms": [
+          "Ps 1",
+          "Ps 15"
+        ],
+        "first": "Deuteronomy 18:15-19",
+        "second": "Luke 6:12-23"
       }
     },
     {
@@ -7637,6 +7804,15 @@
         ],
         "first": "Job 28:12-28",
         "second": "1 Timothy 6:6-19"
+      },
+      "eve": {
+        "title": "Eve of St. Matthew",
+        "psalms": [
+          "Ps 65",
+          "Ps 117"
+        ],
+        "first": "1 Chronicles 29:9-17",
+        "second": "Romans 10:1-15"
       }
     },
     {
@@ -7657,6 +7833,15 @@
         ],
         "first": "2 Kings 6:8-17",
         "second": "Acts 12:1-11"
+      },
+      "eve": {
+        "title": "Eve of St. Michael and All Angels",
+        "psalms": [
+          "Ps 148",
+          "Ps 150"
+        ],
+        "first": "Daniel 12:1-3",
+        "second": "Revelation 5"
       }
     },
     {
@@ -7677,6 +7862,14 @@
         ],
         "first": "Ecclesiasticus 38:1-14",
         "second": "Colossians 4:2-18"
+      },
+      "eve": {
+        "title": "Eve of St. Luke",
+        "psalms": [
+          "Ps 103"
+        ],
+        "first": "Ezekiel 47:1-2, 6-8, 12",
+        "second": "Luke 1:1-4"
       }
     },
     {
@@ -7697,6 +7890,14 @@
         ],
         "first": "Deuteronomy 32:1-4",
         "second": "John 14:15-31"
+      },
+      "eve": {
+        "title": "Eve of St. Simon and St. Jude",
+        "psalms": [
+          "Ps 66"
+        ],
+        "first": "Isaiah 4:2-6",
+        "second": "Acts 1:6-14"
       }
     },
     {
@@ -7718,6 +7919,15 @@
         ],
         "first": "Wisdom 5:1-5, 14-16",
         "second": "Revelation 21:1-4,22-22:5"
+      },
+      "eve": {
+        "title": "Eve of All Saints",
+        "psalms": [
+          "Ps 97",
+          "Ps 112"
+        ],
+        "first": "Ecclesiasticus 44:1-15",
+        "second": "Hebrews 11:32-12:2"
       }
     },
     {
@@ -7738,6 +7948,15 @@
         ],
         "first": "Zechariah 8:20-23",
         "second": "John 12:20-36"
+      },
+      "eve": {
+        "title": "Eve of St. Andrew",
+        "psalms": [
+          "Ps 102:15-28",
+          "Ps 117"
+        ],
+        "first": "Isaiah 49:1-6",
+        "second": "1 Corinthians 4:1-16"
       }
     },
     {
@@ -7758,6 +7977,15 @@
         ],
         "first": "Isaiah 43:8-13",
         "second": "1 Peter 1:3-9"
+      },
+      "eve": {
+        "title": "Eve of St. Thomas",
+        "psalms": [
+          "Ps 23",
+          "Ps 121"
+        ],
+        "first": "2 Samuel 15:17-21",
+        "second": "John 11:1-16"
       }
     },
     {

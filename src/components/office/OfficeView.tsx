@@ -136,6 +136,9 @@ export function OfficeView({
           </button>
           <div className="min-w-0 flex-1 text-center">
             <h1 className="font-display text-2xl leading-tight text-balance">{cal.sundayName}</h1>
+            {resolved.eve ? (
+              <p className="font-display text-sm italic leading-tight text-balance text-rubric">{resolved.eve}</p>
+            ) : null}
             {devotion ? (
               <p className="font-display text-sm italic leading-tight text-balance text-rubric">{devotion.name}</p>
             ) : null}
