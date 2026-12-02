@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { devotionalOn } from "../../data/sanctorale.ts";
 import { eveOf, liturgicalDay } from "./calendar.ts";
 import { appointedHymn, type Hymn } from "./hymns.ts";
 
@@ -23,7 +24,7 @@ test("the 1916 hymnal appoints a hymn for the feast, the saint, or the season", 
   assert.equal(hymns.length, 563);
   const christmas = on("2026-12-25", "mp");
   assert.equal(christmas.section, "Christmas");
-  const stephen = on("2026-12-26", "ep");
+  const stephen = on("2026-12-26", "mp");
   assert.equal(stephen.section, "St. Stephen");
   const paul = on("2026-01-25", "mp", { name: "Gregory the Theologian", memorial: "Saint Gregory the Theologian" });
   assert.equal(paul.section, "Conversion of St. Paul");
@@ -39,7 +40,7 @@ test("the 1916 hymnal appoints a hymn for the feast, the saint, or the season", 
 
   const patrick = on("2026-03-17", "mp", { name: "Patrick, Bishop", memorial: "Saint Patrick" });
   assert.equal(patrick.section, "All Saints");
-  const baptist = on("2026-08-29", "ep", {
+  const baptist = on("2026-08-29", "mp", {
     name: "The Beheading of St. John Baptist",
     memorial: "Saint John Baptist",
   });
@@ -88,4 +89,49 @@ test("Evening Prayer on the eve of a greater Feast sings the Feast's hymns", () 
   assert.equal(sectionAt("2027-02-01", "ep"), "The Presentation of Christ, or Purification of St. Mary");
   // An ordinary Saturday keeps the Evening hymns.
   assert.equal(sectionAt("2026-07-11", "ep"), "Evening");
+});
+
+test("Morning and Evening Prayer never have the same hymn on one day", () => {
+  // Every date of twelve years, with the devotional kalendar off and on.
+  for (let d = new Date(2024, 0, 1); d.getFullYear() < 2036; d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1)) {
+    const day = liturgicalDay(d);
+    for (const devotion of [null, devotionalOn(d.getMonth() + 1, d.getDate())]) {
+      const mp = appointedHymn(hymns, d, "mp", day, devotion);
+      const ep = appointedHymn(hymns, d, "ep", day, devotion, eveOf(d));
+      const when = `${d.toDateString()} ${devotion?.name ?? ""}`;
+      assert.ok(mp && ep, when);
+      assert.notEqual(ep.n, mp.n, when);
+      assert.notEqual(ep.title, mp.title, when);
+      assert.ok(ep.verses.length <= 9 && mp.verses.length <= 9, when);
+    }
+  }
+});
+
+test("where a section has the one hymn, Evening Prayer turns to a companion", () => {
+  // Friday: its hymn in the morning, an Evening hymn at night.
+  assert.equal(sectionAt("2026-07-10", "mp"), "Friday");
+  assert.equal(sectionAt("2026-07-10", "ep"), "Evening");
+  // A saint's day: the saint's hymn, then one for All Saints.
+  assert.equal(sectionAt("2026-06-29", "mp"), "St. Peter");
+  assert.equal(sectionAt("2026-06-29", "ep"), "All Saints");
+  // In Christmastide, and from Septuagesima, the season's: some All Saints' hymns say Alleluia.
+  assert.equal(sectionAt("2026-12-26", "mp"), "St. Stephen");
+  assert.equal(sectionAt("2026-12-26", "ep"), "Christmas");
+  assert.equal(sectionAt("2026-02-24", "mp"), "St. Matthias");
+  assert.equal(sectionAt("2026-02-24", "ep"), "Ash Wednesday and Lent");
+  // A section with two keeps the Feast at both offices.
+  assert.equal(sectionAt("2026-12-21", "mp"), "St. Thomas");
+  assert.equal(sectionAt("2026-12-21", "ep"), "St. Thomas");
+});
+
+test("Advent's hymns differ at morning and evening, and go round the section", () => {
+  // The evening once stood 17 places on, and Advent has 17 hymns short enough for the office.
+  const seen = new Set<string>();
+  for (let date = 1; date <= 19; date++) {
+    for (const office of ["mp", "ep"] as const) seen.add(on(`2026-12-${String(date).padStart(2, "0")}`, office).n);
+  }
+  assert.notEqual(on("2026-12-02", "mp").n, on("2026-12-02", "ep").n);
+  // Advent Sunday's hymn at night is not the next morning's.
+  assert.notEqual(on("2026-11-29", "ep").n, on("2026-11-30", "mp").n);
+  assert.ok(seen.size >= 15, `${seen.size} hymns`);
 });
