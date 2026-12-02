@@ -1,11 +1,12 @@
-# Deploys dist/ to GitHub Pages.
+# Deploys dist/ to GitHub Pages at https://maxnostar.github.io/americanprayerbook/
 #
-# DISABLED until a host is chosen: the `if: false` below stops it running.
-# To turn it on:
-#   1. Settings -> Pages -> Source: "GitHub Actions".
-#   2. Delete the `if: false` line.
-#   3. If the site will live at https://<user>.github.io/<repo>/ rather than
-#      at the root of a domain, set BASE_PATH below to "/<repo>/".
+# Pages must be set to deploy from GitHub Actions (Settings -> Pages -> Source).
+# BASE_PATH is the path the site is served from: "/<repo>/" for a project page,
+# or "/" for the root of a custom domain.
+#
+# Two jobs, as GitHub recommends: the deploy job starts only once the build's
+# upload has finished, so it never looks for the artifact before it is listed,
+# and a failed deploy can be re-run on its own.
 name: Deploy
 
 on:
@@ -20,18 +21,15 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -40,12 +38,19 @@ jobs:
 
       - run: npm run build
         env:
-          # Root of a custom domain. For a project page, use "/<repo>/".
           BASE_PATH: /americanprayerbook/
 
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
