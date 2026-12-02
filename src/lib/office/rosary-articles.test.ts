@@ -12,11 +12,10 @@ import {
   anglicanSteps,
   fiveDecadeLandmarks,
   fiveDecadeSteps,
-  pachomiusLandmarks,
-  pachomiusSteps,
   trentMysteries,
   trentSteps,
 } from "../../data/rosary.ts";
+import * as Rosary from "../../data/rosary.ts";
 
 test("1928 Articles of Religion are thirty-nine, with the American omission of XXI", () => {
   assert.equal(ARTICLES.length, 39);
@@ -142,37 +141,7 @@ test("Trent rosary may be said with the Luminous mysteries", () => {
   assert.equal(steps.find((s) => s.id === "hail-holy-queen")?.prayer, HAIL_HOLY_QUEEN);
 });
 
-test("the rule of Saint Pachomius is the Trisagion, the Lord’s Prayer, Psalm 50, the Creed, and one hundred Jesus Prayers", () => {
-  const steps = pachomiusSteps();
-  const jesus = steps.filter((s) => s.id.startsWith("p-jesus-"));
-  assert.equal(jesus.length, 100);
-  assert.ok(jesus.every((s) => s.prayer === "O Lord, Jesus Christ, Son of God, have mercy on me, a sinner."));
-  const trisagion = steps.find((s) => s.id === "p-trisagion");
-  assert.equal(trisagion?.prayer, "Holy God, Holy Mighty, Holy Immortal, have mercy on us.");
-  assert.match(trisagion?.label ?? "", /3×/);
-  assert.match(steps.find((s) => s.id === "p-kyrie-b")?.label ?? "", /12×/);
-  assert.equal(steps.filter((s) => s.label.startsWith("Lord, have mercy")).length, 3);
-  const glories = steps.filter((s) => s.label === "Glory be");
-  assert.equal(glories.length, 4);
-  assert.ok(glories.every((s) => /both now and ever, and unto the ages of ages/.test(s.prayer)));
-  const psalm = steps.find((s) => s.id === "p-psalm");
-  assert.equal(psalm?.label, "Psalm 50");
-  assert.match(psalm?.prayer ?? "", /Have mercy on me, O God, according to Thy great mercy/);
-  const creed = steps.find((s) => s.id === "p-creed")?.prayer ?? "";
-  assert.match(creed, /I believe in one God/);
-  assert.match(creed, /Who proceedeth from the Father;/);
-  assert.doesNotMatch(creed, /proceedeth from the Father and the Son/);
-  assert.match(creed, /age to come/);
-  const our = steps.find((s) => s.id === "p-of");
-  assert.match(our?.prayer ?? "", /forgive us our debts/);
-  assert.match(our?.prayer ?? "", /deliver us from the evil one/);
-  assert.doesNotMatch(our?.prayer ?? "", /For thine is the kingdom/);
-  assert.match(steps.find((s) => s.id === "p-have-mercy-us")?.prayer ?? "", /have mercy on us/);
-  assert.match(steps.find((s) => s.id === "p-meet")?.prayer ?? "", /Theotokos/);
-  const marks = pachomiusLandmarks(steps);
-  assert.equal(marks[0]?.id, "opening");
-  assert.equal(steps[marks.find((m) => m.id === "p-psalm")!.index]?.label, "Psalm 50");
-  assert.equal(steps[marks.find((m) => m.id === "p-jesus-50")!.index]?.hailIndex, 50);
-  assert.match(steps[steps.length - 1]?.prayer ?? "", /Lover of mankind/);
-  assert.equal(steps[0]?.prayer.startsWith("Through the prayers of our holy Fathers"), true);
+test("the Prayer Rule of Saint Pachomius has been taken out", () => {
+  assert.equal("pachomiusSteps" in Rosary, false);
+  assert.equal("pachomiusLandmarks" in Rosary, false);
 });

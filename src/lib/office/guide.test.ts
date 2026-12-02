@@ -34,7 +34,7 @@ test("first-time guide explains the office, settings, rosary, articles, and priv
   assert.match(all, /1687/);
   assert.match(all, /Anglican rosary/);
   assert.match(all, /Pre-Trent/);
-  assert.match(all, /Pachomius/);
+  assert.doesNotMatch(all, /Pachomius/);
   assert.match(all, /Trent/);
   assert.match(all, /Hymnal of 1916/);
   assert.match(all, /before Benedictus/);

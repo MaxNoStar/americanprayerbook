@@ -3,7 +3,7 @@ import { RosaryView } from "@/components/rosary/RosaryView";
 import { suggestedSet } from "@/data/rosary";
 import type { RosaryKind, RosarySet } from "@/lib/office/types";
 
-const KINDS: RosaryKind[] = ["anglican", "pachomius", "trent", "five-decade"];
+const KINDS: RosaryKind[] = ["anglican", "trent", "five-decade"];
 const SETS: RosarySet[] = ["joyful", "sorrowful", "glorious", "luminous"];
 
 export const Route = createFileRoute("/rosary")({

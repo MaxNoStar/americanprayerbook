@@ -82,7 +82,7 @@ export type ThemeId = "auto" | "light" | "dark";
 export type AppSection = "office" | "bible" | "rosary" | "hymnal" | "articles" | "guide";
 export type ArticlesPane = "articles" | "homilies" | "confessions";
 export type BiblePane = "lessons" | "browse";
-export type RosaryKind = "five-decade" | "anglican" | "trent" | "pachomius";
+export type RosaryKind = "five-decade" | "anglican" | "trent";
 export type RosarySet = "joyful" | "sorrowful" | "glorious" | "luminous";
 
 export type Settings = {

@@ -7,8 +7,6 @@ import {
   anglicanSteps,
   decadeLandmarks,
   fiveDecadeSteps,
-  pachomiusLandmarks,
-  pachomiusSteps,
   trentSteps,
   type RosaryLandmark,
   type RosaryStep,
@@ -37,12 +35,11 @@ export function RosaryView({
 
   const steps = useMemo(() => {
     if (kind === "anglican") return anglicanSteps();
-    if (kind === "pachomius") return pachomiusSteps();
     if (kind === "trent") return trentSteps(set);
     return fiveDecadeSteps(set);
   }, [kind, set]);
   const landmarks = useMemo(
-    () => (kind === "anglican" ? [] : kind === "pachomius" ? pachomiusLandmarks(steps) : decadeLandmarks(steps)),
+    () => (kind === "anglican" ? [] : decadeLandmarks(steps)),
     [kind, steps],
   );
 
@@ -92,16 +89,14 @@ export function RosaryView({
         <div className="mx-auto max-w-3xl px-4 py-3 flex items-center gap-2">
           <div className="flex-1 min-w-0">
             <p className="font-ui text-xs tracking-widest uppercase text-rubric">
-              {kind === "anglican" ? "Thirty-three beads" : kind === "pachomius" ? "The angelic rule" : "Five decades"}
+              {kind === "anglican" ? "Thirty-three beads" : "Five decades"}
             </p>
             <h1 className="font-display text-xl text-ink leading-tight">
               {kind === "anglican"
                 ? "The Anglican Rosary"
                 : kind === "trent"
                   ? "The Rosary of Trent"
-                  : kind === "pachomius"
-                    ? "The Rule of St. Pachomius"
-                    : "The Pre-Trent Rosary"}
+                  : "The Pre-Trent Rosary"}
             </h1>
           </div>
           <Button
@@ -125,13 +120,11 @@ export function RosaryView({
           <KindToggle value={kind} onChange={onKindChange} />
           {kind !== "anglican" ? (
             <>
-              {kind === "pachomius" ? null : (
-                <SetToggle
-                  value={set}
-                  sets={["joyful", "sorrowful", "glorious", "luminous"]}
-                  onChange={onSetChange}
-                />
-              )}
+              <SetToggle
+                value={set}
+                sets={["joyful", "sorrowful", "glorious", "luminous"]}
+                onChange={onSetChange}
+              />
               <JumpMenu
                 open={jumpOpen}
                 onToggle={() => setJumpOpen((v) => !v)}
@@ -151,9 +144,7 @@ export function RosaryView({
               ? "The Cross, an invitatory bead, four cruciforms, and four weeks of seven: the Jesus Prayer and the Trisagion."
               : kind === "trent"
                 ? "The Hail Mary is the full form fixed by the time of Trent. The Glorious mysteries close with the Assumption and the Coronation, and the Luminous mysteries may also be said. The Fatima prayer follows each Glory be. Hail, holy Queen follows the decades."
-                : kind === "pachomius"
-                  ? "The rule an angel gave to Saint Pachomius: the Trisagion, the Lord’s Prayer, the fiftieth Psalm, the Creed, and one hundred times the Jesus Prayer."
-                  : "The Pre-Trent rosary. The Hail Mary ends at the Holy Name. The last Glorious mysteries are the Communion of Saints and the coming of the new heaven and the new earth."}
+                : "The Pre-Trent rosary. The Hail Mary ends at the Holy Name. The last Glorious mysteries are the Communion of Saints and the coming of the new heaven and the new earth."}
           </p>
         ) : null}
         {current.mystery ? (
@@ -170,8 +161,6 @@ export function RosaryView({
 
         {kind === "anglican" ? (
           <AnglicanBeads steps={steps} index={step} />
-        ) : kind === "pachomius" ? (
-          <PachomiusBeads step={current} />
         ) : (
           <DecadeBeads step={current} />
         )}
@@ -239,7 +228,6 @@ function KindToggle({
           ["anglican", "Anglican"],
           ["five-decade", "Pre-Trent"],
           ["trent", "Trent"],
-          ["pachomius", "Pachomius"],
         ] as const
       ).map(([id, label]) => (
         <button
@@ -403,42 +391,6 @@ function DecadeBeads({ step }: { step: RosaryStep }) {
           )}
         />
       )}
-    </div>
-  );
-}
-
-function PachomiusBeads({ step }: { step: RosaryStep }) {
-  const n = step.id.startsWith("p-jesus-") ? (step.hailIndex ?? 0) : 0;
-  if (!n) {
-    return <p className="my-5 text-center font-ui text-xs tracking-wide text-muted">{step.label}</p>;
-  }
-  const group = Math.ceil(n / 10);
-  const within = ((n - 1) % 10) + 1;
-  return (
-    <div className="flex flex-col items-center gap-3 my-5" aria-hidden>
-      <div className="flex items-center gap-2">
-        {Array.from({ length: 10 }, (_, i) => (
-          <span
-            key={i}
-            className={cn(
-              "size-2.5 rounded-full",
-              group === i + 1 ? "bg-rubric scale-125" : group > i + 1 ? "bg-ink" : "bg-rule",
-            )}
-          />
-        ))}
-      </div>
-      <div className="flex justify-center gap-1.5">
-        {Array.from({ length: 10 }, (_, i) => (
-          <span
-            key={i}
-            className={cn(
-              "size-2 rounded-full",
-              within === i + 1 ? "bg-rubric scale-125" : within > i + 1 ? "bg-ink" : "bg-rule",
-            )}
-          />
-        ))}
-      </div>
-      <p className="font-ui text-xs text-muted tabular-nums">{n} of 100</p>
     </div>
   );
 }

@@ -49,7 +49,6 @@ export const GUIDE_SECTIONS: GuideSection[] = [
       "The Anglican rosary is the usual form here: thirty-three beads, the Trisagion on the cruciforms and the Jesus Prayer on the weeks.",
       "The Pre-Trent rosary uses the older Hail Mary, ending at the Holy Name, and Joyful, Sorrowful, Glorious, and Luminous mysteries. The Glorious mysteries keep the Communion of Saints and the New Heaven and the New Earth in the last two decades.",
       "The Rosary of Trent uses the full Hail Mary. The Glorious mysteries close with the Assumption and the Coronation, and the Luminous mysteries may be said as well. The Fatima prayer follows the Glory be of each decade. Hail, holy Queen follows the decades, and the prayer to Saint Michael is said before the Sign of the Cross. You may reset or jump to a mystery as you pray.",
-      "The Prayer Rule of Saint Pachomius is also here, as the angel gave it: the Trisagion, the Lord’s Prayer, the fiftieth Psalm, the Creed, and the Jesus Prayer one hundred times.",
     ],
   },
   {
