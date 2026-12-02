@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { CalendarDays, ChevronLeft, ChevronRight, Settings2, Sunrise, Sunset } from "lucide-react";
 import { AfterCollects } from "./AfterCollects";
+import { BracketedPrayer } from "./BracketedPrayer";
 import { MarianAnthem } from "./MarianAnthem";
 import { Rubric } from "./Rubric";
 import { SettingsPanel } from "./SettingsPanel";
@@ -14,6 +15,7 @@ import { devotionalOn } from "@/data/sanctorale";
 import * as L from "@/data/liturgy";
 import { longDate, officeCollects } from "@/lib/office/calendar";
 import { loadLesson, loadPsalms, type LoadedVerse } from "@/lib/office/bible";
+import { officeParts, officePsalms } from "@/lib/office/compact-office";
 import { resolveOffice } from "@/lib/office/lectionary";
 import { isEasterDay, mayOmitVenite, sentenceOccasion, veniteAntiphon } from "@/lib/office/seasonal";
 import { selectSettings, useOfficeStore } from "@/lib/office/settings";
@@ -99,9 +101,12 @@ export function OfficeView({
     [date, office, settings],
   );
 
-  const hymnsOn = settings.hymns !== false;
   const isMp = office === "mp";
   const cal = resolved.calendar;
+  const parts = officeParts(office, cal, settings);
+  // Memoised: PsalmSection reloads whenever the array it is given changes.
+  const psalmLimit = parts.psalmLimit;
+  const psalms = useMemo(() => officePsalms(resolved.psalms, { psalmLimit }), [resolved.psalms, psalmLimit]);
   const devotion = settings.devotionalKalendar ? devotionalOn(date.getMonth() + 1, date.getDate()) : null;
   // The 1928 Table of Fasts, named. Ember and Rogation Days are the more
   // particular observance, so they are what the day is called when it is one;
@@ -193,21 +198,32 @@ export function OfficeView({
         <p className="drop">{sentence.text}</p>
         <p className="mt-1 text-sm italic text-ink-soft">{sentence.ref}</p>
 
-        <Rubric>Then the Minister shall say,</Rubric>
-        <p className="drop">{settings.extraPrayers ? L.EXHORTATION : L.SHORT_EXHORTATION}</p>
-        <Rubric>A General Confession. To be said by the whole Congregation, after the Minister, all kneeling.</Rubric>
-        <p className="drop whitespace-pre-wrap">{L.CONFESSION}</p>
-        {settings.layReader ? (
+        {parts.penitence ? (
           <>
-            <Rubric>{L.LAY_COLLECT_RUBRIC}</Rubric>
-            <p className="drop whitespace-pre-wrap">{L.LAY_COLLECT}</p>
+            <Rubric>Then the Minister shall say,</Rubric>
+            <p className="drop">{parts.longExhortation ? L.EXHORTATION : L.SHORT_EXHORTATION}</p>
+            <Rubric>A General Confession. To be said by the whole Congregation, after the Minister, all kneeling.</Rubric>
+            <p className="drop whitespace-pre-wrap">{L.CONFESSION}</p>
+            {settings.layReader ? (
+              <>
+                <Rubric>{L.LAY_COLLECT_RUBRIC}</Rubric>
+                <p className="drop whitespace-pre-wrap">{L.LAY_COLLECT}</p>
+              </>
+            ) : (
+              <>
+                <Rubric>The Declaration of Absolution, or Remission of Sins. To be made by the Priest alone, standing; the People still kneeling.</Rubric>
+                <p className="drop whitespace-pre-wrap">{L.ABSOLUTION}</p>
+              </>
+            )}
           </>
-        ) : (
+        ) : null}
+        {parts.openingSalutation ? (
           <>
-            <Rubric>The Declaration of Absolution, or Remission of Sins. To be made by the Priest alone, standing; the People still kneeling.</Rubric>
-            <p className="drop whitespace-pre-wrap">{L.ABSOLUTION}</p>
+            <Rubric>{L.PASS_TO_LORDS_PRAYER_RUBRIC[office]}</Rubric>
+            <Dialogue rows={[settings.layReader ? L.LAY_SALUTATION : L.SALUTATION]} />
+            <p className="my-3">Let us pray.</p>
           </>
-        )}
+        ) : null}
         <Rubric>
           {isMp
             ? "Then the Minister shall kneel, and say the Lord’s Prayer; the People still kneeling, and repeating it with him, both here, and wheresoever else it is used in Divine Service."
@@ -238,7 +254,7 @@ export function OfficeView({
               </>
             ) : (
               <>
-                {antiphon ? (
+                {antiphon && parts.antiphon ? (
                   <>
                     <Rubric>{antiphon.occasion}</Rubric>
                     <p className="text-center italic">{antiphon.text}</p>
@@ -260,19 +276,19 @@ export function OfficeView({
         )}
 
         <PsalmSection
-          psalms={resolved.psalms}
+          psalms={psalms}
           translation={settings.translation}
           psalmText={settings.psalmText ?? "bcp1928"}
           onRsvp={(verses) =>
             setRsvp({
-              title: resolved.psalms.map(formatPsalmRef).join("; "),
+              title: psalms.map(formatPsalmRef).join("; "),
               subtitle: "The Psalms",
               verses,
             })
           }
         />
 
-        {!isMp ? (
+        {!isMp && parts.gloriaInExcelsis ? (
           <>
             <Rubric>
               At the end of the whole portion or Selection of Psalms for the day, shall be sung or said the Gloria
@@ -311,7 +327,7 @@ export function OfficeView({
           </>
         ) : (
           <>
-            {hymnsOn ? (
+            {parts.hymns ? (
               <HymnText
                 hymn={hymnFor(date, "ep", cal, devotion)}
                 rubric="Here may be sung a Hymn, before Magnificat."
@@ -345,8 +361,9 @@ export function OfficeView({
         />
 
         {isMp ? (
+          parts.mpSecondCanticle ? (
           <>
-            {hymnsOn ? (
+            {parts.hymns ? (
               <HymnText
                 hymn={hymnFor(date, "mp", cal, devotion)}
                 rubric="Here may be sung a Hymn, before Benedictus."
@@ -366,6 +383,7 @@ export function OfficeView({
               <Canticle title="Jubilate Deo" lines={L.JUBILATE} />
             )}
           </>
+          ) : null
         ) : (
           <>
             <OptionToggle
@@ -404,9 +422,11 @@ export function OfficeView({
         <Rubric>And after that, these Prayers following, the People devoutly kneeling; the Minister first pronouncing,</Rubric>
         <Dialogue rows={[settings.layReader ? L.LAY_SALUTATION : L.SALUTATION]} />
         <p className="my-3">Let us pray.</p>
-        <Rubric>Here, if it hath not already been said, shall follow the Lord’s Prayer.</Rubric>
+        {parts.lordsPrayerRubric ? (
+          <Rubric>Here, if it hath not already been said, shall follow the Lord’s Prayer.</Rubric>
+        ) : null}
         <Rubric>Then the Minister shall say,</Rubric>
-        <Dialogue rows={isMp ? L.SUFFRAGES_MP : L.SUFFRAGES_EP} />
+        <Dialogue rows={parts.suffrages === "mp" ? L.SUFFRAGES_MP : L.SUFFRAGES_EP} />
 
         <section className="my-8" id="prayers">
           <h3 className="mb-3 text-center font-display text-lg">The Collect of the Day</h3>
@@ -423,7 +443,7 @@ export function OfficeView({
           ))}
         </section>
 
-        {devotion ? (
+        {devotion && parts.devotion ? (
           <section className="my-8" id="saint">
             <p className="rubric mb-2 text-center">A Saint’s Day</p>
             <h3 className="mb-4 text-center font-display text-xl">{devotion.name}</h3>
@@ -431,7 +451,7 @@ export function OfficeView({
           </section>
         ) : null}
 
-        {isMp ? (
+        {!parts.fixedCollects ? null : isMp ? (
           <>
             <section className="my-8">
               <h3 className="mb-3 text-center font-display text-lg">A Collect for Peace</h3>
@@ -455,13 +475,37 @@ export function OfficeView({
           </>
         )}
 
-        {settings.marianAnthems ? <MarianAnthem date={date} office={office} /> : null}
+        {parts.marianAnthem ? <MarianAnthem date={date} office={office} /> : null}
 
-        <AfterCollects
-          office={office}
-          value={settings.afterCollects ?? "prayers"}
-          onChange={(afterCollects) => patch({ afterCollects })}
-        />
+        {parts.afterCollects ? (
+          <AfterCollects
+            office={office}
+            value={settings.afterCollects ?? "prayers"}
+            onChange={(afterCollects) => patch({ afterCollects })}
+          />
+        ) : null}
+
+        {parts.compact ? <Rubric>{L.END_OFFICE_RUBRIC[office]}</Rubric> : null}
+        {parts.reflection ? (
+          <section className="my-8" id="reflection">
+            <h3 className="mb-3 text-center font-display text-lg">A Time for Reflection</h3>
+            <p className="text-center italic text-ink-soft">{L.REFLECTION}</p>
+          </section>
+        ) : null}
+        {parts.closingPrayers ? (
+          <>
+            <BracketedPrayer
+              title="A Prayer for all Conditions of Men"
+              prayer={L.PRAYER_ALL_CONDITIONS}
+              names={settings.intercessions}
+            />
+            <BracketedPrayer
+              title="A General Thanksgiving"
+              prayer={L.GENERAL_THANKSGIVING}
+              names={settings.thanksgivings}
+            />
+          </>
+        ) : null}
 
         <p className="drop my-8">{L.GRACE}</p>
         <p className="rubric mt-10 text-center">Here endeth the Order of {isMp ? "Morning" : "Evening"} Prayer.</p>

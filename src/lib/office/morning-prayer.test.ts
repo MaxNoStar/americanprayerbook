@@ -3,8 +3,13 @@ import { test } from "node:test";
 import {
   BENEDICTUS_ES,
   BENEDICITE,
+  END_OFFICE_RUBRIC,
+  GENERAL_THANKSGIVING,
+  PASS_TO_LORDS_PRAYER_RUBRIC,
+  PRAYER_ALL_CONDITIONS,
   PRAYER_PRESIDENT,
   PRAYER_PRESIDENT_GOVERNOR,
+  prayerText,
   TE_DEUM,
 } from "../../data/liturgy.ts";
 
@@ -59,4 +64,36 @@ test("a lay reader says the Collect for pardon and O Lord, hear our prayer", asy
   assert.doesNotMatch(L.LAY_COLLECT, /absol|remission/i);
   assert.deepEqual(L.SALUTATION, { min: "The Lord be with you.", ans: "And with thy spirit." });
   assert.deepEqual(L.LAY_SALUTATION, { min: "O Lord, hear our prayer.", ans: "And let our cry come unto thee." });
+});
+
+test("the two prayers keep the 1928 bracketed clauses and their notes", () => {
+  assert.equal(PRAYER_ALL_CONDITIONS.clause, "especially those for whom our prayers are desired;");
+  assert.equal(PRAYER_ALL_CONDITIONS.note, "This may be said when any desire the prayers of the Congregation.");
+  assert.match(PRAYER_ALL_CONDITIONS.before, /in mind, body, or estate;$/);
+  assert.match(PRAYER_ALL_CONDITIONS.after, /^that it may please thee to comfort and relieve them/);
+  assert.equal(
+    GENERAL_THANKSGIVING.clause,
+    "particularly to those who desire now to offer up their praises and thanksgivings for thy late mercies vouchsafed unto them.",
+  );
+  assert.equal(
+    GENERAL_THANKSGIVING.note,
+    "This may be said when any desire to return thanks for mercies vouchsafed to them.",
+  );
+  assert.match(GENERAL_THANKSGIVING.before, /to us, and to all men;$/);
+  assert.match(GENERAL_THANKSGIVING.after, /^We bless thee for our creation/);
+  assert.match(
+    prayerText(GENERAL_THANKSGIVING),
+    /to all men; \[particularly to those .* unto them\.\] We bless thee for our creation/,
+  );
+  assert.match(prayerText(PRAYER_ALL_CONDITIONS), /estate; \[especially those .* desired;\] that it may please thee/);
+});
+
+test("the shorter office rests on the 1928 rubrics", () => {
+  assert.match(PASS_TO_LORDS_PRAYER_RUBRIC.mp, /^On any day, save a Day of Fasting or Abstinence/);
+  assert.match(PASS_TO_LORDS_PRAYER_RUBRIC.ep, /^But he may, at his discretion, pass at once/);
+  for (const r of Object.values(PASS_TO_LORDS_PRAYER_RUBRIC)) {
+    assert.match(r, /pass at once from the Sentences to the Lord’s Prayer, first pronouncing,$/);
+  }
+  assert.match(END_OFFICE_RUBRIC.mp, /or with the Grace\.$/);
+  assert.match(END_OFFICE_RUBRIC.ep, /^The Minister may here end the Evening Prayer/);
 });

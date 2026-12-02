@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { sanitizeSettings } from "./settings.ts";
+import { LIST_MAX_ITEMS, LIST_MAX_LENGTH, sanitizeList, sanitizeSettings } from "./settings.ts";
 
 test("unknown preference values fall back instead of being trusted", () => {
   // A stale lectionary used to fall through resolveOffice's if/else chain to
@@ -57,4 +57,29 @@ test("junk, null and missing input all give the defaults", () => {
     // The office is said as a Priest says it unless a lay reader is chosen.
     assert.equal(s.layReader, false);
   }
+});
+
+test("the shorter office is off unless chosen, and ends with the prayers by default", () => {
+  const d = sanitizeSettings({});
+  assert.equal(d.compactOffice, false);
+  assert.equal(d.compactClose, "prayers");
+  assert.deepEqual(d.intercessions, []);
+  assert.deepEqual(d.thanksgivings, []);
+  const s = sanitizeSettings({ compactOffice: true, compactClose: "reflect" });
+  assert.equal(s.compactOffice, true);
+  assert.equal(s.compactClose, "reflect");
+  assert.equal(sanitizeSettings({ compactOffice: "yes" }).compactOffice, false);
+  assert.equal(sanitizeSettings({ compactClose: "litany" }).compactClose, "prayers");
+});
+
+test("prayer lists keep only real names, trimmed, once each, within bounds", () => {
+  assert.deepEqual(sanitizeList(["  Anna ", "", "  ", 7, null, "Anna", "the  harvest"]), ["Anna", "the harvest"]);
+  assert.deepEqual(sanitizeList("Anna"), []);
+  assert.deepEqual(sanitizeList({ 0: "Anna" }), []);
+  assert.equal(sanitizeList(["x".repeat(500)])[0]!.length, LIST_MAX_LENGTH);
+  const many = Array.from({ length: 80 }, (_, i) => `name ${i}`);
+  assert.equal(sanitizeList(many).length, LIST_MAX_ITEMS);
+  const s = sanitizeSettings({ thanksgivings: ["a safe journey"], intercessions: "not a list" });
+  assert.deepEqual(s.thanksgivings, ["a safe journey"]);
+  assert.deepEqual(s.intercessions, []);
 });

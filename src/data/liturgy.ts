@@ -104,6 +104,26 @@ export const EXHORTATION =
 
 export const SHORT_EXHORTATION = "LET us humbly confess our sins unto Almighty God.";
 
+/**
+ * 1928, the leave to pass at once from the Sentences to the Lord's Prayer, in
+ * each office's own words. Morning Prayer prints it after the Sentences, and
+ * withholds it on a fast day. Evening Prayer gives it on any day, as the second
+ * sentence of the rubric before the Sentences.
+ */
+export const PASS_TO_LORDS_PRAYER_RUBRIC = {
+  mp: "On any day, save a Day of Fasting or Abstinence, or on any day when the Litany or Holy Communion is immediately to follow, the Minister may, at his discretion, pass at once from the Sentences to the Lord’s Prayer, first pronouncing,",
+  ep: "But he may, at his discretion, pass at once from the Sentences to the Lord’s Prayer, first pronouncing,",
+} as const;
+
+/** 1928, after the Collects: the leave to end the office here. */
+export const END_OFFICE_RUBRIC = {
+  mp: "The Minister may here end the Morning Prayer with such general intercessions taken out of this Book, as he shall think fit, or with the Grace.",
+  ep: "The Minister may here end the Evening Prayer with such Prayer, or Prayers, taken out of this Book, as he shall think fit.",
+} as const;
+
+/** The shorter office's pause before the Grace. A direction, not a prayer. */
+export const REFLECTION = "Here may be kept a time of silence for reflection.";
+
 export const CONFESSION =
   "ALMIGHTY and most merciful Father; We have erred, and strayed from thy ways like lost sheep. We have followed too much the devices and desires of our own hearts. We have offended against thy holy laws. We have left undone those things which we ought to have done; And we have done those things which we ought not to have done; And there is no health in us. But thou, O Lord, have mercy upon us, miserable offenders. Spare thou those, O God, who confess their faults. Restore thou those who are penitent; According to thy promises declared unto mankind in Christ Jesus our Lord. And grant, O most merciful Father, for his sake; That we may hereafter live a godly, righteous, and sober life, To the glory of thy holy Name. Amen.";
 
@@ -431,11 +451,41 @@ export const PRAYER_PRESIDENT_EP =
 export const PRAYER_CLERGY =
   "ALMIGHTY and everlasting God, from whom cometh every good and perfect gift; Send down upon our Bishops, and other Clergy, and upon the Congregations committed to their charge, the healthful Spirit of thy grace; and, that they may truly please thee, pour upon them the continual dew of thy blessing. Grant this, O Lord, for the honour of our Advocate and Mediator, Jesus Christ. Amen.";
 
-export const PRAYER_ALL_CONDITIONS =
-  "O GOD, the Creator and Preserver of all mankind, we humbly beseech thee for all sorts and conditions of men; that thou wouldest be pleased to make thy ways known unto them, thy saving health unto all nations. More especially we pray for thy holy Church universal; that it may be so guided and governed by thy good Spirit, that all who profess and call themselves Christians may be led into the way of truth, and hold the faith in unity of spirit, in the bond of peace, and in righteousness of life. Finally, we commend to thy fatherly goodness all those who are any ways afflicted, or distressed, in mind, body, or estate; that it may please thee to comfort and relieve them, according to their several necessities; giving them patience under their sufferings, and a happy issue out of all their afflictions. And this we beg for Jesus Christ’s sake. Amen.";
+/**
+ * A prayer printed in 1928 with a bracketed clause, said only when the occasion
+ * arises. The asterisk on the clause points to the note in the margin, which
+ * says when. `clause` is printed in brackets between `before` and `after`.
+ */
+export type BracketedPrayer = {
+  before: string;
+  clause: string;
+  after: string;
+  note: string;
+};
 
-export const GENERAL_THANKSGIVING =
-  "ALMIGHTY God, Father of all mercies, we, thine unworthy servants, do give thee most humble and hearty thanks for all thy goodness and loving-kindness to us, and to all men. We bless thee for our creation, preservation, and all the blessings of this life; but above all, for thine inestimable love in the redemption of the world by our Lord Jesus Christ; for the means of grace, and for the hope of glory. And, we beseech thee, give us that due sense of all thy mercies, that our hearts may be unfeignedly thankful; and that we show forth thy praise, not only with our lips, but in our lives, by giving up our selves to thy service, and by walking before thee in holiness and righteousness all our days; through Jesus Christ our Lord, to whom, with thee and the Holy Ghost, be all honour and glory, world without end. Amen.";
+/** The prayer as one line of text, the clause in its brackets, as the book prints it. */
+export function prayerText(p: BracketedPrayer): string {
+  return `${p.before} [${p.clause}] ${p.after}`;
+}
+
+export const PRAYER_ALL_CONDITIONS: BracketedPrayer = {
+  before:
+    "O GOD, the Creator and Preserver of all mankind, we humbly beseech thee for all sorts and conditions of men; that thou wouldest be pleased to make thy ways known unto them, thy saving health unto all nations. More especially we pray for thy holy Church universal; that it may be so guided and governed by thy good Spirit, that all who profess and call themselves Christians may be led into the way of truth, and hold the faith in unity of spirit, in the bond of peace, and in righteousness of life. Finally, we commend to thy fatherly goodness all those who are any ways afflicted, or distressed, in mind, body, or estate;",
+  clause: "especially those for whom our prayers are desired;",
+  after:
+    "that it may please thee to comfort and relieve them, according to their several necessities; giving them patience under their sufferings, and a happy issue out of all their afflictions. And this we beg for Jesus Christ’s sake. Amen.",
+  note: "This may be said when any desire the prayers of the Congregation.",
+};
+
+export const GENERAL_THANKSGIVING: BracketedPrayer = {
+  before:
+    "ALMIGHTY God, Father of all mercies, we, thine unworthy servants, do give thee most humble and hearty thanks for all thy goodness and loving-kindness to us, and to all men;",
+  clause:
+    "particularly to those who desire now to offer up their praises and thanksgivings for thy late mercies vouchsafed unto them.",
+  after:
+    "We bless thee for our creation, preservation, and all the blessings of this life; but above all, for thine inestimable love in the redemption of the world by our Lord Jesus Christ; for the means of grace, and for the hope of glory. And, we beseech thee, give us that due sense of all thy mercies, that our hearts may be unfeignedly thankful; and that we show forth thy praise, not only with our lips, but in our lives, by giving up our selves to thy service, and by walking before thee in holiness and righteousness all our days; through Jesus Christ our Lord, to whom, with thee and the Holy Ghost, be all honour and glory, world without end. Amen.",
+  note: "This may be said when any desire to return thanks for mercies vouchsafed to them.",
+};
 
 export const CHRYSOSTOM =
   "ALMIGHTY God, who hast given us grace at this time with one accord to make our common supplications unto thee; and dost promise that when two or three are gathered together in thy Name thou wilt grant their requests; Fulfil now, O Lord, the desires and petitions of thy servants, as may be most expedient for them; granting us in this world knowledge of thy truth, and in the world to come life everlasting. Amen.";

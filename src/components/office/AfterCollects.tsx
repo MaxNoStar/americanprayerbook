@@ -1,7 +1,9 @@
 import { useState } from "react";
+import { BracketedPrayer } from "./BracketedPrayer";
 import { Rubric } from "./Rubric";
 import * as L from "@/data/liturgy";
 import * as Lit from "@/data/litany";
+import { useOfficeStore } from "@/lib/office/settings";
 import type { AfterCollectsId, OfficeId } from "@/lib/office/types";
 import { cn } from "@/lib/utils";
 
@@ -103,6 +105,8 @@ export function PenitentialOffice({ afterLitany }: { afterLitany?: boolean }) {
 
 function StandardPrayers({ office }: { office: OfficeId }) {
   const [president, setPresident] = useState<"ruler" | "governor">("ruler");
+  const intercessions = useOfficeStore((s) => s.intercessions);
+  const thanksgivings = useOfficeStore((s) => s.thanksgivings);
   return (
     <>
       <section className="my-8">
@@ -147,14 +151,8 @@ function StandardPrayers({ office }: { office: OfficeId }) {
         <h3 className="font-display text-center text-lg mb-3">A Prayer for the Clergy and People</h3>
         <p className="drop">{L.PRAYER_CLERGY}</p>
       </section>
-      <section className="my-8">
-        <h3 className="font-display text-center text-lg mb-3">A Prayer for all Conditions of Men</h3>
-        <p className="drop">{L.PRAYER_ALL_CONDITIONS}</p>
-      </section>
-      <section className="my-8">
-        <h3 className="font-display text-center text-lg mb-3">A General Thanksgiving</h3>
-        <p className="drop">{L.GENERAL_THANKSGIVING}</p>
-      </section>
+      <BracketedPrayer title="A Prayer for all Conditions of Men" prayer={L.PRAYER_ALL_CONDITIONS} names={intercessions} />
+      <BracketedPrayer title="A General Thanksgiving" prayer={L.GENERAL_THANKSGIVING} names={thanksgivings} />
       <section className="my-8">
         <h3 className="font-display text-center text-lg mb-3">A Prayer of St. Chrysostom</h3>
         <p className="drop">{L.CHRYSOSTOM}</p>

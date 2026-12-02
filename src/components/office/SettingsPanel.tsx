@@ -1,11 +1,12 @@
 import { useEffect, useRef } from "react";
+import { ListEditor } from "@/components/office/ListEditor";
 import { OfflineSection } from "@/components/office/OfflineSection";
 import { Link } from "@tanstack/react-router";
 import { X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { asset } from "@/lib/base-path";
 import { useOfficeStore } from "@/lib/office/settings";
-import type { LectionaryId, PsalmTextId, PsalterId, ProperId, RsvpTheme, Translation, ThemeId } from "@/lib/office/types";
+import type { CompactClose, LectionaryId, PsalmTextId, PsalterId, ProperId, RsvpTheme, Translation, ThemeId } from "@/lib/office/types";
 import { cn } from "@/lib/utils";
 
 const GITHUB_PRIVACY =
@@ -203,6 +204,42 @@ export function SettingsPanel({ open, onClose }: { open: boolean; onClose: () =>
               />
             </div>
           </div>
+          <Row
+            label="Shorter office"
+            hint="Morning and Evening Prayer shortened as the 1928 rubrics allow, with nothing added."
+          >
+            <label className="flex items-center gap-3 min-h-11 text-sm">
+              <input
+                type="checkbox"
+                className="size-4 accent-rubric"
+                checked={!!s.compactOffice}
+                onChange={(e) => s.patch({ compactOffice: e.target.checked })}
+              />
+              Say the shorter office
+            </label>
+            <p className="pl-7 text-xs leading-snug text-ink-soft">
+              The Sentence, the Lord’s Prayer, the Venite in the morning, one psalm, both lessons with a
+              canticle (and a second canticle in the evening), the Creed, two suffrages, the Collect of the
+              Day, and the Grace. On a fast-day morning the Confession is kept.
+            </p>
+            {s.compactOffice ? (
+              <>
+                <p className="pl-7 text-xs text-muted">Before the Grace</p>
+                <Seg<CompactClose>
+                  value={s.compactClose}
+                  onChange={(compactClose) => s.patch({ compactClose })}
+                  options={[
+                    { id: "grace", label: "Nothing" },
+                    { id: "reflect", label: "Reflection" },
+                    { id: "prayers", label: "Reflection & prayers" },
+                  ]}
+                />
+                <p className="pl-7 text-xs leading-snug text-ink-soft">
+                  The prayers are the Prayer for all Conditions of Men and the General Thanksgiving.
+                </p>
+              </>
+            ) : null}
+          </Row>
           <Row label="Office text">
             <label className="flex items-center gap-3 min-h-11 text-sm">
               <input
@@ -271,6 +308,23 @@ export function SettingsPanel({ open, onClose }: { open: boolean; onClose: () =>
                 { id: "md", label: "Medium" },
                 { id: "lg", label: "Large" },
               ]}
+            />
+          </Row>
+          <Row
+            label="Prayer lists"
+            hint="Printed under the Prayer for all Conditions of Men and the General Thanksgiving, in place of the note in italics. The prayers keep their 1928 words. The lists stay in this browser."
+          >
+            <ListEditor
+              label="Those for whom prayers are desired"
+              placeholder="A name or an intention"
+              items={s.intercessions ?? []}
+              onChange={(intercessions) => s.patch({ intercessions })}
+            />
+            <ListEditor
+              label="Thanksgivings"
+              placeholder="A mercy to give thanks for"
+              items={s.thanksgivings ?? []}
+              onChange={(thanksgivings) => s.patch({ thanksgivings })}
             />
           </Row>
           <Row

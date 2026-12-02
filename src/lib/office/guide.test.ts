@@ -35,6 +35,10 @@ test("first-time guide explains the office, settings, rosary, articles, and priv
   assert.match(all, /Anglican rosary/);
   assert.match(all, /Pre-Trent/);
   assert.doesNotMatch(all, /Pachomius/);
+  assert.match(all, /Shorter office/);
+  assert.match(all, /fast-day morning the Confession is kept/);
+  assert.match(all, /Prayer lists/);
+  assert.match(all, /in place of the note in italics/);
   assert.match(all, /Trent/);
   assert.match(all, /Hymnal of 1916/);
   assert.match(all, /before Benedictus/);

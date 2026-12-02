@@ -82,6 +82,8 @@ export type ThemeId = "auto" | "light" | "dark";
 export type AppSection = "office" | "bible" | "rosary" | "hymnal" | "articles" | "guide";
 export type ArticlesPane = "articles" | "homilies" | "confessions";
 export type BiblePane = "lessons" | "browse";
+/** Nothing; a time for reflection; or reflection, All Conditions and the General Thanksgiving. */
+export type CompactClose = "grace" | "reflect" | "prayers";
 export type RosaryKind = "five-decade" | "anglican" | "trent";
 export type RosarySet = "joyful" | "sorrowful" | "glorious" | "luminous";
 
@@ -105,6 +107,17 @@ export type Settings = {
    * "O Lord, hear our prayer" in place of "The Lord be with you".
    */
   layReader: boolean;
+  /**
+   * The shorter office, by the 1928 rubrics that let the Minister pass from the
+   * Sentences to the Lord's Prayer and end the office after the Collects.
+   */
+  compactOffice: boolean;
+  /** What the shorter office says between the Collect of the Day and the Grace. */
+  compactClose: CompactClose;
+  /** Named in the note of the Prayer for all Conditions of Men. */
+  intercessions: string[];
+  /** Named in the note of the General Thanksgiving. */
+  thanksgivings: string[];
   creed: CreedId;
   afterCollects: AfterCollectsId;
   theme: ThemeId;

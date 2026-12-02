@@ -15,6 +15,10 @@ const DEFAULTS: Settings = {
   marianAnthems: false,
   hymns: true,
   layReader: false,
+  compactOffice: false,
+  compactClose: "prayers",
+  intercessions: [],
+  thanksgivings: [],
   creed: "apostles",
   afterCollects: "prayers",
   theme: "auto",
@@ -41,7 +45,8 @@ type Store = Settings & {
 const SETTINGS_KEYS = [
   "translation", "lectionary", "psalter", "psalmText", "propers", "useProperPsalms",
   "devotionalKalendar", "showRubrics", "extraPrayers", "marianAnthems", "hymns",
-  "layReader", "creed", "afterCollects", "theme", "fontSize", "rsvpWpm", "rsvpTheme",
+  "layReader", "compactOffice", "compactClose", "intercessions", "thanksgivings",
+  "creed", "afterCollects", "theme", "fontSize", "rsvpWpm", "rsvpTheme",
 ] as const satisfies readonly (keyof Settings)[];
 
 /**
@@ -57,6 +62,7 @@ const ALLOWED = {
   psalmText: ["bcp1928", "bible"],
   propers: ["1662", "1928"],
   creed: ["apostles", "nicene"],
+  compactClose: ["grace", "reflect", "prayers"],
   afterCollects: ["prayers", "litany", "penitential", "both"],
   theme: ["auto", "light", "dark"],
   fontSize: ["sm", "md", "lg"],
@@ -65,8 +71,30 @@ const ALLOWED = {
 
 const BOOLEANS = [
   "useProperPsalms", "devotionalKalendar", "showRubrics",
-  "extraPrayers", "marianAnthems", "hymns", "layReader",
+  "extraPrayers", "marianAnthems", "hymns", "layReader", "compactOffice",
 ] as const satisfies readonly (keyof Settings)[];
+
+const LISTS = ["intercessions", "thanksgivings"] as const satisfies readonly (keyof Settings)[];
+
+/** The most names a prayer list keeps, and the longest any one may be. */
+export const LIST_MAX_ITEMS = 50;
+export const LIST_MAX_LENGTH = 200;
+
+/**
+ * A prayer list from storage: strings only, trimmed, no blanks or repeats,
+ * each cut to LIST_MAX_LENGTH and the list to LIST_MAX_ITEMS.
+ */
+export function sanitizeList(raw: unknown): string[] {
+  if (!Array.isArray(raw)) return [];
+  const out: string[] = [];
+  for (const v of raw) {
+    if (typeof v !== "string") continue;
+    const item = v.replace(/\s+/g, " ").trim().slice(0, LIST_MAX_LENGTH).trim();
+    if (item && !out.includes(item)) out.push(item);
+    if (out.length === LIST_MAX_ITEMS) break;
+  }
+  return out;
+}
 
 /** Coerce an untrusted blob into valid Settings, field by field. */
 export function sanitizeSettings(raw: unknown): Settings {
@@ -80,6 +108,7 @@ export function sanitizeSettings(raw: unknown): Settings {
   for (const key of BOOLEANS) {
     if (typeof input[key] === "boolean") out[key] = input[key];
   }
+  for (const key of LISTS) out[key] = sanitizeList(input[key]);
   const wpm = input.rsvpWpm;
   if (typeof wpm === "number" && Number.isFinite(wpm)) {
     out.rsvpWpm = Math.min(500, Math.max(100, Math.round(wpm)));
