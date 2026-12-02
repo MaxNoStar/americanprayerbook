@@ -127,7 +127,7 @@ Two things the build already handles:
 
 ## The texts, and where they come from
 
-All of the content is in the public domain.
+All of the content is in the public domain in the United States.
 
 | Text | Source |
 | --- | --- |
@@ -138,13 +138,17 @@ All of the content is in the public domain.
 | World English Bible | Public domain (eBible.org) |
 | The Hymnal 1916 | Public domain |
 | The Books of Homilies | 1687 authorised edition, EEBO-TCP (CC0) |
-| Reformation confessions | Augsburg (1921 Triglotta), Heidelberg, and others |
+| The Augsburg Confession | *Triglot Concordia*, St. Louis, 1921 |
+| The Heidelberg Catechism | English from Philip Schaff, *The Creeds of Christendom*, vol. III (1877) |
+| Scots, Dort, Westminster | Historic English of 1560, 1619 and 1647 |
 
 `scripts/*.py` is the pipeline that produced `public/homilies/`,
 `public/confessions/`, `public/bible/bcp1928/` and the lectionary tables in
 `src/data/`. The scripts resolve paths from the repository root, so they run
-from a clone with no arguments. They are kept for provenance — the generated
-JSON is committed, so you do not need to run them to build the app.
+from a clone with no arguments, except where a source page must be saved
+first (`scripts/heidelberg_schaff.py` takes the path to Schaff's page on CCEL).
+They are kept for provenance — the generated JSON is committed, so you do not
+need to run them to build the app.
 
 ## Layout
 
@@ -164,7 +168,26 @@ tests. `src/lib/office/calendar.ts` reckons the liturgical year — Easter,
 Advent, Septuagesima, the Sundays after Trinity and the pre-Advent Sundays —
 and everything else hangs off the `weekKey` it produces.
 
+## Privacy
+
+Nothing is collected. There is no account, no advertising, no analytics and no
+cookie; settings are kept in the browser's own storage and never leave it. The
+site makes no requests to anyone but its own host. GitHub Pages, which hosts
+it, logs visitors' IP addresses for security, as the
+[GitHub General Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)
+explains.
+
+## About this book
+
+This is an independent book of devotion, not an official publication of any
+church or denomination. It is offered freely and as is, without warranty of
+any kind.
+
 ## Licence
 
 The code is MIT; see [LICENSE](LICENSE). The liturgical and scriptural texts
 are in the public domain, as set out above, and are not covered by it.
+
+The type is EB Garamond and Source Sans 3, under the SIL Open Font License
+1.1. The build writes `third-party-licenses.txt` beside the app, with the
+notices for the fonts and every bundled library; Settings links to it.

@@ -64,9 +64,17 @@ export const GUIDE_SECTIONS: GuideSection[] = [
     title: "On this device",
     body: [
       "After the office has loaded once, the Prayer Book and the Bible remain here and may be prayed without an internet connection.",
+      "Nothing is collected here. There is no account, no advertising and no analytics, and your settings stay in this browser. GitHub, which hosts the site, logs visitors’ IP addresses for security, as its privacy statement explains.",
       "You may pin this book to the Home Screen, so it opens as its own app with the parchment cross.",
       "On an iPhone or iPad, open this page in Safari (not inside another app). Tap the Share button — the square with the arrow pointing up — then Add to Home Screen. Leave Open as Web App turned on, and tap Add. If an older icon is already there, delete it first, then add it again so the cross appears.",
       "On Android, open this page in Chrome, tap the menu, and choose Add to Home screen or Install app.",
+    ],
+  },
+  {
+    title: "About this book",
+    body: [
+      "This is an independent book of devotion, not an official publication of any church or denomination. It is offered freely and as is, without warranty of any kind.",
+      "The prayers, scriptures and confessions here are in the public domain in the United States: the Book of Common Prayer of 1928 and its Coverdale Psalter, the lectionary tables, the King James Version and the World English Bible, the Hymnal of 1916, the Books of Homilies, and the confessions of the Reformation, among them the Augsburg Confession in the Triglotta of 1921 and the Heidelberg Catechism in Philip Schaff’s English of 1877.",
     ],
   },
 ];

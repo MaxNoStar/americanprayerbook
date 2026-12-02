@@ -46,8 +46,26 @@ test("Scots has twenty-five chapters and Heidelberg one hundred twenty-nine ques
   assert.equal(heid.parts.length, 3);
   const qs = heid.parts.flatMap((p) => p.paragraphs);
   assert.equal(qs.length, 129);
-  assert.match(qs[0]!, /only comfort in life and death/);
-  assert.match(qs[128]!, /What does the word Amen mean/);
+  assert.match(qs[0]!, /What is thy only comfort in life and in death\?/);
+  assert.match(qs[128]!, /What is the meaning of the word Amen\?/);
+});
+
+test("Heidelberg is Schaff's public-domain English, not a modern translation", () => {
+  const heid = loadConfessionFile("heidelberg");
+  const all = heid.parts.flatMap((p) => p.paragraphs).join("\n");
+  assert.match(heid.source, /Schaff/);
+  assert.deepEqual(
+    heid.parts.map((p) => p.title),
+    ["Of Man’s Misery", "Of Man’s Redemption", "Of Thankfulness"],
+  );
+  // Words from the modern translation this replaced.
+  assert.doesNotMatch(all, /He also preserves me in such a way/);
+  assert.doesNotMatch(all, /What is your only comfort/);
+  // The Commandments keep their headings, and CCEL's slips are mended.
+  assert.match(all, /First Commandment\.\nI am the Lord thy God/);
+  assert.doesNotMatch(all, /\bthon\b|\bns\b|\barid\b|commandmen;|from, thence/);
+  // No footnote leaks into the text.
+  assert.doesNotMatch(all, /This 80th Question/);
 });
 
 test("Dort has four heads with rejections, and Westminster is thirty-three chapters plus one hundred seven questions", () => {

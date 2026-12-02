@@ -2,8 +2,11 @@
 """Build public/confessions JSON from public-domain Reformation texts.
 
 Augsburg: Triglotta 1921 (Bente/Dau) via Project Wittenberg.
-Scots, Heidelberg, Dort, Westminster Confession and Shorter Catechism:
-historic English, Public Domain, structured copies used as a conversion aid.
+Scots, Dort, Westminster Confession and Shorter Catechism: historic English,
+Public Domain, structured copies used as a conversion aid.
+Heidelberg: Schaff's English, read by heidelberg_schaff.py from the CCEL page.
+The copy first used here was a modern translation, likely still under
+copyright, so it is no longer read.
 """
 
 from __future__ import annotations
@@ -11,6 +14,7 @@ from __future__ import annotations
 import html
 import json
 import re
+import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -18,6 +22,7 @@ REPO = Path(__file__).resolve().parents[1]
 ROOT = REPO / "public/confessions"
 CREEDS = Path("/tmp/creeds")
 AUGS = Path("/tmp/augs")
+SCHAFF_HEIDELBERG = Path("/tmp/schaff/creeds3.iv.vi.html")
 
 
 def tidy(text: str) -> str:
@@ -98,29 +103,10 @@ def qa_para(n: int, question: str, answer: str) -> str:
 
 
 def heidelberg() -> dict:
-    data = load_creed("heidelberg_catechism.json")["Data"]
-    by_n = {int(item["Number"]): item for item in data}
-    groups = [
-        (1, "Of Man’s Misery", 1, 11),
-        (2, "Of Man’s Deliverance", 12, 85),
-        (3, "Of Thankfulness", 86, 129),
-    ]
-    parts = []
-    for n, title, lo, hi in groups:
-        paras = []
-        for qn in range(lo, hi + 1):
-            item = by_n[qn]
-            paras.append(qa_para(qn, item["Question"], item["Answer"]))
-        parts.append({"n": n, "title": title, "paragraphs": paras})
-    return {
-        "id": "heidelberg",
-        "title": "The Heidelberg Catechism",
-        "year": 1563,
-        "kicker": "Reformed · 1563",
-        "blurb": "Written for the Palatinate. One hundred twenty-nine questions in three parts: misery, deliverance, and thankfulness.",
-        "source": "Heidelberg Catechism, 1563. Public domain.",
-        "parts": parts,
-    }
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from heidelberg_schaff import build
+
+    return build(SCHAFF_HEIDELBERG)
 
 
 def dort() -> dict:

@@ -14,6 +14,7 @@ test("first-time guide explains the office, settings, rosary, articles, and priv
     "The Rosary",
     "The Articles of Religion",
     "On this device",
+    "About this book",
   ]);
   const all = GUIDE_SECTIONS.flatMap((s) => s.body).join(" ");
   assert.match(all, /King James/);
@@ -51,4 +52,19 @@ test("first-time guide explains the office, settings, rosary, articles, and priv
   assert.match(all, /1871/);
   assert.match(all, /lessons appointed for the day/);
   assert.match(GUIDE_INTRO.lead, /confessions/);
+});
+
+test("the guide says what is collected, whose book this is, and where the texts come from", () => {
+  const body = (title: string) => GUIDE_SECTIONS.find((s) => s.title === title)!.body.join(" ");
+  const device = body("On this device");
+  assert.match(device, /Nothing is collected/);
+  assert.match(device, /no analytics/);
+  assert.match(device, /GitHub, which hosts the site, logs visitors’ IP addresses/);
+  const about = body("About this book");
+  assert.match(about, /not an official publication of any church or denomination/);
+  assert.match(about, /as is, without warranty/);
+  assert.match(about, /public domain in the United States/);
+  assert.match(about, /Schaff/);
+  // No one church is named as the book's own.
+  assert.doesNotMatch(about, /Episcopal|ECUSA|Anglican Church|ACNA/);
 });

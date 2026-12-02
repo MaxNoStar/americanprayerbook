@@ -4,6 +4,8 @@ import viteReact from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 // @ts-expect-error JS plugin alongside the TS config
 import { swManifest } from "./scripts/sw-manifest-plugin.mjs";
+// @ts-expect-error JS plugin alongside the TS config
+import { cssLicenses } from "./scripts/css-licenses-plugin.mjs";
 
 /**
  * Static single-page build. There is no server: every route renders in the
@@ -15,6 +17,7 @@ import { swManifest } from "./scripts/sw-manifest-plugin.mjs";
  * stay in step.
  */
 const base = process.env.BASE_PATH ?? "/";
+const LICENSES = "third-party-licenses.txt";
 
 export default defineConfig({
   base,
@@ -22,6 +25,10 @@ export default defineConfig({
     tanstackRouter({ target: "react", autoCodeSplitting: true }),
     tailwindcss(),
     viteReact(),
+    cssLicenses({
+      fileName: LICENSES,
+      packages: ["@fontsource/eb-garamond", "@fontsource/source-sans-3", "tailwindcss"],
+    }),
     // Must run after the bundle exists: it rewrites dist/sw.js in place.
     swManifest({
       extra: [
@@ -38,6 +45,10 @@ export default defineConfig({
     outDir: "dist",
     // The Bible JSON is fetched at runtime, never inlined.
     assetsInlineLimit: 4096,
+    // The MIT and OFL licences of the libraries and fonts in the bundle ask for
+    // their notices to travel with it. Settings links to this file; the fonts
+    // and Tailwind come in through CSS, so cssLicenses adds theirs.
+    license: { fileName: LICENSES },
   },
   server: { port: 5173 },
   preview: { port: 4173 },
