@@ -14,6 +14,7 @@ const DEFAULTS: Settings = {
   extraPrayers: true,
   marianAnthems: false,
   hymns: true,
+  layReader: false,
   creed: "apostles",
   afterCollects: "prayers",
   theme: "auto",
@@ -40,7 +41,7 @@ type Store = Settings & {
 const SETTINGS_KEYS = [
   "translation", "lectionary", "psalter", "psalmText", "propers", "useProperPsalms",
   "devotionalKalendar", "showRubrics", "extraPrayers", "marianAnthems", "hymns",
-  "creed", "afterCollects", "theme", "fontSize", "rsvpWpm", "rsvpTheme",
+  "layReader", "creed", "afterCollects", "theme", "fontSize", "rsvpWpm", "rsvpTheme",
 ] as const satisfies readonly (keyof Settings)[];
 
 /**
@@ -64,7 +65,7 @@ const ALLOWED = {
 
 const BOOLEANS = [
   "useProperPsalms", "devotionalKalendar", "showRubrics",
-  "extraPrayers", "marianAnthems", "hymns",
+  "extraPrayers", "marianAnthems", "hymns", "layReader",
 ] as const satisfies readonly (keyof Settings)[];
 
 /** Coerce an untrusted blob into valid Settings, field by field. */

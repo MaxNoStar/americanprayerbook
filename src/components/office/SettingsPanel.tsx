@@ -245,6 +245,20 @@ export function SettingsPanel({ open, onClose }: { open: boolean; onClose: () =>
               From The Hymnal, 1916. A red-letter day has its own hymn. A memorial day has a hymn for
               that saint. Other days follow the season, and a green weekday is a morning or evening hymn.
             </p>
+            <label className="flex items-center gap-3 min-h-11 text-sm">
+              <input
+                type="checkbox"
+                className="size-4 accent-rubric"
+                checked={!!s.layReader}
+                onChange={(e) => s.patch({ layReader: e.target.checked })}
+              />
+              Said by a lay reader
+            </label>
+            <p className="pl-7 text-xs leading-snug text-ink-soft">
+              For saying the office without a priest. The Collect “Grant, we beseech thee, merciful
+              Lord” is said in place of the Absolution, and “O Lord, hear our prayer” in place of “The
+              Lord be with you.”
+            </p>
             <Seg<"sm" | "md" | "lg">
               value={s.fontSize}
               onChange={(fontSize) => s.patch({ fontSize })}

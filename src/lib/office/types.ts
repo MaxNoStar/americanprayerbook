@@ -100,6 +100,11 @@ export type Settings = {
   marianAnthems: boolean;
   /** A hymn from the 1916 Hymnal, before Benedictus and before Magnificat. */
   hymns: boolean;
+  /**
+   * Said without a Priest: the Collect for pardon in place of the Absolution, and
+   * "O Lord, hear our prayer" in place of "The Lord be with you".
+   */
+  layReader: boolean;
   creed: CreedId;
   afterCollects: AfterCollectsId;
   theme: ThemeId;

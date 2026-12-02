@@ -197,8 +197,17 @@ export function OfficeView({
         <p className="drop">{settings.extraPrayers ? L.EXHORTATION : L.SHORT_EXHORTATION}</p>
         <Rubric>A General Confession. To be said by the whole Congregation, after the Minister, all kneeling.</Rubric>
         <p className="drop whitespace-pre-wrap">{L.CONFESSION}</p>
-        <Rubric>The Declaration of Absolution, or Remission of Sins. To be made by the Priest alone, standing; the People still kneeling.</Rubric>
-        <p className="drop whitespace-pre-wrap">{L.ABSOLUTION}</p>
+        {settings.layReader ? (
+          <>
+            <Rubric>{L.LAY_COLLECT_RUBRIC}</Rubric>
+            <p className="drop whitespace-pre-wrap">{L.LAY_COLLECT}</p>
+          </>
+        ) : (
+          <>
+            <Rubric>The Declaration of Absolution, or Remission of Sins. To be made by the Priest alone, standing; the People still kneeling.</Rubric>
+            <p className="drop whitespace-pre-wrap">{L.ABSOLUTION}</p>
+          </>
+        )}
         <Rubric>
           {isMp
             ? "Then the Minister shall kneel, and say the Lord’s Prayer; the People still kneeling, and repeating it with him, both here, and wheresoever else it is used in Divine Service."
@@ -393,7 +402,7 @@ export function OfficeView({
         <Speaker>{settings.creed === "nicene" ? L.NICENE_CREED : L.APOSTLES_CREED}</Speaker>
 
         <Rubric>And after that, these Prayers following, the People devoutly kneeling; the Minister first pronouncing,</Rubric>
-        <Dialogue rows={[{ min: "The Lord be with you.", ans: "And with thy spirit." }]} />
+        <Dialogue rows={[settings.layReader ? L.LAY_SALUTATION : L.SALUTATION]} />
         <p className="my-3">Let us pray.</p>
         <Rubric>Here, if it hath not already been said, shall follow the Lord’s Prayer.</Rubric>
         <Rubric>Then the Minister shall say,</Rubric>

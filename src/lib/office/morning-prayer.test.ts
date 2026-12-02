@@ -48,3 +48,15 @@ test("two Collects read the Prayer Book's word", async () => {
   assert.match(COLLECTS.john!.text, /illumined by the doctrine of thy blessed Apostle/);
   assert.match(COLLECTS.transfiguration!.text, /in raiment white and glistering;/);
 });
+
+test("a lay reader says the Collect for pardon and O Lord, hear our prayer", async () => {
+  const { COLLECTS } = await import("../../data/collects.ts");
+  const L = await import("../../data/liturgy.ts");
+  // The Collect for the Twenty-first Sunday after Trinity, word for word.
+  assert.equal(L.LAY_COLLECT, COLLECTS["trinity-21"]!.text);
+  assert.match(L.LAY_COLLECT, /^GRANT, we beseech thee, merciful Lord, to thy faithful people pardon and peace/);
+  // It asks for pardon; it does not pronounce it.
+  assert.doesNotMatch(L.LAY_COLLECT, /absol|remission/i);
+  assert.deepEqual(L.SALUTATION, { min: "The Lord be with you.", ans: "And with thy spirit." });
+  assert.deepEqual(L.LAY_SALUTATION, { min: "O Lord, hear our prayer.", ans: "And let our cry come unto thee." });
+});

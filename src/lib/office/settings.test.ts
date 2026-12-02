@@ -22,6 +22,7 @@ test("recognised values are kept", () => {
     afterCollects: "litany",
     showRubrics: false,
     hymns: false,
+    layReader: true,
   });
   assert.equal(s.lectionary, "1662");
   assert.equal(s.translation, "web");
@@ -30,11 +31,13 @@ test("recognised values are kept", () => {
   assert.equal(s.afterCollects, "litany");
   assert.equal(s.showRubrics, false);
   assert.equal(s.hymns, false);
+  assert.equal(s.layReader, true);
 });
 
 test("booleans are not coerced from strings or numbers", () => {
   assert.equal(sanitizeSettings({ showRubrics: "false" }).showRubrics, true);
   assert.equal(sanitizeSettings({ hymns: 0 }).hymns, true);
+  assert.equal(sanitizeSettings({ layReader: "true" }).layReader, false);
 });
 
 test("reading speed is clamped to the range the reader offers", () => {
@@ -51,5 +54,7 @@ test("junk, null and missing input all give the defaults", () => {
     assert.equal(s.lectionary, "1928");
     assert.equal(s.translation, "kjv");
     assert.equal(s.rsvpWpm, 300);
+    // The office is said as a Priest says it unless a lay reader is chosen.
+    assert.equal(s.layReader, false);
   }
 });

@@ -110,6 +110,24 @@ export const CONFESSION =
 export const ABSOLUTION =
   "ALMIGHTY God, the Father of our Lord Jesus Christ, who desireth not the death of a sinner, but rather that he may turn from his wickedness and live, hath given power, and commandment, to his Ministers, to declare and pronounce to his people, being penitent, the Absolution and Remission of their sins. He pardoneth and absolveth all those who truly repent, and unfeignedly believe his holy Gospel.\n\nWherefore let us beseech him to grant us true repentance, and his Holy Spirit, that those things may please him which we do at this present; and that the rest of our life hereafter may be pure and holy; so that at the last we may come to his eternal joy; through Jesus Christ our Lord. Amen.";
 
+/**
+ * When there is no Priest. The Absolution is "to be made by the Priest alone", so a lay
+ * reader says instead the Collect for the Twenty-first Sunday after Trinity, a prayer for
+ * pardon that pronounces none. The 1928 book prints no rubric for it; this is the custom.
+ */
+export const LAY_COLLECT =
+  "GRANT, we beseech thee, merciful Lord, to thy faithful people pardon and peace, that they may be cleansed from all their sins, and serve thee with a quiet mind; through Jesus Christ our Lord. Amen.";
+
+export const LAY_COLLECT_RUBRIC =
+  "When no Priest is present, this Collect is said in place of the Absolution, all kneeling.";
+
+/**
+ * The salutation before the Prayers. "The Lord be with you" is a Priest's greeting, and a
+ * lay reader says instead the versicle that has long stood in its place in the offices.
+ */
+export const SALUTATION = { min: "The Lord be with you.", ans: "And with thy spirit." };
+export const LAY_SALUTATION = { min: "O Lord, hear our prayer.", ans: "And let our cry come unto thee." };
+
 export const LORDS_PRAYER =
   "OUR Father, who art in heaven, Hallowed be thy Name. Thy kingdom come. Thy will be done, On earth as it is in heaven. Give us this day our daily bread. And forgive us our trespasses, As we forgive those who trespass against us. And lead us not into temptation, But deliver us from evil. For thine is the kingdom, and the power, and the glory, for ever and ever. Amen.";
 

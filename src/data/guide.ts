@@ -31,6 +31,7 @@ export const GUIDE_SECTIONS: GuideSection[] = [
       "Devotional kalendar — an optional year of Eastern, Western, and old English saints, with the English Reformation martyrs. Turned on, the saint is named under the date, and the common collect follows the Collect of the Day. A red-letter feast is not replaced.",
       "Marian anthems — turned on, the anthem of the season is said after the third collect: Alma Redemptoris Mater until the Purification, Ave Regina caelorum until Wednesday in Holy Week, Regina caeli from Easter to the Saturday after Pentecost, and Salve Regina from Trinity Sunday to Advent. None is said in the Triduum.",
       "Office text — show or hide the rubrics (the italic directions), include the long exhortation before Confession, and choose the type size.",
+      "Lay reader — for saying the office without a priest. The Collect “Grant, we beseech thee, merciful Lord” takes the place of the Absolution, and “O Lord, hear our prayer. And let our cry come unto thee.” takes the place of “The Lord be with you. And with thy spirit.”",
       "RSVP reading — one word at a time. Choose 200 to 500 words a minute, and parchment, night, or lamplight.",
     ],
   },

@@ -449,6 +449,23 @@ Annunciation is after Easter only when Holy Week or Easter Week has moved it the
 footnotes are kept on the day the feast is actually kept, so a moved feast reads the
 footnote of the day it moved to.
 
+### 18. Saying the office without a Priest — *added*
+
+The Declaration of Absolution is "to be made by the Priest alone", and "The Lord be with
+you" before the Prayers is a Priest's salutation. The app printed both for everyone. A new
+setting, **Said by a lay reader**, off by default, follows the custom of lay readers where
+the 1928 book is silent:
+
+- In place of the Absolution, the Collect for the Twenty-first Sunday after Trinity,
+  "Grant, we beseech thee, merciful Lord, to thy faithful people pardon and peace", which
+  asks for pardon and pronounces none. It is said kneeling.
+- In place of "The Lord be with you. *And with thy spirit.*", the versicle "O Lord, hear
+  our prayer. *And let our cry come unto thee.*"
+
+Neither is printed in the 1928 book, so the rubric over the Collect is the app's own, in
+the app's own voice: "When no Priest is present, this Collect is said in place of the
+Absolution, all kneeling." The 1928 rubrics around them are unchanged.
+
 ## Open
 
 ### A. Ember Days when the anchor date is itself a Wednesday
