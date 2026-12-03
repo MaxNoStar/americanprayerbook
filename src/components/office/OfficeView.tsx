@@ -618,7 +618,7 @@ function ScriptureLesson({
         <RsvpLaunch disabled={!verses.length} onClick={() => onRsvp(verses)} />
       </div>
       {verses.map((v) => (
-        <p key={`${v.chapter}-${v.verse}`} className="my-3">
+        <p key={`${v.book}-${v.chapter}-${v.verse}`} className="my-3">
           <span className="mr-2 font-ui text-sm text-rubric">{v.verse}</span>
           {v.text}
         </p>
