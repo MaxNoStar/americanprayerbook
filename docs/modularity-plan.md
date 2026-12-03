@@ -8,9 +8,10 @@ which to do it. Each stage is ticked off here in the commit that lands it.
 - [x] Stage 3: settings declared once
 - [x] Stage 4: the office as a document
 
-## Where things stand
+## Where things stood
 
-The rules and the routing are well divided. The views are not yet.
+This was written at `1e77b94`, before any of the stages. The rules and the
+routing were well divided. The views were not yet.
 
 What is good, and stays as it is:
 
