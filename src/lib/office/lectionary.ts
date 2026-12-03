@@ -8,15 +8,15 @@
 // carry the revised lectionary, so it is what "the 1928 office" means in
 // practice. The id stays "1928" so no persisted setting has to migrate; the
 // Settings label says "American". See docs/liturgical-questions.md.
-import lect1928 from "@/data/lectionary-1928.json";
-import lect1662 from "@/data/lectionary-1662.json";
-import lect1871 from "@/data/lectionary-1871.json";
-import { PROPERS_1662 } from "@/data/propers-1662";
-import { psalmsFor30Day } from "@/data/psalter-30";
-import { liturgicalDay } from "./calendar";
-import { isJanuary13Sunday, JANUARY_13_FIRST_LESSON, mmdd, tableRow } from "./dated-rows";
-import { type Eve, eveOffice, holyDayLessons, type HolyDayRow } from "./eves";
-import { parsePsalmStrings } from "./scripture";
+import lect1928 from "../../data/lectionary-1928.json" with { type: "json" };
+import lect1662 from "../../data/lectionary-1662.json" with { type: "json" };
+import lect1871 from "../../data/lectionary-1871.json" with { type: "json" };
+import { PROPERS_1662 } from "../../data/propers-1662.ts";
+import { psalmsFor30Day } from "../../data/psalter-30.ts";
+import { liturgicalDay } from "./calendar.ts";
+import { isJanuary13Sunday, JANUARY_13_FIRST_LESSON, mmdd, tableRow } from "./dated-rows.ts";
+import { type Eve, eveOffice, holyDayLessons, type HolyDayRow } from "./eves.ts";
+import { parsePsalmStrings } from "./scripture.ts";
 import type {
   DayOffice,
   LectionaryId,
