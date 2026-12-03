@@ -4,18 +4,18 @@ import { AfterCollects } from "./AfterCollects";
 import { BracketedPrayer } from "./BracketedPrayer";
 import { MarianAnthem } from "./MarianAnthem";
 import { Rubric } from "./Rubric";
-import { SettingsPanel } from "./SettingsPanel";
 import { KalendarSheet } from "./KalendarSheet";
 import { HymnText } from "@/components/hymnal/HymnText";
 import { RsvpLaunch } from "@/components/rsvp/RsvpLaunch";
-import { RsvpReader } from "@/components/rsvp/RsvpReader";
 import { Notice } from "@/components/ui/notice";
+import { Segmented, type SegmentedOption } from "@/components/ui/segmented";
+import { VerseList } from "@/components/ui/verse-list";
 import { getCollect, saintMemorialCollect } from "@/data/collects";
 import { hymnFor } from "@/data/hymnal";
 import { devotionalOn } from "@/data/sanctorale";
 import * as L from "@/data/liturgy";
 import { longDate, officeCollects } from "@/lib/office/calendar";
-import { loadLesson, loadPsalms, type LoadedVerse } from "@/lib/office/bible";
+import { loadPsalms, type LoadedVerse } from "@/lib/office/bible";
 import { officeParts, officePsalms } from "@/lib/office/compact-office";
 import { resolveOffice } from "@/lib/office/lectionary";
 import { isEasterDay, mayOmitVenite, sentenceOccasion, veniteAntiphon } from "@/lib/office/seasonal";
@@ -23,6 +23,9 @@ import { selectSettings, useOfficeStore } from "@/lib/office/settings";
 import { useShallow } from "zustand/react/shallow";
 import { formatPsalmRef } from "@/lib/office/scripture";
 import type { OfficeId, PsalmRef, PsalmTextId, Translation } from "@/lib/office/types";
+import { useFontSizeClass } from "@/lib/office/use-font-size";
+import { useLesson } from "@/lib/office/use-lesson";
+import { useUiStore } from "@/lib/ui-store";
 import { useLoaded } from "@/lib/use-loaded";
 import { addDays, cn, isoDate } from "@/lib/utils";
 
@@ -89,10 +92,10 @@ export function OfficeView({
   // on every unrelated write, which blanked and refetched the Psalter.
   const settings = useOfficeStore(useShallow(selectSettings));
   const patch = useOfficeStore((s) => s.patch);
-  const [settingsOpen, setSettingsOpen] = useState(false);
+  const openSettings = useUiStore((s) => s.openSettings);
+  const openRsvp = useUiStore((s) => s.openRsvp);
   const [kalendarOpen, setKalendarOpen] = useState(false);
   const closeKalendar = useCallback(() => setKalendarOpen(false), []);
-  const [rsvp, setRsvp] = useState<{ title: string; subtitle: string; verses: LoadedVerse[] } | null>(null);
   const [mpCanticle, setMpCanticle] = useState<"te-deum" | "benedictus-es" | "benedicite">("te-deum");
   const [mpGospelCanticle, setMpGospelCanticle] = useState<"benedictus" | "jubilate">("benedictus");
   const [epCanticle, setEpCanticle] = useState<"magnificat" | "cantate" | "bonum">("magnificat");
@@ -128,7 +131,7 @@ export function OfficeView({
   const antiphon = isMp ? veniteAntiphon(cal) : null;
   const easter = isEasterDay(cal);
   const omitVenite = mayOmitVenite(cal);
-  const fs = settings.fontSize === "sm" ? "fs-sm" : settings.fontSize === "lg" ? "fs-lg" : "";
+  const fs = useFontSizeClass();
 
   function shift(days: number) {
     onDateChange(isoDate(addDays(date, days)));
@@ -161,7 +164,7 @@ export function OfficeView({
           <button
             type="button"
             aria-label="Settings"
-            onClick={() => setSettingsOpen(true)}
+            onClick={openSettings}
             className="mt-1 min-h-11 min-w-11 text-ink-soft"
           >
             <Settings2 className="mx-auto size-5" />
@@ -282,7 +285,7 @@ export function OfficeView({
           translation={settings.translation}
           psalmText={settings.psalmText ?? "bcp1928"}
           onRsvp={(verses) =>
-            setRsvp({
+            openRsvp({
               title: psalms.map(formatPsalmRef).join("; "),
               subtitle: "The Psalms",
               verses,
@@ -305,7 +308,7 @@ export function OfficeView({
           reference={resolved.first}
           translation={settings.translation}
           id="first-lesson"
-          onRsvp={(verses) => setRsvp({ title: resolved.first, subtitle: "The First Lesson", verses })}
+          onRsvp={(verses) => openRsvp({ title: resolved.first, subtitle: "The First Lesson", verses })}
         />
 
         {isMp ? (
@@ -359,7 +362,7 @@ export function OfficeView({
           reference={resolved.second}
           translation={settings.translation}
           id="second-lesson"
-          onRsvp={(verses) => setRsvp({ title: resolved.second, subtitle: "The Second Lesson", verses })}
+          onRsvp={(verses) => openRsvp({ title: resolved.second, subtitle: "The Second Lesson", verses })}
         />
 
         {isMp ? (
@@ -513,7 +516,6 @@ export function OfficeView({
         <p className="rubric mt-10 text-center">Here endeth the Order of {isMp ? "Morning" : "Evening"} Prayer.</p>
       </main>
 
-      <SettingsPanel open={settingsOpen} onClose={() => setSettingsOpen(false)} />
       <KalendarSheet
         open={kalendarOpen && settings.devotionalKalendar !== false}
         date={date}
@@ -522,13 +524,6 @@ export function OfficeView({
           onDateChange(isoDate(d));
           setKalendarOpen(false);
         }}
-      />
-      <RsvpReader
-        open={!!rsvp}
-        onClose={() => setRsvp(null)}
-        title={rsvp?.title ?? ""}
-        subtitle={rsvp?.subtitle}
-        verses={rsvp?.verses ?? []}
       />
     </div>
   );
@@ -551,35 +546,14 @@ function OfficeToggle({ id, active, onClick }: { id: OfficeId; active: boolean; 
   );
 }
 
-function OptionToggle<T extends string>({
-  options,
-  value,
-  onChange,
-}: {
-  options: { id: T; label: string }[];
+function OptionToggle<T extends string>(props: {
+  options: SegmentedOption<T>[];
   value: T;
   onChange: (v: T) => void;
 }) {
   return (
     <div className="my-4">
-      <div
-        className="grid gap-0.5 rounded-full bg-paper-deep p-1"
-        style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }}
-      >
-        {options.map((o) => (
-          <button
-            key={o.id}
-            type="button"
-            onClick={() => onChange(o.id)}
-            className={cn(
-              "min-h-11 whitespace-nowrap rounded-full px-1 text-center font-ui text-[0.7rem] leading-none tracking-tight sm:px-3 sm:text-sm",
-              value === o.id ? "bg-paper text-ink shadow-[var(--shadow-border)]" : "text-muted",
-            )}
-          >
-            {o.label}
-          </button>
-        ))}
-      </div>
+      <Segmented look="pill" {...props} />
     </div>
   );
 }
@@ -597,8 +571,7 @@ function ScriptureLesson({
   id: string;
   onRsvp: (verses: LoadedVerse[]) => void;
 }) {
-  const load = useCallback(() => loadLesson(reference, translation), [reference, translation]);
-  const lesson = useLoaded(reference ? load : null);
+  const lesson = useLesson(reference, translation);
   const verses = lesson.state === "ready" ? lesson.value : [];
 
   return (
@@ -610,12 +583,7 @@ function ScriptureLesson({
         </div>
         <RsvpLaunch disabled={!verses.length} onClick={() => onRsvp(verses)} />
       </div>
-      {verses.map((v) => (
-        <p key={`${v.book}-${v.chapter}-${v.verse}`} className="my-3">
-          <span className="mr-2 font-ui text-sm text-rubric">{v.verse}</span>
-          {v.text}
-        </p>
-      ))}
+      <VerseList look="lesson" verses={verses} />
       {lesson.state === "failed" ? (
         <Notice failed>This lesson could not be loaded. It may not be saved for offline use yet.</Notice>
       ) : lesson.state === "ready" && !verses.length ? (
@@ -651,12 +619,7 @@ function PsalmSection({
         <div key={g.heading} className="my-6">
           <h4 className="text-center font-display text-base">{g.heading}</h4>
           {g.latin ? <p className="mb-3 text-center text-sm italic text-ink-soft">{g.latin}</p> : null}
-          {g.verses.map((v) => (
-            <p key={`${g.heading}-${v.verse}`} className="my-2">
-              <span className="mr-2 font-ui text-sm text-rubric">{v.verse}</span>
-              {v.text}
-            </p>
-          ))}
+          <VerseList look="psalm" verses={g.verses} />
           {g.verses.length ? null : <Notice>This Psalm could not be found in this translation.</Notice>}
           <p className="mt-3 italic text-ink-soft">{L.GLORIA_PATRI}</p>
         </div>

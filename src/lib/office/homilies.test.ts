@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import type { Homily, HomilyMeta } from "../../data/homilies.ts";
-import { homilyToVerses, partParagraphs, roman, splitSentences } from "./homilies.ts";
+import { documentToVerses, roman, splitSentences } from "./homilies.ts";
 import { nextVerseIndex, tokenizeVerses } from "./rsvp.ts";
 
 function loadManifest(): HomilyMeta[] {
@@ -64,7 +64,7 @@ test("splitSentences keeps St. and Matt. together and breaks at a full stop", ()
 
 test("homily RSVP units skip by sentence and keep the part number", () => {
   const homily = loadHomilyFile("2-03");
-  const verses = homilyToVerses(homily);
+  const verses = documentToVerses(homily);
   assert.ok(verses.length > homily.parts[0]!.paragraphs.length);
   assert.ok(verses.every((v) => v.book === "2-03"));
   const words = tokenizeVerses(verses);
@@ -85,8 +85,8 @@ test("each homily has parts matching the catalog, in the 1687 English", () => {
     }
   }
   const first = loadHomilyFile("1-01");
-  assert.match(partParagraphs(first.parts[0]!)[0]!, /^UNto a Christian Man/);
-  const verses = homilyToVerses(first, 1);
+  assert.match(first.parts[0]!.paragraphs[0]!, /^UNto a Christian Man/);
+  const verses = documentToVerses(first, 1);
   assert.ok(verses.length > 5);
   assert.match(verses[0]!.text, /Christian Man/);
 });

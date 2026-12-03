@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { PageHeader } from "@/components/ui/page-header";
 import { hymnFor, HYMNAL_SECTIONS, HYMNS } from "@/data/hymnal";
 import { devotionalOn } from "@/data/sanctorale";
 import { liturgicalDay } from "@/lib/office/calendar";
@@ -44,12 +45,11 @@ export function HymnalView({
 
   return (
     <div className="min-h-dvh">
-      <header className="sticky top-0 z-30 border-b border-rule/80 bg-paper/90 backdrop-blur-sm">
-        <div className="mx-auto max-w-3xl px-4 py-3">
-          <p className="font-ui text-xs uppercase tracking-widest text-rubric">Protestant Episcopal Church</p>
-          <h1 className="font-display text-2xl leading-tight text-ink">The Hymnal, 1916</h1>
-        </div>
-      </header>
+      <PageHeader
+        kicker="Protestant Episcopal Church"
+        title="The Hymnal, 1916"
+        titleClassName="text-2xl leading-tight"
+      />
       <main className={`office-prose mx-auto max-w-3xl px-4 pb-28 pt-4 ${fs}`}>
         {opened ? (
           <>

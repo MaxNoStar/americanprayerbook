@@ -1,10 +1,9 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Settings2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { HomiliesView } from "@/components/articles/HomiliesView";
 import { ConfessionsView } from "@/components/articles/ConfessionsView";
-import { SettingsPanel } from "@/components/office/SettingsPanel";
+import { SettingsButton } from "@/components/settings/SettingsButton";
+import { PageHeader } from "@/components/ui/page-header";
 import { ARTICLES, ARTICLES_PREFACE } from "@/data/articles";
 import { roman } from "@/lib/office/homilies";
 import { useFontSizeClass } from "@/lib/office/use-font-size";
@@ -26,7 +25,6 @@ export function ArticlesView({
   onOpenHomily?: (id: string | null) => void;
   onOpenConfession?: (id: string | null) => void;
 }) {
-  const [settingsOpen, setSettingsOpen] = useState(false);
   const [active, setActive] = useState<number | null>(null);
 
   const fs = useFontSizeClass();
@@ -40,18 +38,7 @@ export function ArticlesView({
 
   return (
     <div className="min-h-dvh">
-      <header className="sticky top-0 z-30 border-b border-rule/80 bg-paper/90 backdrop-blur-sm">
-        <div className="mx-auto max-w-3xl px-4 py-3 flex items-center gap-2">
-          <div className="flex-1 min-w-0">
-            <p className="font-ui text-xs tracking-widest uppercase text-rubric">1928 Book of Common Prayer</p>
-            <h1 className="font-display text-xl text-ink leading-tight">
-              {heading}
-            </h1>
-          </div>
-          <Button variant="ghost" size="icon" onClick={() => setSettingsOpen(true)} aria-label="Settings">
-            <Settings2 className="size-5" />
-          </Button>
-        </div>
+      <PageHeader kicker="1928 Book of Common Prayer" title={heading} actions={<SettingsButton />}>
         <div className="mx-auto max-w-3xl px-4 pb-3 grid grid-cols-3 gap-2">
           <PaneLink id="articles" to="/articles" active={pane === "articles"} />
           <PaneLink id="homilies" to="/homilies" active={onHomilies} />
@@ -76,7 +63,7 @@ export function ArticlesView({
             </div>
           </div>
         ) : null}
-      </header>
+      </PageHeader>
 
       {onHomilies ? (
         <HomiliesView fontClass={fs} homilyId={homilyId ?? null} onOpen={onOpenHomily ?? noop} />
@@ -112,8 +99,6 @@ export function ArticlesView({
           ))}
         </main>
       )}
-
-      <SettingsPanel open={settingsOpen} onClose={() => setSettingsOpen(false)} />
     </div>
   );
 }

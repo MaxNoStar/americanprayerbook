@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
-import { ChevronDown, ChevronLeft, ChevronRight, RotateCcw, Settings2 } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { SettingsPanel } from "@/components/office/SettingsPanel";
+import { PageHeader } from "@/components/ui/page-header";
+import { Segmented, type SegmentedOption } from "@/components/ui/segmented";
+import { SettingsButton } from "@/components/settings/SettingsButton";
 import {
   activeLandmarkId,
   anglicanSteps,
@@ -14,7 +16,14 @@ import {
 import { useOfficeStore } from "@/lib/office/settings";
 import { useFontSizeClass } from "@/lib/office/use-font-size";
 import type { RosaryKind, RosarySet } from "@/lib/office/types";
+import { overlayOpen } from "@/lib/ui-store";
 import { cn } from "@/lib/utils";
+
+const KINDS: SegmentedOption<RosaryKind>[] = [
+  { id: "anglican", label: "Anglican" },
+  { id: "five-decade", label: "Pre-Trent" },
+  { id: "trent", label: "Trent" },
+];
 
 export function RosaryView({
   kind,
@@ -27,11 +36,8 @@ export function RosaryView({
   onKindChange: (kind: RosaryKind) => void;
   onSetChange: (set: RosarySet) => void;
 }) {
-  const [settingsOpen, setSettingsOpen] = useState(false);
   const [jumpOpen, setJumpOpen] = useState(false);
   const [step, setStep] = useState(0);
-
-
 
   const steps = useMemo(() => {
     if (kind === "anglican") return anglicanSteps();
@@ -53,7 +59,7 @@ export function RosaryView({
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === "SELECT" || tag === "INPUT" || tag === "TEXTAREA") return;
       // A dialog owns the keyboard while it is open.
-      if (settingsOpen || jumpOpen) return;
+      if (jumpOpen || overlayOpen()) return;
       if (e.key === "ArrowRight" || e.key === " ") {
         e.preventDefault();
         setStep((s) => Math.min(steps.length - 1, s + 1));
@@ -69,7 +75,7 @@ export function RosaryView({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [steps.length, settingsOpen, jumpOpen]);
+  }, [steps.length, jumpOpen]);
 
   const current = steps[step] ?? steps[0]!;
   const atEnd = step >= steps.length - 1;
@@ -85,39 +91,37 @@ export function RosaryView({
 
   return (
     <div className="rosary-page text-ink">
-      <header className="shrink-0 z-30 border-b border-rule/80 bg-paper">
-        <div className="mx-auto max-w-3xl px-4 py-3 flex items-center gap-2">
-          <div className="flex-1 min-w-0">
-            <p className="font-ui text-xs tracking-widest uppercase text-rubric">
-              {kind === "anglican" ? "Thirty-three beads" : "Five decades"}
-            </p>
-            <h1 className="font-display text-xl text-ink leading-tight">
-              {kind === "anglican"
-                ? "The Anglican Rosary"
-                : kind === "trent"
-                  ? "The Rosary of Trent"
-                  : "The Pre-Trent Rosary"}
-            </h1>
-          </div>
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={() => {
-              setStep(0);
-              setJumpOpen(false);
-            }}
-            disabled={atStart}
-            aria-label="Start the rosary from the beginning"
-            title="Start over"
-          >
-            <RotateCcw className="size-5" />
-          </Button>
-          <Button variant="ghost" size="icon" onClick={() => setSettingsOpen(true)} aria-label="Settings">
-            <Settings2 className="size-5" />
-          </Button>
-        </div>
+      <PageHeader
+        kicker={kind === "anglican" ? "Thirty-three beads" : "Five decades"}
+        title={
+          kind === "anglican"
+            ? "The Anglican Rosary"
+            : kind === "trent"
+              ? "The Rosary of Trent"
+              : "The Pre-Trent Rosary"
+        }
+        sticky={false}
+        actions={
+          <>
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => {
+                setStep(0);
+                setJumpOpen(false);
+              }}
+              disabled={atStart}
+              aria-label="Start the rosary from the beginning"
+              title="Start over"
+            >
+              <RotateCcw className="size-5" />
+            </Button>
+            <SettingsButton />
+          </>
+        }
+      >
         <div className="mx-auto max-w-3xl px-4 pb-3">
-          <KindToggle value={kind} onChange={onKindChange} />
+          <Segmented look="bar-small" value={kind} options={KINDS} onChange={onKindChange} />
           {kind !== "anglican" ? (
             <>
               <SetToggle
@@ -135,7 +139,7 @@ export function RosaryView({
             </>
           ) : null}
         </div>
-      </header>
+      </PageHeader>
 
       <main className={cn("flex-1 min-h-0 overflow-y-auto office-prose mx-auto w-full max-w-2xl px-5 py-6", fs)}>
         {atStart ? (
@@ -208,40 +212,6 @@ export function RosaryView({
           )}
         </div>
       </div>
-
-      <SettingsPanel open={settingsOpen} onClose={() => setSettingsOpen(false)} />
-    </div>
-  );
-}
-
-function KindToggle({
-  value,
-  onChange,
-}: {
-  value: RosaryKind;
-  onChange: (v: RosaryKind) => void;
-}) {
-  return (
-    <div className="flex rounded-[var(--radius-md)] bg-paper-deep p-1 gap-1">
-      {(
-        [
-          ["anglican", "Anglican"],
-          ["five-decade", "Pre-Trent"],
-          ["trent", "Trent"],
-        ] as const
-      ).map(([id, label]) => (
-        <button
-          key={id}
-          type="button"
-          onClick={() => onChange(id)}
-          className={cn(
-            "flex-1 min-h-11 px-1 text-[0.7rem] sm:text-sm leading-tight rounded-[var(--radius-sm)] font-ui",
-            value === id ? "bg-paper text-ink shadow-[var(--shadow-border)]" : "text-muted",
-          )}
-        >
-          {label}
-        </button>
-      ))}
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import { Check, CloudDownload, HardDrive, RefreshCw } from "lucide-react";
-import { useOffline } from "@/lib/office/use-offline";
+import type { useOffline } from "@/lib/office/use-offline";
 
 function mb(bytes: number | null): string {
   if (bytes === null) return "";
@@ -12,8 +12,8 @@ function mb(bytes: number | null): string {
  * every load with no progress and no way to tell whether you were safe to lose
  * signal.
  */
-export function OfflineSection() {
-  const { status, usage, download, clear, update } = useOffline();
+export function OfflineSection({ offline }: { offline: ReturnType<typeof useOffline> }) {
+  const { status, usage, download, clear, update } = offline;
   const { supported, registered, cached, total, ready, downloading, updateReady, persisted } = status;
 
   const pct = total > 0 ? Math.round((cached / total) * 100) : 0;

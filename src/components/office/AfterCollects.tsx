@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { BracketedPrayer } from "./BracketedPrayer";
 import { Rubric } from "./Rubric";
+import { Segmented, type SegmentedOption } from "@/components/ui/segmented";
 import * as L from "@/data/liturgy";
 import * as Lit from "@/data/litany";
 import { useOfficeStore } from "@/lib/office/settings";
 import type { AfterCollectsId, OfficeId } from "@/lib/office/types";
-import { cn } from "@/lib/utils";
 
 function Petition({ v, r }: { v: string; r?: string }) {
   return (
@@ -103,8 +103,15 @@ export function PenitentialOffice({ afterLitany }: { afterLitany?: boolean }) {
   );
 }
 
+type PresidentPrayer = "ruler" | "governor";
+
+const PRESIDENT_OPTIONS: SegmentedOption<PresidentPrayer>[] = [
+  { id: "ruler", label: "High and mighty Ruler" },
+  { id: "governor", label: "O Lord our Governor" },
+];
+
 function StandardPrayers({ office }: { office: OfficeId }) {
-  const [president, setPresident] = useState<"ruler" | "governor">("ruler");
+  const [president, setPresident] = useState<PresidentPrayer>("ruler");
   const intercessions = useOfficeStore((s) => s.intercessions);
   const thanksgivings = useOfficeStore((s) => s.thanksgivings);
   return (
@@ -116,28 +123,12 @@ function StandardPrayers({ office }: { office: OfficeId }) {
         {office === "mp" ? (
           <>
             <div className="flex justify-center my-4">
-              <div className="flex flex-wrap justify-center rounded-full bg-paper-deep p-1 gap-1">
-                <button
-                  type="button"
-                  onClick={() => setPresident("ruler")}
-                  className={cn(
-                    "min-h-11 px-4 text-sm rounded-full font-ui",
-                    president === "ruler" ? "bg-paper text-ink shadow-[var(--shadow-border)]" : "text-muted",
-                  )}
-                >
-                  High and mighty Ruler
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setPresident("governor")}
-                  className={cn(
-                    "min-h-11 px-4 text-sm rounded-full font-ui",
-                    president === "governor" ? "bg-paper text-ink shadow-[var(--shadow-border)]" : "text-muted",
-                  )}
-                >
-                  O Lord our Governor
-                </button>
-              </div>
+              <Segmented
+                look="pill-loose"
+                value={president}
+                options={PRESIDENT_OPTIONS}
+                onChange={setPresident}
+              />
             </div>
             <p className="drop">
               {president === "ruler" ? L.PRAYER_PRESIDENT : L.PRAYER_PRESIDENT_GOVERNOR}
@@ -161,7 +152,7 @@ function StandardPrayers({ office }: { office: OfficeId }) {
   );
 }
 
-const AFTER_OPTIONS: { id: AfterCollectsId; label: string }[] = [
+const AFTER_OPTIONS: SegmentedOption<AfterCollectsId>[] = [
   { id: "prayers", label: "The Prayers" },
   { id: "litany", label: "The Litany" },
   { id: "penitential", label: "Penitential Office" },
@@ -183,20 +174,8 @@ export function AfterCollects({
         After the third Collect, the following Prayers shall be omitted here when the Litany is
         said. The Litany, or the Penitential Office, or both, may be used at this place.
       </Rubric>
-      <div className="grid grid-cols-2 gap-1 my-4 rounded-[var(--radius-md)] bg-paper-deep p-1">
-        {AFTER_OPTIONS.map((o) => (
-          <button
-            key={o.id}
-            type="button"
-            onClick={() => onChange(o.id)}
-            className={cn(
-              "min-h-11 px-2 text-sm rounded-[var(--radius-sm)] font-ui leading-tight",
-              value === o.id ? "bg-paper text-ink shadow-[var(--shadow-border)]" : "text-muted",
-            )}
-          >
-            {o.label}
-          </button>
-        ))}
+      <div className="my-4">
+        <Segmented look="pairs" value={value} options={AFTER_OPTIONS} onChange={onChange} />
       </div>
       {value === "prayers" ? <StandardPrayers office={office} /> : null}
       {value === "litany" || value === "both" ? <LitanyOffice /> : null}

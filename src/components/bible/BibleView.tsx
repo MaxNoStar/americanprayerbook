@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { ChevronLeft, ChevronRight, Settings2 } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { SettingsPanel } from "@/components/office/SettingsPanel";
+import { SettingsButton } from "@/components/settings/SettingsButton";
 import { RsvpLaunch } from "@/components/rsvp/RsvpLaunch";
-import { RsvpReader } from "@/components/rsvp/RsvpReader";
 import { Notice } from "@/components/ui/notice";
+import { PageHeader } from "@/components/ui/page-header";
+import { Segmented, type SegmentedOption } from "@/components/ui/segmented";
+import { VerseList } from "@/components/ui/verse-list";
 import { DailyLessonToolbar, DailyLessonsView } from "@/components/bible/DailyLessonsView";
 import {
   adjacentChapter,
@@ -12,12 +14,14 @@ import {
   loadChapter,
   loadManifest,
   resolvePlace,
+  TRANSLATION_LABEL,
   type BibleBookMeta,
 } from "@/lib/office/bible";
 import { longDate } from "@/lib/office/calendar";
 import { useOfficeStore } from "@/lib/office/settings";
 import { useFontSizeClass } from "@/lib/office/use-font-size";
 import type { BiblePane, Translation } from "@/lib/office/types";
+import { overlayOpen, useUiStore } from "@/lib/ui-store";
 import { useLoaded } from "@/lib/use-loaded";
 import { cn } from "@/lib/utils";
 
@@ -27,10 +31,15 @@ const TESTAMENT_LABEL = {
   nt: "New Testament",
 } as const;
 
-const TRANSLATION_LABEL: Record<Translation, string> = {
-  kjv: "King James Version",
-  web: "World English Bible",
-};
+const PANES: SegmentedOption<BiblePane>[] = [
+  { id: "lessons", label: "Daily lessons" },
+  { id: "browse", label: "Browse" },
+];
+
+const TRANSLATIONS: SegmentedOption<Translation>[] = [
+  { id: "kjv", label: "kjv" },
+  { id: "web", label: "web" },
+];
 
 export function BibleView({
   pane,
@@ -49,10 +58,9 @@ export function BibleView({
   onPlaceChange: (bookId: string, chapter: number) => void;
   onPaneChange: (pane: BiblePane) => void;
 }) {
-  const [settingsOpen, setSettingsOpen] = useState(false);
   const [controlsOpen, setControlsOpen] = useState(true);
   const [books, setBooks] = useState<BibleBookMeta[] | null>(null);
-  const [rsvpOpen, setRsvpOpen] = useState(false);
+  const openRsvp = useUiStore((s) => s.openRsvp);
 
   const translation = useOfficeStore((s) => s.translation);
   const lectionary = useOfficeStore((s) => s.lectionary);
@@ -68,7 +76,6 @@ export function BibleView({
   const groups = useMemo(() => groupBooks(books ?? []), [books]);
   const prev = books ? adjacentChapter(books, place.book.id, place.chapter, -1) : null;
   const next = books ? adjacentChapter(books, place.book.id, place.chapter, 1) : null;
-
 
   useEffect(() => {
     if (manifest.state !== "ready") return;
@@ -96,7 +103,7 @@ export function BibleView({
     const onKey = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === "SELECT" || tag === "INPUT" || tag === "TEXTAREA") return;
-      if (rsvpOpen || pane !== "browse") return;
+      if (overlayOpen() || pane !== "browse") return;
       if (e.key === "ArrowLeft" && prev) {
         e.preventDefault();
         onPlaceChange(prev.book, prev.chapter);
@@ -108,10 +115,18 @@ export function BibleView({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [prev, next, onPlaceChange, rsvpOpen, pane]);
+  }, [prev, next, onPlaceChange, pane]);
 
   const fs = useFontSizeClass();
   const chapters = Array.from({ length: place.book.chapters }, (_, i) => i + 1);
+
+  function readRsvp() {
+    openRsvp({
+      title: `${place.book.name} ${place.chapter}`,
+      subtitle: TRANSLATION_LABEL[translation],
+      verses,
+    });
+  }
 
   function go(nextBook: string, nextChapter: number) {
     onPlaceChange(nextBook, nextChapter);
@@ -119,28 +134,25 @@ export function BibleView({
 
   return (
     <div className="min-h-dvh">
-      <header className="sticky top-0 z-30 border-b border-rule/80 bg-paper/90 backdrop-blur-sm">
-        <div className="mx-auto max-w-3xl px-4 py-3 flex items-center gap-2">
-          <div className="flex-1 min-w-0">
-            <p className="font-ui text-xs tracking-widest uppercase text-rubric">Holy Scripture</p>
-            <h1 className={cn("font-display text-xl text-ink leading-tight", !controlsOpen && "max-sm:hidden")}>
-              {TRANSLATION_LABEL[translation]}
-            </h1>
-          </div>
-          <Button variant="ghost" size="icon" onClick={() => setSettingsOpen(true)} aria-label="Settings">
-            <Settings2 className="size-5" />
-          </Button>
-          <button
-            type="button"
-            className="sm:hidden shrink-0 min-h-11 px-2 font-ui text-xs uppercase tracking-wide text-muted"
-            aria-expanded={controlsOpen}
-            aria-controls="bible-controls"
-            onClick={() => setControlsOpen((open) => !open)}
-          >
-            {controlsOpen ? "Hide" : "Show"}
-          </button>
-        </div>
-
+      <PageHeader
+        kicker="Holy Scripture"
+        title={TRANSLATION_LABEL[translation]}
+        titleClassName={controlsOpen ? undefined : "max-sm:hidden"}
+        actions={
+          <>
+            <SettingsButton />
+            <button
+              type="button"
+              className="sm:hidden shrink-0 min-h-11 px-2 font-ui text-xs uppercase tracking-wide text-muted"
+              aria-expanded={controlsOpen}
+              aria-controls="bible-controls"
+              onClick={() => setControlsOpen((open) => !open)}
+            >
+              {controlsOpen ? "Hide" : "Show"}
+            </button>
+          </>
+        }
+      >
         {!controlsOpen ? (
           <p className="sm:hidden mx-auto max-w-3xl px-4 pb-3 text-center font-ui text-sm text-ink truncate">
             {pane === "lessons"
@@ -156,42 +168,13 @@ export function BibleView({
             !controlsOpen && "max-sm:hidden",
           )}
         >
-          <div className="flex rounded-[var(--radius-md)] bg-paper-deep p-1 gap-1">
-            {(
-              [
-                { id: "lessons", label: "Daily lessons" },
-                { id: "browse", label: "Browse" },
-              ] as const
-            ).map((o) => (
-              <button
-                key={o.id}
-                type="button"
-                onClick={() => onPaneChange(o.id)}
-                className={cn(
-                  "flex-1 min-h-11 px-2 text-sm rounded-[var(--radius-sm)] font-ui uppercase tracking-wide",
-                  pane === o.id ? "bg-paper text-ink shadow-[var(--shadow-border)]" : "text-muted",
-                )}
-              >
-                {o.label}
-              </button>
-            ))}
-          </div>
-
-          <div className="flex rounded-[var(--radius-md)] bg-paper-deep p-1 gap-1">
-            {(["kjv", "web"] as Translation[]).map((id) => (
-              <button
-                key={id}
-                type="button"
-                onClick={() => patch({ translation: id })}
-                className={cn(
-                  "flex-1 min-h-11 px-2 text-sm rounded-[var(--radius-sm)] font-ui uppercase tracking-wide",
-                  translation === id ? "bg-paper text-ink shadow-[var(--shadow-border)]" : "text-muted",
-                )}
-              >
-                {id}
-              </button>
-            ))}
-          </div>
+          <Segmented look="bar" value={pane} options={PANES} onChange={onPaneChange} />
+          <Segmented
+            look="bar"
+            value={translation}
+            options={TRANSLATIONS}
+            onChange={(id) => patch({ translation: id })}
+          />
 
           {pane === "lessons" ? (
             <DailyLessonToolbar date={lessonsDate} onDateChange={onDateChange} />
@@ -261,11 +244,11 @@ export function BibleView({
                   <ChevronRight className="size-5" />
                 </Button>
               </div>
-              <RsvpLaunch className="w-full" disabled={!verses.length} onClick={() => setRsvpOpen(true)} />
+              <RsvpLaunch className="w-full" disabled={!verses.length} onClick={readRsvp} />
             </>
           ) : null}
         </div>
-      </header>
+      </PageHeader>
 
       {pane === "lessons" ? (
         <DailyLessonsView date={lessonsDate} />
@@ -285,14 +268,7 @@ export function BibleView({
           ) : verses.length === 0 ? (
             <Notice>This chapter could not be found in this translation.</Notice>
           ) : (
-            <div className="space-y-1">
-              {verses.map((v) => (
-                <p key={`${v.book}-${v.chapter}-${v.verse}`}>
-                  <span className="verse-num">{v.verse}</span>
-                  {v.text}
-                </p>
-              ))}
-            </div>
+            <VerseList look="reading" verses={verses} />
           )}
 
           <div className="mt-10 pt-6 border-t border-rule/80 flex gap-2">
@@ -317,15 +293,6 @@ export function BibleView({
           </div>
         </main>
       )}
-
-      <SettingsPanel open={settingsOpen} onClose={() => setSettingsOpen(false)} />
-      <RsvpReader
-        open={pane === "browse" && rsvpOpen}
-        onClose={() => setRsvpOpen(false)}
-        title={`${place.book.name} ${place.chapter}`}
-        subtitle={TRANSLATION_LABEL[translation]}
-        verses={verses}
-      />
     </div>
   );
 }

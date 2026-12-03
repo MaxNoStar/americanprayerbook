@@ -1,5 +1,6 @@
 import { Sunrise } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { PageHeader } from "@/components/ui/page-header";
 import { GUIDE_INTRO, GUIDE_SECTIONS } from "@/data/guide";
 import { useFontSizeClass } from "@/lib/office/use-font-size";
 
@@ -8,12 +9,12 @@ export function GuideView({ onBegin }: { onBegin: () => void }) {
 
   return (
     <div className="min-h-dvh">
-      <header className="border-b border-rule/80 bg-paper">
-        <div className="mx-auto max-w-3xl px-4 py-3">
-          <p className="font-ui text-xs tracking-widest uppercase text-rubric">{GUIDE_INTRO.kicker}</p>
-          <h1 className="font-display text-xl text-ink leading-tight text-balance">{GUIDE_INTRO.title}</h1>
-        </div>
-      </header>
+      <PageHeader
+        kicker={GUIDE_INTRO.kicker}
+        title={GUIDE_INTRO.title}
+        titleClassName="text-balance"
+        sticky={false}
+      />
 
       <main className={`office-prose mx-auto max-w-2xl px-5 py-8 pb-36 ${fs}`}>
         <p>{GUIDE_INTRO.lead}</p>

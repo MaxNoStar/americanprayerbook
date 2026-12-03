@@ -13,6 +13,11 @@ export type LoadedVerse = {
   text: string;
 };
 
+export const TRANSLATION_LABEL: Record<Translation, string> = {
+  kjv: "King James Version",
+  web: "World English Bible",
+};
+
 type BibleId = Translation | "bcp1928";
 type ChapterMap = Record<string, Record<string, string>>;
 

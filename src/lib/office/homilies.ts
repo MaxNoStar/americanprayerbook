@@ -1,5 +1,5 @@
 import { fetchJson, requireJson } from "../content.ts";
-import type { Homily, HomilyMeta, HomilyPart } from "@/data/homilies";
+import type { Homily, HomilyMeta } from "@/data/homilies";
 import type { LoadedVerse } from "./bible";
 
 const ABBREV = new Set(
@@ -120,32 +120,22 @@ export function splitSentences(text: string): string[] {
   return out.length ? out : [trimmed];
 }
 
-export function partParagraphs(part: HomilyPart): string[] {
-  return part.paragraphs;
-}
+export type DocumentPart = { n: number; title: string; paragraphs: string[] };
 
-export function partTitle(part: HomilyPart): string {
-  return part.title;
-}
-
-export function homilyToVerses(homily: Homily, partN?: number): LoadedVerse[] {
-  const parts = partN ? homily.parts.filter((p) => p.n === partN) : homily.parts;
-  const verses: LoadedVerse[] = [];
-  for (const part of parts) {
-    let verse = 1;
-    for (const para of partParagraphs(part)) {
-      for (const sentence of splitSentences(para)) {
-        verses.push({
-          book: homily.id,
-          chapter: part.n,
-          verse,
-          text: sentence,
-        });
-        verse += 1;
-      }
-    }
-  }
-  return verses;
+/**
+ * A homily or a confession in sentences, for RSVP: the part stands for the
+ * chapter, and each sentence for a verse. All its parts, or the one given.
+ */
+export function documentToVerses(
+  doc: { id: string; parts: DocumentPart[] },
+  partN?: number,
+): LoadedVerse[] {
+  const parts = partN ? doc.parts.filter((p) => p.n === partN) : doc.parts;
+  return parts.flatMap((part) =>
+    part.paragraphs
+      .flatMap(splitSentences)
+      .map((text, i) => ({ book: doc.id, chapter: part.n, verse: i + 1, text })),
+  );
 }
 
 export function roman(n: number): string {

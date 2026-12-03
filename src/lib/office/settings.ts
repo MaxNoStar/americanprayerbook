@@ -31,13 +31,10 @@ const DEFAULTS: Settings = {
  * Preferences only. Where you are in the app — the office, the date, the book
  * and chapter, which homily is open — lives in the URL, so it can be linked,
  * bookmarked and walked back through with the browser's own Back button.
- *
- * `rsvpOpen` is transient UI state and is deliberately not persisted.
+ * What is laid over the page is in `lib/ui-store.ts`, and is not saved.
  */
 type Store = Settings & {
   seenGuide: boolean;
-  rsvpOpen: boolean;
-  setRsvpOpen: (rsvpOpen: boolean) => void;
   markGuideSeen: () => void;
   patch: (p: Partial<Settings>) => void;
 };
@@ -131,8 +128,6 @@ export const useOfficeStore = create<Store>()(
     (set) => ({
       ...DEFAULTS,
       seenGuide: false,
-      rsvpOpen: false,
-      setRsvpOpen: (rsvpOpen) => set({ rsvpOpen }),
       markGuideSeen: () => set({ seenGuide: true }),
       patch: (p) => set(p),
     }),

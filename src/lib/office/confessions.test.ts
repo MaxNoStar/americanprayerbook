@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import type { Confession, ConfessionMeta } from "../../data/confessions.ts";
-import { confessionToVerses } from "./confessions.ts";
+import { documentToVerses } from "./homilies.ts";
 import { tokenizeVerses } from "./rsvp.ts";
 
 function loadManifest(): ConfessionMeta[] {
@@ -88,7 +88,7 @@ test("Dort has four heads with rejections, and Westminster is thirty-three chapt
 
 test("confession RSVP units keep the part number", () => {
   const doc = loadConfessionFile("scots");
-  const verses = confessionToVerses(doc, 1);
+  const verses = documentToVerses(doc, 1);
   assert.ok(verses.length >= 1);
   assert.ok(verses.every((v) => v.book === "scots" && v.chapter === 1));
   const words = tokenizeVerses(verses);

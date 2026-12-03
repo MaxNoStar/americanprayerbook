@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { BookOpen, BookText, CircleDot, Lamp, Music, ScrollText } from "lucide-react";
-import { useOfficeStore } from "@/lib/office/settings";
+import { useUiStore } from "@/lib/ui-store";
 
 const NAV = [
   { to: "/office", label: "Office", icon: BookOpen },
@@ -17,7 +17,7 @@ const NAV = [
  * 1280px-wide tab bar across the bottom.
  */
 export function AppNav() {
-  const rsvpOpen = useOfficeStore((s) => s.rsvpOpen);
+  const rsvpOpen = useUiStore((s) => s.rsvpTarget !== null);
   if (rsvpOpen) return null;
 
   return (
