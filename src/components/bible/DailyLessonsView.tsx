@@ -1,14 +1,16 @@
-import { useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import { ChevronLeft, ChevronRight, Sunrise, Sunset } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { RsvpLaunch } from "@/components/rsvp/RsvpLaunch";
 import { RsvpReader } from "@/components/rsvp/RsvpReader";
+import { Notice } from "@/components/ui/notice";
 import { longDate } from "@/lib/office/calendar";
 import { loadLesson, type LoadedVerse } from "@/lib/office/bible";
 import { LECTIONARY_LABEL, resolveOffice } from "@/lib/office/lectionary";
 import { useOfficeStore } from "@/lib/office/settings";
 import { useFontSizeClass } from "@/lib/office/use-font-size";
 import type { LectionaryId, Translation } from "@/lib/office/types";
+import { useLoaded } from "@/lib/use-loaded";
 import { addDays, cn, isoDate } from "@/lib/utils";
 
 const TRANSLATION_LABEL: Record<Translation, string> = {
@@ -27,35 +29,26 @@ function LessonCard({
   translation: Translation;
   onRsvp: (verses: LoadedVerse[]) => void;
 }) {
-  const [verses, setVerses] = useState<LoadedVerse[] | null>(null);
-  useEffect(() => {
-    let live = true;
-    setVerses(null);
-    if (!reference) return;
-    loadLesson(reference, translation).then((v) => {
-      if (live) setVerses(v);
-    });
-    return () => {
-      live = false;
-    };
-  }, [reference, translation]);
+  const load = useCallback(() => loadLesson(reference, translation), [reference, translation]);
+  const lesson = useLoaded(reference ? load : null);
+  const verses = lesson.state === "ready" ? lesson.value : [];
   return (
     <section className="my-6">
       <h3 className="font-display text-center text-lg tracking-wide mb-1">{heading}</h3>
       <p className="text-center text-sm text-muted font-ui mb-3">{reference || "—"}</p>
-      {verses && verses.length ? (
+      {verses.length ? (
         <div className="flex justify-center mb-4">
           <RsvpLaunch onClick={() => onRsvp(verses)} />
         </div>
       ) : null}
       {!reference ? (
         <p className="rubric text-center">No lesson appointed.</p>
-      ) : verses === null ? (
-        <p className="text-muted text-center font-ui text-sm">Loading Holy Scripture…</p>
+      ) : lesson.state === "loading" ? (
+        <Notice>Loading Holy Scripture…</Notice>
+      ) : lesson.state === "failed" ? (
+        <Notice failed>This lesson could not be loaded. It may not be saved for offline use yet.</Notice>
       ) : verses.length === 0 ? (
-        <p className="text-muted text-center font-ui text-sm">
-          The appointed passage could not be found in this translation.
-        </p>
+        <Notice>The appointed passage could not be found in this translation.</Notice>
       ) : (
         <div className="space-y-1">
           {verses.map((v) => (

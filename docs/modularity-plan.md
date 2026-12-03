@@ -3,7 +3,7 @@
 How the code is divided, where it could be divided better, and the order in
 which to do it. Each stage is ticked off here in the commit that lands it.
 
-- [ ] Stage 1: one way to load content
+- [x] Stage 1: one way to load content
 - [ ] Stage 2: shared UI
 - [ ] Stage 3: settings declared once
 - [ ] Stage 4: the office as a document
@@ -48,6 +48,9 @@ Faults that follow from the above, found by reading the code:
   empty.
 - A lesson or psalm that cannot be loaded leaves a blank in the office, with no
   message. The Bible tab shows one for the same failure.
+- A lesson of two books stayed on the page after the day changed, because its
+  verses were keyed by chapter and verse alone. The 1662 evening lesson for
+  30 April (2 and 3 John) did this. Found while taking the baseline.
 - With Settings open over the Bible, the arrow keys still turn the chapter
   behind it.
 - Settings is declared modal but does not keep the focus inside it. The Kalendar

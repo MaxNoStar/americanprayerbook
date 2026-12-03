@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight, Settings2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SettingsPanel } from "@/components/office/SettingsPanel";
 import { RsvpLaunch } from "@/components/rsvp/RsvpLaunch";
 import { RsvpReader } from "@/components/rsvp/RsvpReader";
+import { Notice } from "@/components/ui/notice";
 import { DailyLessonToolbar, DailyLessonsView } from "@/components/bible/DailyLessonsView";
 import {
   adjacentChapter,
@@ -12,12 +13,12 @@ import {
   loadManifest,
   resolvePlace,
   type BibleBookMeta,
-  type LoadedVerse,
 } from "@/lib/office/bible";
 import { longDate } from "@/lib/office/calendar";
 import { useOfficeStore } from "@/lib/office/settings";
 import { useFontSizeClass } from "@/lib/office/use-font-size";
 import type { BiblePane, Translation } from "@/lib/office/types";
+import { useLoaded } from "@/lib/use-loaded";
 import { cn } from "@/lib/utils";
 
 const TESTAMENT_LABEL = {
@@ -51,13 +52,15 @@ export function BibleView({
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [controlsOpen, setControlsOpen] = useState(true);
   const [books, setBooks] = useState<BibleBookMeta[] | null>(null);
-  const [verses, setVerses] = useState<LoadedVerse[] | null>(null);
-  const [loadError, setLoadError] = useState<string | null>(null);
   const [rsvpOpen, setRsvpOpen] = useState(false);
 
   const translation = useOfficeStore((s) => s.translation);
   const lectionary = useOfficeStore((s) => s.lectionary);
   const patch = useOfficeStore((s) => s.patch);
+  const manifest = useLoaded(useCallback(() => loadManifest(translation), [translation]));
+  // The books in hand stay while another translation's are on their way, so
+  // the place does not jump to Genesis and back.
+  if (manifest.state === "ready" && manifest.value !== books) setBooks(manifest.value);
   const place = useMemo(
     () => resolvePlace(books ?? [], bookId, chapter),
     [books, bookId, chapter],
@@ -68,43 +71,22 @@ export function BibleView({
 
 
   useEffect(() => {
-    let live = true;
-    setLoadError(null);
-    loadManifest(translation)
-      .then((list) => {
-        if (!live) return;
-        if (!list.length) {
-          setLoadError("This translation could not be loaded. It may not be saved for offline use yet.");
-          return;
-        }
-        setBooks(list);
-        const resolved = resolvePlace(list, bookId, chapter);
-        if (resolved.book.id !== bookId || resolved.chapter !== chapter) {
-          onPlaceChange(resolved.book.id, resolved.chapter);
-        }
-      })
-      .catch(() => {
-        if (live) setLoadError("This translation could not be loaded. It may not be saved for offline use yet.");
-      });
-    return () => {
-      live = false;
-    };
-    // Re-resolve when the translation changes; the place is corrected once the
-    // new manifest arrives.
+    if (manifest.state !== "ready") return;
+    const resolved = resolvePlace(manifest.value, bookId, chapter);
+    if (resolved.book.id !== bookId || resolved.chapter !== chapter) {
+      onPlaceChange(resolved.book.id, resolved.chapter);
+    }
+    // Only when a translation's list of books arrives: the place is corrected
+    // to what it has.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [translation]);
+  }, [manifest]);
 
-  useEffect(() => {
-    if (!books || pane !== "browse") return;
-    let live = true;
-    setVerses(null);
-    loadChapter(translation, place.book.id, place.chapter).then((v) => {
-      if (live) setVerses(v);
-    });
-    return () => {
-      live = false;
-    };
-  }, [books, translation, place.book.id, place.chapter, pane]);
+  const loadPlace = useCallback(
+    () => loadChapter(translation, place.book.id, place.chapter),
+    [translation, place.book.id, place.chapter],
+  );
+  const loaded = useLoaded(books && pane === "browse" ? loadPlace : null);
+  const verses = loaded.state === "ready" ? loaded.value : [];
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -279,7 +261,7 @@ export function BibleView({
                   <ChevronRight className="size-5" />
                 </Button>
               </div>
-              <RsvpLaunch className="w-full" disabled={!verses?.length} onClick={() => setRsvpOpen(true)} />
+              <RsvpLaunch className="w-full" disabled={!verses.length} onClick={() => setRsvpOpen(true)} />
             </>
           ) : null}
         </div>
@@ -294,14 +276,14 @@ export function BibleView({
           </p>
           <h2 className="font-display text-center text-3xl tracking-tight mb-8">Chapter {place.chapter}</h2>
 
-          {loadError ? (
-              <p className="text-rubric text-center font-ui text-sm">{loadError}</p>
-            ) : verses === null ? (
-            <p className="text-muted text-center font-ui text-sm">Loading Holy Scripture…</p>
+          {manifest.state === "failed" ? (
+            <Notice failed>This translation could not be loaded. It may not be saved for offline use yet.</Notice>
+          ) : loaded.state === "failed" ? (
+            <Notice failed>This chapter could not be loaded. It may not be saved for offline use yet.</Notice>
+          ) : loaded.state === "loading" ? (
+            <Notice>Loading Holy Scripture…</Notice>
           ) : verses.length === 0 ? (
-            <p className="text-muted text-center font-ui text-sm">
-              This chapter could not be found in this translation.
-            </p>
+            <Notice>This chapter could not be found in this translation.</Notice>
           ) : (
             <div className="space-y-1">
               {verses.map((v) => (
@@ -342,7 +324,7 @@ export function BibleView({
         onClose={() => setRsvpOpen(false)}
         title={`${place.book.name} ${place.chapter}`}
         subtitle={TRANSLATION_LABEL[translation]}
-        verses={verses ?? []}
+        verses={verses}
       />
     </div>
   );

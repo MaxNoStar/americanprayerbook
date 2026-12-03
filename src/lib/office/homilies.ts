@@ -1,4 +1,4 @@
-import { asset } from "../base-path.ts";
+import { fetchJson, requireJson } from "../content.ts";
 import type { Homily, HomilyMeta, HomilyPart } from "@/data/homilies";
 import type { LoadedVerse } from "./bible";
 
@@ -84,31 +84,14 @@ const ABBREV = new Set(
   ].map((w) => w.toLowerCase()),
 );
 
-let catalogCache: HomilyMeta[] | null = null;
-const homilyCache = new Map<string, Homily>();
-
-export async function loadHomilyCatalog(): Promise<HomilyMeta[]> {
-  if (catalogCache) return catalogCache;
-  const res = await fetch(asset("homilies/manifest.json"));
-  if (!res.ok) return [];
-  const data = (await res.json()) as HomilyMeta[];
-  catalogCache = data;
-  return data;
+export function loadHomilyCatalog(): Promise<HomilyMeta[]> {
+  return requireJson<HomilyMeta[]>("homilies/manifest.json");
 }
 
+/** Null when there is no such homily; rejects when it could not be loaded. */
 export async function loadHomily(id: string): Promise<Homily | null> {
-  const hit = homilyCache.get(id);
-  if (hit) return hit;
-  try {
-    const res = await fetch(asset(`homilies/${id}.json`));
-    if (!res.ok) return null;
-    const data = (await res.json()) as Homily;
-    if (!data?.id || !Array.isArray(data.parts)) return null;
-    homilyCache.set(id, data);
-    return data;
-  } catch {
-    return null;
-  }
+  const data = await fetchJson<Homily>(`homilies/${id}.json`);
+  return data?.id && Array.isArray(data.parts) ? data : null;
 }
 
 /** Split homily prose into sentence-sized RSVP units, leaving common abbreviations intact. */

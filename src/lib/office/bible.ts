@@ -1,10 +1,10 @@
-import { asset } from "../base-path.ts";
+import { fetchJson, requireJson } from "../content.ts";
 import type { PsalmTextId, Translation } from "./types";
-import { bookFallbacks, cleanVerseText, parseLesson, type VerseRef } from "./scripture";
-import type { BibleBookMeta } from "./bible-catalog";
+import { bookFallbacks, cleanVerseText, parseLesson, type VerseRef } from "./scripture.ts";
+import type { BibleBookMeta } from "./bible-catalog.ts";
 
-export type { BibleBookMeta, Testament } from "./bible-catalog";
-export { adjacentChapter, groupBooks, resolvePlace, testamentOf } from "./bible-catalog";
+export type { BibleBookMeta, Testament } from "./bible-catalog.ts";
+export { adjacentChapter, groupBooks, resolvePlace, testamentOf } from "./bible-catalog.ts";
 
 export type LoadedVerse = {
   book: string;
@@ -16,23 +16,21 @@ export type LoadedVerse = {
 type BibleId = Translation | "bcp1928";
 type ChapterMap = Record<string, Record<string, string>>;
 
-const cache = new Map<string, ChapterMap>();
-
+/**
+ * A book, or the next that stands in for it. Null when the translation has
+ * none of them; rejects when one that might be there could not be loaded.
+ */
 async function loadBook(translation: BibleId, book: string): Promise<ChapterMap | null> {
+  let failure: unknown = null;
   for (const id of bookFallbacks(book)) {
-    const key = `${translation}:${id}`;
-    const hit = cache.get(key);
-    if (hit) return hit;
     try {
-      const res = await fetch(asset(`bible/${translation}/${id}.json`));
-      if (!res.ok) continue;
-      const data = (await res.json()) as ChapterMap;
-      cache.set(key, data);
-      return data;
-    } catch {
-      continue;
+      const found = await fetchJson<ChapterMap>(`bible/${translation}/${id}.json`);
+      if (found) return found;
+    } catch (error) {
+      failure ??= error;
     }
   }
+  if (failure) throw failure;
   return null;
 }
 
@@ -99,20 +97,8 @@ async function loadCoverdaleTitles(): Promise<Record<string, string>> {
   return raw ?? {};
 }
 
-export function prefetchBooks(translation: Translation, books: string[]) {
-  for (const b of books) void loadBook(translation, b);
-}
-
-const manifestCache = new Map<Translation, BibleBookMeta[]>();
-
-export async function loadManifest(translation: Translation): Promise<BibleBookMeta[]> {
-  const hit = manifestCache.get(translation);
-  if (hit) return hit;
-  const res = await fetch(asset(`bible/${translation}/manifest.json`));
-  if (!res.ok) return [];
-  const data = (await res.json()) as BibleBookMeta[];
-  manifestCache.set(translation, data);
-  return data;
+export function loadManifest(translation: Translation): Promise<BibleBookMeta[]> {
+  return requireJson<BibleBookMeta[]>(`bible/${translation}/manifest.json`);
 }
 
 export async function loadChapter(

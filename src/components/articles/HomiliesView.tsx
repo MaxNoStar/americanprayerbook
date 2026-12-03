@@ -1,11 +1,13 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { ChevronLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { RsvpLaunch } from "@/components/rsvp/RsvpLaunch";
 import { RsvpReader } from "@/components/rsvp/RsvpReader";
-import { HOMILIES_PREFACE, HOMILY_BOOKS, type Homily, type HomilyMeta } from "@/data/homilies";
+import { Notice } from "@/components/ui/notice";
+import { HOMILIES_PREFACE, HOMILY_BOOKS, type Homily } from "@/data/homilies";
 import { homilyToVerses, loadHomily, loadHomilyCatalog, partParagraphs, partTitle, roman } from "@/lib/office/homilies";
 import type { LoadedVerse } from "@/lib/office/bible";
+import { useLoaded, type Loaded } from "@/lib/use-loaded";
 import { cn } from "@/lib/utils";
 
 type RsvpTarget = {
@@ -23,41 +25,17 @@ export function HomiliesView({
   homilyId: string | null;
   onOpen: (id: string | null) => void;
 }) {
-  const [catalog, setCatalog] = useState<HomilyMeta[] | null>(null);
-  const [homily, setHomily] = useState<Homily | null>(null);
+  const catalog = useLoaded(loadHomilyCatalog);
+  const load = useCallback(() => loadHomily(homilyId ?? ""), [homilyId]);
+  const homily = useLoaded(homilyId ? load : null);
   const [rsvp, setRsvp] = useState<RsvpTarget | null>(null);
-
-  useEffect(() => {
-    let live = true;
-    loadHomilyCatalog().then((list) => {
-      if (live) setCatalog(list);
-    });
-    return () => {
-      live = false;
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!homilyId) {
-      setHomily(null);
-      return;
-    }
-    let live = true;
-    setHomily(null);
-    loadHomily(homilyId).then((h) => {
-      if (live) setHomily(h);
-    });
-    return () => {
-      live = false;
-    };
-  }, [homilyId]);
 
   if (homilyId) {
     return (
       <>
         <HomilyReader
           fontClass={fontClass}
-          homily={homily}
+          loaded={homily}
           onBack={() => onOpen(null)}
           onRsvp={setRsvp}
         />
@@ -80,11 +58,13 @@ export function HomiliesView({
       </p>
       <p className="rubric text-center mb-10">{HOMILIES_PREFACE}</p>
 
-      {catalog === null ? (
-        <p className="text-muted text-center font-ui text-sm">Loading the Homilies…</p>
+      {catalog.state === "loading" ? (
+        <Notice>Loading the Homilies…</Notice>
+      ) : catalog.state === "failed" ? (
+        <Notice failed>The Homilies could not be loaded. They may not be saved for offline use yet.</Notice>
       ) : (
         HOMILY_BOOKS.map((book) => {
-          const items = catalog.filter((h) => h.book === book.book);
+          const items = catalog.value.filter((h) => h.book === book.book);
           return (
             <section key={book.book} className="mb-12">
               <p className="font-ui text-xs tracking-[0.14em] uppercase text-rubric mb-1">{book.kicker}</p>
@@ -118,15 +98,16 @@ export function HomiliesView({
 
 function HomilyReader({
   fontClass,
-  homily,
+  loaded,
   onBack,
   onRsvp,
 }: {
   fontClass: string;
-  homily: Homily | null;
+  loaded: Loaded<Homily | null>;
   onBack: () => void;
   onRsvp: (target: RsvpTarget) => void;
 }) {
+  const homily = loaded.state === "ready" ? loaded.value : null;
   if (!homily) {
     return (
       <main className={cn("office-prose mx-auto max-w-2xl px-5 py-8 pb-32", fontClass)}>
@@ -136,7 +117,13 @@ function HomilyReader({
             Homilies
           </Button>
         </div>
-        <p className="text-muted text-center font-ui text-sm">Loading this homily…</p>
+        {loaded.state === "loading" ? (
+          <Notice>Loading this homily…</Notice>
+        ) : loaded.state === "failed" ? (
+          <Notice failed>This homily could not be loaded. It may not be saved for offline use yet.</Notice>
+        ) : (
+          <Notice failed>There is no such homily here.</Notice>
+        )}
       </main>
     );
   }

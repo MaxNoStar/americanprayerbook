@@ -1,12 +1,14 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { ChevronLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { RsvpLaunch } from "@/components/rsvp/RsvpLaunch";
 import { RsvpReader } from "@/components/rsvp/RsvpReader";
-import { CONFESSIONS_PREFACE, type Confession, type ConfessionMeta } from "@/data/confessions";
+import { Notice } from "@/components/ui/notice";
+import { CONFESSIONS_PREFACE, type Confession } from "@/data/confessions";
 import { confessionToVerses, loadConfession, loadConfessionCatalog } from "@/lib/office/confessions";
 import { roman } from "@/lib/office/homilies";
 import type { LoadedVerse } from "@/lib/office/bible";
+import { useLoaded, type Loaded } from "@/lib/use-loaded";
 import { cn } from "@/lib/utils";
 
 type RsvpTarget = {
@@ -24,41 +26,17 @@ export function ConfessionsView({
   confessionId: string | null;
   onOpen: (id: string | null) => void;
 }) {
-  const [catalog, setCatalog] = useState<ConfessionMeta[] | null>(null);
-  const [doc, setDoc] = useState<Confession | null>(null);
+  const catalog = useLoaded(loadConfessionCatalog);
+  const load = useCallback(() => loadConfession(confessionId ?? ""), [confessionId]);
+  const doc = useLoaded(confessionId ? load : null);
   const [rsvp, setRsvp] = useState<RsvpTarget | null>(null);
-
-  useEffect(() => {
-    let live = true;
-    loadConfessionCatalog().then((list) => {
-      if (live) setCatalog(list);
-    });
-    return () => {
-      live = false;
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!confessionId) {
-      setDoc(null);
-      return;
-    }
-    let live = true;
-    setDoc(null);
-    loadConfession(confessionId).then((d) => {
-      if (live) setDoc(d);
-    });
-    return () => {
-      live = false;
-    };
-  }, [confessionId]);
 
   if (confessionId) {
     return (
       <>
         <ConfessionReader
           fontClass={fontClass}
-          doc={doc}
+          loaded={doc}
           onBack={() => onOpen(null)}
           onRsvp={setRsvp}
         />
@@ -81,11 +59,13 @@ export function ConfessionsView({
       </p>
       <p className="rubric text-center mb-10">{CONFESSIONS_PREFACE}</p>
 
-      {catalog === null ? (
-        <p className="text-muted text-center font-ui text-sm">Loading the confessions…</p>
+      {catalog.state === "loading" ? (
+        <Notice>Loading the confessions…</Notice>
+      ) : catalog.state === "failed" ? (
+        <Notice failed>The confessions could not be loaded. They may not be saved for offline use yet.</Notice>
       ) : (
         <div className="space-y-1">
-          {catalog.map((c) => (
+          {catalog.value.map((c) => (
             <button
               key={c.id}
               type="button"
@@ -107,15 +87,16 @@ export function ConfessionsView({
 
 function ConfessionReader({
   fontClass,
-  doc,
+  loaded,
   onBack,
   onRsvp,
 }: {
   fontClass: string;
-  doc: Confession | null;
+  loaded: Loaded<Confession | null>;
   onBack: () => void;
   onRsvp: (target: RsvpTarget) => void;
 }) {
+  const doc = loaded.state === "ready" ? loaded.value : null;
   if (!doc) {
     return (
       <main className={cn("office-prose mx-auto max-w-2xl px-5 py-8 pb-32", fontClass)}>
@@ -125,7 +106,13 @@ function ConfessionReader({
             Confessions
           </Button>
         </div>
-        <p className="text-muted text-center font-ui text-sm">Loading this confession…</p>
+        {loaded.state === "loading" ? (
+          <Notice>Loading this confession…</Notice>
+        ) : loaded.state === "failed" ? (
+          <Notice failed>This confession could not be loaded. It may not be saved for offline use yet.</Notice>
+        ) : (
+          <Notice failed>There is no such confession here.</Notice>
+        )}
       </main>
     );
   }

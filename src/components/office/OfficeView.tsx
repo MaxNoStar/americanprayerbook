@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { CalendarDays, ChevronLeft, ChevronRight, Settings2, Sunrise, Sunset } from "lucide-react";
 import { AfterCollects } from "./AfterCollects";
 import { BracketedPrayer } from "./BracketedPrayer";
@@ -9,6 +9,7 @@ import { KalendarSheet } from "./KalendarSheet";
 import { HymnText } from "@/components/hymnal/HymnText";
 import { RsvpLaunch } from "@/components/rsvp/RsvpLaunch";
 import { RsvpReader } from "@/components/rsvp/RsvpReader";
+import { Notice } from "@/components/ui/notice";
 import { getCollect, saintMemorialCollect } from "@/data/collects";
 import { hymnFor } from "@/data/hymnal";
 import { devotionalOn } from "@/data/sanctorale";
@@ -22,6 +23,7 @@ import { selectSettings, useOfficeStore } from "@/lib/office/settings";
 import { useShallow } from "zustand/react/shallow";
 import { formatPsalmRef } from "@/lib/office/scripture";
 import type { OfficeId, PsalmRef, PsalmTextId, Translation } from "@/lib/office/types";
+import { useLoaded } from "@/lib/use-loaded";
 import { addDays, cn, isoDate } from "@/lib/utils";
 
 function Speaker({ who, children }: { who?: string; children: React.ReactNode }) {
@@ -595,18 +597,9 @@ function ScriptureLesson({
   id: string;
   onRsvp: (verses: LoadedVerse[]) => void;
 }) {
-  const [verses, setVerses] = useState<LoadedVerse[]>([]);
-  useEffect(() => {
-    let live = true;
-    setVerses([]);
-    if (!reference) return;
-    loadLesson(reference, translation).then((v) => {
-      if (live) setVerses(v);
-    });
-    return () => {
-      live = false;
-    };
-  }, [reference, translation]);
+  const load = useCallback(() => loadLesson(reference, translation), [reference, translation]);
+  const lesson = useLoaded(reference ? load : null);
+  const verses = lesson.state === "ready" ? lesson.value : [];
 
   return (
     <section className="my-8" id={id}>
@@ -623,6 +616,11 @@ function ScriptureLesson({
           {v.text}
         </p>
       ))}
+      {lesson.state === "failed" ? (
+        <Notice failed>This lesson could not be loaded. It may not be saved for offline use yet.</Notice>
+      ) : lesson.state === "ready" && !verses.length ? (
+        <Notice>The appointed passage could not be found in this translation.</Notice>
+      ) : null}
     </section>
   );
 }
@@ -638,19 +636,10 @@ function PsalmSection({
   psalmText: PsalmTextId;
   onRsvp: (verses: LoadedVerse[]) => void;
 }) {
-  const [groups, setGroups] = useState<{ heading: string; verses: LoadedVerse[]; latin?: string }[]>([]);
-  const key = psalms.map(formatPsalmRef).join("|");
-  useEffect(() => {
-    let live = true;
-    setGroups([]);
-    loadPsalms(psalms, translation, psalmText).then((v) => {
-      if (live) setGroups(v);
-    });
-    return () => {
-      live = false;
-    };
-  }, [key, translation, psalmText, psalms]);
-
+  const loaded = useLoaded(
+    useCallback(() => loadPsalms(psalms, translation, psalmText), [psalms, translation, psalmText]),
+  );
+  const groups = loaded.state === "ready" ? loaded.value : [];
   const all = groups.flatMap((g) => g.verses);
   return (
     <section className="my-8" id="psalms">
@@ -668,9 +657,13 @@ function PsalmSection({
               {v.text}
             </p>
           ))}
+          {g.verses.length ? null : <Notice>This Psalm could not be found in this translation.</Notice>}
           <p className="mt-3 italic text-ink-soft">{L.GLORIA_PATRI}</p>
         </div>
       ))}
+      {loaded.state === "failed" ? (
+        <Notice failed>The Psalms could not be loaded. They may not be saved for offline use yet.</Notice>
+      ) : null}
     </section>
   );
 }
