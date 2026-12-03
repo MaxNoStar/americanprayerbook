@@ -99,6 +99,53 @@ export function rotateIndex(key: string, n: number): number {
   return (h >>> 0) % n;
 }
 
+/**
+ * The directions printed in the order of service, with each office's own wording
+ * where they differ. They direct and are not said, so the settings may hide them.
+ */
+export const RUBRICS = {
+  sentences: {
+    mp: "The Minister shall begin the Morning Prayer by reading one or more of the following Sentences of Scripture.",
+    ep: "The Minister shall begin the Evening Prayer by reading one or more of the following Sentences of Scripture.",
+  },
+  ministerShallSay: "Then the Minister shall say,",
+  confession: "A General Confession. To be said by the whole Congregation, after the Minister, all kneeling.",
+  absolution:
+    "The Declaration of Absolution, or Remission of Sins. To be made by the Priest alone, standing; the People still kneeling.",
+  lordsPrayer: {
+    mp: "Then the Minister shall kneel, and say the Lord’s Prayer; the People still kneeling, and repeating it with him, both here, and wheresoever else it is used in Divine Service.",
+    ep: "Then the Minister shall kneel, and say the Lord’s Prayer; the People still kneeling, and repeating it with him.",
+  },
+  veniteOmitted: "On Ash Wednesday and Good Friday the Venite may be omitted.",
+  thanksgivingCanticle: "Instead of the Venite, the following shall be said or sung.",
+  paschaNostrum:
+    "At Morning Prayer, instead of the Venite, the following shall be said, and may be said throughout the Octave.",
+  venite: "Then shall be said or sung the following Canticle.",
+  gloriaInExcelsis:
+    "At the end of the whole portion or Selection of Psalms for the day, shall be sung or said the Gloria Patri, or else the Gloria in excelsis.",
+  creed:
+    "Then shall be said the Apostles’ Creed by the Minister and the People, standing. Or the Creed commonly called the Nicene.",
+  prayers:
+    "And after that, these Prayers following, the People devoutly kneeling; the Minister first pronouncing,",
+  lordsPrayerAgain: "Here, if it hath not already been said, shall follow the Lord’s Prayer.",
+  collectOfTheEve:
+    "The Collect appointed for any Sunday or other Feast may be used at the Evening Service of the day before.",
+  afterCollects:
+    "After the third Collect, the following Prayers shall be omitted here when the Litany is said. The Litany, or the Penitential Office, or both, may be used at this place.",
+} as const;
+
+/** Where the hymn from the Hymnal is sung. */
+export const HYMN_RUBRIC = {
+  mp: "Here may be sung a Hymn, before Benedictus.",
+  ep: "Here may be sung a Hymn, before Magnificat.",
+} as const;
+
+/** Printed at the end of the office, whether or not the directions are shown. */
+export const OFFICE_ENDS = {
+  mp: "Here endeth the Order of Morning Prayer.",
+  ep: "Here endeth the Order of Evening Prayer.",
+} as const;
+
 export const EXHORTATION =
   "DEARLY beloved brethren, the Scripture moveth us, in sundry places, to acknowledge and confess our manifold sins and wickedness; and that we should not dissemble nor cloak them before the face of Almighty God our heavenly Father; but confess them with an humble, lowly, penitent, and obedient heart; to the end that we may obtain forgiveness of the same, by his infinite goodness and mercy. And although we ought, at all times, humbly to acknowledge our sins before God; yet ought we chiefly so to do, when we assemble and meet together to render thanks for the great benefits that we have received at his hands, to set forth his most worthy praise, to hear his most holy Word, and to ask those things which are requisite and necessary, as well for the body as the soul. Wherefore I pray and beseech you, as many as are here present, to accompany me with a pure heart, and humble voice, unto the throne of the heavenly grace, saying—";
 
@@ -148,6 +195,8 @@ export const LAY_COLLECT_RUBRIC =
 export const SALUTATION = { min: "The Lord be with you.", ans: "And with thy spirit." };
 export const LAY_SALUTATION = { min: "O Lord, hear our prayer.", ans: "And let our cry come unto thee." };
 
+export const LET_US_PRAY = "Let us pray.";
+
 export const LORDS_PRAYER =
   "OUR Father, who art in heaven, Hallowed be thy Name. Thy kingdom come. Thy will be done, On earth as it is in heaven. Give us this day our daily bread. And forgive us our trespasses, As we forgive those who trespass against us. And lead us not into temptation, But deliver us from evil. For thine is the kingdom, and the power, and the glory, for ever and ever. Amen.";
 
@@ -167,6 +216,16 @@ export const GLORIA_IN_EXCELSIS = [
 ];
 
 export type Suffrage = { min: string; ans: string };
+
+/** 1928, both offices: the versicles after the Lord's Prayer. */
+export const OPENING_VERSICLES: Suffrage[] = [
+  { min: "O Lord, open thou our lips.", ans: "And our mouth shall show forth thy praise." },
+  {
+    min: "Glory be to the Father, and to the Son, and to the Holy Ghost;",
+    ans: "As it was in the beginning, is now, and ever shall be, world without end. Amen.",
+  },
+  { min: "Praise ye the Lord.", ans: "The Lord’s Name be praised." },
+];
 
 /** 1928 Morning Prayer: the two versicles after the Creed. */
 export const SUFFRAGES_MP: Suffrage[] = [
@@ -426,6 +485,21 @@ export const BENEDIC_ANIMA_MEA = [
   "O praise the LORD, all ye his hosts; * ye servants of his that do his pleasure.",
   "O speak good of the LORD, all ye works of his, in all places of his dominion: * praise thou the LORD, O my soul.",
 ];
+
+/** The Canticles after the Lessons. `label` is the short name, where there is a choice. */
+export const CANTICLES = {
+  "te-deum": { label: "Te Deum", title: "Te Deum laudamus", lines: TE_DEUM, gloria: false },
+  "benedictus-es": { label: "Benedictus es", title: "Benedictus es, Domine", lines: BENEDICTUS_ES, gloria: true },
+  benedicite: { label: "Benedicite", title: "Benedicite, omnia opera Domini", lines: BENEDICITE, gloria: false },
+  benedictus: { label: "Benedictus", title: "Benedictus", lines: BENEDICTUS, gloria: true },
+  jubilate: { label: "Jubilate Deo", title: "Jubilate Deo", lines: JUBILATE, gloria: true },
+  magnificat: { label: "Magnificat", title: "Magnificat", lines: MAGNIFICAT, gloria: true },
+  cantate: { label: "Cantate Domino", title: "Cantate Domino", lines: CANTATE, gloria: true },
+  bonum: { label: "Bonum est", title: "Bonum est confiteri", lines: BONUM_EST, gloria: true },
+  nunc: { label: "Nunc dimittis", title: "Nunc dimittis", lines: NUNC_DIMITTIS, gloria: true },
+  deus: { label: "Deus misereatur", title: "Deus misereatur", lines: DEUS_MISEREATUR, gloria: true },
+  benedic: { label: "Benedic, anima mea", title: "Benedic, anima mea", lines: BENEDIC_ANIMA_MEA, gloria: true },
+} as const;
 
 export const COLLECT_PEACE_MP =
   "O GOD, who art the author of peace and lover of concord, in knowledge of whom standeth our eternal life, whose service is perfect freedom; Defend us thy humble servants in all assaults of our enemies; that we, surely trusting in thy defence, may not fear the power of any adversaries, through the might of Jesus Christ our Lord. Amen.";

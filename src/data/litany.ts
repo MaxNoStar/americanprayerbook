@@ -5,6 +5,14 @@ export type Petition = { v: string; r?: string };
 export const LITANY_RUBRIC =
   "To be used after the Third Collect at Morning or Evening Prayer; or before the Holy Communion; or separately.";
 
+export const LITANY_LORDS_PRAYER_RUBRIC =
+  "Then shall the Minister, and the People with him, say the Lord’s Prayer.";
+
+export const LITANY_OMIT_RUBRIC =
+  "The Minister may, at his discretion, omit all that followeth, to the Prayer, We humbly beseech thee, O Father.";
+
+export const LITANY_END_RUBRIC = "The Minister may end the Litany here, or add other prayers from this Book.";
+
 export const LITANY_INVOCATIONS: Petition[] = [
   { v: "O GOD the Father, Creator of heaven and earth;", r: "Have mercy upon us." },
   { v: "O God the Son, Redeemer of the world;", r: "Have mercy upon us." },
@@ -179,6 +187,11 @@ export const LITANY_HUMBLY =
 export const PENITENTIAL_RUBRIC =
   "On the First Day of Lent, the Office ensuing may be read immediately after the Prayer, We humbly beseech thee, O Father, in the Litany; or it may be used with Morning Prayer, or Evening Prayer, or as a separate Office. The same Office may be read at other times, at the discretion of the Minister.";
 
+export const PENITENTIAL_PSALM_RUBRIC =
+  "The Minister and the People kneeling, then shall be said by them this Psalm following.";
+
+export const PENITENTIAL_PSALM_TITLE = "Miserere mei, Deus. Psalm 51.";
+
 /** Coverdale Psalter, as printed in the 1928 Penitential Office (vv. 1–17). */
 export const PENITENTIAL_PSALM = [
   "HAVE mercy upon me, O God, after thy great goodness; * according to the multitude of thy mercies do away mine offences.",
@@ -200,6 +213,16 @@ export const PENITENTIAL_PSALM = [
   "The sacrifice of God is a troubled spirit: * a broken and contrite heart, O God, shalt thou not despise.",
 ];
 
+export const PENITENTIAL_AFTER_LITANY_RUBRIC =
+  "If the Litany hath been already said, the Minister may pass at once to O Lord, save thy servants.";
+
+/** Said by turns: the Minister, the People, the Minister. */
+export const PENITENTIAL_KYRIE = [
+  "Lord, have mercy upon us.",
+  "Christ, have mercy upon us.",
+  "Lord, have mercy upon us.",
+];
+
 export const PENITENTIAL_VERSICLES: Petition[] = [
   { v: "O Lord, save thy servants;", r: "That put their trust in thee." },
   { v: "Send unto them help from above.", r: "And evermore mightily defend them." },
@@ -215,6 +238,9 @@ export const PENITENTIAL_SPARE =
 
 export const PENITENTIAL_MIGHTY =
   "O MOST mighty God, and merciful Father, who hast compassion upon all men, and who wouldest not the death of a sinner, but rather that he should turn from his sin, and be saved; Mercifully forgive us our trespasses; receive and comfort us, who are grieved and wearied with the burden of our sins. Thy property is always to have mercy; to thee only it appertaineth to forgive sins. Spare us therefore, good Lord, spare thy people, whom thou hast redeemed; enter not into judgment with thy servants; but so turn thine anger from us, who meekly acknowledge our transgressions, and truly repent us of our faults, and so make haste to help us in this world, that we may ever live with thee in the world to come; through Jesus Christ our Lord. Amen.";
+
+export const PENITENTIAL_TURN_RUBRIC =
+  "Then shall the People say this that followeth, after the Minister.";
 
 export const PENITENTIAL_TURN =
   "TURN thou us, O good Lord, and so shall we be turned. Be favourable, O Lord, Be favourable to thy people, Who turn to thee in weeping, fasting, and praying. For thou art a merciful God, Full of compassion, Long-suffering, and of great pity. Thou sparest when we deserve punishment, And in thy wrath thinkest upon mercy. Spare thy people, good Lord, spare them, And let not thine heritage be brought to confusion. Hear us, O Lord, for thy mercy is great, And after the multitude of thy mercies look upon us; Through the merits and mediation of thy blessed Son, Jesus Christ our Lord. Amen.";

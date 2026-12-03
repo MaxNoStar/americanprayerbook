@@ -1,0 +1,215 @@
+import { PsalmSection } from "./PsalmSection";
+import { Rubric } from "./Rubric";
+import { ScriptureLesson } from "./ScriptureLesson";
+import { HymnText } from "@/components/hymnal/HymnText";
+import { Segmented } from "@/components/ui/segmented";
+import { GLORIA_PATRI } from "@/data/liturgy";
+import type { Block, ChoiceName } from "@/lib/office/blocks";
+import { cn } from "@/lib/utils";
+
+export type Choose = (name: ChoiceName, value: string) => void;
+
+const HEADING = {
+  plain: "mb-3 text-center font-display text-lg",
+  saint: "mb-4 text-center font-display text-xl",
+  service: "mb-2 text-center font-display text-lg tracking-wide",
+} as const;
+
+const SPACE = { apart: "my-4", wide: "my-8" } as const;
+
+/** How a choice looks: in one row, unless its names are too long for that. */
+const CHOICE_LOOK: { [N in ChoiceName]?: "pairs" | "pill-loose" } = {
+  president: "pill-loose",
+  afterCollects: "pairs",
+};
+
+/**
+ * What a block is known by from one drawing to the next. The places in the page
+ * and the choices keep theirs when blocks before them come or go, so a lesson is
+ * not fetched again and a button keeps the focus.
+ */
+function blockKey(block: Block, index: number): string | number {
+  switch (block.kind) {
+    case "psalms":
+      return block.kind;
+    case "lesson":
+      return block.id;
+    case "section":
+      return block.id ?? index;
+    case "choice":
+      return block.name;
+    default:
+      return index;
+  }
+}
+
+/** The office, drawn. */
+export function OfficeBlocks({ blocks, onChoose }: { blocks: readonly Block[]; onChoose: Choose }) {
+  return blocks.map((block, i) => <OfficeBlock key={blockKey(block, i)} block={block} onChoose={onChoose} />);
+}
+
+function OfficeBlock({ block, onChoose }: { block: Block; onChoose: Choose }) {
+  switch (block.kind) {
+    case "title":
+      return (
+        <p className="mb-6 text-center font-ui text-xs uppercase tracking-[0.16em] text-muted">{block.text}</p>
+      );
+    case "section":
+      return (
+        <section className="my-8" id={block.id}>
+          <OfficeBlocks blocks={block.blocks} onChoose={onChoose} />
+        </section>
+      );
+    case "heading":
+      return <h3 className={HEADING[block.rank ?? "plain"]}>{block.text}</h3>;
+    case "subheading":
+      return <h4 className="mb-3 mt-6 text-center font-display text-base">{block.text}</h4>;
+    case "overline":
+      return <p className="rubric mb-2 text-center">{block.text}</p>;
+    case "subtitle":
+      return <p className="mb-4 text-center font-display text-sm tracking-wide text-ink-soft">{block.text}</p>;
+    case "rubric":
+      return <Rubric>{block.text}</Rubric>;
+    case "direction":
+      return <p className="text-center italic text-ink-soft">{block.text}</p>;
+    case "note":
+      return <p className="rubric mt-3">*{block.text}</p>;
+    case "source":
+      return <p className="mt-1 text-sm italic text-ink-soft">{block.text}</p>;
+    case "said":
+      return (
+        <p className={cn("drop", block.asSet && "whitespace-pre-wrap", block.space && SPACE[block.space])}>
+          {block.text}
+        </p>
+      );
+    case "bidding":
+      return <p className="my-3">{block.text}</p>;
+    case "antiphon":
+      return <p className="text-center italic">{block.text}</p>;
+    case "dialogue":
+      return (
+        <div className="my-4 space-y-3">
+          {block.rows.map((row, i) => (
+            <div key={i}>
+              <p>{row.min}</p>
+              <p className="mt-1 italic text-ink-soft">{row.ans}</p>
+            </div>
+          ))}
+        </div>
+      );
+    case "petitions":
+      return <Petitions rows={block.rows} />;
+    case "turns":
+      return (
+        <div className="my-6 space-y-2">
+          {block.lines.map((line, i) => (
+            <p key={i} className={i % 2 ? "italic text-ink-soft" : undefined}>
+              {line}
+            </p>
+          ))}
+        </div>
+      );
+    case "verses":
+      return (
+        <>
+          <div className="my-4 space-y-1.5">
+            <Lines lines={block.lines} />
+          </div>
+          <GloriaPatri />
+        </>
+      );
+    case "canticle":
+      return (
+        <section className="my-8">
+          <h3 className={HEADING.plain}>{block.title}</h3>
+          <div className="space-y-2">
+            <Lines lines={block.lines} />
+          </div>
+          {block.gloria ? <GloriaPatri /> : null}
+        </section>
+      );
+    case "collects":
+      return block.collects.map((collect, i) => (
+        <div key={collect.id} className={i ? "mt-6" : undefined}>
+          <p className="mb-4 text-center font-ui text-sm text-muted">{collect.title}</p>
+          <p className="drop whitespace-pre-wrap">{collect.text}</p>
+        </div>
+      ));
+    case "bracketed":
+      return <Bracketed prayer={block.prayer} names={block.names} />;
+    case "hymn":
+      return <HymnText hymn={block.hymn} rubric={block.rubric} />;
+    case "choice":
+      return <Choice block={block} onChoose={onChoose} />;
+    case "psalms":
+      return (
+        <PsalmSection psalms={block.psalms} translation={block.translation} psalmText={block.psalmText} />
+      );
+    case "lesson":
+      return (
+        <ScriptureLesson
+          id={block.id}
+          heading={block.heading}
+          reference={block.reference}
+          translation={block.translation}
+        />
+      );
+    case "end":
+      return <p className="rubric mt-10 text-center">{block.text}</p>;
+  }
+}
+
+type BlockOf<K extends Block["kind"]> = Extract<Block, { kind: K }>;
+
+function GloriaPatri() {
+  return <p className="mt-4 italic text-ink-soft">{GLORIA_PATRI}</p>;
+}
+
+function Lines({ lines }: { lines: readonly string[] }) {
+  return lines.map((line, i) => (
+    <p key={i} className="whitespace-pre-wrap">
+      {line}
+    </p>
+  ));
+}
+
+function Petitions({ rows }: Pick<BlockOf<"petitions">, "rows">) {
+  const petitions = rows.map((row, i) => (
+    <div key={i} className="my-3">
+      <p>{row.v}</p>
+      {row.r ? <p className="mt-1 italic text-ink-soft">{row.r}</p> : null}
+    </div>
+  ));
+  return rows.length > 1 ? <div className="my-4">{petitions}</div> : petitions;
+}
+
+function Bracketed({ prayer, names }: Pick<BlockOf<"bracketed">, "prayer" | "names">) {
+  return (
+    <p className="drop">
+      {prayer.before}{" "}
+      {names ? (
+        <>
+          [{prayer.lead} <em>{names}</em>
+          {prayer.clause.slice(-1)}]
+        </>
+      ) : (
+        `[*${prayer.clause}]`
+      )}{" "}
+      {prayer.after}
+    </p>
+  );
+}
+
+function Choice({ block, onChoose }: { block: BlockOf<"choice">; onChoose: Choose }) {
+  const look = CHOICE_LOOK[block.name] ?? "pill";
+  return (
+    <div className={cn("my-4", look === "pill-loose" && "flex justify-center")}>
+      <Segmented
+        look={look}
+        value={block.value}
+        options={block.options}
+        onChange={(value) => onChoose(block.name, value)}
+      />
+    </div>
+  );
+}

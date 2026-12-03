@@ -156,6 +156,8 @@ need to run them to build the app.
 index.html              the document shell
 src/routes/             one file per URL; navigation lives here
 src/components/         views, presentational — they take where-you-are as props
+src/components/ui/      what the views share: sheets, headers, toggles, verses
+src/lib/                how content is fetched, and what is open over the page
 src/lib/office/         the liturgical engine: calendar, lectionary, psalter
 src/data/               the texts, as TypeScript modules and JSON
 public/                 the Bible, homilies and confessions, fetched at runtime
@@ -167,6 +169,8 @@ The liturgical engine is the part worth understanding first, and the part with
 tests. `src/lib/office/calendar.ts` reckons the liturgical year — Easter,
 Advent, Septuagesima, the Sundays after Trinity and the pre-Advent Sundays —
 and everything else hangs off the `weekKey` it produces.
+`src/lib/office/office-document.ts` is the order of service: from a date, an
+office and the settings it gives a list of blocks, which the view only draws.
 
 ## Privacy
 

@@ -81,6 +81,10 @@ const SALVE: MarianAnthem = {
     "ALMIGHTY and everlasting God, who by the co-operation of the Holy Ghost didst prepare the body and soul of the glorious Virgin Mary to become a dwelling meet for thy Son: grant that we who rejoice in her commemoration may, by her loving intercession, be delivered from present ills and from everlasting death. Through the same Christ our Lord. Amen.",
 };
 
+/** Said of the days when there is no anthem. */
+export const MARIAN_ANTHEM_OMITTED =
+  "The anthem of the Blessed Virgin Mary is not said from Maundy Thursday until Evening Prayer on Easter Even.";
+
 function time(d: Date): number {
   return startOfDay(d).getTime();
 }

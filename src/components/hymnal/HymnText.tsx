@@ -1,8 +1,7 @@
 import type { Hymn } from "@/lib/office/hymns";
 import { Rubric } from "@/components/office/Rubric";
 
-export function HymnText({ hymn, rubric }: { hymn: Hymn | null; rubric?: string }) {
-  if (!hymn) return null;
+export function HymnText({ hymn, rubric }: { hymn: Hymn; rubric?: string | null }) {
   return (
     <section className="my-8" id={`hymn-${hymn.n}`}>
       {rubric ? <Rubric>{rubric}</Rubric> : null}
