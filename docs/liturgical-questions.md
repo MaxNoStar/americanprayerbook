@@ -496,6 +496,39 @@ for the later weekdays of Easter and Whitsun Weeks, and those keep the course.
 
 `src/data/propers-1662.ts` (`PROPER_WEEKDAYS_1662`), pinned by `resolve-office.test.ts`.
 
+### 20. Days on which the 1662 table had no lesson — *fixed*
+
+The daily table of 1662 leaves the lesson out on the date of a Holy Day that has its own:
+25 March has no first lesson, and 11 June neither. The course skips the date, so nothing in
+it belongs there. When the Holy Day gave way to a Sunday or a greater day (item 13), the
+lesson was simply wanting. Between 2000 and 2100 that was 134 offices on 69 days with the
+1662 propers, and 296 offices on 148 days with the 1928 propers, which give the 1662 table
+no Sunday lessons of their own. Item 19 alone left 94 offices on 49 days of the first.
+
+**The gap is now filled with the 1662 lesson of the Holy Day whose date it is**, at the same
+office and in the same place. Only a wanting lesson is filled: whatever the Sunday, the
+greater day or the course gives is kept. It is the same with either set of propers, since it
+is the table of 1662 that is being completed.
+
+1662 has no rule for it: its book moves no Holy Days, and does not say which of two gives
+way. Wheatly, *A Rational Illustration of the Book of Common Prayer* (first published 1710), chapter V,
+[knew the gap](https://archive.org/details/rationalillustra00whearich). He says that
+ministers who kept the Sunday were "forced to use the second lesson for such holy-day,
+there being a gap in the column", and that for the Annunciation in Passion Week, St. Mark
+in Easter Week or St. Barnabas in Whitsun Week there was no agreed practice, and the bishop
+should be asked. The 1871 table, which prints the Holy Days' own lessons on their dates, has
+always been read here in this way.
+
+Judgments, said so they can be overruled. With the 1662 propers the lesson is read again on
+the day the feast is moved to, as Ecclesiasticus 2 is on 25 March and 8 April 2024. The
+alternative considered was to read on the empty date the course that the moved feast
+displaces, which repeats nothing and may be some two weeks out of its order. The second lesson
+of 1 May at Evening Prayer (Jude) and of other Holy Days that keep one in the course is
+untouched.
+
+`src/lib/office/lectionary.ts` (`fillGap1662`), pinned by `resolve-office.test.ts`, which
+reads every office from 2000 to 2100.
+
 ## Open
 
 ### A. Ember Days when the anchor date is itself a Wednesday

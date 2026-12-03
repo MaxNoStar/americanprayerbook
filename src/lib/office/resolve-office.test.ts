@@ -108,12 +108,50 @@ test("the weekdays the 1662 Table of Proper Lessons names read them, with the 16
   assert.deepEqual(lessons(on(2027, 3, 29), "mp", { lectionary: "1662", propers: "1928" }), ["Ruth 3", "John 16"]);
 });
 
-test("every office of a year has Psalms, and both Lessons from the American table", () => {
-  for (const propers of ["1928", "1662"] as ProperId[]) {
-    for (let date = on(2026, 11, 29); date < on(2027, 11, 29); date.setDate(date.getDate() + 1)) {
-      for (const office of ["mp", "ep"] as OfficeId[]) {
-        const { first, second, psalms } = resolved(date, office, { lectionary: "1928", propers });
-        assert.ok(first && second && psalms.length, `${date.toDateString()} ${office} ${propers}`);
+test("a gap the daily table of 1662 leaves for a Holy Day is filled with the Holy Day's lesson", () => {
+  // Maundy Thursday on the Annunciation's date: Easter 28 March 2027.
+  const thursday = on(2027, 3, 25);
+  const propers1928 = { lectionary: "1662", propers: "1928" } as const;
+  const propers1662 = { lectionary: "1662", propers: "1662" } as const;
+  assert.deepEqual(lessons(thursday, "mp", propers1928), ["Ecclesiasticus 2", "John 12"]);
+  assert.deepEqual(lessons(thursday, "ep", propers1928), ["Ecclesiasticus 3", "2 Timothy 3"]);
+  // With the 1662 propers it has Lessons of its own, and no gap.
+  assert.deepEqual(lessons(thursday, "mp", propers1662), ["Daniel 9", "John 13"]);
+
+  // Monday before Easter has none, and nothing but the empty lesson is filled.
+  const monday = on(2024, 3, 25);
+  assert.deepEqual(lessons(monday, "mp", propers1662), ["Ecclesiasticus 2", "John 12"]);
+
+  // St. Barnabas in Whitsun Week: both lessons wanting.
+  const whitTuesday = on(2030, 6, 11);
+  assert.deepEqual(lessons(whitTuesday, "mp", propers1928), ["Ecclesiasticus 10", "Acts 14"]);
+  assert.deepEqual(lessons(whitTuesday, "ep", propers1928), ["Ecclesiasticus 12", "Acts 15:1-35"]);
+
+  // The Conversion of St. Paul on Septuagesima: the Sunday keeps its first Lessons.
+  const septuagesima = on(2032, 1, 25);
+  assert.deepEqual(lessons(septuagesima, "mp", propers1662), ["Genesis 1", "Acts 22:1-21"]);
+  assert.deepEqual(lessons(septuagesima, "ep", propers1662), ["Genesis 2", "Acts 26"]);
+
+  // Where the feast keeps its date, or moves to, nothing is different.
+  assert.deepEqual(lessons(on(2026, 3, 25), "mp", propers1662), ["Ecclesiasticus 2", "John 12"]);
+  assert.deepEqual(lessons(on(2027, 4, 5), "mp", propers1662), ["Ecclesiasticus 2", "Acts 2"]);
+});
+
+test("every office has Psalms and both Lessons, by every table and either set of propers", () => {
+  // The daily table of 1662 is the one with gaps, and which days meet them changes every year.
+  const through: [LectionaryId, Date, Date][] = [
+    ["1662", on(2000, 1, 1), on(2101, 1, 1)],
+    ["1871", on(2026, 11, 29), on(2027, 11, 29)],
+    ["1928", on(2026, 11, 29), on(2027, 11, 29)],
+  ];
+  for (const [lectionary, from, to] of through) {
+    for (const propers of ["1928", "1662"] as ProperId[]) {
+      const settings = { ...sanitizeSettings({}), lectionary, propers };
+      for (let date = new Date(from); date < to; date.setDate(date.getDate() + 1)) {
+        for (const office of ["mp", "ep"] as OfficeId[]) {
+          const { first, second, psalms } = resolveOffice(date, office, settings);
+          assert.ok(first && second && psalms.length, `${date.toDateString()} ${office} ${lectionary} ${propers}`);
+        }
       }
     }
   }

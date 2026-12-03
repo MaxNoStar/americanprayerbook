@@ -13,7 +13,7 @@ import lect1662 from "../../data/lectionary-1662.json" with { type: "json" };
 import lect1871 from "../../data/lectionary-1871.json" with { type: "json" };
 import { PROPER_WEEKDAYS_1662, PROPERS_1662 } from "../../data/propers-1662.ts";
 import { psalmsFor30Day } from "../../data/psalter-30.ts";
-import { liturgicalDay } from "./calendar.ts";
+import { HOLY_DAYS, liturgicalDay } from "./calendar.ts";
 import { isJanuary13Sunday, JANUARY_13_FIRST_LESSON, mmdd, tableRow } from "./dated-rows.ts";
 import { type Eve, eveOffice, holyDayLessons, type HolyDayRow } from "./eves.ts";
 import { parsePsalmStrings } from "./scripture.ts";
@@ -68,6 +68,22 @@ function holyOffice(month: number, day: number, date: Date): DayOffice | null {
 function proper1662(cal: LiturgicalDay) {
   if (!cal.isProperDay && !PROPER_WEEKDAYS_1662.has(cal.collectId)) return undefined;
   return PROPERS_1662[cal.holyDay?.id ?? cal.collectId] ?? PROPERS_1662[cal.collectId];
+}
+
+/**
+ * The daily table of 1662 has no lesson on the date of a Holy Day that has its own, and the
+ * course runs on as though the date were not there. When the feast gives way and is kept
+ * elsewhere, the lesson it left wanting is still the Holy Day's.
+ * See docs/liturgical-questions.md.
+ */
+function fillGap1662(date: Date, office: OfficeId, lessons: OfficeLessons): OfficeLessons {
+  const own = HOLY_DAYS.find((h) => h.month === date.getMonth() + 1 && h.day === date.getDate());
+  const proper = own && PROPERS_1662[own.id]?.[office];
+  return {
+    ...lessons,
+    first: lessons.first || proper?.first || "",
+    second: lessons.second || proper?.second || "",
+  };
 }
 
 function mergeLessons(base: OfficeLessons, overlay?: OfficeLessons | null): OfficeLessons {
@@ -160,6 +176,9 @@ export function resolveOffice(date: Date, office: OfficeId, settings: Settings):
     lessonSource = `1928 proper · ${eve.title}`;
     eveRead = true;
   }
+
+  // Last, so that nothing appointed for the day gives way to it.
+  if (settings.lectionary === "1662") lessons = fillGap1662(date, office, lessons);
 
   // --- psalms (independent of which lectionary supplies the lessons) ---
   let psalms: PsalmRef[] = [];
