@@ -48,6 +48,7 @@ export const PROPERS_1662: Record<string, Proper> = {
     mp: o([], "Exodus 9", "Matthew 26"),
     ep: o([], "Exodus 10", "Hebrews 5:1-10"),
   },
+  "holy-wednesday": { mp: o([], "Hosea 13", "John 11:45-57"), ep: o([], "Hosea 14", "") },
   "maundy-thursday": { mp: o([], "Daniel 9", "John 13"), ep: o([], "Jeremiah 31", "") },
   "good-friday": {
     mp: o(["Ps 22", "Ps 40", "Ps 54"], "Genesis 22:1-19", "John 18"),
@@ -60,6 +61,14 @@ export const PROPERS_1662: Record<string, Proper> = {
   easter: {
     mp: o(["Ps 2", "Ps 57", "Ps 111"], "Exodus 12", "Romans 6"),
     ep: o(["Ps 113", "Ps 114", "Ps 118"], "Exodus 14", "Acts 2:22-47"),
+  },
+  "easter-monday": {
+    mp: o([], "Exodus 16", "Matthew 28"),
+    ep: o([], "Exodus 17", "Acts 3"),
+  },
+  "easter-tuesday": {
+    mp: o([], "Exodus 20", "Luke 24:1-12"),
+    ep: o([], "Exodus 32", "1 Corinthians 15"),
   },
   "easter-1": { mp: o([], "Numbers 16", ""), ep: o([], "Numbers 22", "") },
   "easter-2": { mp: o([], "Numbers 23-24", ""), ep: o([], "Numbers 25", "") },
@@ -74,6 +83,14 @@ export const PROPERS_1662: Record<string, Proper> = {
   whitsunday: {
     mp: o(["Ps 48", "Ps 68"], "Deuteronomy 16:1-17", "Acts 10:34-48"),
     ep: o(["Ps 104", "Ps 145"], "Isaiah 11", "Acts 19:1-20"),
+  },
+  "whit-monday": {
+    mp: o([], "Genesis 11:1-9", "1 Corinthians 12"),
+    ep: o([], "Numbers 11:16-29", "1 Corinthians 14:1-25"),
+  },
+  "whit-tuesday": {
+    mp: o([], "1 Samuel 19:18-24", "1 Thessalonians 5:12-23"),
+    ep: o([], "Deuteronomy 30", "1 John 4:1-13"),
   },
   trinity: {
     mp: o([], "Genesis 1", "Matthew 3"),
@@ -142,3 +159,19 @@ export const PROPERS_1662: Record<string, Proper> = {
   andrew: { mp: o([], "Proverbs 20", ""), ep: o([], "Proverbs 21", "") },
   thomas: { mp: o([], "Proverbs 23", ""), ep: o([], "Proverbs 24", "") },
 };
+
+/**
+ * The weekdays the 1662 Table of Proper Lessons names, besides Ash Wednesday, Good Friday
+ * and Ascension Day. They have Lessons of their own in 1662 and no proper Psalms. By their
+ * Collects, so that the rest of Easter and Whitsun Weeks, which say the Sunday's Collect,
+ * keep the daily table.
+ */
+export const PROPER_WEEKDAYS_1662: ReadonlySet<string> = new Set([
+  "holy-wednesday",
+  "maundy-thursday",
+  "easter-even",
+  "easter-monday",
+  "easter-tuesday",
+  "whit-monday",
+  "whit-tuesday",
+]);

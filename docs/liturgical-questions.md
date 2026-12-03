@@ -466,6 +466,36 @@ Neither is printed in the 1928 book, so the rubric over the Collect is the app's
 the app's own voice: "When no Priest is present, this Collect is said in place of the
 Absolution, all kneeling." The 1928 rubrics around them are unchanged.
 
+### 19. The 1662 propers passed over seven weekdays — *fixed*
+
+The Table of Proper Lessons of 1662 names seven weekdays between Palm Sunday and Trinity
+besides Good Friday and the Ascension. The app took the 1662 propers only on Sundays, Holy
+Days, Ash Wednesday, Good Friday, Ascension Day and Thanksgiving, so every year these read
+the daily course. Two of them were written in the table and never used; five were not in it.
+
+| Day | Morning | Evening |
+|---|---|---|
+| Wednesday before Easter | Hosea 13; John 11:45-57 | Hosea 14; *in course* |
+| Thursday before Easter | Daniel 9; John 13 | Jer. 31; *in course* |
+| Easter Even | Zech. 9; Luke 23:50-56 | Exod. 13; Heb. 4 |
+| Monday in Easter Week | Exod. 16; Matt. 28 | Exod. 17; Acts 3 |
+| Tuesday in Easter Week | Exod. 20; Luke 24:1-12 | Exod. 32; 1 Cor. 15 |
+| Monday in Whitsun Week | Gen. 11:1-9; 1 Cor. 12 | Num. 11:16-29; 1 Cor. 14:1-25 |
+| Tuesday in Whitsun Week | 1 Sam. 19:18-24; 1 Thess. 5:12-23 | Deut. 30; 1 John 4:1-13 |
+
+The table gives the end of a lesson as "to ver. 30", which the older books print as the
+words the next passage begins with, so the verse named is not read; the rest of the table
+was already entered so. The lessons are from a
+[transcription of the 1662 table](https://andrews.edu/~toews/classes/sources/modern/Thirty%20Nine%20Articles/info/1662_day.html),
+compared with Keeling's *Liturgiae Britannicae*, which prints the books from 1549 to 1662
+[side by side](https://archive.org/details/liturgiaebritann00chur).
+
+They are read with the 1662 propers, whichever table supplies the other days, as the rest of
+the 1662 propers are. 1662 names no lessons for the Monday and Tuesday before Easter, nor
+for the later weekdays of Easter and Whitsun Weeks, and those keep the course.
+
+`src/data/propers-1662.ts` (`PROPER_WEEKDAYS_1662`), pinned by `resolve-office.test.ts`.
+
 ## Open
 
 ### A. Ember Days when the anchor date is itself a Wednesday

@@ -11,7 +11,7 @@
 import lect1928 from "../../data/lectionary-1928.json" with { type: "json" };
 import lect1662 from "../../data/lectionary-1662.json" with { type: "json" };
 import lect1871 from "../../data/lectionary-1871.json" with { type: "json" };
-import { PROPERS_1662 } from "../../data/propers-1662.ts";
+import { PROPER_WEEKDAYS_1662, PROPERS_1662 } from "../../data/propers-1662.ts";
 import { psalmsFor30Day } from "../../data/psalter-30.ts";
 import { liturgicalDay } from "./calendar.ts";
 import { isJanuary13Sunday, JANUARY_13_FIRST_LESSON, mmdd, tableRow } from "./dated-rows.ts";
@@ -62,6 +62,12 @@ function holyOffice(month: number, day: number, date: Date): DayOffice | null {
   if (!found.length) return null;
   const best = found.find((h) => h.mp.first || h.ep.first) ?? found[0]!;
   return { title: best.name, mp: holyDayLessons(best, "mp", date), ep: holyDayLessons(best, "ep", date) };
+}
+
+/** The Psalms and Lessons the 1662 Tables appoint for the day, if they name it. */
+function proper1662(cal: LiturgicalDay) {
+  if (!cal.isProperDay && !PROPER_WEEKDAYS_1662.has(cal.collectId)) return undefined;
+  return PROPERS_1662[cal.holyDay?.id ?? cal.collectId] ?? PROPERS_1662[cal.collectId];
 }
 
 function mergeLessons(base: OfficeLessons, overlay?: OfficeLessons | null): OfficeLessons {
@@ -121,30 +127,28 @@ export function resolveOffice(date: Date, office: OfficeId, settings: Settings):
     lessonSource = "1662 Table of Lessons (civil year)";
   }
 
-  if (isProper) {
-    if (settings.propers === "1662") {
-      const p = PROPERS_1662[properKey] ?? PROPERS_1662[cal.collectId];
-      if (p) {
-        lessons = mergeLessons(lessons, p[office]);
-        lessonSource = `1662 proper · ${properKey}`;
+  if (settings.propers === "1662") {
+    const p = proper1662(cal);
+    if (p) {
+      lessons = mergeLessons(lessons, p[office]);
+      lessonSource = `1662 proper · ${properKey}`;
+    }
+  } else if (isProper) {
+    // 1928 propers: Sunday is already in the week table; holy days overlay
+    if (cal.holyDay) {
+      const h = holyOffice(cal.holyDay.month, cal.holyDay.day, date);
+      if (h && (h[office].first || h[office].second)) {
+        lessons = mergeLessons(lessons, h[office]);
+        lessonSource = `1928 proper · ${cal.holyDay.name}`;
       }
-    } else {
-      // 1928 propers: Sunday is already in the week table; holy days overlay
-      if (cal.holyDay) {
-        const h = holyOffice(cal.holyDay.month, cal.holyDay.day, date);
-        if (h && (h[office].first || h[office].second)) {
-          lessons = mergeLessons(lessons, h[office]);
-          lessonSource = `1928 proper · ${cal.holyDay.name}`;
-        }
-      }
-      // Christmas Day: fill from the Christmas-week Sunday table when the holy-day scrape is thin
-      if (cal.holyDay?.id === "christmas") {
-        const w = WEEKS["christmas-week"]?.sun;
-        if (w) {
-          lessons = mergeLessons(lessons, w[office]);
-          if (!lessonSource.startsWith("1928 proper")) {
-            lessonSource = "1928 proper · Christmas Day";
-          }
+    }
+    // Christmas Day: fill from the Christmas-week Sunday table when the holy-day scrape is thin
+    if (cal.holyDay?.id === "christmas") {
+      const w = WEEKS["christmas-week"]?.sun;
+      if (w) {
+        lessons = mergeLessons(lessons, w[office]);
+        if (!lessonSource.startsWith("1928 proper")) {
+          lessonSource = "1928 proper · Christmas Day";
         }
       }
     }
@@ -177,7 +181,7 @@ export function resolveOffice(date: Date, office: OfficeId, settings: Settings):
 
   if (settings.useProperPsalms) {
     if (settings.propers === "1662") {
-      const p = isProper ? (PROPERS_1662[properKey] ?? PROPERS_1662[cal.collectId]) : undefined;
+      const p = proper1662(cal);
       const properPs = p ? parsePsalmStrings(p[office].psalms) : [];
       if (properPs.length) {
         psalms = properPs;

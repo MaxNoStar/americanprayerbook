@@ -80,6 +80,34 @@ test("the Eve of a Feast is read at Evening Prayer, with the 1928 propers only",
   assert.deepEqual([without.first, without.second], ["Isaiah 1:10-20", "Revelation 3:14-22"]);
 });
 
+test("the weekdays the 1662 Table of Proper Lessons names read them, with the 1662 propers", () => {
+  // Easter 28 March 2027.
+  const appointed: [string, Date, [string, string], [string, string]][] = [
+    ["Wednesday before Easter", on(2027, 3, 24), ["Hosea 13", "John 11:45-57"], ["Hosea 14", "2 Timothy 2"]],
+    ["Thursday before Easter", on(2027, 3, 25), ["Daniel 9", "John 13"], ["Jeremiah 31", "2 Timothy 3"]],
+    ["Easter Even", on(2027, 3, 27), ["Zechariah 9", "Luke 23:50-56"], ["Exodus 13", "Hebrews 4"]],
+    ["Monday in Easter Week", on(2027, 3, 29), ["Exodus 16", "Matthew 28"], ["Exodus 17", "Acts 3"]],
+    ["Tuesday in Easter Week", on(2027, 3, 30), ["Exodus 20", "Luke 24:1-12"], ["Exodus 32", "1 Corinthians 15"]],
+    ["Monday in Whitsun Week", on(2027, 5, 17), ["Genesis 11:1-9", "1 Corinthians 12"], ["Numbers 11:16-29", "1 Corinthians 14:1-25"]],
+    ["Tuesday in Whitsun Week", on(2027, 5, 18), ["1 Samuel 19:18-24", "1 Thessalonians 5:12-23"], ["Deuteronomy 30", "1 John 4:1-13"]],
+  ];
+  for (const [day, date, mp, ep] of appointed) {
+    const propers = "1662";
+    assert.deepEqual(lessons(date, "mp", { lectionary: "1662", propers }), mp, day);
+    assert.deepEqual(lessons(date, "ep", { lectionary: "1662", propers }), ep, day);
+    // They are the 1662 propers, so they are read whichever table supplies the other days.
+    for (const lectionary of ["1928", "1871"] as LectionaryId[]) {
+      assert.equal(lessons(date, "mp", { lectionary, propers })[0], mp[0], `${day}, ${lectionary}`);
+    }
+  }
+
+  // The other days keep the table, though they say the Sunday's Collect.
+  assert.deepEqual(lessons(on(2027, 3, 31), "mp", { lectionary: "1662", propers: "1662" }), ["1 Samuel 3", "John 18"]);
+  assert.deepEqual(lessons(on(2027, 5, 19), "mp", { lectionary: "1662", propers: "1662" }), ["2 Kings 20", "Matthew 17"]);
+  // And none of it is read with the 1928 propers.
+  assert.deepEqual(lessons(on(2027, 3, 29), "mp", { lectionary: "1662", propers: "1928" }), ["Ruth 3", "John 16"]);
+});
+
 test("every office of a year has Psalms, and both Lessons from the American table", () => {
   for (const propers of ["1928", "1662"] as ProperId[]) {
     for (let date = on(2026, 11, 29); date < on(2027, 11, 29); date.setDate(date.getDate() + 1)) {
