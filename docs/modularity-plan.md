@@ -5,7 +5,7 @@ which to do it. Each stage is ticked off here in the commit that lands it.
 
 - [x] Stage 1: one way to load content
 - [x] Stage 2: shared UI
-- [ ] Stage 3: settings declared once
+- [x] Stage 3: settings declared once
 - [ ] Stage 4: the office as a document
 
 ## Where things stand
