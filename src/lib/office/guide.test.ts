@@ -30,6 +30,7 @@ test("first-time guide explains the office, settings, rosary, articles, and priv
   assert.match(all, /Share/);
   assert.match(all, /Open as Web App/);
   assert.match(all, /Android/);
+  assert.match(all, /Check for a new version/);
   assert.match(all, /Books of Homilies/);
   assert.match(all, /Article XXXV/);
   assert.match(all, /1687/);

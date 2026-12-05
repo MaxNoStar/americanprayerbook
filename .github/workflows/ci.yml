@@ -34,3 +34,9 @@ jobs:
             sleep 1
           done
           npm run test:offline
+
+      # The Home Screen app can only be updated from inside it: check that two
+      # deploys arrive through the Settings button, with settings and the
+      # offline copy kept, and only the corrected texts fetched again.
+      - name: Update smoke test
+        run: npm run test:update

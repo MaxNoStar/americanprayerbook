@@ -1,4 +1,4 @@
-import { asset } from "@/lib/base-path";
+import { asset } from "../base-path.ts";
 
 export type OfflineStatus = {
   /** Service workers need a secure context: HTTPS, or localhost. */
@@ -33,6 +33,9 @@ export async function registerOffline(): Promise<ServiceWorkerRegistration | nul
   try {
     registration = await navigator.serviceWorker.register(asset("sw.js"), {
       scope: asset(""),
+      // Always ask the server for sw.js. Pages sends max-age=600, and a check
+      // answered from the HTTP cache would report "newest" when it is not.
+      updateViaCache: "none",
     });
     return registration;
   } catch {
@@ -58,8 +61,104 @@ export function clearOfflineContent() {
   post({ type: "CLEAR_CONTENT" });
 }
 
-export function applyUpdate(reg: ServiceWorkerRegistration | null) {
-  reg?.waiting?.postMessage({ type: "SKIP_WAITING" });
+/** What a check for a new version found. */
+export type UpdateCheck = "current" | "ready" | "offline" | "failed";
+
+/** The parts of a registration a check uses, so tests can stand one in. */
+type Registration = Pick<ServiceWorkerRegistration, "installing" | "waiting" | "update">;
+
+/**
+ * Ask the server whether there is a newer build, and wait until it is
+ * installed and ready to take over. A Home Screen app on iOS is resumed far
+ * more often than it is reloaded, so the browser's own check seldom runs and
+ * the reader had no way to get a new version short of reinstalling.
+ *
+ * GitHub Pages serves the site as plain files: this fetches the site's own
+ * sw.js, as the browser itself does on launch, and uses no API.
+ */
+export async function checkForUpdate(
+  reg: Registration | null,
+  { timeout = 60_000, online = () => globalThis.navigator?.onLine ?? true } = {},
+): Promise<UpdateCheck> {
+  if (!reg) return "failed";
+  if (reg.waiting) return "ready";
+  // Say so at once, rather than after a network timeout.
+  if (!online()) return "offline";
+  try {
+    await reg.update();
+  } catch {
+    return online() ? "failed" : "offline";
+  }
+  if (reg.waiting) return "ready";
+  const worker = reg.installing;
+  if (!worker) return "current";
+
+  return new Promise<UpdateCheck>((resolve) => {
+    const settle = (result: UpdateCheck) => {
+      clearTimeout(timer);
+      worker.removeEventListener("statechange", onChange);
+      resolve(result);
+    };
+    const onChange = () => {
+      if (worker.state === "installed" || worker.state === "activated") settle("ready");
+      else if (worker.state === "redundant") settle("failed");
+    };
+    const timer = setTimeout(() => settle("failed"), timeout);
+    worker.addEventListener("statechange", onChange);
+    onChange();
+  });
+}
+
+/** The build a worker carries, and the day it was made. */
+export type Version = { build: string; date: string | null };
+
+/** Ask a worker which build it is, over a channel of its own. */
+export function workerVersion(worker: ServiceWorker | null | undefined, timeout = 3000): Promise<Version | null> {
+  if (!worker || typeof MessageChannel === "undefined") return Promise.resolve(null);
+  return new Promise((resolve) => {
+    const channel = new MessageChannel();
+    const timer = setTimeout(() => resolve(null), timeout);
+    channel.port1.onmessage = (event: MessageEvent) => {
+      clearTimeout(timer);
+      channel.port1.close();
+      const data = event.data as { build?: unknown; date?: unknown } | undefined;
+      resolve(
+        typeof data?.build === "string"
+          ? { build: data.build, date: typeof data.date === "string" ? data.date : null }
+          : null,
+      );
+    };
+    worker.postMessage({ type: "VERSION" }, [channel.port2]);
+  });
+}
+
+/**
+ * Let the waiting build take over, then reload into it. Settings live in
+ * localStorage and saved texts in the content cache; neither is touched.
+ */
+export function applyUpdate(
+  reg: Pick<ServiceWorkerRegistration, "waiting"> | null,
+  {
+    reload = () => window.location.reload(),
+    container = globalThis.navigator?.serviceWorker as Pick<EventTarget, "addEventListener"> | undefined,
+    fallback = 4000,
+  } = {},
+): boolean {
+  const waiting = reg?.waiting;
+  if (!waiting) return false;
+  let done = false;
+  const once = () => {
+    if (done) return;
+    done = true;
+    reload();
+  };
+  // Listen first: the new worker can take control as soon as it is asked.
+  container?.addEventListener("controllerchange", once, { once: true });
+  waiting.postMessage({ type: "SKIP_WAITING" });
+  // And do not rely on the event alone; reloading is safe either way, as the
+  // next navigation goes to whichever worker is active.
+  setTimeout(once, fallback);
+  return true;
 }
 
 /**

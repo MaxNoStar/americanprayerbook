@@ -2,7 +2,7 @@ import { defineConfig } from "vite";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import viteReact from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
-// @ts-expect-error JS plugin alongside the TS config
+// Typed by sw-manifest-plugin.d.mts, which the unit tests also use.
 import { swManifest } from "./scripts/sw-manifest-plugin.mjs";
 // @ts-expect-error JS plugin alongside the TS config
 import { cssLicenses } from "./scripts/css-licenses-plugin.mjs";

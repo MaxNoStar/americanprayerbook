@@ -1,6 +1,50 @@
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join, relative, sep } from "node:path";
+
+/**
+ * The folders the worker keeps in its content cache. Must match isContent()
+ * in public/sw.js; sw-manifest.test.ts holds the two together.
+ */
+export const CONTENT_DIRS = ["bible", "homilies", "confessions", "readings"];
+
+const sha = (data) => createHash("sha256").update(data).digest("hex");
+
+/**
+ * Every content file under `root`, by path relative to it, with a short hash
+ * of its bytes. The worker keeps scripture across deploys, so without this a
+ * corrected text never reached anyone who had saved the book for offline use.
+ */
+export function contentVersions(root, dirs = CONTENT_DIRS) {
+  const out = {};
+  const walk = (dir) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const path = join(dir, entry.name);
+      if (entry.isDirectory()) walk(path);
+      else if (entry.name.endsWith(".json")) {
+        out[relative(root, path).split(sep).join("/")] = sha(readFileSync(path)).slice(0, 10);
+      }
+    }
+  };
+  for (const dir of dirs) if (existsSync(join(root, dir))) walk(join(root, dir));
+  return Object.fromEntries(Object.entries(out).sort(([a], [b]) => (a < b ? -1 : 1)));
+}
+
+/** One id for the shell and the texts together, so a text-only deploy is an update too. */
+export function buildId(precache, content) {
+  return sha(`${precache.join("\n")}\n${JSON.stringify(content)}`).slice(0, 12);
+}
+
+/** The day of the commit being built, shown in Settings; null outside a checkout. */
+function commitDate() {
+  try {
+    const out = execFileSync("git", ["log", "-1", "--format=%cs"], { encoding: "utf8" }).trim();
+    return /^\d{4}-\d{2}-\d{2}$/.test(out) ? out : null;
+  } catch {
+    return null;
+  }
+}
 
 /**
  * Inject the built shell into the service worker, and emit 404.html.
@@ -39,12 +83,15 @@ export function swManifest({ extra = [] } = {}) {
 
       const precache = [...new Set([base, `${base}index.html`, ...assets, ...extra.map((p) => `${base}${p}`)])];
 
-      const build = createHash("sha256").update(precache.join("\n")).digest("hex").slice(0, 12);
+      const content = contentVersions(root);
+      const build = buildId(precache, content);
 
       const swPath = join(root, "sw.js");
       const sw = readFileSync(swPath, "utf8")
         .replace("self.__PRECACHE__", JSON.stringify(precache))
+        .replace("self.__CONTENT__", JSON.stringify(content))
         .replace("self.__BUILD__", JSON.stringify(build))
+        .replace("self.__DATE__", JSON.stringify(commitDate()))
         .replace("self.__BASE__", JSON.stringify(base));
       writeFileSync(swPath, sw);
 
@@ -54,7 +101,7 @@ export function swManifest({ extra = [] } = {}) {
       writeFileSync(join(root, ".nojekyll"), "");
 
       console.log(
-        `  sw.js   precaching ${precache.length} shell files (build ${build}); wrote 404.html`,
+        `  sw.js   precaching ${precache.length} shell files, versioning ${Object.keys(content).length} texts (build ${build}); wrote 404.html`,
       );
     },
   };

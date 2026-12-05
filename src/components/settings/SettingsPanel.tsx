@@ -7,6 +7,7 @@ import { LessonSettings } from "./LessonSettings";
 import { Notices } from "./Notices";
 import { OfficeSettings } from "./OfficeSettings";
 import { OfflineSection } from "./OfflineSection";
+import { UpdatesSection } from "./UpdatesSection";
 
 /** Every preference. Mounted once, at the root, and opened by a `SettingsButton`. */
 export function SettingsPanel() {
@@ -28,6 +29,7 @@ export function SettingsPanel() {
         <AppearanceSettings />
         <Notices />
         <OfflineSection offline={offline} />
+        <UpdatesSection offline={offline} />
         <Link
           to="/guide"
           onClick={close}

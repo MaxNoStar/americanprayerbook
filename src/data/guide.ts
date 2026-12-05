@@ -78,6 +78,7 @@ export const GUIDE_SECTIONS: GuideSection[] = [
       "You may pin this book to the Home Screen, so it opens as its own app with the parchment cross.",
       "On an iPhone or iPad, open this page in Safari (not inside another app). Tap the Share button — the square with the arrow pointing up — then Add to Home Screen. Leave Open as Web App turned on, and tap Add. If an older icon is already there, delete it first, then add it again so the cross appears.",
       "On Android, open this page in Chrome, tap the menu, and choose Add to Home screen or Install app.",
+      "When the book is updated, there is no need to add it again: open Settings and tap Check for a new version. Your settings and saved texts are kept.",
     ],
   },
   {

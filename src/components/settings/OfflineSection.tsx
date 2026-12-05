@@ -1,4 +1,4 @@
-import { Check, CloudDownload, HardDrive, RefreshCw } from "lucide-react";
+import { Check, CloudDownload, HardDrive } from "lucide-react";
 import type { useOffline } from "@/lib/office/use-offline";
 
 function mb(bytes: number | null): string {
@@ -13,8 +13,8 @@ function mb(bytes: number | null): string {
  * signal.
  */
 export function OfflineSection({ offline }: { offline: ReturnType<typeof useOffline> }) {
-  const { status, usage, download, clear, update } = offline;
-  const { supported, registered, cached, total, ready, downloading, updateReady, persisted } = status;
+  const { status, usage, download, clear } = offline;
+  const { supported, registered, cached, total, ready, downloading, persisted } = status;
 
   const pct = total > 0 ? Math.round((cached / total) * 100) : 0;
 
@@ -88,17 +88,6 @@ export function OfflineSection({ offline }: { offline: ReturnType<typeof useOffl
               </button>
             ) : null}
           </div>
-
-          {updateReady ? (
-            <button
-              type="button"
-              onClick={update}
-              className="mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-[var(--radius-md)] bg-rubric px-3 font-ui text-sm text-accent-fg"
-            >
-              <RefreshCw className="size-4" aria-hidden />
-              A new version is ready — reload
-            </button>
-          ) : null}
         </>
       )}
     </section>
