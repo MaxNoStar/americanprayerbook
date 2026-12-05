@@ -73,6 +73,7 @@ const SPEC = {
   extraPrayers: bool(true),
   marianAnthems: bool(false),
   hymns: bool(true),
+  officeReading: oneOf("off", ["off", "mp", "ep", "both"]),
   layReader: bool(false),
   compactOffice: bool(false),
   compactClose: oneOf("prayers", ["grace", "reflect", "prayers"]),

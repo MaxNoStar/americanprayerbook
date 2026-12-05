@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { HomiliesView } from "@/components/articles/HomiliesView";
 import { ConfessionsView } from "@/components/articles/ConfessionsView";
+import { ReadingsView } from "@/components/articles/ReadingsView";
 import { SettingsButton } from "@/components/settings/SettingsButton";
 import { PageHeader } from "@/components/ui/page-header";
 import { ARTICLES, ARTICLES_PREFACE } from "@/data/articles";
@@ -12,37 +13,52 @@ import { cn } from "@/lib/utils";
 
 const noop = () => {};
 
+const PANE_LABEL: Record<ArticlesPane, string> = {
+  articles: "Articles",
+  homilies: "Homilies",
+  confessions: "Confessions",
+  readings: "Readings",
+};
+
 export function ArticlesView({
   pane,
   homilyId,
   confessionId,
+  readingId,
   onOpenHomily,
   onOpenConfession,
+  onOpenReading,
 }: {
   pane: ArticlesPane;
   homilyId?: string | null;
   confessionId?: string | null;
+  readingId?: string | null;
   onOpenHomily?: (id: string | null) => void;
   onOpenConfession?: (id: string | null) => void;
+  onOpenReading?: (id: string | null) => void;
 }) {
   const [active, setActive] = useState<number | null>(null);
 
   const fs = useFontSizeClass();
   const onHomilies = pane === "homilies";
   const onConfessions = pane === "confessions";
+  const onReadings = pane === "readings";
   const heading = onHomilies
     ? "Books of Homilies"
     : onConfessions
       ? "Confessions of the Reformation"
-      : "Articles of Religion";
+      : onReadings
+        ? "Readings for the Office"
+        : "Articles of Religion";
 
   return (
     <div className="min-h-dvh">
       <PageHeader kicker="1928 Book of Common Prayer" title={heading} actions={<SettingsButton />}>
-        <div className="mx-auto max-w-3xl px-4 pb-3 grid grid-cols-3 gap-2">
+        <div className="mx-auto max-w-3xl px-4 pb-3 grid grid-cols-4 gap-2">
           <PaneLink id="articles" to="/articles" active={pane === "articles"} />
           <PaneLink id="homilies" to="/homilies" active={onHomilies} />
           <PaneLink id="confessions" to="/confessions" active={onConfessions} />
+          <PaneLink id="readings" to="/readings" active={onReadings} />
         </div>
         {pane === "articles" ? (
           <div className="mx-auto max-w-3xl px-3 pb-3 overflow-x-auto">
@@ -73,6 +89,8 @@ export function ArticlesView({
           confessionId={confessionId ?? null}
           onOpen={onOpenConfession ?? noop}
         />
+      ) : onReadings ? (
+        <ReadingsView fontClass={fs} readingId={readingId ?? null} onOpen={onOpenReading ?? noop} />
       ) : (
         <main className={cn("office-prose mx-auto max-w-2xl px-5 py-10 pb-32", fs)}>
           <p className="text-center font-ui text-xs tracking-widest uppercase text-rubric mb-3">
@@ -109,7 +127,7 @@ function PaneLink({
   active,
 }: {
   id: ArticlesPane;
-  to: "/articles" | "/homilies" | "/confessions";
+  to: "/articles" | "/homilies" | "/confessions" | "/readings";
   active: boolean;
 }) {
   return (
@@ -120,7 +138,7 @@ function PaneLink({
         active ? "bg-ink text-paper" : "bg-paper-deep text-ink-soft",
       )}
     >
-      {id === "articles" ? "Articles" : id === "homilies" ? "Homilies" : "Confessions"}
+      {PANE_LABEL[id]}
     </Link>
   );
 }

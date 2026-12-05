@@ -25,6 +25,7 @@ const CHANGED: Settings = {
   extraPrayers: false,
   marianAnthems: true,
   hymns: false,
+  officeReading: "both",
   layReader: true,
   compactOffice: true,
   compactClose: "grace",

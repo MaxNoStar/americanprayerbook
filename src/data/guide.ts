@@ -7,7 +7,7 @@ export type GuideSection = {
 export const GUIDE_INTRO = {
   kicker: "First time here",
   title: "A companion to the Prayer Book",
-  lead: "This book is for praying Morning and Evening Prayer according to the 1928 American Book of Common Prayer. Everything you need is on this device: the office, the Holy Bible, a rosary, the Hymnal of 1916, the Articles of Religion, the Books of Homilies, and other confessions of the Reformation.",
+  lead: "This book is for praying Morning and Evening Prayer according to the 1928 American Book of Common Prayer. Everything you need is on this device: the office, the Holy Bible, a rosary, the Hymnal of 1916, the Articles of Religion, the Books of Homilies, other confessions of the Reformation, and readings from the Fathers, the Reformers and the English divines.",
 };
 
 export const GUIDE_SECTIONS: GuideSection[] = [
@@ -20,6 +20,14 @@ export const GUIDE_SECTIONS: GuideSection[] = [
     ],
   },
   {
+    title: "The Reading",
+    body: [
+      "If you turn it on, a Reading follows the Creed, as the second reading follows the psalms and the Scripture in the Office of Readings: a passage from a Father of the Church, a Reformer such as Luther or Calvin, or an English divine such as Andrewes, Latimer, Keble or Wesley. It stands where the Communion office has its sermon, or one of the Homilies.",
+      "On Sundays and holy days it is a homily on the Gospel of the day, read at Morning Prayer, or at Evening Prayer if only the evening has a Reading. On other days it is a commentary on one of the psalms appointed, by Augustine, Calvin, George Horne, or J. M. Neale and R. F. Littledale. The shorter office has it too.",
+      "Each Reading has RSVP. Under Articles, beside the Homilies, the Readings are listed, by day and by psalm.",
+    ],
+  },
+  {
     title: "What the settings do",
     body: [
       "The gear opens the settings. They stay on this device only.",
@@ -29,6 +37,7 @@ export const GUIDE_SECTIONS: GuideSection[] = [
       "Psalm text — the Coverdale Psalter as printed in 1928, or the psalms from the Bible you have selected.",
       "Sundays & holy days — 1928 or 1662 propers for red-letter days. You may keep or omit the proper psalms.",
       "Devotional kalendar — an optional year of Eastern, Western, and old English saints, with the English Reformation martyrs. Turned on, the saint is named under the date, and the common collect follows the Collect of the Day. A red-letter feast is not replaced.",
+      "A Reading — off, or after the Creed at Morning Prayer, Evening Prayer, or both.",
       "Marian anthems — turned on, the anthem of the season is said after the third collect: Alma Redemptoris Mater until the Purification, Ave Regina caelorum until Wednesday in Holy Week, Regina caeli from Easter to the Saturday after Pentecost, and Salve Regina from Trinity Sunday to Advent. None is said in the Triduum.",
       "Office text — show or hide the rubrics (the italic directions), include the long exhortation before Confession, and choose the type size.",
       "Lay reader — for saying the office without a priest. The Collect “Grant, we beseech thee, merciful Lord” takes the place of the Absolution, and “O Lord, hear our prayer. And let our cry come unto thee.” takes the place of “The Lord be with you. And with thy spirit.”",
@@ -76,6 +85,7 @@ export const GUIDE_SECTIONS: GuideSection[] = [
     body: [
       "This is an independent book of devotion, not an official publication of any church or denomination. It is offered freely and as is, without warranty of any kind.",
       "The prayers, scriptures and confessions here are in the public domain in the United States: the Book of Common Prayer of 1928 and its Coverdale Psalter, the lectionary tables, the King James Version and the World English Bible, the Hymnal of 1916, the Books of Homilies, and the confessions of the Reformation, among them the Augsburg Confession in the Triglotta of 1921 and the Heidelberg Catechism in Philip Schaff’s English of 1877.",
+      "So are the Readings, each from a translation or an edition published before 1931: the Fathers in the Nicene and Post-Nicene Fathers edited by Philip Schaff, and in D. G. Hubert’s Sundays and Festivals with the Fathers of the Church (1901); Calvin in the translations of the Calvin Translation Society; Luther’s Church Postil in John Nicholas Lenker’s edition; Andrewes in the Library of Anglo-Catholic Theology; and the sermons of Latimer, Keble, Newman and Wesley, and the commentaries of Horne, Neale and Littledale, in nineteenth-century and early twentieth-century printings. The texts were transcribed from the Christian Classics Ethereal Library and the Internet Archive, without their notes.",
     ],
   },
 ];

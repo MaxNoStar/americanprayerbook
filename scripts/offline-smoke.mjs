@@ -50,7 +50,7 @@ try {
     null,
     { timeout: 180000 },
   );
-  check("scripture, homilies and confessions saved", true);
+  check("scripture, homilies, confessions and readings saved", true);
 
   // ---- cut the network ----
   await context.setOffline(true);
@@ -81,7 +81,7 @@ try {
   const gen = await page.locator("main").innerText();
   check("Bible chapter reads offline", gen.includes("In the beginning"), gen.slice(0, 60));
 
-  for (const path of ["/hymnal", "/rosary", "/articles", "/homilies", "/guide"]) {
+  for (const path of ["/hymnal", "/rosary", "/articles", "/homilies", "/readings", "/guide"]) {
     await page.goto(`${BASE}${path}`, { waitUntil: "domcontentloaded" });
     await page.waitForSelector("main", { timeout: 10000 });
     const text = (await page.locator("main").innerText()).trim();

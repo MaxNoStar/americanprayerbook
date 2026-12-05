@@ -45,6 +45,8 @@ function line(block: Block): string[] {
       return [`Psalms: ${block.psalms.map(formatPsalmRef).join("; ")}`];
     case "lesson":
       return [`${block.heading}: ${block.reference}`];
+    case "reading":
+      return [`Reading: ${block.id} (${block.why})`];
     default:
       return [`${block.kind === "heading" ? "" : `${block.kind}: `}${words(block.text, 5)}`];
   }
@@ -538,4 +540,17 @@ test("on every day of the year, both offices keep their order", () => {
       }
     }
   }
+});
+
+test("the Reading, when it is asked for, comes after the Creed in the full office and the shorter", () => {
+  assert.ok(!outline(FERIA, "mp").includes("#reading"), "it is off unless asked for");
+  for (const compactOffice of [false, true]) {
+    const said = outline(on(2026, 11, 29), "mp", { officeReading: "both", compactOffice });
+    const reading = between(said, "  I BELIEVE", "¶ And after that");
+    if (!reading.length) continue; // no Readings yet
+    assert.deepEqual(reading.slice(0, 2), ["#reading", "overline: A Reading"]);
+    assert.match(reading[2]!, /^Reading: [\w-]+ \(gospel\)$/);
+    assert.equal(reading.length, 3);
+  }
+  assert.ok(!outline(on(2026, 11, 29), "ep", { officeReading: "mp" }).includes("#reading"));
 });

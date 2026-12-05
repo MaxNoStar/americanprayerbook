@@ -22,6 +22,8 @@ import { Route as HymnalIndexRouteImport } from './routes/hymnal.index'
 import { Route as HymnalNumberRouteImport } from './routes/hymnal.$number'
 import { Route as OfficeIndexRouteImport } from './routes/office.index'
 import { Route as OfficeDateRouteImport } from './routes/office.$date'
+import { Route as ReadingsIndexRouteImport } from './routes/readings.index'
+import { Route as ReadingsIdRouteImport } from './routes/readings.$id'
 import { Route as BibleBookChapterRouteImport } from './routes/bible.$book.$chapter'
 
 const IndexRoute = IndexRouteImport.update({
@@ -89,6 +91,16 @@ const OfficeDateRoute = OfficeDateRouteImport.update({
   path: '/office/$date',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ReadingsIndexRoute = ReadingsIndexRouteImport.update({
+  id: '/readings/',
+  path: '/readings/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReadingsIdRoute = ReadingsIdRouteImport.update({
+  id: '/readings/$id',
+  path: '/readings/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BibleBookChapterRoute = BibleBookChapterRouteImport.update({
   id: '/bible/$book/$chapter',
   path: '/bible/$book/$chapter',
@@ -104,11 +116,13 @@ export interface FileRoutesByFullPath {
   '/homilies/$id': typeof HomiliesIdRoute
   '/hymnal/$number': typeof HymnalNumberRoute
   '/office/$date': typeof OfficeDateRoute
+  '/readings/$id': typeof ReadingsIdRoute
   '/bible/': typeof BibleIndexRoute
   '/confessions/': typeof ConfessionsIndexRoute
   '/homilies/': typeof HomiliesIndexRoute
   '/hymnal/': typeof HymnalIndexRoute
   '/office/': typeof OfficeIndexRoute
+  '/readings/': typeof ReadingsIndexRoute
   '/bible/$book/$chapter': typeof BibleBookChapterRoute
 }
 export interface FileRoutesByTo {
@@ -120,11 +134,13 @@ export interface FileRoutesByTo {
   '/homilies/$id': typeof HomiliesIdRoute
   '/hymnal/$number': typeof HymnalNumberRoute
   '/office/$date': typeof OfficeDateRoute
+  '/readings/$id': typeof ReadingsIdRoute
   '/bible': typeof BibleIndexRoute
   '/confessions': typeof ConfessionsIndexRoute
   '/homilies': typeof HomiliesIndexRoute
   '/hymnal': typeof HymnalIndexRoute
   '/office': typeof OfficeIndexRoute
+  '/readings': typeof ReadingsIndexRoute
   '/bible/$book/$chapter': typeof BibleBookChapterRoute
 }
 export interface FileRoutesById {
@@ -137,11 +153,13 @@ export interface FileRoutesById {
   '/homilies/$id': typeof HomiliesIdRoute
   '/hymnal/$number': typeof HymnalNumberRoute
   '/office/$date': typeof OfficeDateRoute
+  '/readings/$id': typeof ReadingsIdRoute
   '/bible/': typeof BibleIndexRoute
   '/confessions/': typeof ConfessionsIndexRoute
   '/homilies/': typeof HomiliesIndexRoute
   '/hymnal/': typeof HymnalIndexRoute
   '/office/': typeof OfficeIndexRoute
+  '/readings/': typeof ReadingsIndexRoute
   '/bible/$book/$chapter': typeof BibleBookChapterRoute
 }
 export interface FileRouteTypes {
@@ -155,11 +173,13 @@ export interface FileRouteTypes {
     | '/homilies/$id'
     | '/hymnal/$number'
     | '/office/$date'
+    | '/readings/$id'
     | '/bible/'
     | '/confessions/'
     | '/homilies/'
     | '/hymnal/'
     | '/office/'
+    | '/readings/'
     | '/bible/$book/$chapter'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -171,11 +191,13 @@ export interface FileRouteTypes {
     | '/homilies/$id'
     | '/hymnal/$number'
     | '/office/$date'
+    | '/readings/$id'
     | '/bible'
     | '/confessions'
     | '/homilies'
     | '/hymnal'
     | '/office'
+    | '/readings'
     | '/bible/$book/$chapter'
   id:
     | '__root__'
@@ -187,11 +209,13 @@ export interface FileRouteTypes {
     | '/homilies/$id'
     | '/hymnal/$number'
     | '/office/$date'
+    | '/readings/$id'
     | '/bible/'
     | '/confessions/'
     | '/homilies/'
     | '/hymnal/'
     | '/office/'
+    | '/readings/'
     | '/bible/$book/$chapter'
   fileRoutesById: FileRoutesById
 }
@@ -204,11 +228,13 @@ export interface RootRouteChildren {
   HomiliesIdRoute: typeof HomiliesIdRoute
   HymnalNumberRoute: typeof HymnalNumberRoute
   OfficeDateRoute: typeof OfficeDateRoute
+  ReadingsIdRoute: typeof ReadingsIdRoute
   BibleIndexRoute: typeof BibleIndexRoute
   ConfessionsIndexRoute: typeof ConfessionsIndexRoute
   HomiliesIndexRoute: typeof HomiliesIndexRoute
   HymnalIndexRoute: typeof HymnalIndexRoute
   OfficeIndexRoute: typeof OfficeIndexRoute
+  ReadingsIndexRoute: typeof ReadingsIndexRoute
   BibleBookChapterRoute: typeof BibleBookChapterRoute
 }
 
@@ -305,6 +331,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OfficeDateRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/readings/': {
+      id: '/readings/'
+      path: '/readings'
+      fullPath: '/readings/'
+      preLoaderRoute: typeof ReadingsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/readings/$id': {
+      id: '/readings/$id'
+      path: '/readings/$id'
+      fullPath: '/readings/$id'
+      preLoaderRoute: typeof ReadingsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/bible/$book/$chapter': {
       id: '/bible/$book/$chapter'
       path: '/bible/$book/$chapter'
@@ -324,11 +364,13 @@ const rootRouteChildren: RootRouteChildren = {
   HomiliesIdRoute: HomiliesIdRoute,
   HymnalNumberRoute: HymnalNumberRoute,
   OfficeDateRoute: OfficeDateRoute,
+  ReadingsIdRoute: ReadingsIdRoute,
   BibleIndexRoute: BibleIndexRoute,
   ConfessionsIndexRoute: ConfessionsIndexRoute,
   HomiliesIndexRoute: HomiliesIndexRoute,
   HymnalIndexRoute: HymnalIndexRoute,
   OfficeIndexRoute: OfficeIndexRoute,
+  ReadingsIndexRoute: ReadingsIndexRoute,
   BibleBookChapterRoute: BibleBookChapterRoute,
 }
 export const routeTree = rootRouteImport

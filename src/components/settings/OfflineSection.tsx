@@ -8,7 +8,7 @@ function mb(bytes: number | null): string {
 
 /**
  * Says plainly whether the office can be prayed without a connection, and lets
- * the reader decide when to spend the ~12 MB. It used to download silently on
+ * the reader decide when to spend the ~13 MB. It used to download silently on
  * every load with no progress and no way to tell whether you were safe to lose
  * signal.
  */
@@ -63,8 +63,8 @@ export function OfflineSection({ offline }: { offline: ReturnType<typeof useOffl
 
           <p className="mt-3 text-xs text-muted leading-relaxed">
             The prayers, psalter, kalendar and hymnal are already on this device. The three Bible
-            translations, the Homilies and the Confessions are about 12 MB more, and are only saved
-            when you ask.
+            translations, the Homilies, the Confessions and the Readings are about 13 MB more, and are
+            only saved when you ask.
             {usage !== null ? ` Using ${mb(usage)} now.` : ""}
             {persisted ? " This device has been asked to keep it." : ""}
           </p>

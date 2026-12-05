@@ -8,6 +8,7 @@ import { prayer, rubricPrinter, type Block, type OfficeChoices, type PrintRubric
 import { officeCollects } from "./calendar.ts";
 import { officeParts, officePsalms, type OfficeParts } from "./compact-office.ts";
 import { resolveOffice } from "./lectionary.ts";
+import { officeReading } from "./readings.ts";
 import { isEasterDay, mayOmitVenite, sentenceOccasion, veniteAntiphon } from "./seasonal.ts";
 import type { LiturgicalDay, OfficeId, ResolvedOffice, Settings } from "./types";
 
@@ -72,6 +73,7 @@ export function officeDocument(
       ...psalms(context),
       ...lessons(context),
       ...creed(context),
+      ...reading(context),
       ...prayers(context),
       ...collects(context),
       ...close(context),
@@ -255,6 +257,23 @@ function creed({ settings, rubric }: Context): Block[] {
       text: settings.creed === "nicene" ? L.NICENE_CREED : L.APOSTLES_CREED,
       space: "apart",
       asSet: true,
+    },
+  ];
+}
+
+/**
+ * A Reading from the Fathers, the Reformers or the English divines, if the
+ * reader has asked for one: where the Communion office has its sermon, and the
+ * 1662 book appointed its Homilies to be read. The shorter office has it too.
+ */
+function reading({ date, office, settings, resolved, day }: Context): Block[] {
+  const choice = officeReading(office, date, day, settings, resolved.psalms);
+  if (!choice) return [];
+  return [
+    {
+      kind: "section",
+      id: "reading",
+      blocks: [{ kind: "overline", text: "A Reading" }, { kind: "reading", ...choice }],
     },
   ];
 }

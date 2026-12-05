@@ -9,6 +9,7 @@ test("first-time guide explains the office, settings, rosary, articles, and priv
   const titles = GUIDE_SECTIONS.map((s) => s.title);
   assert.deepEqual(titles, [
     "The Daily Office",
+    "The Reading",
     "What the settings do",
     "The Bible",
     "The Rosary",
@@ -56,6 +57,9 @@ test("first-time guide explains the office, settings, rosary, articles, and priv
   assert.match(all, /1871/);
   assert.match(all, /lessons appointed for the day/);
   assert.match(GUIDE_INTRO.lead, /confessions/);
+  assert.match(all, /A Reading — off, or after the Creed/);
+  assert.match(all, /homily on the Gospel of the day/);
+  assert.match(all, /Luther or Calvin/);
 });
 
 test("the guide says what is collected, whose book this is, and where the texts come from", () => {
@@ -69,6 +73,7 @@ test("the guide says what is collected, whose book this is, and where the texts 
   assert.match(about, /as is, without warranty/);
   assert.match(about, /public domain in the United States/);
   assert.match(about, /Schaff/);
+  assert.match(about, /published before 1931/);
   // No one church is named as the book's own.
   assert.doesNotMatch(about, /Episcopal|ECUSA|Anglican Church|ACNA/);
 });

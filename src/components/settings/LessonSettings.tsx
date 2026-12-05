@@ -68,6 +68,7 @@ export function LessonSettings() {
         </Check>
       </Row>
       <DevotionalKalendar />
+      <OfficeReadingCard />
     </>
   );
 }
@@ -91,6 +92,34 @@ function DevotionalKalendar() {
           options={[
             { id: "off", label: "Off" },
             { id: "on", label: "On" },
+          ]}
+        />
+      </div>
+    </div>
+  );
+}
+
+function OfficeReadingCard() {
+  const [value, set] = useSetting("officeReading");
+  return (
+    <div className="my-4 rounded-[var(--radius-lg)] border border-rule bg-paper-deep/70 px-4 py-4">
+      <p className="font-ui text-[0.65rem] uppercase tracking-[0.16em] text-rubric">Optional</p>
+      <p className="mt-1 font-display text-2xl leading-tight text-ink">A Reading</p>
+      <p className="mt-2 text-sm leading-snug text-ink-soft">
+        After the Creed, a passage from the Fathers, the Reformers or the English divines, as the Office
+        of Readings has. On Sundays and holy days it is a homily on the Gospel of the day, read at
+        Morning Prayer; on other days, a commentary on one of the Psalms appointed.
+      </p>
+      <div className="mt-3">
+        <Segmented
+          look="panel"
+          value={value}
+          onChange={set}
+          options={[
+            { id: "off", label: "Off" },
+            { id: "mp", label: "Morning" },
+            { id: "ep", label: "Evening" },
+            { id: "both", label: "Both" },
           ]}
         />
       </div>

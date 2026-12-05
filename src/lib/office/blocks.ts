@@ -1,6 +1,7 @@
 import type { Petition } from "../../data/litany";
 import type { BracketedPrayer, Suffrage } from "../../data/liturgy";
 import type { Hymn } from "./hymns";
+import type { ReadingWhy } from "./readings";
 import type { PsalmRef, PsalmTextId, Settings, Translation } from "./types";
 
 /** What the reader chooses as the office goes, where the book offers more than one. Not saved. */
@@ -72,9 +73,11 @@ export type Block =
   | { kind: "bracketed"; prayer: BracketedPrayer; names: string }
   | { kind: "hymn"; hymn: Hymn; rubric: string | null }
   | { kind: "choice"; name: ChoiceName; value: string; options: { id: string; label: string }[] }
-  /** The words of these two are fetched when they are drawn. */
+  /** The words of these three are fetched when they are drawn. */
   | { kind: "psalms"; psalms: PsalmRef[]; translation: Translation; psalmText: PsalmTextId }
   | { kind: "lesson"; id: string; heading: string; reference: string; translation: Translation }
+  /** The Reading after the Creed: a homily on the Gospel of the day, or on a psalm of the office. */
+  | { kind: "reading"; id: string; why: ReadingWhy }
   /** The last line. */
   | { kind: "end"; text: string };
 

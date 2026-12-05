@@ -22,6 +22,7 @@ export function DocumentReader<D extends ReadDocument>({
   onBack,
   kicker,
   source,
+  footer,
   partId,
   keepLines = false,
 }: {
@@ -33,6 +34,8 @@ export function DocumentReader<D extends ReadDocument>({
   kicker: (doc: D) => string;
   /** Where the text is from, under the title. */
   source?: (doc: D) => string;
+  /** Small print after the text: whose translation, and from which edition. */
+  footer?: (doc: D) => string;
   /** The parts are linked as `#<partId>-<n>`. */
   partId: string;
   /** Keep the line breaks within a paragraph. */
@@ -71,6 +74,7 @@ export function DocumentReader<D extends ReadDocument>({
           {doc.parts.map((part) => (
             <Part key={part.n} doc={doc} part={part} partId={partId} keepLines={keepLines} />
           ))}
+          {footer ? <p className="font-ui text-xs leading-snug text-muted">{footer(doc)}</p> : null}
         </>
       )}
     </main>

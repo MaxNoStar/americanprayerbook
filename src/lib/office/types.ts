@@ -80,10 +80,12 @@ export type RsvpTheme = "parchment" | "night" | "lamp";
 export type ThemeId = "auto" | "light" | "dark";
 
 export type AppSection = "office" | "bible" | "rosary" | "hymnal" | "articles" | "guide";
-export type ArticlesPane = "articles" | "homilies" | "confessions";
+export type ArticlesPane = "articles" | "homilies" | "confessions" | "readings";
 export type BiblePane = "lessons" | "browse";
 /** Nothing; a time for reflection; or reflection, All Conditions and the General Thanksgiving. */
 export type CompactClose = "grace" | "reflect" | "prayers";
+/** Which offices have a Reading after the Creed. */
+export type OfficeReadingId = "off" | "mp" | "ep" | "both";
 export type RosaryKind = "five-decade" | "anglican" | "trent";
 export type RosarySet = "joyful" | "sorrowful" | "glorious" | "luminous";
 
@@ -102,6 +104,8 @@ export type Settings = {
   marianAnthems: boolean;
   /** A hymn from the 1916 Hymnal, before Benedictus and before Magnificat. */
   hymns: boolean;
+  /** A Reading from the Fathers, the Reformers or the English divines, after the Creed. */
+  officeReading: OfficeReadingId;
   /**
    * Said without a Priest: the Collect for pardon in place of the Absolution, and
    * "O Lord, hear our prayer" in place of "The Lord be with you".

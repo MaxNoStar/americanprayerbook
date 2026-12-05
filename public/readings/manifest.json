@@ -1,0 +1,2218 @@
+[
+ {
+  "id": "luther-advent-2",
+  "author": "Martin Luther",
+  "authorNote": "Reformer, 1483–1546",
+  "work": "Church Postil: Sermons on the Gospels",
+  "locator": "Sermon for the Second Sunday in Advent",
+  "title": "That day will break upon the world",
+  "scripture": "St Luke 21:25-33",
+  "uses": [
+   "gospel:advent-2"
+  ],
+  "year": 1909,
+  "words": 883
+ },
+ {
+  "id": "ambrose-advent-1",
+  "author": "Saint Ambrose",
+  "authorNote": "Bishop of Milan, c. 340–397",
+  "work": "Exposition of the Gospel of St Luke",
+  "locator": "Book 9, on the Lord’s entry into Jerusalem",
+  "title": "Happy the Christian who receives this peaceful Conqueror",
+  "scripture": "St Matthew 21:1-13",
+  "uses": [
+   "gospel:advent-1"
+  ],
+  "year": 1901,
+  "words": 817
+ },
+ {
+  "id": "jerome-advent-3",
+  "author": "Saint Jerome",
+  "authorNote": "Priest and Doctor, c. 347–420",
+  "work": "Commentary on St Matthew",
+  "locator": "Book 2, on St Matthew 11:2-10",
+  "title": "John had pointed Him out as already come",
+  "scripture": "St Matthew 11:2-10",
+  "uses": [
+   "gospel:advent-3"
+  ],
+  "year": 1901,
+  "words": 747
+ },
+ {
+  "id": "latimer-advent-4",
+  "author": "Hugh Latimer",
+  "authorNote": "Bishop of Worcester, martyr, c. 1487–1555",
+  "work": "Sermons",
+  "locator": "First Sermon on the Card",
+  "title": "The child of everlasting joy",
+  "scripture": "St John 1:19-28",
+  "uses": [
+   "gospel:advent-4"
+  ],
+  "year": 1906,
+  "words": 719
+ },
+ {
+  "id": "leo-christmas",
+  "author": "Saint Leo the Great",
+  "authorNote": "Bishop of Rome, 440–461",
+  "work": "Sermons",
+  "locator": "Sermon 21, On the Nativity",
+  "title": "Christian, acknowledge thy dignity",
+  "scripture": "St John 1:1-14",
+  "uses": [
+   "gospel:christmas"
+  ],
+  "year": 1895,
+  "words": 807
+ },
+ {
+  "id": "keble-christmas-1",
+  "author": "John Keble",
+  "authorNote": "Priest and poet, 1792–1866",
+  "work": "Sermons for the Christian Year",
+  "locator": "Sermon 15, Our Lord’s Nursing Father",
+  "title": "He did the Angel’s bidding",
+  "scripture": "St Matthew 1:18-25",
+  "uses": [
+   "gospel:christmas-1"
+  ],
+  "year": 1880,
+  "words": 774
+ },
+ {
+  "id": "chrysostom-christmas-2",
+  "author": "Saint John Chrysostom",
+  "authorNote": "Archbishop of Constantinople, c. 347–407",
+  "work": "Homilies on the Gospel of St Matthew",
+  "locator": "Homily 9",
+  "title": "He is not ashamed to be named even from thence",
+  "scripture": "St Matthew 2:19-23",
+  "uses": [
+   "gospel:christmas-2"
+  ],
+  "year": 1888,
+  "words": 530
+ },
+ {
+  "id": "andrewes-epiphany",
+  "author": "Lancelot Andrewes",
+  "authorNote": "Bishop of Winchester, 1555–1626",
+  "work": "Ninety-Six Sermons",
+  "locator": "Sermon 15 of the Nativity, Christmas Day 1622",
+  "title": "A cold coming they had of it",
+  "scripture": "St Matthew 2:1-12",
+  "uses": [
+   "gospel:epiphany"
+  ],
+  "year": 1843,
+  "words": 678
+ },
+ {
+  "id": "keble-epiphany-1",
+  "author": "John Keble",
+  "authorNote": "Priest and poet, 1792–1866",
+  "work": "Sermons for the Christian Year",
+  "locator": "Sermon 37, The Hidden Life of our Lord at Nazareth",
+  "title": "Made Man, made Flesh for us",
+  "scripture": "St Luke 2:41-52",
+  "uses": [
+   "gospel:epiphany-1"
+  ],
+  "year": 1880,
+  "words": 763
+ },
+ {
+  "id": "gregory-nazianzen-epiphany-2",
+  "author": "Saint Gregory of Nazianzus",
+  "authorNote": "Archbishop of Constantinople, c. 329–390",
+  "work": "Orations",
+  "locator": "Oration 39, On the Holy Lights",
+  "title": "Christ is illumined, let us shine forth with Him",
+  "scripture": "St Mark 1:1-11",
+  "uses": [
+   "gospel:epiphany-2"
+  ],
+  "year": 1894,
+  "words": 745
+ },
+ {
+  "id": "augustine-epiphany-3",
+  "author": "Saint Augustine",
+  "authorNote": "Bishop of Hippo, 354–430",
+  "work": "Tractates on the Gospel of St John",
+  "locator": "Tractate 8",
+  "title": "We were water, and He made us wine",
+  "scripture": "St John 2:1-11",
+  "uses": [
+   "gospel:epiphany-3"
+  ],
+  "year": 1888,
+  "words": 901
+ },
+ {
+  "id": "keble-epiphany-4",
+  "author": "John Keble",
+  "authorNote": "Priest and poet, 1792–1866",
+  "work": "Sermons for the Christian Year",
+  "locator": "Sermon 46, The Healing Touch of Christ our Lord",
+  "title": "He puts forth His Hand and touches the sinner",
+  "scripture": "St Matthew 8:1-13",
+  "uses": [
+   "gospel:epiphany-4"
+  ],
+  "year": 1880,
+  "words": 581
+ },
+ {
+  "id": "augustine-epiphany-5",
+  "author": "Saint Augustine",
+  "authorNote": "Bishop of Hippo, 354–430",
+  "work": "Sermons on Selected Lessons of the New Testament",
+  "locator": "Sermon 23 (Ben. 73), On the Wheat and the Tares",
+  "title": "Let the good tolerate the bad",
+  "scripture": "St Matthew 13:24-30",
+  "uses": [
+   "gospel:epiphany-5"
+  ],
+  "year": 1888,
+  "words": 953
+ },
+ {
+  "id": "calvin-epiphany-6",
+  "author": "John Calvin",
+  "authorNote": "Reformer of Geneva, 1509–1564",
+  "work": "Commentary on a Harmony of the Evangelists",
+  "locator": "On St Matthew 24:29-31",
+  "title": "The Lord will gather his Church",
+  "scripture": "St Matthew 24:23-31",
+  "uses": [
+   "gospel:epiphany-6"
+  ],
+  "year": 1846,
+  "words": 862
+ },
+ {
+  "id": "gregory-great-septuagesima",
+  "author": "Saint Gregory the Great",
+  "authorNote": "Bishop of Rome, c. 540–604",
+  "work": "Homilies on the Gospels",
+  "locator": "Homily 19",
+  "title": "God’s infinite mercy is unknown to us",
+  "scripture": "St Matthew 20:1-16",
+  "uses": [
+   "gospel:septuagesima"
+  ],
+  "year": 1901,
+  "words": 954
+ },
+ {
+  "id": "gregory-great-sexagesima",
+  "author": "Saint Gregory the Great",
+  "authorNote": "Bishop of Rome, c. 540–604",
+  "work": "Homilies on the Gospels",
+  "locator": "Homily 15",
+  "title": "The food of the soul is the word of God",
+  "scripture": "St Luke 8:4-15",
+  "uses": [
+   "gospel:sexagesima"
+  ],
+  "year": 1901,
+  "words": 879
+ },
+ {
+  "id": "luther-quinquagesima",
+  "author": "Martin Luther",
+  "authorNote": "Reformer, 1483–1546",
+  "work": "Church Postil: Sermons on the Gospels",
+  "locator": "Sermon for Quinquagesima Sunday",
+  "title": "To faith is vouchsafed what it asks",
+  "scripture": "St Luke 18:31-43",
+  "uses": [
+   "gospel:quinquagesima"
+  ],
+  "year": 1909,
+  "words": 720
+ },
+ {
+  "id": "wesley-ash-wednesday",
+  "author": "John Wesley",
+  "authorNote": "Priest, 1703–1791",
+  "work": "Sermons on Several Occasions",
+  "locator": "Sermon 27, Upon our Lord’s Sermon on the Mount, Discourse 7",
+  "title": "Let us take care to afflict our souls",
+  "scripture": "St Matthew 6:16-21",
+  "uses": [
+   "gospel:ash-wednesday"
+  ],
+  "year": 1872,
+  "words": 889
+ },
+ {
+  "id": "leo-lent-1",
+  "author": "Saint Leo the Great",
+  "authorNote": "Bishop of Rome, 440–461",
+  "work": "Sermons",
+  "locator": "Sermon 40, On Lent II",
+  "title": "By the mystery of His humiliation",
+  "scripture": "St Matthew 4:1-11",
+  "uses": [
+   "gospel:lent-1"
+  ],
+  "year": 1895,
+  "words": 765
+ },
+ {
+  "id": "luther-lent-2",
+  "author": "Martin Luther",
+  "authorNote": "Reformer, 1483–1546",
+  "work": "Church Postil: Sermons on the Gospels",
+  "locator": "Sermon for the Second Sunday in Lent",
+  "title": "There is only yes in them",
+  "scripture": "St Matthew 15:21-28",
+  "uses": [
+   "gospel:lent-2"
+  ],
+  "year": 1909,
+  "words": 885
+ },
+ {
+  "id": "calvin-lent-3",
+  "author": "John Calvin",
+  "authorNote": "Reformer of Geneva, 1509–1564",
+  "work": "Commentary on a Harmony of the Evangelists",
+  "locator": "On St Matthew 12:29",
+  "title": "A stronger than he shall rise up against him",
+  "scripture": "St Luke 11:14-28",
+  "uses": [
+   "gospel:lent-3"
+  ],
+  "year": 1846,
+  "words": 607
+ },
+ {
+  "id": "augustine-lent-4",
+  "author": "Saint Augustine",
+  "authorNote": "Bishop of Hippo, 354–430",
+  "work": "Tractates on the Gospel of St John",
+  "locator": "Tractate 24",
+  "title": "Let us also read and understand",
+  "scripture": "St John 6:1-14",
+  "uses": [
+   "gospel:lent-4"
+  ],
+  "year": 1888,
+  "words": 715
+ },
+ {
+  "id": "gregory-great-lent-5",
+  "author": "Saint Gregory the Great",
+  "authorNote": "Bishop of Rome, c. 540–604",
+  "work": "Homilies on the Gospels",
+  "locator": "Homily 18",
+  "title": "Whether in the ear of his heart he hears God’s words",
+  "scripture": "St John 8:46-59",
+  "uses": [
+   "gospel:lent-5"
+  ],
+  "year": 1901,
+  "words": 665
+ },
+ {
+  "id": "chrysostom-palm-sunday",
+  "author": "Saint John Chrysostom",
+  "authorNote": "Archbishop of Constantinople, c. 347–407",
+  "work": "Homilies on the Gospel of St Matthew",
+  "locator": "Homily 87",
+  "title": "By silence overcame all",
+  "scripture": "St Matthew 27:1-54",
+  "uses": [
+   "gospel:palm-sunday"
+  ],
+  "year": 1888,
+  "words": 622
+ },
+ {
+  "id": "calvin-holy-monday",
+  "author": "John Calvin",
+  "authorNote": "Reformer of Geneva, 1509–1564",
+  "work": "Commentary on a Harmony of the Evangelists",
+  "locator": "On St Mark 14:37-38, with St Matthew and St Luke",
+  "title": "Our watching will be of no avail without prayer",
+  "scripture": "St Mark 14:1-72",
+  "uses": [
+   "gospel:holy-monday"
+  ],
+  "year": 1846,
+  "words": 630
+ },
+ {
+  "id": "calvin-holy-wednesday",
+  "author": "John Calvin",
+  "authorNote": "Reformer of Geneva, 1509–1564",
+  "work": "Commentary on a Harmony of the Evangelists",
+  "locator": "On St Luke 22:55-62, with St Matthew and St Mark",
+  "title": "Until the Lord has looked at him",
+  "scripture": "St Luke 22:1-71",
+  "uses": [
+   "gospel:holy-wednesday"
+  ],
+  "year": 1846,
+  "words": 737
+ },
+ {
+  "id": "leo-holy-tuesday",
+  "author": "Saint Leo the Great",
+  "authorNote": "Bishop of Rome, 440–461",
+  "work": "Sermons",
+  "locator": "Sermon 67, On the Passion XVI",
+  "title": "That cry is a lesson, not a complaint",
+  "scripture": "St Mark 15:1-39",
+  "uses": [
+   "gospel:holy-tuesday"
+  ],
+  "year": 1895,
+  "words": 711
+ },
+ {
+  "id": "newman-maundy-thursday",
+  "author": "John Henry Newman",
+  "authorNote": "Vicar of St Mary’s, Oxford, 1801–1890",
+  "work": "Parochial and Plain Sermons, vol. 1",
+  "locator": "Sermon 3, Knowledge of God’s Will without Obedience",
+  "title": "If ye know these things, happy are ye if ye do them",
+  "scripture": "St John 13:1-15",
+  "uses": [
+   "gospel:maundy-thursday"
+  ],
+  "year": 1869,
+  "words": 875
+ },
+ {
+  "id": "augustine-good-friday",
+  "author": "Saint Augustine",
+  "authorNote": "Bishop of Hippo, 354–430",
+  "work": "Tractates on the Gospel of St John",
+  "locator": "Tractate 119",
+  "title": "Jesus died when He pleased",
+  "scripture": "St John 19:1-37",
+  "uses": [
+   "gospel:good-friday"
+  ],
+  "year": 1888,
+  "words": 709
+ },
+ {
+  "id": "calvin-easter-even",
+  "author": "John Calvin",
+  "authorNote": "Reformer of Geneva, 1509–1564",
+  "work": "Commentary on a Harmony of the Evangelists",
+  "locator": "On St Matthew 27:57-61",
+  "title": "It was the work of God",
+  "scripture": "St Matthew 27:57-66",
+  "uses": [
+   "gospel:easter-even"
+  ],
+  "year": 1846,
+  "words": 862
+ },
+ {
+  "id": "gregory-nazianzen-easter",
+  "author": "Saint Gregory of Nazianzus",
+  "authorNote": "Archbishop of Constantinople, c. 329–390",
+  "work": "Orations",
+  "locator": "Oration 45, The Second Oration on Easter",
+  "title": "Be a Peter or a John; hasten to the Sepulchre",
+  "scripture": "St John 20:1-10",
+  "uses": [
+   "gospel:easter"
+  ],
+  "year": 1894,
+  "words": 699
+ },
+ {
+  "id": "newman-easter-tuesday",
+  "author": "John Henry Newman",
+  "authorNote": "Vicar of St Mary’s, Oxford, 1801–1890",
+  "work": "Parochial and Plain Sermons, vol. 1",
+  "locator": "Sermon 22, Witnesses of the Resurrection",
+  "title": "Witnesses chosen before of God",
+  "scripture": "St Luke 24:36-48",
+  "uses": [
+   "gospel:easter-tuesday"
+  ],
+  "year": 1869,
+  "words": 854
+ },
+ {
+  "id": "wesley-trinity",
+  "author": "John Wesley",
+  "authorNote": "Priest, 1703–1791",
+  "work": "Sermons on Several Occasions",
+  "locator": "Sermon 45, The New Birth",
+  "title": "Ye must be born again",
+  "scripture": "St John 3:1-15",
+  "uses": [
+   "gospel:trinity"
+  ],
+  "year": 1872,
+  "words": 825
+ },
+ {
+  "id": "wesley-trinity-1",
+  "author": "John Wesley",
+  "authorNote": "Priest, 1703–1791",
+  "work": "Sermons on Several Occasions",
+  "locator": "Sermon 112, The Rich Man and Lazarus",
+  "title": "The Lamb shall wipe away all tears",
+  "scripture": "St Luke 16:19-31",
+  "uses": [
+   "gospel:trinity-1"
+  ],
+  "year": 1872,
+  "words": 737
+ },
+ {
+  "id": "wesley-trinity-20",
+  "author": "John Wesley",
+  "authorNote": "Priest, 1703–1791",
+  "work": "Sermons on Several Occasions",
+  "locator": "Sermon 120, On the Wedding Garment",
+  "title": "This is the wedding garment",
+  "scripture": "St Matthew 22:1-14",
+  "uses": [
+   "gospel:trinity-20"
+  ],
+  "year": 1872,
+  "words": 528
+ },
+ {
+  "id": "latimer-trinity-23",
+  "author": "Hugh Latimer",
+  "authorNote": "Bishop of Worcester, martyr, c. 1487–1555",
+  "work": "Sermons",
+  "locator": "A Sermon preached at Stamford, 9 November 1550",
+  "title": "Give to Caesar that which is Caesar’s",
+  "scripture": "St Matthew 22:15-22",
+  "uses": [
+   "gospel:trinity-23"
+  ],
+  "year": 1906,
+  "words": 818
+ },
+ {
+  "id": "latimer-trinity-22",
+  "author": "Hugh Latimer",
+  "authorNote": "Bishop of Worcester, martyr, c. 1487–1555",
+  "work": "Sermons",
+  "locator": "The Sixth Sermon upon the Lord’s Prayer",
+  "title": "As we forgive them that trespass against us",
+  "scripture": "St Matthew 18:21-35",
+  "uses": [
+   "gospel:trinity-22"
+  ],
+  "year": 1906,
+  "words": 539
+ },
+ {
+  "id": "gregory-great-easter-monday",
+  "author": "Saint Gregory the Great",
+  "authorNote": "Bishop of Rome, c. 540–604",
+  "work": "Homilies on the Gospels",
+  "locator": "Homily 23",
+  "title": "They knew Him in the breaking of bread",
+  "scripture": "St Luke 24:13-35",
+  "uses": [
+   "gospel:easter-monday"
+  ],
+  "year": 1901,
+  "words": 766
+ },
+ {
+  "id": "gregory-great-easter-1",
+  "author": "Saint Gregory the Great",
+  "authorNote": "Bishop of Rome, c. 540–604",
+  "work": "Homilies on the Gospels",
+  "locator": "Homily 26",
+  "title": "As the Father hath sent Me, I also send you",
+  "scripture": "St John 20:19-23",
+  "uses": [
+   "gospel:easter-1"
+  ],
+  "year": 1901,
+  "words": 567
+ },
+ {
+  "id": "augustine-easter-3",
+  "author": "Saint Augustine",
+  "authorNote": "Bishop of Hippo, 354–430",
+  "work": "Tractates on the Gospel of St John",
+  "locator": "Tractate 101",
+  "title": "Your sorrow shall be turned into joy",
+  "scripture": "St John 16:16-22",
+  "uses": [
+   "gospel:easter-3"
+  ],
+  "year": 1901,
+  "words": 684
+ },
+ {
+  "id": "augustine-whit-monday",
+  "author": "Saint Augustine",
+  "authorNote": "Bishop of Hippo, 354–430",
+  "work": "Tractates on the Gospel of St John",
+  "locator": "Tractate 12",
+  "title": "The Divine Physician is come into the world",
+  "scripture": "St John 3:16-21",
+  "uses": [
+   "gospel:whit-monday"
+  ],
+  "year": 1901,
+  "words": 829
+ },
+ {
+  "id": "augustine-trinity-4",
+  "author": "Saint Augustine",
+  "authorNote": "Bishop of Hippo, 354–430",
+  "work": "Sermons",
+  "locator": "Sermon 15 on the Words of the Lord",
+  "title": "Forgive, and ye shall be forgiven",
+  "scripture": "St Luke 6:36-41",
+  "uses": [
+   "gospel:trinity-4"
+  ],
+  "year": 1901,
+  "words": 841
+ },
+ {
+  "id": "bede-trinity-13",
+  "author": "Saint Bede the Venerable",
+  "authorNote": "Monk of Jarrow, c. 673–735",
+  "work": "Commentary on St Luke",
+  "locator": "Book 3, on St Luke 10:25-37",
+  "title": "Go, and do thou in like manner",
+  "scripture": "St Luke 10:23-37",
+  "uses": [
+   "gospel:trinity-13"
+  ],
+  "year": 1901,
+  "words": 912
+ },
+ {
+  "id": "gregory-great-trinity-2",
+  "author": "Saint Gregory the Great",
+  "authorNote": "Bishop of Rome, c. 540–604",
+  "work": "Homilies on the Gospels",
+  "locator": "Homily 36",
+  "title": "A certain man made a great supper",
+  "scripture": "St Luke 14:16-24",
+  "uses": [
+   "gospel:trinity-2"
+  ],
+  "year": 1901,
+  "words": 963
+ },
+ {
+  "id": "gregory-great-trinity-3",
+  "author": "Saint Gregory the Great",
+  "authorNote": "Bishop of Rome, c. 540–604",
+  "work": "Homilies on the Gospels",
+  "locator": "Homily 34",
+  "title": "Rejoice with Me, for I have found My sheep",
+  "scripture": "St Luke 15:1-7",
+  "uses": [
+   "gospel:trinity-3"
+  ],
+  "year": 1901,
+  "words": 729
+ },
+ {
+  "id": "luther-easter-2",
+  "author": "Martin Luther",
+  "authorNote": "Reformer, 1483–1546",
+  "work": "Church Postil: Sermons on the Gospels",
+  "locator": "Sermon for the Second Sunday after Easter",
+  "title": "I am the good shepherd",
+  "scripture": "St John 10:11-16",
+  "uses": [
+   "gospel:easter-2"
+  ],
+  "year": 1909,
+  "words": 814
+ },
+ {
+  "id": "luther-easter-4",
+  "author": "Martin Luther",
+  "authorNote": "Reformer, 1483–1546",
+  "work": "Church Postil: Sermons on the Gospels",
+  "locator": "Third Sermon for the Fourth Sunday after Easter",
+  "title": "It is much better for you, that I go away",
+  "scripture": "St John 16:5-14",
+  "uses": [
+   "gospel:easter-4"
+  ],
+  "year": 1909,
+  "words": 925
+ },
+ {
+  "id": "augustine-easter-5",
+  "author": "Saint Augustine",
+  "authorNote": "Bishop of Hippo, 354–430",
+  "work": "Tractates on the Gospel of St John",
+  "locator": "Tractate 102",
+  "title": "Ask, and you shall receive, that your joy may be full",
+  "scripture": "St John 16:23-33",
+  "uses": [
+   "gospel:easter-5"
+  ],
+  "year": 1901,
+  "words": 703
+ },
+ {
+  "id": "leo-ascension",
+  "author": "Saint Leo the Great",
+  "authorNote": "Bishop of Rome, 440–461",
+  "work": "Sermons",
+  "locator": "Sermon 74, On the Lord’s Ascension II",
+  "title": "Faith did not fail, hope did not waver, love did not grow cold",
+  "scripture": "St Luke 24:49-53",
+  "uses": [
+   "gospel:ascension"
+  ],
+  "year": 1895,
+  "words": 717
+ },
+ {
+  "id": "cyril-jerusalem-ascension-sunday",
+  "author": "Saint Cyril of Jerusalem",
+  "authorNote": "Bishop of Jerusalem, c. 313–386",
+  "work": "Catechetical Lectures",
+  "locator": "Lecture 16, On the Holy Ghost",
+  "title": "He is called the Comforter, because He comforts and encourages us",
+  "scripture": "St John 15:26-16:4",
+  "uses": [
+   "gospel:ascension-sunday"
+  ],
+  "year": 1894,
+  "words": 561
+ },
+ {
+  "id": "gregory-great-whitsunday",
+  "author": "Saint Gregory the Great",
+  "authorNote": "Bishop of Rome, c. 540–604",
+  "work": "Homilies on the Gospels",
+  "locator": "Homily 30, for Pentecost",
+  "title": "Real love cannot remain idle",
+  "scripture": "St John 14:15-31",
+  "uses": [
+   "gospel:whitsunday"
+  ],
+  "year": 1901,
+  "words": 743
+ },
+ {
+  "id": "luther-whit-tuesday",
+  "author": "Martin Luther",
+  "authorNote": "Reformer, 1483–1546",
+  "work": "Church Postil: Sermons on the Gospels",
+  "locator": "Second Sermon for Pentecost Tuesday",
+  "title": "He calleth his own sheep by name, and leadeth them out",
+  "scripture": "St John 10:1-10",
+  "uses": [
+   "gospel:whit-tuesday"
+  ],
+  "year": 1909,
+  "words": 896
+ },
+ {
+  "id": "calvin-trinity-5",
+  "author": "John Calvin",
+  "authorNote": "Reformer of Geneva, 1509–1564",
+  "work": "Commentary on a Harmony of the Evangelists",
+  "locator": "On St Luke 5:1-11",
+  "title": "Peter yielded so readily to the command of Christ",
+  "scripture": "St Luke 5:1-11",
+  "uses": [
+   "gospel:trinity-5"
+  ],
+  "year": 1846,
+  "words": 891
+ },
+ {
+  "id": "wesley-trinity-6",
+  "author": "John Wesley",
+  "authorNote": "Priest, 1703–1791",
+  "work": "Sermons on Several Occasions",
+  "locator": "Sermon 25, Upon our Lord’s Sermon on the Mount, Discourse 5",
+  "title": "Let thy religion be the religion of the heart",
+  "scripture": "St Matthew 5:20-26",
+  "uses": [
+   "gospel:trinity-6"
+  ],
+  "year": 1872,
+  "words": 754
+ },
+ {
+  "id": "ambrose-trinity-7",
+  "author": "Saint Ambrose",
+  "authorNote": "Bishop of Milan, c. 340–397",
+  "work": "Exposition of the Gospel of St Luke",
+  "locator": "Book 6",
+  "title": "Give us this food, by which we are strengthened",
+  "scripture": "St Mark 8:1-9",
+  "uses": [
+   "gospel:trinity-7"
+  ],
+  "year": 1901,
+  "words": 920
+ },
+ {
+  "id": "wesley-trinity-8",
+  "author": "John Wesley",
+  "authorNote": "Priest, 1703–1791",
+  "work": "Sermons on Several Occasions",
+  "locator": "Sermon 32, Upon our Lord’s Sermon on the Mount, Discourse 12",
+  "title": "By their fruits ye shall know them",
+  "scripture": "St Matthew 7:15-21",
+  "uses": [
+   "gospel:trinity-8"
+  ],
+  "year": 1872,
+  "words": 908
+ },
+ {
+  "id": "calvin-trinity-9",
+  "author": "John Calvin",
+  "authorNote": "Reformer of Geneva, 1509–1564",
+  "work": "Commentary on a Harmony of the Evangelists",
+  "locator": "On St Luke 15:11-32",
+  "title": "God does not wait for a long prayer",
+  "scripture": "St Luke 15:11-32",
+  "uses": [
+   "gospel:trinity-9"
+  ],
+  "year": 1846,
+  "words": 768
+ },
+ {
+  "id": "calvin-trinity-10",
+  "author": "John Calvin",
+  "authorNote": "Reformer of Geneva, 1509–1564",
+  "work": "Commentary on a Harmony of the Evangelists",
+  "locator": "On St Luke 19:41-44",
+  "title": "He could not refrain from tears",
+  "scripture": "St Luke 19:41-47",
+  "uses": [
+   "gospel:trinity-10"
+  ],
+  "year": 1846,
+  "words": 765
+ },
+ {
+  "id": "augustine-trinity-11",
+  "author": "Saint Augustine",
+  "authorNote": "Bishop of Hippo, 354–430",
+  "work": "Sermons",
+  "locator": "Sermon 115 on the Words of the Lord",
+  "title": "The sinner remembers, and God forgets",
+  "scripture": "St Luke 18:9-14",
+  "uses": [
+   "gospel:trinity-11"
+  ],
+  "year": 1901,
+  "words": 511
+ },
+ {
+  "id": "calvin-trinity-12",
+  "author": "John Calvin",
+  "authorNote": "Reformer of Geneva, 1509–1564",
+  "work": "Commentary on a Harmony of the Evangelists",
+  "locator": "On St Mark 7:31-37",
+  "title": "He pours his energy into our tongues",
+  "scripture": "St Mark 7:31-37",
+  "uses": [
+   "gospel:trinity-12"
+  ],
+  "year": 1846,
+  "words": 486
+ },
+ {
+  "id": "luther-trinity-14",
+  "author": "Martin Luther",
+  "authorNote": "Reformer, 1483–1546",
+  "work": "Church Postil: Sermons on the Gospels",
+  "locator": "Sermon for the Fourteenth Sunday after Trinity",
+  "title": "So powerful is faith",
+  "scripture": "St Luke 17:11-19",
+  "uses": [
+   "gospel:trinity-14"
+  ],
+  "year": 1909,
+  "words": 854
+ },
+ {
+  "id": "chrysostom-trinity-15",
+  "author": "Saint John Chrysostom",
+  "authorNote": "Archbishop of Constantinople, c. 347–407",
+  "work": "Homilies on the Gospel of St Matthew",
+  "locator": "Homily 22",
+  "title": "We were not born for this end, that we should eat and drink and be clothed",
+  "scripture": "St Matthew 6:24-34",
+  "uses": [
+   "gospel:trinity-15"
+  ],
+  "year": 1888,
+  "words": 900
+ },
+ {
+  "id": "augustine-trinity-16",
+  "author": "Saint Augustine",
+  "authorNote": "Bishop of Hippo, 354–430",
+  "work": "Sermons",
+  "locator": "Sermon 44 on the Words of the Lord",
+  "title": "The voice of Christ will yet call them",
+  "scripture": "St Luke 7:11-17",
+  "uses": [
+   "gospel:trinity-16"
+  ],
+  "year": 1901,
+  "words": 874
+ },
+ {
+  "id": "calvin-trinity-17",
+  "author": "John Calvin",
+  "authorNote": "Reformer of Geneva, 1509–1564",
+  "work": "Commentary on a Harmony of the Evangelists",
+  "locator": "On St Luke 14:1-11",
+  "title": "Whatever excellence we possess comes from the grace of God alone",
+  "scripture": "St Luke 14:1-11",
+  "uses": [
+   "gospel:trinity-17"
+  ],
+  "year": 1846,
+  "words": 814
+ },
+ {
+  "id": "luther-trinity-18",
+  "author": "Martin Luther",
+  "authorNote": "Reformer, 1483–1546",
+  "work": "Church Postil: Sermons on the Gospels",
+  "locator": "Sermon for the Eighteenth Sunday after Trinity",
+  "title": "Come to me, take me and cling to me by faith",
+  "scripture": "St Matthew 22:34-46",
+  "uses": [
+   "gospel:trinity-18"
+  ],
+  "year": 1909,
+  "words": 924
+ },
+ {
+  "id": "chrysologus-trinity-19",
+  "author": "Saint Peter Chrysologus",
+  "authorNote": "Bishop of Ravenna, c. 380–450",
+  "work": "Sermons",
+  "locator": "Sermon 50",
+  "title": "Jesus Christ came to take our weakness upon Him",
+  "scripture": "St Matthew 9:1-8",
+  "uses": [
+   "gospel:trinity-19"
+  ],
+  "year": 1901,
+  "words": 802
+ },
+ {
+  "id": "gregory-great-trinity-21",
+  "author": "Saint Gregory the Great",
+  "authorNote": "Bishop of Rome, c. 540–604",
+  "work": "Homilies on the Gospels",
+  "locator": "Homily 28",
+  "title": "He is there, wherever He is called on",
+  "scripture": "St John 4:46-54",
+  "uses": [
+   "gospel:trinity-21"
+  ],
+  "year": 1901,
+  "words": 861
+ },
+ {
+  "id": "chrysostom-trinity-24",
+  "author": "Saint John Chrysostom",
+  "authorNote": "Archbishop of Constantinople, c. 347–407",
+  "work": "Homilies on the Gospel of St Matthew",
+  "locator": "Homily 31",
+  "title": "Her faith had given her wings",
+  "scripture": "St Matthew 9:18-26",
+  "uses": [
+   "gospel:trinity-24"
+  ],
+  "year": 1888,
+  "words": 843
+ },
+ {
+  "id": "luther-next-before-advent",
+  "author": "Martin Luther",
+  "authorNote": "Reformer, 1483–1546",
+  "work": "Church Postil: Sermons on the Gospels",
+  "locator": "Sermon for the Fourth Sunday in Lent",
+  "title": "He cares more and sooner for us than we do for ourselves",
+  "scripture": "St John 6:5-14",
+  "uses": [
+   "gospel:next-before-advent"
+  ],
+  "year": 1909,
+  "words": 694
+ },
+ {
+  "id": "luther-stephen",
+  "author": "Martin Luther",
+  "authorNote": "Reformer, 1483–1546",
+  "work": "Church Postil: Sermons on the Gospels",
+  "locator": "Sermon for St Stephen’s Day",
+  "title": "Christ is such a mother hen",
+  "scripture": "St Matthew 23:34-39",
+  "uses": [
+   "gospel:stephen"
+  ],
+  "year": 1909,
+  "words": 655
+ },
+ {
+  "id": "keble-circumcision",
+  "author": "John Keble",
+  "authorNote": "Priest and poet, 1792–1866",
+  "work": "Sermons for the Christian Year",
+  "locator": "Sermon 18, The Saving Name (The Circumcision)",
+  "title": "He received at the same time His Saving Name",
+  "scripture": "St Luke 2:15-21",
+  "uses": [
+   "gospel:circumcision"
+  ],
+  "year": 1880,
+  "words": 755
+ },
+ {
+  "id": "wesley-all-saints",
+  "author": "John Wesley",
+  "authorNote": "Priest, 1703–1791",
+  "work": "Sermons on Several Occasions",
+  "locator": "Sermon 21, Upon our Lord’s Sermon on the Mount, Discourse 1",
+  "title": "The Son of God is here showing us the way to heaven",
+  "scripture": "St Matthew 5:1-12",
+  "uses": [
+   "gospel:all-saints"
+  ],
+  "year": 1872,
+  "words": 685
+ },
+ {
+  "id": "wesley-independence",
+  "author": "John Wesley",
+  "authorNote": "Priest, 1703–1791",
+  "work": "Sermons on Several Occasions",
+  "locator": "Sermon 23, Upon our Lord’s Sermon on the Mount, Discourse 3",
+  "title": "Behold Christianity in its native form",
+  "scripture": "St Matthew 5:43-48",
+  "uses": [
+   "gospel:independence"
+  ],
+  "year": 1872,
+  "words": 840
+ },
+ {
+  "id": "wesley-thanksgiving",
+  "author": "John Wesley",
+  "authorNote": "Priest, 1703–1791",
+  "work": "Sermons on Several Occasions",
+  "locator": "Sermon 29, Upon our Lord’s Sermon on the Mount, Discourse 9",
+  "title": "Seek ye first the kingdom of God",
+  "scripture": "St Matthew 6:25-34",
+  "uses": [
+   "gospel:thanksgiving"
+  ],
+  "year": 1872,
+  "words": 596
+ },
+ {
+  "id": "chrysostom-innocents",
+  "author": "Saint John Chrysostom",
+  "authorNote": "Archbishop of Constantinople, c. 347–407",
+  "work": "Homilies on the Gospel of St Matthew",
+  "locator": "Homily 9",
+  "title": "Borne away speedily into that waveless harbor",
+  "scripture": "St Matthew 2:13-18",
+  "uses": [
+   "gospel:innocents"
+  ],
+  "year": 1888,
+  "words": 672
+ },
+ {
+  "id": "augustine-john",
+  "author": "Saint Augustine",
+  "authorNote": "Bishop of Hippo, 354–430",
+  "work": "Tractates on the Gospel of St John",
+  "locator": "Tractate 124",
+  "title": "Let Peter love Him, let John be loved by Him",
+  "scripture": "St John 21:19-25",
+  "uses": [
+   "gospel:john"
+  ],
+  "year": 1888,
+  "words": 754
+ },
+ {
+  "id": "chrysostom-thomas",
+  "author": "Saint John Chrysostom",
+  "authorNote": "Archbishop of Constantinople, c. 347–407",
+  "work": "Homilies on the Gospel of St John",
+  "locator": "Homily 87",
+  "title": "Blessed are they who have not seen",
+  "scripture": "St John 20:24-31",
+  "uses": [
+   "gospel:thomas"
+  ],
+  "year": 1890,
+  "words": 653
+ },
+ {
+  "id": "augustine-mark",
+  "author": "Saint Augustine",
+  "authorNote": "Bishop of Hippo, 354–430",
+  "work": "Tractates on the Gospel of St John",
+  "locator": "Tractate 81",
+  "title": "Either the vine or the fire",
+  "scripture": "St John 15:1-11",
+  "uses": [
+   "gospel:mark"
+  ],
+  "year": 1888,
+  "words": 787
+ },
+ {
+  "id": "augustine-simon-jude",
+  "author": "Saint Augustine",
+  "authorNote": "Bishop of Hippo, 354–430",
+  "work": "Tractates on the Gospel of St John",
+  "locator": "Tractate 87",
+  "title": "Our fruit, therefore, is charity",
+  "scripture": "St John 15:17-27",
+  "uses": [
+   "gospel:simon-jude"
+  ],
+  "year": 1888,
+  "words": 816
+ },
+ {
+  "id": "chrysostom-andrew",
+  "author": "Saint John Chrysostom",
+  "authorNote": "Archbishop of Constantinople, c. 347–407",
+  "work": "Homilies on the Gospel of St Matthew",
+  "locator": "Homily 14",
+  "title": "They delayed not, they procrastinated not",
+  "scripture": "St Matthew 4:18-22",
+  "uses": [
+   "gospel:andrew"
+  ],
+  "year": 1888,
+  "words": 684
+ },
+ {
+  "id": "calvin-paul",
+  "author": "John Calvin",
+  "authorNote": "Reformer of Geneva, 1509–1564",
+  "work": "Commentary on a Harmony of the Evangelists",
+  "locator": "On St Matthew 19:27-30",
+  "title": "A triumph before they have finished their warfare",
+  "scripture": "St Matthew 19:27-30",
+  "uses": [
+   "gospel:paul"
+  ],
+  "year": 1846,
+  "words": 795
+ },
+ {
+  "id": "calvin-annunciation",
+  "author": "John Calvin",
+  "authorNote": "Reformer of Geneva, 1509–1564",
+  "work": "Commentary on a Harmony of the Evangelists",
+  "locator": "On St Luke 1:26-30",
+  "title": "Thou hast found favor with God",
+  "scripture": "St Luke 1:26-38",
+  "uses": [
+   "gospel:annunciation"
+  ],
+  "year": 1846,
+  "words": 742
+ },
+ {
+  "id": "calvin-baptist",
+  "author": "John Calvin",
+  "authorNote": "Reformer of Geneva, 1509–1564",
+  "work": "Commentary on a Harmony of the Evangelists",
+  "locator": "On St Luke 1:76-80",
+  "title": "The knowledge of salvation consists in the forgiveness of sins",
+  "scripture": "St Luke 1:57-80",
+  "uses": [
+   "gospel:baptist"
+  ],
+  "year": 1846,
+  "words": 685
+ },
+ {
+  "id": "calvin-bartholomew",
+  "author": "John Calvin",
+  "authorNote": "Reformer of Geneva, 1509–1564",
+  "work": "Commentary on a Harmony of the Evangelists",
+  "locator": "On St Matthew 20:24-28 and St Luke 22:24-27",
+  "title": "Let this be your primacy, to be the servants of all",
+  "scripture": "St Luke 22:24-30",
+  "uses": [
+   "gospel:bartholomew"
+  ],
+  "year": 1846,
+  "words": 801
+ },
+ {
+  "id": "chrysostom-luke",
+  "author": "Saint John Chrysostom",
+  "authorNote": "Archbishop of Constantinople, c. 347–407",
+  "work": "Homilies on the Gospel of St Matthew",
+  "locator": "Homily 32",
+  "title": "The workman is worthy of his meat",
+  "scripture": "St Luke 10:1-7",
+  "uses": [
+   "gospel:luke"
+  ],
+  "year": 1888,
+  "words": 806
+ },
+ {
+  "id": "calvin-matthew",
+  "author": "John Calvin",
+  "authorNote": "Reformer of Geneva, 1509–1564",
+  "work": "Commentary on a Harmony of the Evangelists",
+  "locator": "On St Matthew 9:9-13",
+  "title": "Not on our merits, but on his pure kindness",
+  "scripture": "St Matthew 9:9-13",
+  "uses": [
+   "gospel:matthew"
+  ],
+  "year": 1846,
+  "words": 767
+ },
+ {
+  "id": "chrysostom-michael",
+  "author": "Saint John Chrysostom",
+  "authorNote": "Archbishop of Constantinople, c. 347–407",
+  "work": "Homilies on the Gospel of St Matthew",
+  "locator": "Homily 59",
+  "title": "Their angels do always behold the face of my Father",
+  "scripture": "St Matthew 18:1-10",
+  "uses": [
+   "gospel:michael"
+  ],
+  "year": 1888,
+  "words": 806
+ },
+ {
+  "id": "augustine-barnabas",
+  "author": "Saint Augustine",
+  "authorNote": "Bishop of Hippo, 354–430",
+  "work": "Tractates on the Gospel of St John",
+  "locator": "Tractate 86",
+  "title": "He chooseth not the good, but maketh them good",
+  "scripture": "St John 15:12-16",
+  "uses": [
+   "gospel:barnabas"
+  ],
+  "year": 1888,
+  "words": 631
+ },
+ {
+  "id": "augustine-matthias",
+  "author": "Saint Augustine",
+  "authorNote": "Bishop of Hippo, 354–430",
+  "work": "Sermons on Selected Lessons of the New Testament",
+  "locator": "Sermon 20 (Ben. 70), on St Matthew 11:28",
+  "title": "Easy to all who love it",
+  "scripture": "St Matthew 11:25-30",
+  "uses": [
+   "gospel:matthias"
+  ],
+  "year": 1888,
+  "words": 920
+ },
+ {
+  "id": "augustine-philip-james",
+  "author": "Saint Augustine",
+  "authorNote": "Bishop of Hippo, 354–430",
+  "work": "Tractates on the Gospel of St John",
+  "locator": "Tractate 67",
+  "title": "In my Father’s house are many mansions",
+  "scripture": "St John 14:1-14",
+  "uses": [
+   "gospel:philip-james"
+  ],
+  "year": 1888,
+  "words": 598
+ },
+ {
+  "id": "chrysostom-james",
+  "author": "Saint John Chrysostom",
+  "authorNote": "Archbishop of Constantinople, c. 347–407",
+  "work": "Homilies on the Gospel of St Matthew",
+  "locator": "Homily 65",
+  "title": "His descent hath become the ascent of all",
+  "scripture": "St Matthew 20:20-28",
+  "uses": [
+   "gospel:james"
+  ],
+  "year": 1888,
+  "words": 943
+ },
+ {
+  "id": "jerome-peter",
+  "author": "Saint Jerome",
+  "authorNote": "Priest and Doctor, c. 347–420",
+  "work": "Commentary on St Matthew",
+  "locator": "Book 3, on St Matthew 16:13-19",
+  "title": "Thou art Peter, and upon this rock",
+  "scripture": "St Matthew 16:13-19",
+  "uses": [
+   "gospel:peter"
+  ],
+  "year": 1901,
+  "words": 681
+ },
+ {
+  "id": "bede-purification",
+  "author": "Saint Bede the Venerable",
+  "authorNote": "Monk of Jarrow, c. 673–735",
+  "work": "Commentary on St Luke",
+  "locator": "Book 1, on St Luke 2:33-40",
+  "title": "A sword shall pierce thy own soul",
+  "scripture": "St Luke 2:22-40",
+  "uses": [
+   "gospel:purification"
+  ],
+  "year": 1901,
+  "words": 682
+ },
+ {
+  "id": "leo-transfiguration",
+  "author": "Saint Leo the Great",
+  "authorNote": "Bishop of Rome, 440–461",
+  "work": "Sermons",
+  "locator": "Sermon 51, On the Transfiguration",
+  "title": "Let no one be ashamed of Christ’s cross",
+  "scripture": "St Luke 9:28-36",
+  "uses": [
+   "gospel:transfiguration"
+  ],
+  "year": 1895,
+  "words": 780
+ },
+ {
+  "id": "augustine-psalm-23",
+  "author": "Saint Augustine",
+  "authorNote": "Bishop of Hippo, 354–430",
+  "work": "Expositions on the Book of Psalms",
+  "locator": "On Psalm 23",
+  "title": "The Lord Jesus Christ is my Shepherd",
+  "scripture": "Psalm 23",
+  "uses": [
+   "psalm:23",
+   "slot:04-ep"
+  ],
+  "year": 1888,
+  "words": 446
+ },
+ {
+  "id": "horne-psalm-1",
+  "author": "George Horne",
+  "authorNote": "Bishop of Norwich, 1730–1792",
+  "work": "A Commentary on the Book of Psalms",
+  "locator": "On Psalm 1",
+  "title": "The Psalter openeth with a beatitude",
+  "scripture": "Psalm 1",
+  "uses": [
+   "psalm:1",
+   "slot:01-mp"
+  ],
+  "year": 1825,
+  "words": 879
+ },
+ {
+  "id": "calvin-psalm-8",
+  "author": "John Calvin",
+  "authorNote": "Reformer of Geneva, 1509–1564",
+  "work": "Commentary on the Book of Psalms",
+  "locator": "On Psalm 8",
+  "title": "What is man, that thou art mindful of him?",
+  "scripture": "Psalm 8",
+  "uses": [
+   "psalm:8",
+   "slot:01-ep"
+  ],
+  "year": 1849,
+  "words": 677
+ },
+ {
+  "id": "horne-psalm-11",
+  "author": "George Horne",
+  "authorNote": "Bishop of Norwich, 1730–1792",
+  "work": "A Commentary on the Book of Psalms",
+  "locator": "On Psalm 11",
+  "title": "Temptations are every where; and so is the grace of God",
+  "scripture": "Psalm 11",
+  "uses": [
+   "psalm:11",
+   "slot:02-mp"
+  ],
+  "year": 1825,
+  "words": 678
+ },
+ {
+  "id": "horne-psalm-13",
+  "author": "George Horne",
+  "authorNote": "Bishop of Norwich, 1730–1792",
+  "work": "A Commentary on the Book of Psalms",
+  "locator": "On Psalm 13",
+  "title": "A mournful beginning, a triumphant ending",
+  "scripture": "Psalm 13",
+  "uses": [
+   "psalm:13",
+   "slot:02-ep"
+  ],
+  "year": 1825,
+  "words": 708
+ },
+ {
+  "id": "neale-psalm-38",
+  "author": "J. M. Neale and R. F. Littledale",
+  "authorNote": "Priests, 1818–1866 and 1833–1890",
+  "work": "A Commentary on the Psalms from Primitive and Mediaeval Writers",
+  "locator": "On Psalm 38",
+  "title": "Thou shalt answer for me, O Lord my God",
+  "scripture": "Psalm 38",
+  "uses": [
+   "psalm:38",
+   "slot:08-mp"
+  ],
+  "year": 1874,
+  "words": 780
+ },
+ {
+  "id": "neale-psalm-55",
+  "author": "J. M. Neale and R. F. Littledale",
+  "authorNote": "Priests, 1818–1866 and 1833–1890",
+  "work": "A Commentary on the Psalms from Primitive and Mediaeval Writers",
+  "locator": "On Psalm 55",
+  "title": "Evening, and morning, and at noon-day will I pray",
+  "scripture": "Psalm 55",
+  "uses": [
+   "psalm:55",
+   "slot:10-ep"
+  ],
+  "year": 1874,
+  "words": 538
+ },
+ {
+  "id": "neale-psalm-37",
+  "author": "J. M. Neale and R. F. Littledale",
+  "authorNote": "Priests, 1818–1866 and 1833–1890",
+  "work": "A Commentary on the Psalms from Primitive and Mediaeval Writers",
+  "locator": "On Psalm 37",
+  "title": "Commit thy way unto the Lord",
+  "scripture": "Psalm 37",
+  "uses": [
+   "psalm:37",
+   "slot:07-ep"
+  ],
+  "year": 1874,
+  "words": 582
+ },
+ {
+  "id": "neale-psalm-65",
+  "author": "J. M. Neale and R. F. Littledale",
+  "authorNote": "Priests, 1818–1866 and 1833–1890",
+  "work": "A Commentary on the Psalms from Primitive and Mediaeval Writers",
+  "locator": "On Psalm 65",
+  "title": "The Hope of all the ends of the earth",
+  "scripture": "Psalm 65",
+  "uses": [
+   "psalm:65",
+   "slot:12-ep"
+  ],
+  "year": 1874,
+  "words": 557
+ },
+ {
+  "id": "neale-psalm-61",
+  "author": "J. M. Neale and R. F. Littledale",
+  "authorNote": "Priests, 1818–1866 and 1833–1890",
+  "work": "A Commentary on the Psalms from Primitive and Mediaeval Writers",
+  "locator": "On Psalm 61",
+  "title": "Great shade under the wings of God",
+  "scripture": "Psalm 61",
+  "uses": [
+   "psalm:61",
+   "slot:11-ep"
+  ],
+  "year": 1874,
+  "words": 569
+ },
+ {
+  "id": "calvin-psalm-18",
+  "author": "John Calvin",
+  "authorNote": "Reformer of Geneva, 1509–1564",
+  "work": "Commentary on the Book of Psalms",
+  "locator": "On Psalm 18",
+  "title": "A complete suit of armor",
+  "scripture": "Psalm 18",
+  "uses": [
+   "psalm:18",
+   "slot:03-ep"
+  ],
+  "year": 1849,
+  "words": 588
+ },
+ {
+  "id": "horne-psalm-19",
+  "author": "George Horne",
+  "authorNote": "Bishop of Norwich, 1730–1792",
+  "work": "A Commentary on the Book of Psalms",
+  "locator": "On Psalm 19",
+  "title": "Cleanse thou me from secret faults",
+  "scripture": "Psalm 19",
+  "uses": [
+   "psalm:19",
+   "slot:04-mp"
+  ],
+  "year": 1825,
+  "words": 566
+ },
+ {
+  "id": "calvin-psalm-25",
+  "author": "John Calvin",
+  "authorNote": "Reformer of Geneva, 1509–1564",
+  "work": "Commentary on the Book of Psalms",
+  "locator": "On Psalm 25",
+  "title": "Remember not the sins of my youth",
+  "scripture": "Psalm 25",
+  "uses": [
+   "psalm:25",
+   "slot:05-mp"
+  ],
+  "year": 1849,
+  "words": 760
+ },
+ {
+  "id": "horne-psalm-27",
+  "author": "George Horne",
+  "authorNote": "Bishop of Norwich, 1730–1792",
+  "work": "A Commentary on the Book of Psalms",
+  "locator": "On Psalm 27",
+  "title": "The Lord is my light and my salvation",
+  "scripture": "Psalm 27",
+  "uses": [
+   "psalm:27",
+   "slot:05-ep"
+  ],
+  "year": 1825,
+  "words": 708
+ },
+ {
+  "id": "augustine-psalm-30",
+  "author": "Saint Augustine",
+  "authorNote": "Bishop of Hippo, 354–430",
+  "work": "Expositions on the Book of Psalms",
+  "locator": "On Psalm 30",
+  "title": "Thou hast turned my mourning into joy",
+  "scripture": "Psalm 30",
+  "uses": [
+   "psalm:30",
+   "slot:06-mp"
+  ],
+  "year": 1888,
+  "words": 865
+ },
+ {
+  "id": "horne-psalm-32",
+  "author": "George Horne",
+  "authorNote": "Bishop of Norwich, 1730–1792",
+  "work": "A Commentary on the Book of Psalms",
+  "locator": "On Psalm 32",
+  "title": "Let us rejoice in thee, and in thy salvation",
+  "scripture": "Psalm 32",
+  "uses": [
+   "psalm:32",
+   "slot:06-ep"
+  ],
+  "year": 1825,
+  "words": 748
+ },
+ {
+  "id": "horne-psalm-36",
+  "author": "George Horne",
+  "authorNote": "Bishop of Norwich, 1730–1792",
+  "work": "A Commentary on the Book of Psalms",
+  "locator": "On Psalm 36",
+  "title": "In thy light we shall see light",
+  "scripture": "Psalm 36",
+  "uses": [
+   "psalm:36",
+   "slot:07-mp"
+  ],
+  "year": 1825,
+  "words": 589
+ },
+ {
+  "id": "augustine-psalm-42",
+  "author": "Saint Augustine",
+  "authorNote": "Bishop of Hippo, 354–430",
+  "work": "Expositions on the Book of Psalms",
+  "locator": "On Psalm 42",
+  "title": "Like as the hart desireth the water-brooks",
+  "scripture": "Psalm 42",
+  "uses": [
+   "psalm:42",
+   "slot:08-ep"
+  ],
+  "year": 1888,
+  "words": 793
+ },
+ {
+  "id": "calvin-psalm-46",
+  "author": "John Calvin",
+  "authorNote": "Reformer of Geneva, 1509–1564",
+  "work": "Commentary on the Book of Psalms",
+  "locator": "On Psalm 46",
+  "title": "Jehovah of armies is with us",
+  "scripture": "Psalm 46",
+  "uses": [
+   "psalm:46",
+   "slot:09-mp"
+  ],
+  "year": 1849,
+  "words": 779
+ },
+ {
+  "id": "augustine-psalm-49",
+  "author": "Saint Augustine",
+  "authorNote": "Bishop of Hippo, 354–430",
+  "work": "Expositions on the Book of Psalms",
+  "locator": "On Psalm 49",
+  "title": "Endure thou the night, yearn for the morning",
+  "scripture": "Psalm 49",
+  "uses": [
+   "psalm:49",
+   "slot:09-ep"
+  ],
+  "year": 1888,
+  "words": 599
+ },
+ {
+  "id": "calvin-psalm-51",
+  "author": "John Calvin",
+  "authorNote": "Reformer of Geneva, 1509–1564",
+  "work": "Commentary on the Book of Psalms",
+  "locator": "On Psalm 51",
+  "title": "Blot out my transgressions",
+  "scripture": "Psalm 51",
+  "uses": [
+   "psalm:51",
+   "slot:10-mp"
+  ],
+  "year": 1849,
+  "words": 642
+ },
+ {
+  "id": "augustine-psalm-57",
+  "author": "Saint Augustine",
+  "authorNote": "Bishop of Hippo, 354–430",
+  "work": "Expositions on the Book of Psalms",
+  "locator": "On Psalm 57",
+  "title": "Prepared is my heart, O God",
+  "scripture": "Psalm 57",
+  "uses": [
+   "psalm:57",
+   "slot:11-mp"
+  ],
+  "year": 1888,
+  "words": 557
+ },
+ {
+  "id": "calvin-psalm-63",
+  "author": "John Calvin",
+  "authorNote": "Reformer of Geneva, 1509–1564",
+  "work": "Commentary on the Book of Psalms",
+  "locator": "On Psalm 63",
+  "title": "O God, thou art my God; early will I seek thee",
+  "scripture": "Psalm 63",
+  "uses": [
+   "psalm:63",
+   "slot:12-mp"
+  ],
+  "year": 1849,
+  "words": 686
+ },
+ {
+  "id": "augustine-psalm-68",
+  "author": "Saint Augustine",
+  "authorNote": "Bishop of Hippo, 354–430",
+  "work": "Expositions on the Book of Psalms",
+  "locator": "On Psalm 68",
+  "title": "The Father of orphans and Judge of widows",
+  "scripture": "Psalm 68",
+  "uses": [
+   "psalm:68",
+   "slot:13-mp"
+  ],
+  "year": 1888,
+  "words": 799
+ },
+ {
+  "id": "neale-psalm-70",
+  "author": "J. M. Neale and R. F. Littledale",
+  "authorNote": "Priests, 1818–1866 and 1833–1890",
+  "work": "A Commentary on the Psalms from Primitive and Mediaeval Writers",
+  "locator": "On Psalm 70",
+  "title": "O God, make speed to save us",
+  "scripture": "Psalm 70",
+  "uses": [
+   "psalm:70",
+   "slot:13-ep"
+  ],
+  "year": 1874,
+  "words": 500
+ },
+ {
+  "id": "augustine-psalm-72",
+  "author": "Saint Augustine",
+  "authorNote": "Bishop of Hippo, 354–430",
+  "work": "Expositions on the Book of Psalms",
+  "locator": "On Psalm 72",
+  "title": "The kings of Tharsis and the isles shall offer gifts",
+  "scripture": "Psalm 72",
+  "uses": [
+   "psalm:72",
+   "slot:14-mp"
+  ],
+  "year": 1888,
+  "words": 584
+ },
+ {
+  "id": "calvin-psalm-73",
+  "author": "John Calvin",
+  "authorNote": "Reformer of Geneva, 1509–1564",
+  "work": "Commentary on the Book of Psalms",
+  "locator": "On Psalm 73",
+  "title": "Nevertheless I was continually with thee",
+  "scripture": "Psalm 73",
+  "uses": [
+   "psalm:73",
+   "slot:14-ep"
+  ],
+  "year": 1849,
+  "words": 573
+ },
+ {
+  "id": "augustine-psalm-77",
+  "author": "Saint Augustine",
+  "authorNote": "Bishop of Hippo, 354–430",
+  "work": "Expositions on the Book of Psalms",
+  "locator": "On Psalm 77",
+  "title": "In the day of tribulation I have sought out God",
+  "scripture": "Psalm 77",
+  "uses": [
+   "psalm:77",
+   "slot:15-mp"
+  ],
+  "year": 1888,
+  "words": 580
+ },
+ {
+  "id": "calvin-psalm-78",
+  "author": "John Calvin",
+  "authorNote": "Reformer of Geneva, 1509–1564",
+  "work": "Commentary on the Book of Psalms",
+  "locator": "On Psalm 78",
+  "title": "That they might set their hope in God",
+  "scripture": "Psalm 78",
+  "uses": [
+   "psalm:78",
+   "slot:15-ep"
+  ],
+  "year": 1849,
+  "words": 784
+ },
+ {
+  "id": "neale-psalm-16",
+  "author": "J. M. Neale and R. F. Littledale",
+  "authorNote": "Priests, 1818–1866 and 1833–1890",
+  "work": "A Commentary on the Psalms from Primitive and Mediaeval Writers",
+  "locator": "On Psalm 16",
+  "title": "What better than God can be given to me?",
+  "scripture": "Psalm 16",
+  "uses": [
+   "psalm:16",
+   "slot:03-mp"
+  ],
+  "year": 1874,
+  "words": 507
+ },
+ {
+  "id": "augustine-psalm-80",
+  "author": "Saint Augustine",
+  "authorNote": "Bishop of Hippo, 354–430",
+  "work": "Expositions on the Book of Psalms",
+  "locator": "On Psalm 80",
+  "title": "Thou wilt quicken us, and Thy Name we will invoke",
+  "scripture": "Psalm 80",
+  "uses": [
+   "psalm:80",
+   "slot:16-mp"
+  ],
+  "year": 1888,
+  "words": 965
+ },
+ {
+  "id": "neale-psalm-84",
+  "author": "J. M. Neale and R. F. Littledale",
+  "authorNote": "Priests, 1818–1866 and 1833–1890",
+  "work": "A Commentary on the Psalms from Primitive and Mediaeval Writers",
+  "locator": "On Psalm 84",
+  "title": "The praise will be always new",
+  "scripture": "Psalm 84",
+  "uses": [
+   "psalm:84",
+   "slot:16-ep"
+  ],
+  "year": 1874,
+  "words": 785
+ },
+ {
+  "id": "calvin-psalm-86",
+  "author": "John Calvin",
+  "authorNote": "Reformer of Geneva, 1509–1564",
+  "work": "Commentary on the Book of Psalms",
+  "locator": "On Psalm 86",
+  "title": "Show me thy ways, O Jehovah",
+  "scripture": "Psalm 86",
+  "uses": [
+   "psalm:86",
+   "slot:17-mp"
+  ],
+  "year": 1849,
+  "words": 579
+ },
+ {
+  "id": "augustine-psalm-89",
+  "author": "Saint Augustine",
+  "authorNote": "Bishop of Hippo, 354–430",
+  "work": "Expositions on the Book of Psalms",
+  "locator": "On Psalm 89",
+  "title": "Better to be taught with the Father’s rod",
+  "scripture": "Psalm 89",
+  "uses": [
+   "psalm:89",
+   "slot:17-ep"
+  ],
+  "year": 1888,
+  "words": 571
+ },
+ {
+  "id": "neale-psalm-91",
+  "author": "J. M. Neale and R. F. Littledale",
+  "authorNote": "Priests, 1818–1866 and 1833–1890",
+  "work": "A Commentary on the Psalms from Primitive and Mediaeval Writers",
+  "locator": "On Psalm 91",
+  "title": "He shall give his angels charge over thee",
+  "scripture": "Psalm 91",
+  "uses": [
+   "psalm:91",
+   "slot:18-mp"
+  ],
+  "year": 1874,
+  "words": 735
+ },
+ {
+  "id": "calvin-psalm-94",
+  "author": "John Calvin",
+  "authorNote": "Reformer of Geneva, 1509–1564",
+  "work": "Commentary on the Book of Psalms",
+  "locator": "On Psalm 94",
+  "title": "Only in the Lord’s school",
+  "scripture": "Psalm 94",
+  "uses": [
+   "psalm:94",
+   "slot:18-ep"
+  ],
+  "year": 1849,
+  "words": 805
+ },
+ {
+  "id": "augustine-psalm-96",
+  "author": "Saint Augustine",
+  "authorNote": "Bishop of Hippo, 354–430",
+  "work": "Expositions on the Book of Psalms",
+  "locator": "On Psalm 96",
+  "title": "Let us not resist His first coming",
+  "scripture": "Psalm 96",
+  "uses": [
+   "psalm:96",
+   "slot:19-mp"
+  ],
+  "year": 1888,
+  "words": 784
+ },
+ {
+  "id": "neale-psalm-99",
+  "author": "J. M. Neale and R. F. Littledale",
+  "authorNote": "Priests, 1818–1866 and 1833–1890",
+  "work": "A Commentary on the Psalms from Primitive and Mediaeval Writers",
+  "locator": "On Psalm 99",
+  "title": "Fall down before his footstool, for he is holy",
+  "scripture": "Psalm 99",
+  "uses": [
+   "psalm:99",
+   "slot:19-ep"
+  ],
+  "year": 1874,
+  "words": 566
+ },
+ {
+  "id": "horne-psalm-103",
+  "author": "George Horne",
+  "authorNote": "Bishop of Norwich, 1730–1792",
+  "work": "A Commentary on the Book of Psalms",
+  "locator": "On Psalm 103",
+  "title": "The Physician of men’s souls",
+  "scripture": "Psalm 103",
+  "uses": [
+   "psalm:103",
+   "slot:20-mp"
+  ],
+  "year": 1825,
+  "words": 768
+ },
+ {
+  "id": "calvin-psalm-104",
+  "author": "John Calvin",
+  "authorNote": "Reformer of Geneva, 1509–1564",
+  "work": "Commentary on the Book of Psalms",
+  "locator": "On Psalm 104",
+  "title": "The best of fathers",
+  "scripture": "Psalm 104",
+  "uses": [
+   "psalm:104",
+   "slot:20-ep"
+  ],
+  "year": 1849,
+  "words": 650
+ },
+ {
+  "id": "augustine-psalm-105",
+  "author": "Saint Augustine",
+  "authorNote": "Bishop of Hippo, 354–430",
+  "work": "Expositions on the Book of Psalms",
+  "locator": "On Psalm 105",
+  "title": "Seek His face evermore",
+  "scripture": "Psalm 105",
+  "uses": [
+   "psalm:105",
+   "slot:21-mp"
+  ],
+  "year": 1888,
+  "words": 675
+ },
+ {
+  "id": "horne-psalm-106",
+  "author": "George Horne",
+  "authorNote": "Bishop of Norwich, 1730–1792",
+  "work": "A Commentary on the Book of Psalms",
+  "locator": "On Psalm 106",
+  "title": "O visit me with thy salvation",
+  "scripture": "Psalm 106",
+  "uses": [
+   "psalm:106",
+   "slot:21-ep"
+  ],
+  "year": 1825,
+  "words": 520
+ },
+ {
+  "id": "calvin-psalm-107",
+  "author": "John Calvin",
+  "authorNote": "Reformer of Geneva, 1509–1564",
+  "work": "Commentary on the Book of Psalms",
+  "locator": "On Psalm 107",
+  "title": "He maketh the storm a calm",
+  "scripture": "Psalm 107",
+  "uses": [
+   "psalm:107",
+   "slot:22-mp"
+  ],
+  "year": 1849,
+  "words": 766
+ },
+ {
+  "id": "augustine-psalm-109",
+  "author": "Saint Augustine",
+  "authorNote": "Bishop of Hippo, 354–430",
+  "work": "Expositions on the Book of Psalms",
+  "locator": "On Psalm 109",
+  "title": "But I gave myself unto prayer",
+  "scripture": "Psalm 109",
+  "uses": [
+   "psalm:109",
+   "slot:22-ep"
+  ],
+  "year": 1888,
+  "words": 521
+ },
+ {
+  "id": "horne-psalm-110",
+  "author": "George Horne",
+  "authorNote": "Bishop of Norwich, 1730–1792",
+  "work": "A Commentary on the Book of Psalms",
+  "locator": "On Psalm 110",
+  "title": "Rule thou in the midst of thine enemies",
+  "scripture": "Psalm 110",
+  "uses": [
+   "psalm:110",
+   "slot:23-mp"
+  ],
+  "year": 1825,
+  "words": 499
+ },
+ {
+  "id": "calvin-psalm-115",
+  "author": "John Calvin",
+  "authorNote": "Reformer of Geneva, 1509–1564",
+  "work": "Commentary on the Book of Psalms",
+  "locator": "On Psalm 115",
+  "title": "Not unto us, O Jehovah",
+  "scripture": "Psalm 115",
+  "uses": [
+   "psalm:115",
+   "slot:23-ep"
+  ],
+  "year": 1849,
+  "words": 753
+ },
+ {
+  "id": "augustine-psalm-116",
+  "author": "Saint Augustine",
+  "authorNote": "Bishop of Hippo, 354–430",
+  "work": "Expositions on the Book of Psalms",
+  "locator": "On Psalm 116",
+  "title": "Because thou hast hoped, thou hast loved",
+  "scripture": "Psalm 116",
+  "uses": [
+   "psalm:116",
+   "slot:24-mp"
+  ],
+  "year": 1888,
+  "words": 754
+ },
+ {
+  "id": "horne-psalm-119-9",
+  "author": "George Horne",
+  "authorNote": "Bishop of Norwich, 1730–1792",
+  "work": "A Commentary on the Book of Psalms",
+  "locator": "On Psalm 119",
+  "title": "When the word of God is our lesson",
+  "scripture": "Psalm 119:1-32",
+  "uses": [
+   "psalm:119:1-32",
+   "slot:24-ep"
+  ],
+  "year": 1825,
+  "words": 823
+ },
+ {
+  "id": "augustine-psalm-119-49",
+  "author": "Saint Augustine",
+  "authorNote": "Bishop of Hippo, 354–430",
+  "work": "Expositions on the Book of Psalms",
+  "locator": "On Psalm 119",
+  "title": "The same is my comfort in my humiliation",
+  "scripture": "Psalm 119:33-72",
+  "uses": [
+   "psalm:119:33-72",
+   "slot:25-mp"
+  ],
+  "year": 1888,
+  "words": 596
+ },
+ {
+  "id": "neale-psalm-119-97",
+  "author": "J. M. Neale and R. F. Littledale",
+  "authorNote": "Priests, 1818–1866 and 1833–1890",
+  "work": "A Commentary on the Psalms from Primitive and Mediaeval Writers",
+  "locator": "On Psalm 119",
+  "title": "Lord, what love have I unto thy law",
+  "scripture": "Psalm 119:73-104",
+  "uses": [
+   "psalm:119:73-104",
+   "slot:25-ep"
+  ],
+  "year": 1874,
+  "words": 606
+ },
+ {
+  "id": "horne-psalm-119-105",
+  "author": "George Horne",
+  "authorNote": "Bishop of Norwich, 1730–1792",
+  "work": "A Commentary on the Book of Psalms",
+  "locator": "On Psalm 119",
+  "title": "Thy word is a lamp unto my feet",
+  "scripture": "Psalm 119:105-144",
+  "uses": [
+   "psalm:119:105-144",
+   "slot:26-mp"
+  ],
+  "year": 1825,
+  "words": 814
+ },
+ {
+  "id": "augustine-psalm-119-163",
+  "author": "Saint Augustine",
+  "authorNote": "Bishop of Hippo, 354–430",
+  "work": "Expositions on the Book of Psalms",
+  "locator": "On Psalm 119",
+  "title": "Seven times a day do I praise Thee",
+  "scripture": "Psalm 119:145-176",
+  "uses": [
+   "psalm:119:145-176",
+   "slot:26-ep"
+  ],
+  "year": 1888,
+  "words": 683
+ },
+ {
+  "id": "horne-psalm-122",
+  "author": "George Horne",
+  "authorNote": "Bishop of Norwich, 1730–1792",
+  "work": "A Commentary on the Book of Psalms",
+  "locator": "On Psalm 122",
+  "title": "Our feet shall stand within thy gates",
+  "scripture": "Psalm 122",
+  "uses": [
+   "psalm:122",
+   "slot:27-mp"
+  ],
+  "year": 1825,
+  "words": 579
+ },
+ {
+  "id": "calvin-psalm-130",
+  "author": "John Calvin",
+  "authorNote": "Reformer of Geneva, 1509–1564",
+  "work": "Commentary on the Book of Psalms",
+  "locator": "On Psalm 130",
+  "title": "My soul hath waited for the Lord",
+  "scripture": "Psalm 130",
+  "uses": [
+   "psalm:130",
+   "slot:27-ep"
+  ],
+  "year": 1849,
+  "words": 630
+ },
+ {
+  "id": "horne-psalm-133",
+  "author": "George Horne",
+  "authorNote": "Bishop of Norwich, 1730–1792",
+  "work": "A Commentary on the Book of Psalms",
+  "locator": "On Psalm 133",
+  "title": "The spirit of heavenly love",
+  "scripture": "Psalm 133",
+  "uses": [
+   "psalm:133",
+   "slot:28-mp"
+  ],
+  "year": 1825,
+  "words": 714
+ },
+ {
+  "id": "neale-psalm-138",
+  "author": "J. M. Neale and R. F. Littledale",
+  "authorNote": "Priests, 1818–1866 and 1833–1890",
+  "work": "A Commentary on the Psalms from Primitive and Mediaeval Writers",
+  "locator": "On Psalm 138",
+  "title": "He hath respect unto the lowly",
+  "scripture": "Psalm 138",
+  "uses": [
+   "psalm:138",
+   "slot:28-ep"
+  ],
+  "year": 1874,
+  "words": 474
+ },
+ {
+  "id": "calvin-psalm-139",
+  "author": "John Calvin",
+  "authorNote": "Reformer of Geneva, 1509–1564",
+  "work": "Commentary on the Book of Psalms",
+  "locator": "On Psalm 139",
+  "title": "Whither shall I go from thy Spirit?",
+  "scripture": "Psalm 139",
+  "uses": [
+   "psalm:139",
+   "slot:29-mp"
+  ],
+  "year": 1849,
+  "words": 630
+ },
+ {
+  "id": "neale-psalm-143",
+  "author": "J. M. Neale and R. F. Littledale",
+  "authorNote": "Priests, 1818–1866 and 1833–1890",
+  "work": "A Commentary on the Psalms from Primitive and Mediaeval Writers",
+  "locator": "On Psalm 143",
+  "title": "Quicken me, O Lord, for thy Name’s sake",
+  "scripture": "Psalm 143",
+  "uses": [
+   "psalm:143",
+   "slot:29-ep"
+  ],
+  "year": 1874,
+  "words": 538
+ },
+ {
+  "id": "horne-psalm-145",
+  "author": "George Horne",
+  "authorNote": "Bishop of Norwich, 1730–1792",
+  "work": "A Commentary on the Book of Psalms",
+  "locator": "On Psalm 145",
+  "title": "The Lord upholdeth all that fall",
+  "scripture": "Psalm 145",
+  "uses": [
+   "psalm:145",
+   "slot:30-mp"
+  ],
+  "year": 1825,
+  "words": 663
+ },
+ {
+  "id": "neale-psalm-148",
+  "author": "J. M. Neale and R. F. Littledale",
+  "authorNote": "Priests, 1818–1866 and 1833–1890",
+  "work": "A Commentary on the Psalms from Primitive and Mediaeval Writers",
+  "locator": "On Psalm 148",
+  "title": "The song of the new creation",
+  "scripture": "Psalm 148",
+  "uses": [
+   "psalm:148",
+   "slot:30-ep"
+  ],
+  "year": 1874,
+  "words": 487
+ }
+]

@@ -569,7 +569,8 @@ export function liturgicalDay(input: Date): LiturgicalDay {
  */
 const FEASTS_BY_COLLECT = new Set(["ascension", "easter-monday", "easter-tuesday", "whit-monday", "whit-tuesday"]);
 
-function isFeast(day: LiturgicalDay): boolean {
+/** A day the Table of Feasts names. */
+export function isFeast(day: LiturgicalDay): boolean {
   return day.isSunday || day.holyDay !== null || FEASTS_BY_COLLECT.has(day.collectId);
 }
 

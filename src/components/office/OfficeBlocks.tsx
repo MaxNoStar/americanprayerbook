@@ -1,3 +1,4 @@
+import { OfficeReading } from "./OfficeReading";
 import { PsalmSection } from "./PsalmSection";
 import { Rubric } from "./Rubric";
 import { ScriptureLesson } from "./ScriptureLesson";
@@ -31,6 +32,7 @@ const CHOICE_LOOK: { [N in ChoiceName]?: "pairs" | "pill-loose" } = {
 function blockKey(block: Block, index: number): string | number {
   switch (block.kind) {
     case "psalms":
+    case "reading":
       return block.kind;
     case "lesson":
       return block.id;
@@ -154,6 +156,8 @@ function OfficeBlock({ block, onChoose }: { block: Block; onChoose: Choose }) {
           translation={block.translation}
         />
       );
+    case "reading":
+      return <OfficeReading id={block.id} />;
     case "end":
       return <p className="rubric mt-10 text-center">{block.text}</p>;
   }

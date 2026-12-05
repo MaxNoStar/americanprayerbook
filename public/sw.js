@@ -13,8 +13,8 @@
  *
  * Two caches, deliberately:
  *   shell   — versioned per build, replaced wholesale on deploy
- *   content — scripture, homilies, confessions; survives deploys, because
- *             re-downloading ~12 MB on every release is not acceptable
+ *   content — scripture, homilies, confessions, readings; survives deploys, because
+ *             re-downloading ~13 MB on every release is not acceptable
  */
 const PRECACHE = self.__PRECACHE__;
 const BUILD = self.__BUILD__;
@@ -49,7 +49,12 @@ self.addEventListener("activate", (event) => {
 
 function isContent(pathname) {
   const p = pathname.slice(BASE.length - 1);
-  return p.startsWith("/bible/") || p.startsWith("/homilies/") || p.startsWith("/confessions/");
+  return (
+    p.startsWith("/bible/") ||
+    p.startsWith("/homilies/") ||
+    p.startsWith("/confessions/") ||
+    p.startsWith("/readings/")
+  );
 }
 
 self.addEventListener("fetch", (event) => {
@@ -129,7 +134,7 @@ async function contentUrls() {
       /* a translation that cannot be listed is simply skipped */
     }
   }
-  for (const kind of ["homilies", "confessions"]) {
+  for (const kind of ["homilies", "confessions", "readings"]) {
     const manifest = `${BASE}${kind}/manifest.json`;
     try {
       const res = await fetch(manifest);
