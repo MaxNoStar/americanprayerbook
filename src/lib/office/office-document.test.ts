@@ -212,11 +212,20 @@ test("what is said at the Venite", () => {
   const VENITE = ["¶ Then shall be said or…", "Canticle: Venite, exultemus Domino, with the Gloria Patri"];
 
   assert.deepEqual(venite(FERIA), VENITE);
+  // The antiphon before the Venite, and again after its Gloria Patri.
   assert.deepEqual(venite(on(2026, 12, 25)), [
     "¶ On Christmas Day and until…",
     "antiphon: Alleluia. Unto us a child…",
     ...VENITE,
+    "antiphon: Alleluia. Unto us a child…",
   ]);
+  // Advent Sunday, Christmas, the Epiphany, Easter Monday, Whitsunday, Trinity Sunday, St. Andrew.
+  const days = [on(2026, 11, 29), on(2026, 12, 25), on(2027, 1, 6), on(2027, 3, 29)];
+  for (const date of [...days, on(2027, 5, 16), on(2027, 5, 23), on(2026, 11, 30)]) {
+    const said = outline(date, "mp").filter((l) => l.startsWith("antiphon: "));
+    assert.equal(said.length, 2, `${date.toDateString()}: before and after the Venite`);
+    assert.equal(said[0], said[1]);
+  }
   assert.deepEqual(venite(on(2026, 12, 25), { compactOffice: true }), VENITE);
   assert.deepEqual(venite(EASTER), [
     "¶ At Morning Prayer, instead of…",

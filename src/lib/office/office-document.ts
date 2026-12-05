@@ -153,6 +153,8 @@ function invitatory({ day, parts, rubric }: Context): Block[] {
       : []),
     ...rubric(L.RUBRICS.venite),
     { kind: "canticle", title: "Venite, exultemus Domino", lines: L.VENITE, gloria: true },
+    // And again after the Gloria Patri, so that it begins and ends the psalm.
+    ...(antiphon ? [{ kind: "antiphon", text: antiphon.text } satisfies Block] : []),
   ];
 }
 

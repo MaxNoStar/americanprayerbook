@@ -257,7 +257,7 @@ export const VENITE = [
 
 export type VeniteAntiphon = { id: string; occasion: string; text: string };
 
-/** 1928 BCP: immediately before the Venite. American use says it once, before the psalm. */
+/** 1928 BCP: immediately before the Venite. Said again after its Gloria Patri. */
 export const VENITE_ANTIPHONS: Record<string, VeniteAntiphon> = {
   advent: {
     id: "advent",
