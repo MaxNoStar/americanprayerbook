@@ -5,14 +5,16 @@
  * only way to update it used to be to reinstall it, which lost every setting.
  * This drives the "Check for a new version" button through two deploys and
  * checks that the reader ends up on the new build with their settings kept,
- * their offline copy whole, and a corrected text replaced.
+ * their offline copy whole, and a corrected text replaced. Deploys D and E
+ * check the notice that offers a version found without the reader asking:
+ * that Later puts it off for good, and that the next version is offered.
  *
  * It serves the build itself, the way GitHub Pages does (max-age=600, ETags,
  * 404.html for unknown paths), so no preview server is needed:
  *
  *   npm run build && npm run test:update
  *
- * Deploys B and C are the built site with one homily changed, and sw.js
+ * Deploys B to E are the built site with one homily changed, and sw.js
  * re-stamped as the build would stamp it. Set UPDATE_SHOTS to a folder to
  * keep screenshots of the Updates section.
  */
@@ -291,6 +293,50 @@ try {
   await page.getByText("You have the newest version.").waitFor({ timeout: 15000 });
   check("online again, C is the newest version", true);
   await shot("C-current");
+
+  // ---- deploy D: found by the browser's own look, as the book is opened ----
+  const notice = () => page.getByRole("dialog", { name: "A new version is ready" });
+  const appears = () =>
+    notice()
+      .waitFor({ timeout: 30000 })
+      .then(() => true)
+      .catch(() => false);
+  overlay = deploy("[DEPLOY D]", "d0d0d0d0d0d0", "2026-12-08");
+  await page.goto(`${BASE}/office`, { waitUntil: "domcontentloaded" });
+  check("deploy D: a notice offers the new version unasked", await appears());
+  const words = (await notice().innerText().catch(() => "")).replace(/\s+/g, " ");
+  check(
+    `deploy D: the notice names version ${release} and its date`,
+    words.includes(`Version ${release}, of December 8, 2026, can be loaded now.`),
+    words,
+  );
+  if (SHOTS) await page.screenshot({ path: join(SHOTS, "D-notice.png") });
+  await notice().getByRole("button", { name: "Later" }).click();
+  check("deploy D: Later puts the notice away", await notice().isHidden());
+  await openSettings();
+  check(
+    "deploy D: put off, the new version waits in Settings",
+    await page.getByRole("button", { name: "Reload with the new version" }).isVisible(),
+  );
+  await page.keyboard.press("Escape");
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await page.waitForTimeout(3000);
+  check("deploy D: a version put off is not offered again", await notice().isHidden());
+
+  // ---- deploy E: found by the daily look, a day later ----
+  overlay = deploy("[DEPLOY E]", "e0e0e0e0e0e0", "2026-12-09");
+  await page.evaluate(() => {
+    localStorage.setItem("daily-office-update-checked", String(Date.now() - 25 * 60 * 60 * 1000));
+    document.dispatchEvent(new Event("visibilitychange"));
+  });
+  check("deploy E: a day later, the daily look offers the next version", await appears());
+  await Promise.all([
+    page.waitForEvent("load", { timeout: 15000 }),
+    notice().getByRole("button", { name: "Reload with the new version" }).click(),
+  ]);
+  await openSettings();
+  await page.getByTestId("app-version").waitFor();
+  check("deploy E: the notice's reload brings it in", (await versionText()).includes("e0e0e0e"), await versionText());
 
   check("no uncaught page errors", errors.length === 0, errors.join("; "));
 } catch (e) {

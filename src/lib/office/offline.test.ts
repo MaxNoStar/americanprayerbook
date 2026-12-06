@@ -43,6 +43,27 @@ test("a build already waiting is ready without asking the server", async () => {
   assert.equal(reg.updates, 0);
 });
 
+test("the daily look asks past a build already waiting, and finds a newer one", async () => {
+  const worker = new FakeWorker("installing");
+  const reg = registration(worker, new FakeWorker("installed"));
+  const result = checkForUpdate(reg, { online, pastWaiting: true });
+  setTimeout(() => worker.become("installed"), 5);
+  assert.equal(await result, "ready");
+  assert.equal(reg.updates, 1);
+});
+
+test("the daily look keeps a waiting build ready when nothing newer is found, or nothing can be asked", async () => {
+  const waiting = () => new FakeWorker("installed");
+  assert.equal(await checkForUpdate(registration(null, waiting()), { online, pastWaiting: true }), "ready");
+  assert.equal(
+    await checkForUpdate(registration(new Error("network"), waiting()), { online, pastWaiting: true }),
+    "ready",
+  );
+  const unasked = registration(null, waiting());
+  assert.equal(await checkForUpdate(unasked, { online: offline, pastWaiting: true }), "ready");
+  assert.equal(unasked.updates, 0);
+});
+
 test("no new sw.js on the server means this is the newest version", async () => {
   const reg = registration(null);
   assert.equal(await checkForUpdate(reg, { online }), "current");

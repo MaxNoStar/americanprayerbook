@@ -75,23 +75,31 @@ type Registration = Pick<ServiceWorkerRegistration, "installing" | "waiting" | "
  *
  * GitHub Pages serves the site as plain files: this fetches the site's own
  * sw.js, as the browser itself does on launch, and uses no API.
+ *
+ * A build already waiting is ready, and the server is not asked, unless
+ * `pastWaiting` is set: the daily look asks all the same, for the reader may
+ * have put the waiting build off, and a newer one would take its place.
  */
 export async function checkForUpdate(
   reg: Registration | null,
-  { timeout = 60_000, online = () => globalThis.navigator?.onLine ?? true } = {},
+  {
+    timeout = 60_000,
+    online = () => globalThis.navigator?.onLine ?? true,
+    pastWaiting = false,
+  } = {},
 ): Promise<UpdateCheck> {
   if (!reg) return "failed";
-  if (reg.waiting) return "ready";
+  if (reg.waiting && !pastWaiting) return "ready";
   // Say so at once, rather than after a network timeout.
-  if (!online()) return "offline";
+  if (!online()) return reg.waiting ? "ready" : "offline";
   try {
     await reg.update();
   } catch {
+    if (reg.waiting) return "ready";
     return online() ? "failed" : "offline";
   }
-  if (reg.waiting) return "ready";
   const worker = reg.installing;
-  if (!worker) return "current";
+  if (!worker) return reg.waiting ? "ready" : "current";
 
   return new Promise<UpdateCheck>((resolve) => {
     const settle = (result: UpdateCheck) => {
@@ -101,7 +109,7 @@ export async function checkForUpdate(
     };
     const onChange = () => {
       if (worker.state === "installed" || worker.state === "activated") settle("ready");
-      else if (worker.state === "redundant") settle("failed");
+      else if (worker.state === "redundant") settle(reg.waiting ? "ready" : "failed");
     };
     const timer = setTimeout(() => settle("failed"), timeout);
     worker.addEventListener("statechange", onChange);

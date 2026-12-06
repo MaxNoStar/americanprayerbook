@@ -1,0 +1,55 @@
+import * as Dialog from "@radix-ui/react-dialog";
+import { RefreshCw } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useReturnFocus } from "@/components/ui/use-return-focus";
+import { readyWords } from "@/lib/office/update-prompt";
+import type { useOffline } from "@/lib/office/use-offline";
+import { useUiStore } from "@/lib/ui-store";
+
+/**
+ * Says that a new version has been found, when the book found it by itself,
+ * and offers to load it. Put off, it waits in Settings, and is not offered
+ * again. It does not interrupt Settings or the reader, and waits for them to
+ * close. Escape, or a press outside it, puts it off.
+ */
+export function UpdatePrompt({ offline }: { offline: ReturnType<typeof useOffline> }) {
+  const { offer, update, later } = offline;
+  const busy = useUiStore((s) => s.settingsOpen || s.rsvpTarget !== null);
+  const { remember, restore } = useReturnFocus();
+
+  return (
+    <Dialog.Root
+      open={!!offer && !busy}
+      onOpenChange={(next) => {
+        if (!next) later();
+      }}
+    >
+      <Dialog.Portal>
+        <Dialog.Overlay className="sheet-backdrop fixed inset-0 z-50 bg-ink/30" />
+        <Dialog.Content
+          onOpenAutoFocus={remember}
+          onCloseAutoFocus={restore}
+          className="fixed top-1/2 left-1/2 z-50 w-[calc(100%-2.5rem)] max-w-sm -translate-x-1/2 -translate-y-1/2 rounded-[var(--radius-md)] bg-paper p-6 text-ink shadow-[var(--shadow-border)]"
+        >
+          <Dialog.Title className="font-display text-xl">A new version is ready</Dialog.Title>
+          <Dialog.Description className="mt-3 font-ui text-sm leading-relaxed">
+            {readyWords(offer)} The settings, the prayer lists and everything saved for offline use are
+            kept.
+          </Dialog.Description>
+          <Button variant="rubric" className="mt-5 w-full" onClick={update}>
+            <RefreshCw className="size-4" aria-hidden />
+            Reload with the new version
+          </Button>
+          <Dialog.Close asChild>
+            <Button variant="outline" className="mt-3 w-full">
+              Later
+            </Button>
+          </Dialog.Close>
+          <p className="mt-3 text-xs leading-relaxed text-muted">
+            If it is left for later, it waits in Settings, under Updates.
+          </p>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
+  );
+}

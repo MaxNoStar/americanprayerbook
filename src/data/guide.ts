@@ -79,7 +79,7 @@ export const GUIDE_SECTIONS: GuideSection[] = [
       "The book may be kept on the Home Screen, where it opens as an app of its own, with the parchment cross for its icon.",
       "On an iPhone or iPad, open the page in Safari itself rather than inside another app, tap the Share button (the square with an arrow pointing up), and choose Add to Home Screen. Leave Open as Web App turned on, and tap Add. If an older icon is already there, delete it first and add the book again, so that the cross appears.",
       "On Android, open the page in Chrome, open its menu, and choose Add to Home screen or Install app.",
-      "When the book is revised there is no need to add it again. Check for a new version, in Settings, brings in the revision, and the settings and saved texts are kept.",
+      "When the book is revised there is no need to add it again. Once a day the book looks for a new version, and when it finds one it asks before loading it; a revision that is left for later waits in Settings, under Updates, where Check for a new version will also look at any time. The settings and saved texts are kept.",
     ],
   },
   {

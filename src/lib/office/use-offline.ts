@@ -14,9 +14,7 @@ import {
   type UpdateCheck,
   type Version,
 } from "./offline";
-
-/** How often the app looks for a new version by itself, while it is in use. */
-const QUIET_CHECK_EVERY = 60 * 60 * 1000;
+import { checkDue, lastChecked, markChecked, putOff, putOffBuild, shouldOffer } from "./update-prompt";
 
 /**
  * Registers the worker and tracks how much of the office is saved on this
@@ -26,15 +24,19 @@ const QUIET_CHECK_EVERY = 60 * 60 * 1000;
  * on a phone. Once the reader has saved it, though, the worker keeps that copy
  * whole, fetching again only the texts an update changed.
  *
- * Also says which version is running, and checks for a newer one.
+ * Also says which version is running, looks for a newer one once a day, and
+ * offers one found that way in a notice (`offer`), until the reader either
+ * takes it or puts it off.
  */
 export function useOffline() {
   const [status, setStatus] = useState<OfflineStatus>(INITIAL_STATUS);
   const [usage, setUsage] = useState<number | null>(null);
   const [version, setVersion] = useState<Version | null>(null);
   const [check, setCheck] = useState<"idle" | "checking" | UpdateCheck>("idle");
+  const [offer, setOffer] = useState<Version | null>(null);
   const reg = useRef<ServiceWorkerRegistration | null>(null);
-  const lastCheck = useRef(0);
+  // While the reader checks by hand, Settings already shows what is found.
+  const byHand = useRef(false);
 
   useEffect(() => {
     let live = true;
@@ -57,17 +59,28 @@ export function useOffline() {
 
     navigator.serviceWorker.addEventListener("message", onMessage);
 
+    // A version that turned up by itself is offered in a notice, once: a
+    // version the reader put off waits in Settings, and is not offered again.
+    const offerWaiting = async (registration: ServiceWorkerRegistration) => {
+      if (byHand.current || !registration.waiting) return;
+      const waiting = await workerVersion(registration.waiting);
+      if (!live || byHand.current || !shouldOffer(waiting?.build, putOffBuild())) return;
+      setOffer(waiting);
+    };
+
     // A Home Screen app is mostly resumed, not reloaded, and the browser only
     // looks for a new version on a load. So look on launch and whenever the
-    // app comes back to the front, at most once an hour, and say nothing: the
-    // Updates section in Settings shows what was found.
+    // app comes back to the front, once a day. The day is kept on the device,
+    // so that it holds from one launch to the next.
     const quietCheck = () => {
       const registration = reg.current;
       if (!registration || document.visibilityState !== "visible") return;
-      if (Date.now() - lastCheck.current < QUIET_CHECK_EVERY) return;
-      lastCheck.current = Date.now();
-      void checkForUpdate(registration).then((result) => {
-        if (result === "ready" && live) setStatus((s) => ({ ...s, updateReady: true }));
+      if (!checkDue(lastChecked(), Date.now())) return;
+      markChecked(Date.now());
+      void checkForUpdate(registration, { pastWaiting: true }).then((result) => {
+        if (result !== "ready" || !live) return;
+        setStatus((s) => ({ ...s, updateReady: true }));
+        void offerWaiting(registration);
       });
     };
     document.addEventListener("visibilitychange", quietCheck);
@@ -81,10 +94,16 @@ export function useOffline() {
       const persisted = await requestPersistence();
       if (live) setStatus((s) => ({ ...s, persisted }));
 
+      // A version already waiting at launch, or one the browser's own check
+      // found as the page loaded.
       const notifyWaiting = () => {
-        if (registration.waiting && live) setStatus((s) => ({ ...s, updateReady: true }));
+        if (!registration.waiting || !live) return;
+        setStatus((s) => ({ ...s, updateReady: true }));
+        void offerWaiting(registration);
       };
       notifyWaiting();
+      // The browser may have begun its own look before this page was ready.
+      registration.installing?.addEventListener("statechange", notifyWaiting);
       registration.addEventListener("updatefound", () => {
         registration.installing?.addEventListener("statechange", notifyWaiting);
       });
@@ -116,10 +135,15 @@ export function useOffline() {
 
   const checkNow = useCallback(async () => {
     setCheck("checking");
-    lastCheck.current = Date.now();
-    const result = await checkForUpdate(reg.current);
-    setCheck(result);
-    if (result === "ready") setStatus((s) => ({ ...s, updateReady: true }));
+    byHand.current = true;
+    markChecked(Date.now());
+    try {
+      const result = await checkForUpdate(reg.current);
+      setCheck(result);
+      if (result === "ready") setStatus((s) => ({ ...s, updateReady: true }));
+    } finally {
+      byHand.current = false;
+    }
   }, []);
 
   /** Reload into the waiting build; settings and saved texts are kept. */
@@ -127,5 +151,11 @@ export function useOffline() {
     applyUpdate(reg.current);
   }, []);
 
-  return { status, usage, version, check, download, clear, update, checkNow };
+  /** Put the offered version off. It stays in Settings, and is not offered again. */
+  const later = useCallback(() => {
+    if (offer) putOff(offer.build);
+    setOffer(null);
+  }, [offer]);
+
+  return { status, usage, version, check, offer, download, clear, update, later, checkNow };
 }

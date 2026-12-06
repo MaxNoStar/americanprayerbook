@@ -1,16 +1,6 @@
 import { Check, CloudOff, RefreshCw, TriangleAlert } from "lucide-react";
+import { madeOn } from "@/lib/office/update-prompt";
 import type { useOffline } from "@/lib/office/use-offline";
-
-/** "2026-12-05" → "December 5, 2026", read as a local date. */
-function madeOn(date: string | null): string | null {
-  const m = date?.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-  if (!m) return null;
-  return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])).toLocaleDateString("en-US", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
-}
 
 const BUTTON =
   "mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-[var(--radius-md)] px-3 font-ui text-sm disabled:opacity-50";
