@@ -20,33 +20,46 @@ function on(iso: string, office: "mp" | "ep", devotion: { name: string; memorial
   return hymn;
 }
 
-test("the 1916 hymnal appoints a hymn for the feast, the saint, or the season", () => {
+test("the 1916 hymnal appoints a hymn for the feast, the Blessed Virgin, the archangels, or the season", () => {
   assert.equal(hymns.length, 563);
   const christmas = on("2026-12-25", "mp");
   assert.equal(christmas.section, "Christmas");
   const stephen = on("2026-12-26", "mp");
   assert.equal(stephen.section, "St. Stephen");
+  // A red-letter day keeps its own hymns when a memorial falls on it.
   const paul = on("2026-01-25", "mp", { name: "Gregory the Theologian", memorial: "Saint Gregory the Theologian" });
   assert.equal(paul.section, "Conversion of St. Paul");
-
-  const lucian = on("2026-01-08", "mp", { name: "Lucian, Priest and Martyr", memorial: "Saint Lucian" });
-  assert.ok(lucian.section === "St. Stephen" || lucian.section === "All Saints");
 
   const mary = on("2026-08-15", "ep", {
     name: "The Falling Asleep of the Blessed Virgin Mary",
     memorial: "Saint Mary the Virgin",
   });
   assert.equal(mary.section, "The Annunciation");
-
-  const patrick = on("2026-03-17", "mp", { name: "Patrick, Bishop", memorial: "Saint Patrick" });
-  assert.equal(patrick.section, "All Saints");
-  const baptist = on("2026-08-29", "mp", {
-    name: "The Beheading of St. John Baptist",
-    memorial: "Saint John Baptist",
-  });
-  assert.equal(baptist.section, "St. John Baptist");
+  const conception = { name: "The Conception of the Blessed Virgin Mary", memorial: "Saint Mary the Virgin" };
+  assert.equal(on("2026-12-08", "mp", conception).section, "The Annunciation");
   const uriel = on("2026-07-28", "mp", { name: "Uriel the Archangel", memorial: "Saint Uriel the Archangel" });
   assert.equal(uriel.section, "St. Michael and All Angels");
+  const gabriel = { name: "Gabriel the Archangel", memorial: "Saint Gabriel the Archangel" };
+  assert.equal(on("2026-03-24", "mp", gabriel).section, "St. Michael and All Angels");
+
+  // Any other memorial keeps the season's hymns, as its collect follows the Collect of the Day.
+  const nicholas = { name: "Nicholas, Bishop", memorial: "Saint Nicholas" };
+  assert.equal(on("2026-12-06", "mp", nicholas).section, "Advent");
+  assert.equal(on("2026-12-06", "ep", nicholas).section, "Advent");
+  const patrick = { name: "Patrick, Bishop", memorial: "Saint Patrick" };
+  assert.equal(on("2027-03-17", "mp", patrick).section, "Ash Wednesday and Lent");
+  const lucian = on("2026-01-08", "mp", { name: "Lucian, Priest and Martyr", memorial: "Saint Lucian" });
+  assert.equal(lucian.section, "Epiphany");
+  const baptist = {
+    name: "The Beheading of St. John Baptist",
+    memorial: "Saint John Baptist",
+  };
+  assert.ok(["Morning", "Through the Week"].includes(on("2026-08-29", "mp", baptist).section));
+  assert.equal(on("2026-08-29", "ep", baptist).section, "Evening");
+  // Saint Anne's name mentions the Blessed Virgin; her day is her own, and keeps the season's.
+  const anne = { name: "Anne, Mother of the Blessed Virgin Mary", memorial: "Saint Anne" };
+  assert.ok(["Morning", "Through the Week"].includes(on("2027-07-26", "mp", anne).section));
+  assert.equal(on("2027-07-26", "ep", anne).section, "Evening");
 
   const lent = on("2026-03-04", "mp");
   assert.equal(lent.section, "Ash Wednesday and Lent");

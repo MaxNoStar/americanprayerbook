@@ -18,8 +18,9 @@ export function OfficeSettings() {
         </Explain>
         <Check name="hymns">Hymn before Benedictus and Magnificat</Check>
         <Explain>
-          From The Hymnal, 1916. A red-letter day has its own hymn. A memorial day has a hymn for
-          that saint. Other days follow the season, and a green weekday is a morning or evening hymn.
+          From The Hymnal of 1916. A red-letter day has hymns of its own, as do the days of the
+          Blessed Virgin and of the archangels. A memorial keeps the hymns of the season, and an
+          ordinary weekday has a morning or an evening hymn.
         </Explain>
         <Check name="layReader">Said by a lay reader</Check>
         <Explain>

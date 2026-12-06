@@ -16,7 +16,7 @@ export const GUIDE_SECTIONS: GuideSection[] = [
     body: [
       "The Office tab is Morning Prayer and Evening Prayer. Choose the office at the top; today’s date is already set. The arrows turn the day, so you may pray yesterday’s or tomorrow’s office if you need to catch up.",
       "On a feast of a saint who has a collect in the 1928 book, that collect is the Collect of the Day. It is not said again afterwards. The lessons and psalms appointed for the feast are read that day. The common collect, with a blank for a saint’s name, is used only when a saint is remembered and the day is not already that feast.",
-      "Hymns, turned on, are read from The Hymnal of 1916: one before Benedictus at Morning Prayer, and one before Magnificat at Evening Prayer. A red-letter day has a hymn for that feast. A memorial day, when the common collect is said, has a hymn for that kind of saint. Any other day follows the season, so Lent is lenten and a green weekday is a morning or an evening hymn. The evening’s hymn is never the one read that morning.",
+      "Hymns, turned on, are read from The Hymnal of 1916: one before Benedictus at Morning Prayer, and one before Magnificat at Evening Prayer. A red-letter day has hymns for that feast, and the days of the Blessed Virgin and of the archangels have hymns of their own. A memorial, whose common collect follows the Collect of the Day, keeps the hymns of the season, as every other day does: in Lent they are lenten, and on an ordinary weekday they are hymns for the morning and the evening. The evening’s hymn is never the one read that morning.",
     ],
   },
   {

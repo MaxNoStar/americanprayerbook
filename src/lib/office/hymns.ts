@@ -45,7 +45,7 @@ function dayOfYear(date: Date): number {
   return Math.round((date.getTime() - start.getTime()) / 86400000);
 }
 
-/** A day that has its own hymns. A season is not one of these: Lent still yields to a memorial. */
+/** A day that has its own hymns. A memorial is not one of these: it keeps the season's. */
 function occasionSections(day: LiturgicalDay): string[] | null {
   const feast = day.holyDay ? FEAST_SECTION[day.holyDay.id] : undefined;
   if (feast) return [feast];
@@ -61,15 +61,16 @@ function occasionSections(day: LiturgicalDay): string[] | null {
   return null;
 }
 
-function memorialSections(name: string, memorial: string): string[] {
-  const s = `${name} ${memorial}`.toLowerCase();
-  if (/mary the virgin|blessed virgin|our lady|theotokos/.test(s)) return ["The Annunciation"];
-  if (/john baptist|the forerunner|beheading of st\.? john/.test(s)) return ["St. John Baptist"];
-  if (/\b(saint|st\.?) paul\b/.test(s)) return ["Conversion of St. Paul"];
-  if (/latin gate|john the evangelist/.test(s)) return ["St. John the Evangelist"];
-  if (/archangel|\b(michael|gabriel|raphael|uriel)\b|\bangel/.test(s)) return ["St. Michael and All Angels"];
-  if (/martyr/.test(s)) return ["St. Stephen", "All Saints"];
-  return ["All Saints"];
+/**
+ * A memorial in the devotional kalendar keeps the season's hymns, as its common
+ * collect follows the Collect of the Day. Only the days of the Blessed Virgin and of
+ * the archangels have hymns of their own. Saint Anne's name mentions the Blessed
+ * Virgin, but her day is her own, so the memorial is read, and not the name.
+ */
+function memorialSections(name: string, memorial: string): string[] | null {
+  if (/mary the virgin|blessed virgin|our lady|theotokos/i.test(memorial)) return ["The Annunciation"];
+  if (/\b(archangels?|angels?)\b/i.test(`${name} ${memorial}`)) return ["St. Michael and All Angels"];
+  return null;
 }
 
 function seasonSections(day: LiturgicalDay, office: OfficeId): string[] {
@@ -115,8 +116,9 @@ function poolOf(hymns: Hymn[], sections: string[]): Hymn[] {
 /**
  * Where Evening Prayer turns when the day's section has the one hymn, and Morning
  * Prayer has it. Friday keeps its hymn in the morning and has an Evening hymn. A
- * saint's day has one of the hymns for All Saints, but keeps the season's in
- * Christmastide, and from Septuagesima, when no Alleluia is said, as some of those do.
+ * saint's day, or a day of the Blessed Virgin or of the archangels, has one of the
+ * hymns for All Saints, but keeps the season's in Christmastide, and from
+ * Septuagesima, when no Alleluia is said, as some of those do.
  */
 function companionSections(day: LiturgicalDay, sections: string[]): string[] {
   if (sections.includes("Friday")) return ["Evening"];
@@ -135,9 +137,10 @@ function eveSections(day: LiturgicalDay, eve: LiturgicalDay | null): string[] | 
 }
 
 /**
- * The hymn appointed before Benedictus or Magnificat. Red-letter days win, then
- * memorials, then the season. Evening Prayer never repeats the morning's hymn: it
- * reads from the other half of the same section, or from a companion section.
+ * The hymn appointed before Benedictus or Magnificat. Red-letter days win, then the
+ * days of the Blessed Virgin and of the archangels, then the season, which a memorial
+ * keeps. Evening Prayer never repeats the morning's hymn: it reads from the other
+ * half of the same section, or from a companion section.
  */
 export function appointedHymn(
   hymns: Hymn[],
@@ -149,7 +152,8 @@ export function appointedHymn(
 ): Hymn | null {
   const ofDay = (which: OfficeId) =>
     occasionSections(day) ??
-    (devotion ? memorialSections(devotion.name, devotion.memorial) : seasonSections(day, which));
+    (devotion ? memorialSections(devotion.name, devotion.memorial) : null) ??
+    seasonSections(day, which);
   const salt = dayOfYear(date) + date.getFullYear();
   const at = (pool: Hymn[], index: number): Hymn | null => (pool.length ? pool[index % pool.length]! : null);
   const morning = at(poolOf(hymns, ofDay("mp")), salt);
