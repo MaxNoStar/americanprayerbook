@@ -7,6 +7,7 @@ import { VerseList } from "@/components/ui/verse-list";
 import { longDate } from "@/lib/office/calendar";
 import { TRANSLATION_LABEL, type LoadedVerse } from "@/lib/office/bible";
 import { LECTIONARY_LABEL, resolveOffice } from "@/lib/office/lectionary";
+import { todayIso } from "@/lib/office/today";
 import { useOfficeStore } from "@/lib/office/settings";
 import { useFontSizeClass } from "@/lib/office/use-font-size";
 import { useLesson } from "@/lib/office/use-lesson";
@@ -67,7 +68,7 @@ export function DailyLessonToolbar({
   const store = useOfficeStore();
   const dateIso = isoDate(date);
   const cal = resolveOffice(date, "mp", store).calendar;
-  const todayKey = isoDate(new Date());
+  const todayKey = todayIso();
 
   return (
     <>
