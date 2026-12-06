@@ -4,7 +4,7 @@ import { Notice } from "@/components/ui/notice";
 import { VerseList } from "@/components/ui/verse-list";
 import { GLORIA_PATRI } from "@/data/liturgy";
 import { loadPsalms } from "@/lib/office/bible";
-import { formatPsalmRef } from "@/lib/office/scripture";
+import { psalmRsvp } from "@/lib/office/psalm-rsvp";
 import type { PsalmRef, PsalmTextId, Translation } from "@/lib/office/types";
 import { useUiStore } from "@/lib/ui-store";
 import { useLoaded } from "@/lib/use-loaded";
@@ -29,22 +29,23 @@ export function PsalmSection({
     ),
   );
   const groups = loaded.state === "ready" ? loaded.value : [];
-  const verses = groups.flatMap((g) => g.verses);
 
   return (
     <section className="my-8" id="psalms">
-      <div className="mb-3 flex items-end justify-between gap-3">
-        <h3 className="font-display text-lg">The Psalms</h3>
-        <RsvpLaunch
-          disabled={!verses.length}
-          onClick={() =>
-            openRsvp({ title: psalms.map(formatPsalmRef).join("; "), subtitle: "The Psalms", verses })
-          }
-        />
-      </div>
+      <h3 className="mb-3 font-display text-lg">The Psalms</h3>
+      {/* Each psalm has its own reader, which ends with the Gloria Patri, as
+          the psalm does on the page. */}
       {groups.map((g) => (
         <div key={g.heading} className="my-6">
-          <h4 className="text-center font-display text-base">{g.heading}</h4>
+          <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
+            <h4 className="col-start-2 text-center font-display text-base">{g.heading}</h4>
+            <RsvpLaunch
+              className="justify-self-end"
+              label={`Read ${g.heading} one word at a time`}
+              disabled={!g.verses.length}
+              onClick={() => openRsvp(psalmRsvp(g))}
+            />
+          </div>
           {g.latin ? <p className="mb-3 text-center text-sm italic text-ink-soft">{g.latin}</p> : null}
           <VerseList look="psalm" verses={g.verses} />
           {g.verses.length ? null : <Notice>This Psalm could not be found in this translation.</Notice>}
