@@ -36,6 +36,16 @@ export function buildId(precache, content) {
   return sha(`${precache.join("\n")}\n${JSON.stringify(content)}`).slice(0, 12);
 }
 
+/**
+ * The release number, from package.json, shown in Settings. The Mac app is
+ * released under the same number: macApp/tools/make-dmg.sh reads it from here.
+ */
+export function releaseNumber(root = process.cwd()) {
+  const { version } = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+  if (!/^\d+\.\d+\.\d+$/.test(version ?? "")) throw new Error(`package.json has no release number: ${version}`);
+  return version;
+}
+
 /** The day of the commit being built, shown in Settings; null outside a checkout. */
 function commitDate() {
   try {
@@ -92,6 +102,7 @@ export function swManifest({ extra = [] } = {}) {
         .replace("self.__CONTENT__", JSON.stringify(content))
         .replace("self.__BUILD__", JSON.stringify(build))
         .replace("self.__DATE__", JSON.stringify(commitDate()))
+        .replace("self.__RELEASE__", JSON.stringify(releaseNumber()))
         .replace("self.__BASE__", JSON.stringify(base));
       writeFileSync(swPath, sw);
 
@@ -101,7 +112,7 @@ export function swManifest({ extra = [] } = {}) {
       writeFileSync(join(root, ".nojekyll"), "");
 
       console.log(
-        `  sw.js   precaching ${precache.length} shell files, versioning ${Object.keys(content).length} texts (build ${build}); wrote 404.html`,
+        `  sw.js   precaching ${precache.length} shell files, versioning ${Object.keys(content).length} texts (${releaseNumber()}, build ${build}); wrote 404.html`,
       );
     },
   };

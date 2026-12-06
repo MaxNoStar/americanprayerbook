@@ -25,6 +25,7 @@ const PRECACHE = self.__PRECACHE__;
 const CONTENT = self.__CONTENT__;
 const BUILD = self.__BUILD__;
 const DATE = self.__DATE__;
+const RELEASE = self.__RELEASE__;
 const BASE = self.__BASE__;
 
 const SHELL_CACHE = `daily-office-shell-${BUILD}`;
@@ -285,7 +286,7 @@ self.addEventListener("message", (event) => {
   } else if (type === "VERSION") {
     // Answered on the channel the page sent, so it can ask any worker:
     // the one in control, or one waiting to take over.
-    if (event.ports[0]) event.ports[0].postMessage({ build: BUILD ?? null, date: DATE ?? null });
+    if (event.ports[0]) event.ports[0].postMessage({ build: BUILD ?? null, date: DATE ?? null, release: RELEASE ?? null });
   } else if (type === "CLEAR_CONTENT") {
     event.waitUntil(
       caches.delete(CONTENT_CACHE).then(() => post({ type: "OFFLINE_STATUS", cached: 0, total: 0, ready: false })),

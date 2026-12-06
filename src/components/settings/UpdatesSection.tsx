@@ -37,7 +37,9 @@ export function UpdatesSection({ offline }: { offline: ReturnType<typeof useOffl
         <>
           {version ? (
             <p className="font-ui text-sm text-ink" data-testid="app-version">
-              {date ? `Version of ${date}` : "Version"}
+              {[version.release ? `Version ${version.release}` : "Version", date ? `of ${date}` : null]
+                .filter(Boolean)
+                .join(" ")}
               <span className="text-muted"> · {version.build.slice(0, 7)}</span>
             </p>
           ) : null}

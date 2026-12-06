@@ -109,8 +109,8 @@ export async function checkForUpdate(
   });
 }
 
-/** The build a worker carries, and the day it was made. */
-export type Version = { build: string; date: string | null };
+/** The build a worker carries, the day it was made, and its release number. */
+export type Version = { build: string; date: string | null; release: string | null };
 
 /** Ask a worker which build it is, over a channel of its own. */
 export function workerVersion(worker: ServiceWorker | null | undefined, timeout = 3000): Promise<Version | null> {
@@ -121,10 +121,14 @@ export function workerVersion(worker: ServiceWorker | null | undefined, timeout 
     channel.port1.onmessage = (event: MessageEvent) => {
       clearTimeout(timer);
       channel.port1.close();
-      const data = event.data as { build?: unknown; date?: unknown } | undefined;
+      const data = event.data as { build?: unknown; date?: unknown; release?: unknown } | undefined;
       resolve(
         typeof data?.build === "string"
-          ? { build: data.build, date: typeof data.date === "string" ? data.date : null }
+          ? {
+              build: data.build,
+              date: typeof data.date === "string" ? data.date : null,
+              release: typeof data.release === "string" ? data.release : null,
+            }
           : null,
       );
     };

@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { buildId, CONTENT_DIRS, contentVersions } from "../../../scripts/sw-manifest-plugin.mjs";
+import { buildId, CONTENT_DIRS, contentVersions, releaseNumber } from "../../../scripts/sw-manifest-plugin.mjs";
 
 const PUBLIC = fileURLToPath(new URL("../../../public/", import.meta.url));
 const SW = readFileSync(join(PUBLIC, "sw.js"), "utf8");
@@ -33,9 +33,16 @@ test("the versioned folders are exactly the ones the worker keeps across deploys
 });
 
 test("each build-time placeholder appears once in sw.js, so the build replaces the code", () => {
-  for (const name of ["PRECACHE", "CONTENT", "BUILD", "DATE", "BASE"]) {
+  for (const name of ["PRECACHE", "CONTENT", "BUILD", "DATE", "RELEASE", "BASE"]) {
     assert.equal(SW.split(`self.__${name}__`).length - 1, 1, name);
   }
+});
+
+test("the release number shown in Settings is package.json's, which the Mac app shares", () => {
+  const root = fileURLToPath(new URL("../../../", import.meta.url));
+  const { version } = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+  assert.match(version, /^\d+\.\d+\.\d+$/);
+  assert.equal(releaseNumber(root), version);
 });
 
 test("changing one text changes its version and the build, and nothing else", () => {

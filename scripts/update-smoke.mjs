@@ -205,6 +205,8 @@ try {
   await openSettings();
   await page.getByTestId("app-version").waitFor();
   check("Settings shows the running version", (await versionText()).includes(buildA.slice(0, 7)));
+  const release = JSON.parse(readFileSync(fileURLToPath(new URL("../package.json", import.meta.url)), "utf8")).version;
+  check(`Settings shows the release number, ${release}`, (await versionText()).startsWith(`Version ${release} of `), await versionText());
   await page.getByRole("button", { name: "Check for a new version" }).click();
   await page.getByText("You have the newest version.").waitFor({ timeout: 15000 });
   check("with nothing new, the check says so", true);
