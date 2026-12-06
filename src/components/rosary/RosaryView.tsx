@@ -145,10 +145,10 @@ export function RosaryView({
         {atStart ? (
           <p className="mb-8 font-ui text-xs text-muted leading-snug text-center">
             {kind === "anglican"
-              ? "The Cross, an invitatory bead, four cruciforms, and four weeks of seven: the Jesus Prayer and the Trisagion."
+              ? "The beads are the Cross, an invitatory bead, four cruciforms and four weeks of seven. The Trisagion is said on the cruciforms, and the Jesus Prayer on the weeks."
               : kind === "trent"
                 ? "The Hail Mary is the full form fixed by the time of Trent. The Glorious mysteries close with the Assumption and the Coronation, and the Luminous mysteries may also be said. The Fatima prayer follows each Glory be. Hail, holy Queen follows the decades."
-                : "The Pre-Trent rosary. The Hail Mary ends at the Holy Name. The last Glorious mysteries are the Communion of Saints and the coming of the new heaven and the new earth."}
+                : "In the Pre-Trent rosary the Hail Mary ends at the Holy Name, and the last Glorious mysteries are the Communion of Saints and the coming of the new heaven and the new earth."}
           </p>
         ) : null}
         {current.mystery ? (

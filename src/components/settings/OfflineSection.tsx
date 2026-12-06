@@ -62,10 +62,10 @@ export function OfflineSection({ offline }: { offline: ReturnType<typeof useOffl
           ) : null}
 
           <p className="mt-3 text-xs text-muted leading-relaxed">
-            The prayers, psalter, kalendar and hymnal are already on this device. The three Bible
-            translations, the Homilies, the Confessions and the Readings are about 13 MB more, and are
-            only saved when you ask.
-            {usage !== null ? ` Using ${mb(usage)} now.` : ""}
+            The prayers, psalter, kalendar and hymnal are already on this device. The Bible texts, the
+            Homilies, the Confessions and the Readings come to about 13 MB more, and are saved only
+            when asked for.
+            {usage !== null ? ` The book now takes ${mb(usage)} on this device.` : ""}
             {persisted ? " This device has been asked to keep it." : ""}
           </p>
 

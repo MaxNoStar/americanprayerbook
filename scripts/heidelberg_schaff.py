@@ -176,7 +176,7 @@ def build(path: Path) -> dict:
         "title": "The Heidelberg Catechism",
         "year": 1563,
         "kicker": "Reformed · 1563",
-        "blurb": "Written for the Palatinate. One hundred twenty-nine questions in three parts: misery, redemption, and thankfulness. English from Schaff’s Creeds of Christendom, public domain.",
+        "blurb": "Written for the Palatinate, in one hundred and twenty-nine questions in three parts: misery, redemption and thankfulness. The English is that of Schaff’s Creeds of Christendom, and is in the public domain.",
         "source": "English from Philip Schaff, The Creeds of Christendom, vol. III (1877). Public domain.",
         "parts": parts,
     }

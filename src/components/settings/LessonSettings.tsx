@@ -6,7 +6,7 @@ import { Check, Choice, Row } from "./controls";
 export function LessonSettings() {
   return (
     <>
-      <Row label="Bible" hint="Both public-domain translations include the Apocrypha.">
+      <Row label="Bible" hint="Both translations are in the public domain, and both include the Apocrypha.">
         <Choice
           name="translation"
           options={[
@@ -17,7 +17,7 @@ export function LessonSettings() {
       </Row>
       <Row
         label="Daily lessons"
-        hint="Cranmer’s original 1662 table (civil year), the 1871 revised tables printed in later 1662 books, or the American Christian-year lectionary — the 1945 revision, as carried in 1928 Prayer Books printed from that year on."
+        hint="The American lectionary follows the Christian year, in the revision of 1945 carried in 1928 Prayer Books printed from that year on. Cranmer’s original table of 1662 follows the civil year, as do the revised tables of 1871 printed in later 1662 books."
       >
         <Choice
           name="lectionary"
@@ -30,7 +30,7 @@ export function LessonSettings() {
       </Row>
       <Row
         label="Psalm cycle"
-        hint="Which Psalms are appointed: the thirty-day cycle, or the same American lectionary tables used for the lessons."
+        hint="The psalms may be appointed by the thirty-day cycle, or by the same American lectionary tables that appoint the lessons."
       >
         <Choice
           name="psalter"
@@ -42,7 +42,7 @@ export function LessonSettings() {
       </Row>
       <Row
         label="Psalm text"
-        hint="The Coverdale Psalter printed in the 1928 Prayer Book, or the Psalms from the Bible you have selected."
+        hint="The psalms may be read in the Coverdale Psalter printed in the 1928 Prayer Book, or in the Bible chosen above."
       >
         <Choice
           name="psalmText"
@@ -54,7 +54,7 @@ export function LessonSettings() {
       </Row>
       <Row
         label="Sundays & holy days"
-        hint="Proper lessons and psalms for red-letter days, from either tradition."
+        hint="The proper lessons and psalms for red-letter days may be taken from either book."
       >
         <Choice
           name="propers"
@@ -80,9 +80,9 @@ function DevotionalKalendar() {
       <p className="font-ui text-[0.65rem] uppercase tracking-[0.16em] text-rubric">Optional</p>
       <p className="mt-1 font-display text-2xl leading-tight text-ink">Devotional kalendar</p>
       <p className="mt-2 text-sm leading-snug text-ink-soft">
-        Saints of the East, the West, and the old English black-letter days, with Cranmer, Luther,
-        Calvin, and the English martyrs. A red-letter day keeps its own collect. The common collect
-        is said after it, and names everyone the day remembers.
+        The saints of the East and the West and the old English black-letter days are remembered,
+        with Cranmer, Luther, Calvin and the English martyrs. A red-letter day keeps its own collect,
+        and the common collect is said after it, naming everyone the day remembers.
       </p>
       <div className="mt-3">
         <Segmented
@@ -106,9 +106,9 @@ function OfficeReadingCard() {
       <p className="font-ui text-[0.65rem] uppercase tracking-[0.16em] text-rubric">Optional</p>
       <p className="mt-1 font-display text-2xl leading-tight text-ink">A Reading</p>
       <p className="mt-2 text-sm leading-snug text-ink-soft">
-        After the Creed, a passage from the Fathers, the Reformers or the English divines, as the Office
-        of Readings has. On Sundays and holy days it is a homily on the Gospel of the day, read at
-        Morning Prayer; on other days, a commentary on one of the Psalms appointed.
+        A passage from the Fathers, the Reformers or the English divines is read after the Creed, as in
+        the Office of Readings. On Sundays and holy days it is a homily on the Gospel of the day, read
+        at Morning Prayer, and on other days a commentary on one of the psalms appointed.
       </p>
       <div className="mt-3">
         <Segmented

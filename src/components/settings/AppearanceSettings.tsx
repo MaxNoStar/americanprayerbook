@@ -9,7 +9,7 @@ export function AppearanceSettings() {
     <>
       <Row
         label="Appearance"
-        hint="Auto follows your device. The office is often said before dawn and after dark."
+        hint="Auto follows the device, which suits an office often said before dawn and after dark."
       >
         <Choice
           name="theme"
@@ -22,7 +22,7 @@ export function AppearanceSettings() {
       </Row>
       <Row
         label="RSVP reading"
-        hint="One word at a time, for a Bible chapter, a daily lesson, or a homily part. Speed is words a minute."
+        hint="A Bible chapter, a daily lesson or a part of a homily is shown one word at a time. The pace is given in words a minute."
       >
         <Segmented
           look="panel"

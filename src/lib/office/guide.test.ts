@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { GUIDE_INTRO, GUIDE_SECTIONS } from "../../data/guide.ts";
 
 test("first-time guide explains the office, settings, rosary, articles, and privacy", () => {
-  assert.match(GUIDE_INTRO.kicker ?? "", /First time/i);
+  assert.match(GUIDE_INTRO.kicker ?? "", /Before you begin/);
   assert.match(GUIDE_INTRO.lead, /1928/);
   assert.match(GUIDE_INTRO.lead, /Homilies/);
   const titles = GUIDE_SECTIONS.map((s) => s.title);
@@ -23,7 +23,7 @@ test("first-time guide explains the office, settings, rosary, articles, and priv
   assert.match(all, /Coverdale/);
   assert.match(all, /RSVP/);
   assert.match(all, /skip a verse/);
-  assert.match(all, /Drag the bar/);
+  assert.match(all, /bar may be dragged/);
   assert.match(all, /without an internet connection/);
   assert.match(all, /Home Screen/);
   assert.match(all, /Safari/);
@@ -58,7 +58,8 @@ test("first-time guide explains the office, settings, rosary, articles, and priv
   assert.match(all, /1871/);
   assert.match(all, /lessons appointed for the day/);
   assert.match(GUIDE_INTRO.lead, /confessions/);
-  assert.match(all, /A Reading — off, or after the Creed/);
+  assert.match(all, /A Reading may be left off/);
+  assert.match(all, /after the Creed at Morning Prayer, at Evening Prayer, or at both/);
   assert.match(all, /homily on the Gospel of the day/);
   assert.match(all, /Luther or Calvin/);
 });

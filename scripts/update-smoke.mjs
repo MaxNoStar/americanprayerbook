@@ -256,7 +256,7 @@ try {
   check("offline, the saved copy is reported whole", await waitForReadyOffline());
   await page.getByRole("button", { name: "Check for a new version" }).click();
   const saysOffline = await page
-    .getByText("You’re offline. Connect and try again.")
+    .getByText("This device is offline. Try again once it is connected.")
     .waitFor({ timeout: 15000 })
     .then(() => true)
     .catch(() => false);
@@ -276,7 +276,7 @@ try {
   down = true;
   await page.getByRole("button", { name: "Check for a new version" }).click();
   const saysFailed = await page
-    .getByText("Couldn’t reach the site. Try again later.")
+    .getByText("The site could not be reached. Try again later.")
     .waitFor({ timeout: 15000 })
     .then(() => true)
     .catch(() => false);

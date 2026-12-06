@@ -71,7 +71,7 @@ export function HymnalView({
               </div>
             ) : (
               <p className="mb-4 text-sm text-ink-soft">
-                Hymns at the office are turned off. The book is still here to read.
+                Hymns are turned off at the office, but the hymnal may still be read here.
               </p>
             )}
             <input

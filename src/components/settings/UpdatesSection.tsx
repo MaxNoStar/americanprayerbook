@@ -31,7 +31,7 @@ export function UpdatesSection({ offline }: { offline: ReturnType<typeof useOffl
 
       {!supported || !registered ? (
         <p className="text-xs text-muted leading-relaxed">
-          This browser gets the newest version whenever the page is reloaded.
+          In this browser the newest version is loaded whenever the page is reloaded.
         </p>
       ) : (
         <>
@@ -72,12 +72,12 @@ export function UpdatesSection({ offline }: { offline: ReturnType<typeof useOffl
                 ) : check === "offline" ? (
                   <>
                     <CloudOff className="size-4 text-muted" aria-hidden />
-                    You’re offline. Connect and try again.
+                    This device is offline. Try again once it is connected.
                   </>
                 ) : check === "failed" ? (
                   <>
                     <TriangleAlert className="size-4 text-muted" aria-hidden />
-                    Couldn’t reach the site. Try again later.
+                    The site could not be reached. Try again later.
                   </>
                 ) : null}
               </p>
@@ -85,8 +85,8 @@ export function UpdatesSection({ offline }: { offline: ReturnType<typeof useOffl
           )}
 
           <p className="mt-2 text-xs text-muted leading-relaxed">
-            Updating keeps your settings, prayer lists and anything saved for offline. Texts that
-            were corrected are fetched again.
+            An update keeps the settings, the prayer lists and everything saved for offline use. Any
+            text that has been corrected is fetched again.
           </p>
         </>
       )}
