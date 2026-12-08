@@ -5,6 +5,7 @@ import {
   clearOfflineContent,
   downloadForOffline,
   estimateUsage,
+  hasUpdateWaiting,
   INITIAL_STATUS,
   registerOffline,
   requestPersistence,
@@ -62,7 +63,7 @@ export function useOffline() {
     // A version that turned up by itself is offered in a notice, once: a
     // version the reader put off waits in Settings, and is not offered again.
     const offerWaiting = async (registration: ServiceWorkerRegistration) => {
-      if (byHand.current || !registration.waiting) return;
+      if (byHand.current || !hasUpdateWaiting(registration)) return;
       const waiting = await workerVersion(registration.waiting);
       if (!live || byHand.current || !shouldOffer(waiting?.build, putOffBuild())) return;
       setOffer(waiting);
@@ -95,9 +96,10 @@ export function useOffline() {
       if (live) setStatus((s) => ({ ...s, persisted }));
 
       // A version already waiting at launch, or one the browser's own check
-      // found as the page loaded.
+      // found as the page loaded. Not the first worker of a first visit,
+      // which passes through waiting with nothing running before it.
       const notifyWaiting = () => {
-        if (!registration.waiting || !live) return;
+        if (!hasUpdateWaiting(registration) || !live) return;
         setStatus((s) => ({ ...s, updateReady: true }));
         void offerWaiting(registration);
       };

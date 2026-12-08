@@ -8,6 +8,8 @@
  * their offline copy whole, and a corrected text replaced. Deploys D and E
  * check the notice that offers a version found without the reader asking:
  * that Later puts it off for good, and that the next version is offered.
+ * The first visit is served slowly, as on a phone, to check that saving the
+ * book for the first time is not taken for a new version.
  *
  * It serves the build itself, the way GitHub Pages does (max-age=600, ETags,
  * 404.html for unknown paths), so no preview server is needed:
@@ -67,6 +69,8 @@ let overlay = {};
 let requests = [];
 let down = false;
 let gone = false;
+/** Milliseconds to hold back every file but the page itself, as a slow connection would. */
+let slow = 0;
 
 const TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -83,6 +87,7 @@ const TYPES = {
 const server = createServer(async (req, res) => {
   const path = decodeURIComponent(new URL(req.url, "http://x").pathname);
   requests.push(path);
+  if (slow && path !== "/office") await new Promise((resolve) => setTimeout(resolve, slow));
   if (gone) {
     req.socket.destroy();
     return;
@@ -181,8 +186,17 @@ async function updateTo(label, build) {
 
 try {
   // ---- deploy A: first visit, a setting changed, everything saved ----
+  // Served slowly, the first worker is still being installed when the page
+  // starts to listen, and passes through "waiting" while the page watches.
+  slow = 150;
   await page.goto(`${BASE}/office`, { waitUntil: "networkidle" });
-  await page.waitForFunction(() => navigator.serviceWorker.controller !== null, null, { timeout: 15000 });
+  await page.waitForFunction(() => navigator.serviceWorker.controller !== null, null, { timeout: 30000 });
+  slow = 0;
+  await page.waitForTimeout(2000);
+  check(
+    "a first visit offers no new version",
+    await page.getByRole("dialog", { name: "A new version is ready" }).isHidden(),
+  );
 
   await page.evaluate((key) => {
     const saved = JSON.parse(localStorage.getItem(key) ?? '{"state":{},"version":3}');

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { applyUpdate, checkForUpdate } from "./offline.ts";
+import { applyUpdate, checkForUpdate, hasUpdateWaiting } from "./offline.ts";
 
 /** A stand-in for a ServiceWorker: a state, and statechange listeners. */
 class FakeWorker extends EventTarget {
@@ -19,9 +19,17 @@ class FakeWorker extends EventTarget {
   }
 }
 
-/** A registration whose update() finds `found` (or nothing, or throws). */
-function registration(found: FakeWorker | null | Error, waiting: FakeWorker | null = null) {
+/**
+ * A registration whose update() finds `found` (or nothing, or throws). A version
+ * is running, unless `active` is null, as on a first visit.
+ */
+function registration(
+  found: FakeWorker | null | Error,
+  waiting: FakeWorker | null = null,
+  active: FakeWorker | null = new FakeWorker("activated"),
+) {
   const reg = {
+    active,
     installing: null as FakeWorker | null,
     waiting,
     updates: 0,
@@ -107,6 +115,30 @@ test("a check the server does not answer says offline if the connection dropped,
   assert.equal(await checkForUpdate(dropping, { online: () => up }), "offline");
   assert.equal(await checkForUpdate(registration(new Error("network")), { online }), "failed");
   assert.equal(await checkForUpdate(null, { online }), "failed");
+});
+
+test("a worker waiting behind the running one is a new version", () => {
+  const running = new FakeWorker("activated");
+  const waiting = new FakeWorker("installed");
+  assert.equal(hasUpdateWaiting({ active: running, waiting } as unknown as ServiceWorkerRegistration), true);
+  assert.equal(hasUpdateWaiting({ active: running, waiting: null } as unknown as ServiceWorkerRegistration), false);
+  assert.equal(hasUpdateWaiting(null), false);
+});
+
+test("on a first visit, the first worker passing through waiting is not a new version", async () => {
+  const first = new FakeWorker("installed");
+  assert.equal(hasUpdateWaiting({ active: null, waiting: first } as unknown as ServiceWorkerRegistration), false);
+  const reg = registration(null, first, null);
+  assert.equal(await checkForUpdate(reg, { online }), "current");
+  assert.equal(await checkForUpdate(reg, { online: offline }), "offline");
+});
+
+test("a check made while the book is first being saved finds the newest version", async () => {
+  const first = new FakeWorker("installing");
+  const reg = registration(first, null, null);
+  const result = checkForUpdate(reg, { online });
+  setTimeout(() => first.become("installed"), 5);
+  assert.equal(await result, "current");
 });
 
 test("applying an update tells only the waiting worker, and reloads once", async () => {

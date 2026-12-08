@@ -65,7 +65,19 @@ export function clearOfflineContent() {
 export type UpdateCheck = "current" | "ready" | "offline" | "failed";
 
 /** The parts of a registration a check uses, so tests can stand one in. */
-type Registration = Pick<ServiceWorkerRegistration, "installing" | "waiting" | "update">;
+type Registration = Pick<ServiceWorkerRegistration, "active" | "installing" | "waiting" | "update">;
+
+/**
+ * Whether a new version is waiting to take over from the one running.
+ *
+ * On a first visit there is nothing running, and the first worker passes
+ * through "waiting" for a moment on its way to becoming active. That is the
+ * book being saved for the first time, not a new version of it: on a phone,
+ * where saving takes some seconds, it used to raise the update notice at once.
+ */
+export function hasUpdateWaiting(reg: Pick<Registration, "active" | "waiting"> | null): boolean {
+  return !!reg?.waiting && !!reg.active && reg.active !== reg.waiting;
+}
 
 /**
  * Ask the server whether there is a newer build, and wait until it is
@@ -89,17 +101,20 @@ export async function checkForUpdate(
   } = {},
 ): Promise<UpdateCheck> {
   if (!reg) return "failed";
-  if (reg.waiting && !pastWaiting) return "ready";
+  if (hasUpdateWaiting(reg) && !pastWaiting) return "ready";
   // Say so at once, rather than after a network timeout.
-  if (!online()) return reg.waiting ? "ready" : "offline";
+  if (!online()) return hasUpdateWaiting(reg) ? "ready" : "offline";
   try {
     await reg.update();
   } catch {
-    if (reg.waiting) return "ready";
+    if (hasUpdateWaiting(reg)) return "ready";
     return online() ? "failed" : "offline";
   }
   const worker = reg.installing;
-  if (!worker) return reg.waiting ? "ready" : "current";
+  if (!worker) return hasUpdateWaiting(reg) ? "ready" : "current";
+  // With nothing running yet, the worker installing is the book's first, and
+  // the newest there is.
+  const found: UpdateCheck = reg.active ? "ready" : "current";
 
   return new Promise<UpdateCheck>((resolve) => {
     const settle = (result: UpdateCheck) => {
@@ -108,8 +123,8 @@ export async function checkForUpdate(
       resolve(result);
     };
     const onChange = () => {
-      if (worker.state === "installed" || worker.state === "activated") settle("ready");
-      else if (worker.state === "redundant") settle(reg.waiting ? "ready" : "failed");
+      if (worker.state === "installed" || worker.state === "activated") settle(found);
+      else if (worker.state === "redundant") settle(hasUpdateWaiting(reg) ? "ready" : "failed");
     };
     const timer = setTimeout(() => settle("failed"), timeout);
     worker.addEventListener("statechange", onChange);
