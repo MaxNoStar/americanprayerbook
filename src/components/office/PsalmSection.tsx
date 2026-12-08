@@ -33,8 +33,8 @@ export function PsalmSection({
   return (
     <section className="my-8" id="psalms">
       <h3 className="mb-3 font-display text-lg">The Psalms</h3>
-      {/* Each psalm has its own reader, which ends with the Gloria Patri, as
-          the psalm does on the page. */}
+      {/* Each psalm has its own reader, which reads the psalm's verses only:
+          the Gloria Patri after it is said from the page. */}
       {groups.map((g) => (
         <div key={g.heading} className="my-6">
           <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
