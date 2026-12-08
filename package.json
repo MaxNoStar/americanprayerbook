@@ -15,7 +15,8 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "test:offline": "node scripts/offline-smoke.mjs",
-    "test:update": "node scripts/update-smoke.mjs"
+    "test:update": "node scripts/update-smoke.mjs",
+    "screenshots": "node scripts/screenshots.mjs"
   },
   "dependencies": {
     "@fontsource/eb-garamond": "^5.3.0",
