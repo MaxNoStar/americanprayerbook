@@ -1,7 +1,9 @@
 import raw from "./hymnal1916.json" with { type: "json" };
 import { eveOf } from "../lib/office/calendar.ts";
 import { appointedHymn, type Hymn } from "../lib/office/hymns.ts";
+import { saintForHymns } from "../lib/office/proper-saint.ts";
 import type { LiturgicalDay, OfficeId } from "@/lib/office/types";
+import type { KalendarDay } from "./sanctorale.ts";
 
 const file = raw as { sections: string[]; hymns: Hymn[] };
 
@@ -9,11 +11,8 @@ const file = raw as { sections: string[]; hymns: Hymn[] };
 export const HYMNAL_SECTIONS: string[] = file.sections;
 export const HYMNS: Hymn[] = file.hymns;
 
-export function hymnFor(
-  date: Date,
-  office: OfficeId,
-  day: LiturgicalDay,
-  devotion: { name: string; memorial: string } | null,
-): Hymn | null {
-  return appointedHymn(HYMNS, date, office, day, devotion, office === "ep" ? eveOf(date) : null);
+/** The hymn of the office, with the saint of the devotional kalendar when it is kept. */
+export function hymnFor(date: Date, office: OfficeId, day: LiturgicalDay, devotion: KalendarDay | null): Hymn | null {
+  const saint = devotion ? saintForHymns(day, devotion) : null;
+  return appointedHymn(HYMNS, date, office, day, saint, office === "ep" ? eveOf(date) : null);
 }

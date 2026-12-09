@@ -513,8 +513,12 @@ export function liturgicalDay(input: Date): LiturgicalDay {
     collects = [collectId];
   }
 
-  // The Collects the rubrics order to be said after the Collect of the day.
+  // The Collects the rubrics order to be said after the Collect of the day. They are
+  // kept apart as well, for a saint's proper collect that takes the place of the
+  // Collect of the day and is followed by them all.
+  const seasonalCollects: string[] = [];
   const also = (id: string) => {
+    seasonalCollects.push(id);
     const same = id === "christmas" && collects.includes("christmas-1"); // one text, two titles
     if (!same && !collects.includes(id)) collects.push(id);
   };
@@ -552,6 +556,7 @@ export function liturgicalDay(input: Date): LiturgicalDay {
     saint: observeHoly && holy?.memorial ? { name: holy.name, memorial: holy.memorial } : null,
     collectId: isThanksgiving ? "thanksgiving" : observeHoly && holy ? holy.collectId : collectId,
     collects,
+    seasonalCollects,
     color: isThanksgiving ? "white" : observeHoly && holy ? holy.color : color,
     isFast,
     isEmberDay,

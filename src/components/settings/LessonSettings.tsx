@@ -81,8 +81,10 @@ function DevotionalKalendar() {
       <p className="mt-1 font-display text-2xl leading-tight text-ink">Devotional kalendar</p>
       <p className="mt-2 text-sm leading-snug text-ink-soft">
         The saints of the East and the West and the old English black-letter days are remembered,
-        with Cranmer, Luther, Calvin and the English martyrs. A red-letter day keeps its own collect,
-        and the common collect is said after it, naming everyone the day remembers.
+        with Cranmer, Luther, Calvin and the English martyrs. Where an older book has left a collect
+        for the saint, it is said, on an ordinary weekday in the place of the Collect of the Day;
+        otherwise the common collect is said after the Collect of the Day, naming everyone the day
+        remembers. A red-letter day keeps its own collect, and the saint’s follows it.
       </p>
       <div className="mt-3">
         <Segmented

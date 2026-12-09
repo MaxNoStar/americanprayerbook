@@ -529,6 +529,124 @@ untouched.
 `src/lib/office/lectionary.ts` (`fillGap1662`), pinned by `resolve-office.test.ts`, which
 reads every office from 2000 to 2100.
 
+### 21. Proper collects for the saints of the devotional kalendar — *added*
+
+Until now every saint of the devotional kalendar had the same text: the 1928 collect "A
+Saint's Day", with the saint's name set into its blank, said after the Collect of the Day in
+a section of its own. **A saint for whom an older book has left a collect now has it**, and
+where it is said depends on the day:
+
+| The day | Where the saint's collect is said | The hymn |
+|---|---|---|
+| No proper collect | After the Collect of the Day, as before | As before |
+| An ordinary weekday | First, in the place of the Collect of the Day; the collects of the season (Advent, Christmas, Lent and the rest) follow it | Of the saint's theme |
+| A Sunday | After the Sunday's collect or collects | Of the day or the season |
+| A Sunday that is a day of the Blessed Virgin | First; the Sunday's collect and the collects of the season follow it | Of the Blessed Virgin |
+
+A weekday that has a collect of its own is kept as a Sunday is: Ash Wednesday, the days of
+Holy Week, the Monday and Tuesday in Easter Week and in Whitsun Week, Ascension Day, the
+Ember and Rogation Days, Independence Day, Thanksgiving Day, and a red-letter Holy Day,
+whether on its own date or moved. So is Evening Prayer on the eve of a Sunday or a feast,
+when the morrow's Collect is said. On a day the kalendar shares between saints, where the
+collect names only one of them, that collect is said by the rule above and the common
+collect follows it, naming the others. The Second Sunday in Advent may fall on 8 December:
+the Conception is then said first, as on any other Sunday.
+
+**Which text.** For each day the books were searched in this order, and only books printed
+before 1931 are used:
+
+1. The Anglican books: the Prayer Book of 1549, the English Prayer Book of 1928, and the
+   Scottish Prayer Book of 1929.
+2. For a saint of the old English kalendar, the Sarum Missal, in the translation of F. E.
+   Warren (1911).
+3. For a saint added to the Western kalendar after the Middle Ages, and for a few older ones
+   whom Sarum does not keep, the Anglican Missal (1921), whose English is that of the Roman
+   Missal.
+
+Its "by the prayers" or "by the merits" is kept as printed, as the Marian anthems already
+are. No text is newly translated. The words are the book's own; only these things are
+changed, so that each collect is printed as the others in this book are: the first word is
+set in capitals, a space before a colon or a semicolon is closed up, and where the book gives
+only the first words of the ending ("Through etc.", "Who livest etc."), or none, the ending is
+written out in full.
+
+Ninety of the 117 days have a collect of their own:
+
+| The book | The days |
+|---|---|
+| The Scottish Book of Common Prayer (Cambridge, 1929) | The Visitation, the Falling Asleep, the Nativity and the Conception of the Blessed Virgin Mary; St. John before the Latin Gate; the Beheading of St. John Baptist; Patrick, Columba and Ninian |
+| The English Prayer Book of 1928 | Mary Magdalene |
+| The Sarum Missal in English, tr. Warren (London, 1911) | Hilary, Prisca, Wulfstan, Fabian, Agnes, Vincent, Brigid, Blasius, Agatha, Scholastica, Valentine, David, Chad, Perpetua, Gregory the Great, Edward the Martyr, Cuthbert, Benedict, Gabriel, Richard, Ambrose, Alphege, George, Dunstan, Aldhelm, Augustine of Canterbury, Nicomede, Boniface, Basil, Alban, the Translation of Edward, the Commemoration of St. Paul, the Translation of Martin, Swithun, Margaret, Anne, Pantaleon, Oswald, Laurence, Augustine of Hippo, Giles, Lambert, Jerome, Remigius, Faith, Denys, Edward the Confessor, Etheldreda, Raphael, Crispin and Crispinian, Leonard, Martin, Britius, Machutus, Hugh, Edmund, Cecilia, Clement, Catherine, Barbara, Nicholas, Lucy, Thomas of Canterbury, and Silvester |
+| The Anglican Missal (London, 1921) | John Chrysostom, Thomas Aquinas, Francis de Sales, the Forty Martyrs of Sebaste, Joseph, Catherine of Siena, Monnica, Bede, Anthony of Padua, Irenaeus, Ignatius Loyola, Francis of Assisi, Teresa of Avila, the Entry of the Blessed Virgin Mary into the Temple, Francis Xavier, and John of the Cross |
+
+Notes on the sources:
+
+- **The Scottish book of 1929** is read in a scan of its first printing. A transcription
+  found online follows a later printing, which adds a collect for the Falling Asleep; that
+  collect is not in the book of 1929 and is not used. The book of 1929 appoints its collect
+  for the Nativity of the Blessed Virgin "also for use on August 15 and December 8", and so it
+  is said on all three days. It asks for purity and humility, and teaches nothing of the
+  manner of her conception or of her death, which fits the names the kalendar gives those
+  days. Its one collect for Kentigern, Patrick, Columba and Ninian reads "in this our land [or
+  in these islands]"; this book says "in these islands", and sets in the saint's name. For
+  St. John before the Latin Gate it appoints the Collect of St. John's Day, 27 December.
+- **The English book of 1928** is used for Mary Magdalene. The Prayer Book of 1549 also has a
+  collect for her day, but it is passed over, because it could not be printed here without
+  being respelt. A set of collects for the lesser feasts that some transcriptions print as an
+  appendix to the book of 1928 comes from the drafts of that book, not from the book as it was
+  printed, and is not used.
+- **The Sarum Missal** keeps some saints on another day, or only as a memory, and its collect
+  is used on the kalendar's day: Alban (22 June in Sarum), Pantaleon (a memory on 28 July) and
+  Hilary (a memory in the octave of the Epiphany). The collects for Gabriel, Raphael and
+  Barbara are those of their votive Masses. The collect for Fabian names Sebastian with him,
+  as Sarum keeps them together. The collect for Raphael names him only as "the blessed
+  archangel" who guided Tobias. The collect for Richard is printed with no ending, and the
+  usual one is supplied.
+- **The Anglican Missal** keeps the Forty Martyrs on 10 March, a day after this kalendar.
+
+The other 27 days keep the common collect:
+
+- **The Reformers and the martyrs of the Reformation** (John Rogers, Laurence Saunders, John
+  Hooper and Rowland Taylor, Martin Luther, Robert Ferrar, Hugh Latimer and Nicholas Ridley):
+  no book before 1931 gives them a collect.
+- **The saints of the East** (Seraphim of Sarov, Gregory the Theologian, the Three Hierarchs,
+  the Finding of the Head of the Forerunner, Mark of Athens, Constantine and Helen): their
+  own books have troparia, not collects, and no Western book was found that has them.
+- **Uriel**: no book has him.
+- **Only a common collect** (Lucian, Polycarp, Anselm, Athanasius, Martha, Clare, Bernard,
+  and Ignatius of Antioch): the books give only the common collect of a martyr, a doctor or a
+  virgin, which says no more than this book's own.
+- **Another saint, or another rite.** For Antony the Great, Sarum has only a votive Mass
+  against a disease; for Leo the Great, a collect of Leo II; for Cyprian, a collect of
+  Cyprian of Antioch.
+- **Not found** in any of these books: Aidan, Theodore of Tarsus, and Alfred and Demetrius.
+
+On a shared day where the collect names only one saint, the others (Anskar, Thomas Cranmer,
+John Calvin, John Frith, Elijah, William Tyndale, Hilda, and Clement of Alexandria) are
+named in the common collect that follows it.
+
+**The hymns** come from the Hymnal of 1916, the one book the app holds. Each saint with a
+proper collect is given a theme (martyrs; bishops, priests and deacons; teachers of the
+faith; those who carried the Gospel to a people; virgins and holy women; abbots, monks and
+friars; other confessors, kings among them; the Blessed Virgin; the archangels), and each
+theme a few hymns from the book's own sections, read for their words. Three days take the
+hymns of a feast the book has a section for: St. John before the Latin Gate takes St. John's
+hymn with those of the teachers; the Commemoration of St. Paul, the hymns of his Conversion;
+and the Beheading of St. John Baptist, his hymn with those of the martyrs. No hymn of more
+than nine verses is used, and a theme hymn with an Alleluia is passed over from Septuagesima
+until Easter, as the companion hymns for All Saints already are. When the saint's collect follows the day's, the hymn is the
+day's or the season's, even for an archangel.
+
+Judgments, said so they can be overruled. A weekday in the week after Ash Wednesday or
+Ascension Day, and in the octave of Christmas, is an ordinary weekday here: the season's
+collect it would say is said after the saint's. The theme given to each saint, and the
+hymns given to each theme, are this book's choice and none of the sources'.
+
+`src/data/proper-collects.ts` holds the texts, their sources and their themes;
+`src/lib/office/proper-saint.ts` (`collectsAt`, `properLeads`) decides where the collect is
+said, and `src/lib/office/hymns.ts` the hymn. They are pinned by `proper-saint.test.ts`,
+`proper-collects.test.ts` and `hymns.test.ts`.
+
 ## Open
 
 ### A. Ember Days when the anchor date is itself a Wednesday

@@ -1,13 +1,12 @@
-import { getCollect, saintMemorialCollect } from "../../data/collects.ts";
 import { hymnFor } from "../../data/hymnal.ts";
 import * as L from "../../data/liturgy.ts";
 import { MARIAN_ANTHEM_OMITTED, marianAnthem } from "../../data/marian.ts";
 import { devotionalOn, type KalendarDay } from "../../data/sanctorale.ts";
 import { afterCollects, conditionsAndThanksgiving } from "./after-collects.ts";
 import { prayer, rubricPrinter, type Block, type OfficeChoices, type PrintRubric } from "./blocks.ts";
-import { officeCollects } from "./calendar.ts";
 import { officeParts, officePsalms, type OfficeParts } from "./compact-office.ts";
 import { resolveOffice } from "./lectionary.ts";
+import { collectsAt } from "./proper-saint.ts";
 import { officeReading } from "./readings.ts";
 import { isEasterDay, mayOmitVenite, sentenceOccasion, veniteAntiphon } from "./seasonal.ts";
 import type { LiturgicalDay, OfficeId, ResolvedOffice, Settings } from "./types";
@@ -294,7 +293,7 @@ function prayers(context: Context): Block[] {
 }
 
 function collects({ date, office, parts, devotion, rubric }: Context): Block[] {
-  const appointed = officeCollects(date, office);
+  const appointed = collectsAt(date, office, parts.devotion ? devotion : null);
   const blocks: Block[] = [
     {
       kind: "section",
@@ -302,18 +301,21 @@ function collects({ date, office, parts, devotion, rubric }: Context): Block[] {
       blocks: [
         { kind: "heading", text: "The Collect of the Day" },
         ...(appointed.eve ? rubric(L.RUBRICS.collectOfTheEve) : []),
-        { kind: "collects", collects: appointed.collects.map((id) => ({ id, ...getCollect(id) })) },
+        { kind: "collects", collects: appointed.collects },
       ],
     },
   ];
-  if (devotion && parts.devotion) {
+  // The saint’s collect, when it is not already said as the Collect of the Day; or, on a
+  // shared day whose proper stands first, the common collect for the others.
+  const saint = appointed.saint;
+  if (saint && saint.section.length) {
     blocks.push({
       kind: "section",
       id: "saint",
       blocks: [
         { kind: "overline", text: "A Saint’s Day" },
-        { kind: "heading", text: devotion.name, rank: "saint" },
-        { kind: "said", text: saintMemorialCollect(devotion.memorial, devotion.plural), asSet: true },
+        { kind: "heading", text: saint.devotion.name, rank: "saint" },
+        ...saint.section.map((text): Block => ({ kind: "said", text, asSet: true })),
       ],
     });
   }

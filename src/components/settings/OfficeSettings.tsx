@@ -18,8 +18,9 @@ export function OfficeSettings() {
         </Explain>
         <Check name="hymns">Hymn before Benedictus and Magnificat</Check>
         <Explain>
-          The hymns are taken from the Hymnal of 1916. A red-letter day has hymns of its own, as do
-          the days of the Blessed Virgin and of the archangels; a memorial keeps the hymns of the
+          The hymns are taken from the Hymnal of 1916. A red-letter day has hymns of its own. When a
+          saint’s own collect is said first, the hymn is chosen for the saint, and the days of the
+          Blessed Virgin and of the archangels have hymns of their own; otherwise the hymns are of the
           season, and an ordinary weekday has a morning or an evening hymn.
         </Explain>
         <Check name="layReader">Said by a lay reader</Check>

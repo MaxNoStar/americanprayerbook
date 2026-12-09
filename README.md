@@ -138,6 +138,10 @@ the book offers a choice, the choice is made in the office itself: Te Deum or
 Benedicite, the Apostles' or the Nicene Creed, the Prayers or the Litany after
 the third collect. On a saint's day the collect, lessons and psalms of the feast
 are read, and a hymn from 1916 may stand before Benedictus and Magnificat.
+Where a saint of the devotional kalendar has a collect of its own from an older
+book, it is said: on an ordinary weekday in the place of the Collect of the
+Day, with the seasonal collects after it, and on a Sunday after the Sunday's
+collect, except on a day of the Blessed Virgin, whose collect is said first.
 
 <img src="docs/screenshots/canticle-choice.png" width="640" alt="The choice of canticle after the first lesson">
 
@@ -168,8 +172,12 @@ the Sundays after Trinity and the Sundays before Advent, with the fasts, the
 Ember Days and the eves of the great feasts. The devotional kalendar adds 118
 days of saints of the East and the West, of the old English kalendar, and of
 the martyrs of the English Reformation; it never displaces a red-letter feast.
+A saint for whom an older book has left a collect has that collect; the others
+have the common collect for a saint's day, with the saint's name set into it.
 
 <img src="docs/screenshots/office-header-ember.png" width="640" alt="The heading of Morning Prayer on an Ember Day">
+
+<img src="docs/screenshots/office-proper-collect.png" width="640" alt="The collect of the Conception said first on a weekday in Advent, with the Advent collect after it">
 
 Wiki: [The Kalendar and the Church Year](https://github.com/MaxNoStar/americanprayerbook/wiki/The-Kalendar-and-the-Church-Year)
 
@@ -188,6 +196,9 @@ Wiki: [The Bible](https://github.com/MaxNoStar/americanprayerbook/wiki/The-Bible
 line or by name. The hymns appointed for the day's two offices stand at the
 top. A red-letter day has hymns of its own, a weekday has hymns for the morning
 and the evening, and the evening's hymn is never the one read that morning.
+When a saint's own collect is said first, the hymn is chosen for the saint: a
+martyr, a pastor, a teacher, a missionary, a virgin, a monk, a confessor, the
+Blessed Virgin or the archangels.
 
 Wiki: [The Hymnal](https://github.com/MaxNoStar/americanprayerbook/wiki/The-Hymnal)
 
@@ -393,6 +404,7 @@ All of the content is in the public domain in the United States.
 | King James Version | Public domain |
 | World English Bible, British Edition | Public domain (eBible.org) |
 | The Hymnal, 1916 | Public domain |
+| The collects of the devotional kalendar | The English Prayer Book of 1928, the Scottish Prayer Book of 1929, *The Sarum Missal in English*, tr. F. E. Warren (1911), and *The Anglican Missal* (1921) |
 | The Books of Homilies | 1687 authorised edition, EEBO-TCP (CC0) |
 | The Augsburg Confession | *Triglot Concordia*, St. Louis, 1921 |
 | The Heidelberg Catechism | English from Philip Schaff, *The Creeds of Christendom*, vol. III (1877) |

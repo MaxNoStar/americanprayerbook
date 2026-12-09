@@ -48,6 +48,11 @@ export type LiturgicalDay = {
   collectId: string;
   /** Every Collect the rubrics order for the day, in the order said. The first is the Collect of the day. */
   collects: string[];
+  /**
+   * The Collects the rubrics order after the Collect of the day (Advent, the octaves, Lent,
+   * Holy Week, Easter and Whitsun Weeks), in order, even where the day's own is one of them.
+   */
+  seasonalCollects: string[];
   color: "violet" | "white" | "green" | "red" | "black" | "rose";
   /** A fast or day of abstinence in the 1928 Table of Fasts. */
   isFast: boolean;

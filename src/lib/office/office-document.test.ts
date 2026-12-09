@@ -448,15 +448,37 @@ test("the head of the page names the day, its eve, its saint and its fast", () =
 });
 
 test("a saint of the kalendar has a Collect after that of the day, if the kalendar is kept", () => {
+  // St. Scholastica’s own collect, after the Collect of Ash Wednesday.
   assert.deepEqual(between(outline(ASH_WEDNESDAY, "ep"), "#saint", "A Collect for Peace"), [
     "overline: A Saint’s Day",
     "Scholastica",
+    "  O GOD, who…",
+  ]);
+  // St. Ignatius has no collect of his own, and keeps the common one.
+  assert.deepEqual(between(outline(on(2026, 12, 17), "mp"), "#saint", "A Collect for Peace"), [
+    "overline: A Saint’s Day",
+    "Ignatius, Bishop and Martyr",
     "  O ALMIGHTY God,…",
   ]);
   for (const settings of [{ devotionalKalendar: false }, { compactOffice: true }]) {
     assert.ok(!outline(ASH_WEDNESDAY, "ep", settings).includes("#saint"));
   }
   assert.equal(heading(ASH_WEDNESDAY, "ep", { devotionalKalendar: false }).saint, null);
+});
+
+test("a saint’s own collect stands first on a weekday, and the season’s follows; it has no section of its own", () => {
+  const conception = outline(on(2026, 12, 8), "mp");
+  assert.deepEqual(between(conception, "The Collect of the Day", "A Collect for Peace"), [
+    "Collect: The Conception of the Blessed Virgin Mary",
+    "Collect: The First Sunday in Advent",
+  ]);
+  assert.ok(!conception.includes("#saint"));
+  assert.equal(heading(on(2026, 12, 8), "mp").saint, "The Conception of the Blessed Virgin Mary");
+  // With the kalendar off, the Collect of the Day is the Sunday’s, as before.
+  assert.deepEqual(
+    between(outline(on(2026, 12, 8), "mp", { devotionalKalendar: false }), "The Collect of the Day", "A Collect for Peace"),
+    ["Collect: The Second Sunday in Advent", "Collect: The First Sunday in Advent"],
+  );
 });
 
 test("the Marian anthem comes after the Collects, and is silent from Maundy Thursday", () => {

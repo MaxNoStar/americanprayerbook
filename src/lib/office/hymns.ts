@@ -62,10 +62,11 @@ function occasionSections(day: LiturgicalDay): string[] | null {
 }
 
 /**
- * A memorial in the devotional kalendar keeps the season's hymns, as its common
- * collect follows the Collect of the Day. Only the days of the Blessed Virgin and of
- * the archangels have hymns of their own. Saint Anne's name mentions the Blessed
- * Virgin, but her day is her own, so the memorial is read, and not the name.
+ * A memorial in the devotional kalendar with no proper collect keeps the season's
+ * hymns, as its common collect follows the Collect of the Day. Only the days of the
+ * Blessed Virgin and of the archangels have hymns of their own. Saint Anne's name
+ * mentions the Blessed Virgin, but her day is her own, so the memorial is read, and
+ * not the name.
  */
 function memorialSections(name: string, memorial: string): string[] | null {
   if (/mary the virgin|blessed virgin|our lady|theotokos/i.test(memorial)) return ["The Annunciation"];
@@ -101,6 +102,27 @@ function seasonSections(day: LiturgicalDay, office: OfficeId): string[] {
   }
 }
 
+/** No Alleluia is said from Septuagesima until Easter. */
+function withoutAlleluia(day: LiturgicalDay): boolean {
+  return ["pre-lent", "lent", "holy-week"].includes(day.season);
+}
+
+/**
+ * The hymns of a saint's theme, when the saint's proper collect stands first: those
+ * short enough for the office, in the order of the book, and none with an Alleluia
+ * from Septuagesima until Easter. Null when none is left, and the season's are sung.
+ */
+function themePool(hymns: Hymn[], numbers: string[], day: LiturgicalDay): Hymn[] | null {
+  const list = hymns.filter(
+    (h) =>
+      numbers.includes(h.n) &&
+      h.verses.length > 0 &&
+      h.verses.length <= OFFICE_VERSES &&
+      !(withoutAlleluia(day) && h.verses.some((v) => /alleluia/i.test(v))),
+  );
+  return list.length ? list : null;
+}
+
 function poolOf(hymns: Hymn[], sections: string[]): Hymn[] {
   const inSection = hymns.filter((h) => sections.includes(h.section) && h.verses.length > 0);
   const short = inSection.filter((h) => h.verses.length <= OFFICE_VERSES);
@@ -122,7 +144,7 @@ function poolOf(hymns: Hymn[], sections: string[]): Hymn[] {
  */
 function companionSections(day: LiturgicalDay, sections: string[]): string[] {
   if (sections.includes("Friday")) return ["Evening"];
-  const seasonal = ["christmas", "pre-lent", "lent", "holy-week"].includes(day.season);
+  const seasonal = day.season === "christmas" || withoutAlleluia(day);
   return seasonal ? seasonSections(day, "ep") : ["All Saints"];
 }
 
@@ -136,32 +158,55 @@ function eveSections(day: LiturgicalDay, eve: LiturgicalDay | null): string[] | 
   return occasionSections(eve) ?? (eve.season !== day.season ? seasonSections(eve, "ep") : null);
 }
 
+/** The saint of the devotional kalendar, as the hymns need to know it. */
+export type HymnDevotion = {
+  name: string;
+  memorial: string;
+  /** The saint's proper collect, if it has one: whether it stands first, and the hymns of its theme. */
+  proper?: { leads: boolean; hymns: string[] } | null;
+};
+
 /**
- * The hymn appointed before Benedictus or Magnificat. Red-letter days win, then the
- * days of the Blessed Virgin and of the archangels, then the season, which a memorial
- * keeps. Evening Prayer never repeats the morning's hymn: it reads from the other
- * half of the same section, or from a companion section.
+ * The hymn appointed before Benedictus or Magnificat. Red-letter days win. Then, when
+ * a saint's proper collect stands first, a hymn of the saint's theme; a saint whose
+ * proper collect follows the day's keeps the day's or the season's hymns. A memorial
+ * with no proper collect keeps the season's, except the days of the Blessed Virgin and
+ * of the archangels. At Evening Prayer on the eve of a Sunday or feast, whose Collect
+ * is then said, the eve's hymns are sung. Evening Prayer never repeats the morning's
+ * hymn: it reads from the other half of the same section, or from a companion section.
  */
 export function appointedHymn(
   hymns: Hymn[],
   date: Date,
   office: OfficeId,
   day: LiturgicalDay,
-  devotion: { name: string; memorial: string } | null,
+  devotion: HymnDevotion | null,
   eve: LiturgicalDay | null = null,
 ): Hymn | null {
-  const ofDay = (which: OfficeId) =>
-    occasionSections(day) ??
-    (devotion ? memorialSections(devotion.name, devotion.memorial) : null) ??
-    seasonSections(day, which);
+  const proper = devotion?.proper ?? null;
+  // The hymns the day's is read from, and the sections they come from (none for a theme).
+  type Found = { pool: Hymn[]; sections: string[] | null };
+  const bySection = (sections: string[]): Found => ({ pool: poolOf(hymns, sections), sections });
+  const ofDay = (which: OfficeId, leads: boolean): Found => {
+    const occasion = occasionSections(day);
+    if (occasion) return bySection(occasion);
+    const theme = leads && proper ? themePool(hymns, proper.hymns, day) : null;
+    if (theme) return { pool: theme, sections: null };
+    const memorial = devotion && !proper ? memorialSections(devotion.name, devotion.memorial) : null;
+    return bySection(memorial ?? seasonSections(day, which));
+  };
   const salt = dayOfYear(date) + date.getFullYear();
   const at = (pool: Hymn[], index: number): Hymn | null => (pool.length ? pool[index % pool.length]! : null);
-  const morning = at(poolOf(hymns, ofDay("mp")), salt);
+  const leads = proper?.leads ?? false;
+  const morning = at(ofDay("mp", leads).pool, salt);
   if (office === "mp") return morning;
 
-  const sections = eveSections(day, eve) ?? ofDay("ep");
-  let pool = poolOf(hymns, sections);
-  if (pool.length === 1 && pool[0]!.n === morning?.n) pool = poolOf(hymns, companionSections(day, sections));
+  const atEve = eveSections(day, eve);
+  const found = atEve ? bySection(atEve) : ofDay("ep", leads && !eve);
+  let pool = found.pool;
+  if (pool.length === 1 && pool[0]!.n === morning?.n && found.sections) {
+    pool = poolOf(hymns, companionSections(day, found.sections));
+  }
   const index = salt + Math.floor(pool.length / 2);
   const evening = at(pool, index);
   return evening && evening.n === morning?.n ? at(pool, index + 1) : evening;

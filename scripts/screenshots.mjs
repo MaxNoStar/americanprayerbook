@@ -207,6 +207,17 @@ shot(["venite-antiphon", "office-psalms", "office-lesson", "canticle-choice", "o
   await close(page);
 });
 
+shot("office-proper-collect", async () => {
+  // A weekday in Advent whose saint has a collect of its own (the Conception, 8 December):
+  // it is said first, in the place of the Collect of the Day, and the Advent collect follows.
+  const page = await open("/office/2026-12-08?o=mp");
+  const main = page.locator("main");
+  await band(page, "office-proper-collect", main.locator("#prayers"), {
+    to: main.locator("h3", { hasText: "A Collect for Peace" }).first(),
+  });
+  await close(page);
+});
+
 shot("office-psalm-buttons", async () => {
   // Two psalms, each with its own reader.
   const page = await open(ADVENT);

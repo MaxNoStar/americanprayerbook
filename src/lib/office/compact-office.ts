@@ -42,7 +42,7 @@ export type OfficeParts = {
   lordsPrayerRubric: boolean;
   /** Whose suffrages follow the salutation after the Creed. */
   suffrages: OfficeId;
-  /** The common collect of a saint in the devotional kalendar. */
+  /** The saint of the devotional kalendar: its proper collect, or the common collect. */
   devotion: boolean;
   /** The Collects for Peace and for Grace, or for Peace and for Aid against Perils. */
   fixedCollects: boolean;

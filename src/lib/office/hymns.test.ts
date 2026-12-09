@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { THEME_HYMNS } from "../../data/proper-collects.ts";
 import { devotionalOn } from "../../data/sanctorale.ts";
 import { eveOf, liturgicalDay } from "./calendar.ts";
-import { appointedHymn, type Hymn } from "./hymns.ts";
+import { appointedHymn, type Hymn, type HymnDevotion } from "./hymns.ts";
+import { saintForHymns } from "./proper-saint.ts";
 
 const file = JSON.parse(
   readFileSync(new URL("../../data/hymnal1916.json", import.meta.url), "utf8"),
@@ -11,10 +13,10 @@ const file = JSON.parse(
 
 const hymns = file.hymns;
 
-function on(iso: string, office: "mp" | "ep", devotion: { name: string; memorial: string } | null = null) {
+function on(iso: string, office: "mp" | "ep", devotion: HymnDevotion | null = null, eve = false) {
   const [y, m, d] = iso.split("-").map(Number);
   const date = new Date(y!, m! - 1, d);
-  const hymn = appointedHymn(hymns, date, office, liturgicalDay(date), devotion);
+  const hymn = appointedHymn(hymns, date, office, liturgicalDay(date), devotion, eve ? eveOf(date) : null);
   // A hymn is always appointed: the fallback chain ends at the Morning section.
   assert.ok(hymn, `no hymn appointed for ${iso} ${office}`);
   return hymn;
@@ -108,7 +110,8 @@ test("Morning and Evening Prayer never have the same hymn on one day", () => {
   // Every date of twelve years, with the devotional kalendar off and on.
   for (let d = new Date(2024, 0, 1); d.getFullYear() < 2036; d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1)) {
     const day = liturgicalDay(d);
-    for (const devotion of [null, devotionalOn(d.getMonth() + 1, d.getDate())]) {
+    const kept = devotionalOn(d.getMonth() + 1, d.getDate());
+    for (const devotion of [null, kept && saintForHymns(day, kept)]) {
       const mp = appointedHymn(hymns, d, "mp", day, devotion);
       const ep = appointedHymn(hymns, d, "ep", day, devotion, eveOf(d));
       const when = `${d.toDateString()} ${devotion?.name ?? ""}`;
@@ -147,4 +150,88 @@ test("Advent's hymns differ at morning and evening, and go round the section", (
   // Advent Sunday's hymn at night is not the next morning's.
   assert.notEqual(on("2026-11-29", "ep").n, on("2026-11-30", "mp").n);
   assert.ok(seen.size >= 15, `${seen.size} hymns`);
+});
+
+test("a saint whose proper collect stands first has a hymn of its theme; one whose collect follows keeps the day’s", () => {
+  const martyr = (leads: boolean): HymnDevotion => ({
+    name: "Ignatius, Bishop and Martyr",
+    memorial: "Saint Ignatius",
+    proper: { leads, hymns: THEME_HYMNS.martyr },
+  });
+  const ofTheme = (h: Hymn) => THEME_HYMNS.martyr.includes(h.n);
+  // A Thursday in Advent: the theme at both offices, two different hymns.
+  const mp = on("2026-12-17", "mp", martyr(true));
+  const ep = on("2026-12-17", "ep", martyr(true), true);
+  assert.ok(ofTheme(mp) && ofTheme(ep), `${mp.n} ${ep.n}`);
+  assert.notEqual(mp.n, ep.n);
+  // A Sunday, where the proper follows: the season's.
+  assert.equal(on("2026-12-13", "mp", martyr(false)).section, "Advent");
+  // A red-letter day keeps its own.
+  assert.equal(on("2026-12-26", "mp", martyr(false)).section, "St. Stephen");
+  // Saturday Evening Prayer, the eve of a Sunday: the proper is not said first, nor its hymn.
+  const saturday = on("2026-12-12", "ep", martyr(true), true);
+  assert.ok(!ofTheme(saturday), saturday.n);
+  assert.equal(saturday.section, "Advent");
+  assert.ok(ofTheme(on("2026-12-12", "mp", martyr(true))));
+});
+
+test("a saint with a proper collect that follows keeps the season, even an archangel or the Blessed Virgin", () => {
+  const gabriel = { name: "Gabriel the Archangel", memorial: "Saint Gabriel the Archangel" };
+  const sunday = "2030-03-24"; // the Fourth Sunday in Lent
+  assert.equal(liturgicalDay(new Date(2030, 2, 24)).isSunday, true);
+  assert.equal(on(sunday, "mp", gabriel).section, "St. Michael and All Angels");
+  assert.equal(
+    on(sunday, "mp", { ...gabriel, proper: { leads: false, hymns: THEME_HYMNS.angel } }).section,
+    "Ash Wednesday and Lent",
+  );
+  const mary = { name: "The Falling Asleep of the Blessed Virgin Mary", memorial: "Saint Mary the Virgin" };
+  const marian = (leads: boolean) => ({ ...mary, proper: { leads, hymns: THEME_HYMNS.marian } });
+  // On a Sunday of the Blessed Virgin her collect stands first, and her hymns are sung.
+  const first = on("2027-08-15", "mp", marian(true));
+  assert.ok(THEME_HYMNS.marian.includes(first.n), first.n);
+  // On an Ember Day, where it follows, the day’s.
+  assert.equal(on("2026-12-16", "mp", marian(false)).section, "Advent");
+});
+
+test("from Septuagesima until Easter no theme hymn with an Alleluia is sung", () => {
+  const virgin = (leads: boolean): HymnDevotion => ({
+    name: "Agatha, Virgin and Martyr",
+    memorial: "Saint Agatha",
+    proper: { leads, hymns: THEME_HYMNS.virgin },
+  });
+  const sung = new Set<string>();
+  // Every weekday of Lent 2027, and the weeks before it.
+  for (let d = new Date(2027, 0, 25); d < new Date(2027, 2, 21); d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1)) {
+    const day = liturgicalDay(d);
+    if (day.isSunday) continue;
+    for (const office of ["mp", "ep"] as const) {
+      const h = appointedHymn(hymns, d, office, day, virgin(true), office === "ep" ? eveOf(d) : null)!;
+      // The eve of the Purification sings the Feast's own, whatever the saint.
+      if (!THEME_HYMNS.virgin.includes(h.n)) continue;
+      assert.ok(!h.verses.some((v) => /alleluia/i.test(v)), `${d.toDateString()} ${office}: ${h.n}`);
+      sung.add(h.n);
+    }
+  }
+  assert.ok(sung.size >= 2, [...sung].join(" "));
+  assert.ok(THEME_HYMNS.virgin.some((n) => hymns.find((h) => h.n === n)!.verses.some((v) => /alleluia/i.test(v))));
+});
+
+test("the kalendar’s own days: the Conception on a Tuesday in Advent, St. Lucy on a Sunday, St. Edward in Lent", () => {
+  const sung = (iso: string, office: "mp" | "ep") => {
+    const [y, m, d] = iso.split("-").map(Number);
+    const date = new Date(y!, m! - 1, d);
+    const day = liturgicalDay(date);
+    const devotion = saintForHymns(day, devotionalOn(m!, d!)!);
+    return appointedHymn(hymns, date, office, day, devotion, office === "ep" ? eveOf(date) : null)!;
+  };
+  const conception = [sung("2026-12-08", "mp"), sung("2026-12-08", "ep")];
+  for (const h of conception) assert.ok(THEME_HYMNS.marian.includes(h.n), h.n);
+  assert.notEqual(conception[0]!.n, conception[1]!.n);
+  assert.equal(sung("2026-12-13", "mp").section, "Advent");
+  assert.equal(sung("2026-12-13", "ep").section, "Advent");
+  for (const office of ["mp", "ep"] as const) {
+    const h = sung("2027-03-18", office);
+    assert.ok(THEME_HYMNS.martyr.includes(h.n), h.n);
+    assert.ok(!h.verses.some((v) => /alleluia/i.test(v)), h.n);
+  }
 });
