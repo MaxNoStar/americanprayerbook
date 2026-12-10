@@ -90,6 +90,12 @@ export type BiblePane = "lessons" | "browse";
 export type CompactClose = "grace" | "reflect" | "prayers";
 /** Which offices have a Reading after the Creed. */
 export type OfficeReadingId = "off" | "mp" | "ep" | "both";
+/** Which tradition of commentaries is read after the Creed on Sundays and holy days. */
+export type ReadingTraditionId = "traditional" | "anglo-catholic";
+/** Whether a Reading belongs to one tradition or to both. */
+export type ReadingTraditionScope = "both" | ReadingTraditionId;
+/** Filter shown in the Readings library. */
+export type ReadingFilter = "all" | ReadingTraditionId;
 export type RosaryKind = "five-decade" | "anglican" | "trent";
 export type RosarySet = "joyful" | "sorrowful" | "glorious" | "luminous";
 
@@ -110,6 +116,8 @@ export type Settings = {
   hymns: boolean;
   /** A Reading from the Fathers, the Reformers or the English divines, after the Creed. */
   officeReading: OfficeReadingId;
+  /** The tradition of homilies read on Sundays and holy days when A Reading is on. */
+  readingTradition: ReadingTraditionId;
   /**
    * Said without a Priest: the Collect for pardon in place of the Absolution, and
    * "O Lord, hear our prayer" in place of "The Lord be with you".

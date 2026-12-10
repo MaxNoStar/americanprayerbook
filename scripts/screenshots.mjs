@@ -379,7 +379,7 @@ shot(["settings-lessons", "settings-optional", "settings-office", "settings-pray
   // A window tall enough that the whole panel shows without scrolling it.
   const page = await open(ADVENT, {
     viewport: { width: 1280, height: 4000 },
-    settings: { intercessions: PRAYERS, thanksgivings: THANKS },
+    settings: { officeReading: "both", intercessions: PRAYERS, thanksgivings: THANKS },
   });
   await page.getByRole("button", { name: "Settings" }).first().click();
   const sheet = page.getByRole("dialog");

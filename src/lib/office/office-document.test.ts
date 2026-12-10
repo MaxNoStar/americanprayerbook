@@ -585,4 +585,31 @@ test("the Reading, when it is asked for, comes after the Creed in the full offic
     assert.equal(reading.length, 3);
   }
   assert.ok(!outline(on(2026, 11, 29), "ep", { officeReading: "mp" }).includes("#reading"));
+
+  // Reading tradition changes Sundays and holy days that have two homilies, and leaves shared days alone.
+  const annTrad = between(
+    outline(on(2026, 3, 25), "mp", { officeReading: "both", readingTradition: "traditional" }),
+    "  I BELIEVE",
+    "¶ And after that",
+  );
+  const annAc = between(
+    outline(on(2026, 3, 25), "mp", { officeReading: "both", readingTradition: "anglo-catholic" }),
+    "  I BELIEVE",
+    "¶ And after that",
+  );
+  assert.equal(annTrad[2], "Reading: calvin-annunciation (gospel)");
+  assert.equal(annAc[2], "Reading: newman-annunciation (gospel)");
+
+  const advTrad = between(
+    outline(on(2026, 11, 29), "mp", { officeReading: "both", readingTradition: "traditional" }),
+    "  I BELIEVE",
+    "¶ And after that",
+  );
+  const advAc = between(
+    outline(on(2026, 11, 29), "mp", { officeReading: "both", readingTradition: "anglo-catholic" }),
+    "  I BELIEVE",
+    "¶ And after that",
+  );
+  assert.equal(advTrad[2], "Reading: ambrose-advent-1 (gospel)");
+  assert.equal(advAc[2], "Reading: ambrose-advent-1 (gospel)");
 });

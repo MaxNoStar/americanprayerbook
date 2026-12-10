@@ -2,7 +2,15 @@ import { READING_FOR_GOSPEL, READING_FOR_SLOT, READINGS_FOR_PSALM } from "../../
 import { fetchJson, requireJson } from "../content.ts";
 import { isFeast } from "./calendar.ts";
 import type { DocumentPart } from "./homilies";
-import type { LiturgicalDay, OfficeId, PsalmRef, Settings } from "./types";
+import type {
+  LiturgicalDay,
+  OfficeId,
+  PsalmRef,
+  ReadingFilter,
+  ReadingTraditionId,
+  ReadingTraditionScope,
+  Settings,
+} from "./types";
 
 /** What a Reading is chosen by: the Gospel of the day, or a psalm of the office. */
 export type ReadingWhy = "gospel" | "psalm";
@@ -16,11 +24,22 @@ export type ReadingSchedule = {
   slots: Record<string, string>;
 };
 
-const SCHEDULE: ReadingSchedule = {
-  gospel: READING_FOR_GOSPEL,
-  psalms: READINGS_FOR_PSALM,
-  slots: READING_FOR_SLOT,
+const SCHEDULES: Record<ReadingTraditionId, ReadingSchedule> = {
+  traditional: {
+    gospel: READING_FOR_GOSPEL.traditional,
+    psalms: READINGS_FOR_PSALM.traditional,
+    slots: READING_FOR_SLOT.traditional,
+  },
+  "anglo-catholic": {
+    gospel: READING_FOR_GOSPEL["anglo-catholic"],
+    psalms: READINGS_FOR_PSALM["anglo-catholic"],
+    slots: READING_FOR_SLOT["anglo-catholic"],
+  },
 };
+
+export function scheduleFor(tradition: ReadingTraditionId): ReadingSchedule {
+  return SCHEDULES[tradition];
+}
 
 /** A Reading as it is listed, without its text. */
 export type ReadingMeta = {
@@ -36,6 +55,8 @@ export type ReadingMeta = {
   scripture: string;
   /** "gospel:advent-1", "psalm:23", "slot:04-mp". */
   uses: string[];
+  /** Whether this Reading belongs to one tradition or to both. */
+  tradition: ReadingTraditionScope;
   year: number;
   words: number;
 };
@@ -105,9 +126,9 @@ export function officeReading(
   office: OfficeId,
   date: Date,
   day: LiturgicalDay,
-  settings: Pick<Settings, "officeReading">,
+  settings: Pick<Settings, "officeReading" | "readingTradition">,
   appointed: readonly PsalmRef[],
-  schedule: ReadingSchedule = SCHEDULE,
+  schedule: ReadingSchedule = scheduleFor(settings.readingTradition),
 ): ReadingChoice | null {
   const setting = settings.officeReading;
   if (setting === "off" || (setting !== "both" && setting !== office)) return null;
@@ -125,6 +146,18 @@ export function officeReading(
   }
   const slot = schedule.slots[slotKey(date, office)];
   return slot ? { id: slot, why: "psalm" } : null;
+}
+
+/** Whether a Reading is shown under the chosen filter in the Readings library. */
+export function matchesReadingFilter(tradition: ReadingTraditionScope, filter: ReadingFilter): boolean {
+  return filter === "all" || tradition === "both" || tradition === filter;
+}
+
+/** The short tradition label shown in the "All" view for readings that belong to one tradition. */
+export function readingTraditionLabel(tradition: ReadingTraditionScope): string | null {
+  if (tradition === "traditional") return "Traditional";
+  if (tradition === "anglo-catholic") return "Anglo-Catholic";
+  return null;
 }
 
 export function loadReadingCatalog(): Promise<ReadingMeta[]> {

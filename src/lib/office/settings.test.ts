@@ -17,6 +17,7 @@ test("unknown preference values fall back instead of being trusted", () => {
   assert.equal(sanitizeSettings({ translation: "esv" }).translation, "kjv");
   assert.equal(sanitizeSettings({ fontSize: "huge" }).fontSize, "md");
   assert.equal(sanitizeSettings({ creed: "athanasian" }).creed, "apostles");
+  assert.equal(sanitizeSettings({ readingTradition: "broad" }).readingTradition, "traditional");
   assert.equal(sanitizeSettings({ rsvpTheme: "neon" }).rsvpTheme, "parchment");
 });
 
@@ -27,6 +28,7 @@ test("recognised values are kept", () => {
     fontSize: "lg",
     psalmText: "bible",
     afterCollects: "litany",
+    readingTradition: "anglo-catholic",
     showRubrics: false,
     hymns: false,
     layReader: true,
@@ -36,6 +38,7 @@ test("recognised values are kept", () => {
   assert.equal(s.fontSize, "lg");
   assert.equal(s.psalmText, "bible");
   assert.equal(s.afterCollects, "litany");
+  assert.equal(s.readingTradition, "anglo-catholic");
   assert.equal(s.showRubrics, false);
   assert.equal(s.hymns, false);
   assert.equal(s.layReader, true);
@@ -101,6 +104,7 @@ test("the 1928 office defaults apply 1928 tables and full office without overrid
     useProperPsalms: false,
     devotionalKalendar: true,
     officeReading: "both",
+    readingTradition: "anglo-catholic",
     showRubrics: false,
     extraPrayers: false,
     marianAnthems: true,
@@ -139,6 +143,7 @@ test("the 1928 office defaults apply 1928 tables and full office without overrid
     assert.equal(applied.extraPrayers, false);
     assert.equal(applied.showRubrics, false);
     assert.equal(applied.layReader, true);
+    assert.equal(applied.readingTradition, "anglo-catholic");
     assert.equal(applied.compactClose, "grace");
     assert.deepEqual(applied.intercessions, ["Anna"]);
     assert.deepEqual(applied.thanksgivings, ["the harvest"]);

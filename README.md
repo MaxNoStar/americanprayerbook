@@ -116,7 +116,7 @@ analytics; the settings stay in the browser, and nothing is sent anywhere.
 | **The Bible** | The King James Version and the World English Bible, both with the Apocrypha, by the day's lessons or straight through. |
 | **The Hymnal** | *The Hymnal, 1916*: 563 hymns in 80 sections, with a hymn before Benedictus and Magnificat. |
 | **The Rosary** | Three forms: Anglican, Pre-Trent and Trent, with the Joyful, Sorrowful, Glorious and Luminous mysteries. |
-| **The library** | The Thirty-nine Articles, the 33 Homilies, six confessions of the Reformation, and 154 Readings for the office. |
+| **The library** | The Thirty-nine Articles, the 33 Homilies, six confessions of the Reformation, and 197 Readings for the office. |
 | **The reader** | Any passage shown one word at a time, in parchment, night or lamplight colors. |
 | **Offline** | Every text may be saved on the device and prayed with no connection at all. |
 | **Private** | No account, no analytics and no cookie. The settings and prayer lists stay in the browser. |
@@ -225,10 +225,12 @@ two Books of Homilies in the English of 1687, and the Augsburg Confession, the
 Scots Confession, the Heidelberg Catechism, the Canons of Dort, and the
 Westminster Confession of Faith and Shorter Catechism.
 
-It also holds the Readings: 154 passages from Augustine, Chrysostom, Leo,
-Luther, Calvin, Latimer, Andrewes, Keble, Wesley and others. When the Reading is
-turned on it follows the Creed: on Sundays and holy days a homily on the Gospel
-of the day, and on other days a commentary on one of the psalms appointed.
+It also holds the Readings: 197 passages from Augustine, Chrysostom, Leo,
+Luther, Calvin, Latimer, Andrewes, Keble, Newman, Pusey, Wesley and others.
+When the Reading is turned on it follows the Creed: on Sundays and holy days a
+homily on the Gospel of the day, chosen in Settings under **Reading tradition**
+(**Traditional** or **Anglo-Catholic**), and on other days a shared commentary
+on one of the psalms appointed.
 
 <img src="docs/screenshots/office-reading.png" width="640" alt="A Reading after the Creed at Morning Prayer">
 
@@ -258,7 +260,7 @@ top, under **1928 office defaults**, two buttons (**Lectionary psalter** and
 optional additions, leaving the Bible, the Creed, the Litany, the exhortation,
 the rubrics, the lay reader and the prayer lists as they were. Below them, the
 settings choose the Bible, the table of lessons, the psalm cycle and text, the
-propers, the devotional kalendar and the Reading; whether the rubrics, the long
+propers, the devotional kalendar, the Reading and its tradition; whether the rubrics, the long
 exhortation, the Marian anthem and the hymns are shown; the lay reader's form;
 the size of the type; and a light, dark or automatic theme. They are kept in
 this browser alone.

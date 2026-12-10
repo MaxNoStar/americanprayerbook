@@ -5,6 +5,7 @@
 #   id          the file name in public/readings
 #   uses        what it is read for: gospel:<collect key>, psalm:<n> or psalm:<n>:<a>-<b>,
 #               slot:<dd>-<mp|ep> (the thirty-day psalter's day and office); comma-separated
+#   tradition   both (default), traditional, or anglo-catholic
 #   scripture   the Gospel or psalm, as shown
 #   source      a key of SOURCES in the script
 #   start, end  the first and last words of the passage, as printed; each must be found once
@@ -19,6 +20,7 @@
 
 id: luther-advent-2
 uses: gospel:advent-2
+tradition: traditional
 scripture: St Luke 21:25-33
 source: luther
 start: 1. The first thing for us to understand Is that although the signs
@@ -69,6 +71,7 @@ locator: Book 2, on St Matthew 11:2-10
 
 id: latimer-advent-4
 uses: gospel:advent-4
+tradition: traditional
 scripture: St John 1:19-28
 source: latimer
 start: Tu quis es? Which words are as much to say in English
@@ -98,6 +101,7 @@ locator: Sermon 21, On the Nativity
 
 id: keble-christmas-1
 uses: gospel:christmas-1
+tradition: anglo-catholic
 scripture: St Matthew 1:18-25
 source: keble
 start: The first thing we read in the Gospel concerning S. Joseph is
@@ -151,6 +155,7 @@ locator: Sermon 15 of the Nativity, Christmas Day 1622
 
 id: keble-epiphany-1
 uses: gospel:epiphany-1
+tradition: anglo-catholic
 scripture: St Luke 2:41-52
 source: keble
 start: Wuata wonderful history is that, my brethren
@@ -191,6 +196,7 @@ locator: Tractate 8
 
 id: keble-epiphany-4
 uses: gospel:epiphany-4
+tradition: anglo-catholic
 scripture: St Matthew 8:1-13
 source: keble
 start: Our Almighty Saviour can heal afar off, as well as near
@@ -221,6 +227,7 @@ locator: Sermon 23 (Ben. 73), On the Wheat and the Tares
 
 id: calvin-epiphany-6
 uses: gospel:epiphany-6
+tradition: traditional
 scripture: St Matthew 24:23-31
 source: calvin-harmony
 start: Christ comes now to speak of the full manifestation of his kingdom
@@ -273,6 +280,7 @@ locator: Homily 15
 
 id: luther-quinquagesima
 uses: gospel:quinquagesima
+tradition: traditional
 scripture: St Luke 18:31-43
 source: luther
 start: 9. The second part of our Gospel treats of the blind man
@@ -285,6 +293,7 @@ locator: Sermon for Quinquagesima Sunday
 
 id: wesley-ash-wednesday
 uses: gospel:ash-wednesday
+tradition: traditional
 scripture: St Matthew 6:16-21
 source: wesley
 start: Let us beware of mocking God, of turning our fast, as well as our prayers, into an abomination unto the Lord
@@ -313,6 +322,7 @@ locator: Sermon 40, On Lent II
 
 id: luther-lent-2
 uses: gospel:lent-2
+tradition: traditional
 scripture: St Matthew 15:21-28
 source: luther
 start: I. This Gospel presents to ns a true example of firm and perfect faith.
@@ -331,6 +341,7 @@ locator: Sermon for the Second Sunday in Lent
 
 id: calvin-lent-3
 uses: gospel:lent-3
+tradition: traditional
 scripture: St Luke 11:14-28
 source: calvin-harmony
 start: 29. How can any one enter into the house of a strong man?
@@ -382,6 +393,7 @@ locator: Homily 87
 
 id: calvin-holy-monday
 uses: gospel:holy-monday
+tradition: traditional
 scripture: St Mark 14:1-72
 source: calvin-harmony
 start: 40. And he came to his disciples. Though he was neither delivered from fear
@@ -393,6 +405,7 @@ locator: On St Mark 14:37-38, with St Matthew and St Luke
 
 id: calvin-holy-wednesday
 uses: gospel:holy-wednesday
+tradition: traditional
 scripture: St Luke 22:1-71
 source: calvin-harmony
 start: Peter's fall, which is here related, is a bright mirror of our weakness.
@@ -418,6 +431,7 @@ locator: Sermon 67, On the Passion XVI
 
 id: newman-maundy-thursday
 uses: gospel:maundy-thursday
+tradition: anglo-catholic
 scripture: St John 13:1-15
 source: newman
 start: HHHERE never was a people or an age to which these
@@ -441,6 +455,7 @@ locator: Tractate 119
 
 id: calvin-easter-even
 uses: gospel:easter-even
+tradition: traditional
 scripture: St Matthew 27:57-66
 source: calvin-harmony
 start: The burial of Christ is now added, as an intermediate transition from the ignominy of the cross
@@ -463,6 +478,7 @@ locator: Oration 45, The Second Oration on Easter
 
 id: newman-easter-tuesday
 uses: gospel:easter-tuesday
+tradition: anglo-catholic
 scripture: St Luke 24:36-48
 source: newman
 start: This is the question, "Why did not our Saviour show Himself
@@ -479,6 +495,7 @@ fix: 8. I have already suggested => I have already suggested
 
 id: wesley-trinity
 uses: gospel:trinity
+tradition: traditional
 scripture: St John 3:1-15
 source: wesley
 start: 4. Before a child is born into the world he has eyes, but sees not
@@ -491,6 +508,7 @@ fix: Spirit of god works => Spirit of God works
 
 id: wesley-trinity-1
 uses: gospel:trinity-1
+tradition: traditional
 scripture: St Luke 16:19-31
 source: wesley
 start: 1. "There was a certain rich man:" -- And it is no more sinful to be rich
@@ -500,6 +518,7 @@ locator: Sermon 112, The Rich Man and Lazarus
 
 id: wesley-trinity-20
 uses: gospel:trinity-20
+tradition: traditional
 scripture: St Matthew 22:1-14
 source: wesley
 start: 10. Does not that expression, "the righteousness of the saints,"
@@ -513,6 +532,7 @@ fix: by love." [Gal. 5:6] It first => by love." It first
 
 id: latimer-trinity-23
 uses: gospel:trinity-23
+tradition: traditional
 scripture: St Matthew 22:15-22
 source: latimer
 start: This answer of Christ I would have you all to learn.
@@ -525,6 +545,7 @@ fix: But 1 dare say => But I dare say
 
 id: latimer-trinity-22
 uses: gospel:trinity-22
+tradition: traditional
 scripture: St Matthew 18:21-35
 source: latimer
 start: What shall we learn, now, by this addition, where we say,
@@ -686,6 +707,7 @@ fix: A nd, coming home => And, coming home
 
 id: luther-easter-2
 uses: gospel:easter-2
+tradition: traditional
 scripture: St John 10:11-16
 source: luther
 start: 6. You have heard that after his sufferings and death Christ our Lord arose from the dead
@@ -701,6 +723,7 @@ fix: *'He is a sheep." => "He is a sheep."
 
 id: luther-easter-4
 uses: gospel:easter-4
+tradition: traditional
 scripture: St John 16:5-14
 source: luther
 start: 2. It is a part of that beautiful discourse, Christ the Lord, delivered after the last supper
@@ -789,6 +812,7 @@ fix: spirit answer: ' I do => spirit answer: 'I do
 
 id: luther-whit-tuesday
 uses: gospel:whit-tuesday
+tradition: traditional
 scripture: St John 10:1-10
 source: luther
 start: 17. Now, where the door is opened to the shepherd and he enters, the sheep receive comfort and help
@@ -805,6 +829,7 @@ fix: Gal 3,25. => Gal 3, 25.
 
 id: calvin-trinity-5
 uses: gospel:trinity-5
+tradition: traditional
 scripture: St Luke 5:1-11
 source: calvin-harmony
 start: Luke says, that Christ entered into a ship which belonged to Peter
@@ -815,6 +840,7 @@ locator: On St Luke 5:1-11
 
 id: wesley-trinity-6
 uses: gospel:trinity-6
+tradition: traditional
 scripture: St Matthew 5:20-26
 source: wesley
 start: 12. Whosoever therefore thou art, who bearest the holy and venerable name of a Christian
@@ -842,6 +868,7 @@ fix: weakness over coming us => weakness overcoming us
 
 id: wesley-trinity-8
 uses: gospel:trinity-8
+tradition: traditional
 scripture: St Matthew 7:15-21
 source: wesley
 start: 1. It is scarce possible to express or conceive what multitudes of souls run on to destruction
@@ -857,6 +884,7 @@ fix: III. 1. But how may we know => But how may we know
 
 id: calvin-trinity-9
 uses: gospel:trinity-9
+tradition: traditional
 scripture: St Luke 15:11-32
 source: calvin-harmony
 start: This parable is nothing else than a confirmation of the preceding doctrine.
@@ -868,6 +896,7 @@ fix: well known, ¶ I said, I will acknowledge => well known, I said, I will ack
 
 id: calvin-trinity-10
 uses: gospel:trinity-10
+tradition: traditional
 scripture: St Luke 19:41-47
 source: calvin-harmony
 start: 41. And wept over it. As there was nothing which Christ more ardently desired
@@ -900,6 +929,7 @@ fix: condemna tion => condemnation
 
 id: calvin-trinity-12
 uses: gospel:trinity-12
+tradition: traditional
 scripture: St Mark 7:31-37
 source: calvin-harmony
 start: Mark 7:32. And they bring to him one who was deaf.
@@ -910,6 +940,7 @@ fix: Chaldaic word, (ephphatha) Ephphatha => Chaldaic word, Ephphatha
 
 id: luther-trinity-14
 uses: gospel:trinity-14
+tradition: traditional
 scripture: St Luke 17:11-19
 source: luther
 start: 13. These lepers here prove this clearly, who hope for the grace of Christ without the least merit.
@@ -958,6 +989,7 @@ work: Sermons
 
 id: calvin-trinity-17
 uses: gospel:trinity-17
+tradition: traditional
 scripture: St Luke 14:1-11
 source: calvin-harmony
 start: 3. Is it lawful to cure on Sabbath? The meaning of this question is
@@ -969,6 +1001,7 @@ locator: On St Luke 14:1-11
 
 id: luther-trinity-18
 uses: gospel:trinity-18
+tradition: traditional
 scripture: St Matthew 22:34-46
 source: luther
 start: 23. Hence, take to thyself this commandment: Thou shalt love the Lord thy God with all thy heart, and think upon it
@@ -1038,6 +1071,7 @@ fix: it is said, "trembling" ); => it is said, "trembling");
 
 id: luther-next-before-advent
 uses: gospel:next-before-advent
+tradition: traditional
 scripture: St John 6:5-14
 source: luther
 start: In today's Gospel Christ gives us another lesson in faith
@@ -1054,6 +1088,7 @@ locator: Sermon for the Fourth Sunday in Lent
 
 id: luther-stephen
 uses: gospel:stephen
+tradition: traditional
 scripture: St Matthew 23:34-39
 source: luther
 start: 19. In order, however, that we may all take our doctrine out of the Gospel, the Lord has given us here a lovely picture
@@ -1070,6 +1105,7 @@ locator: Sermon for St Stephen's Day
 
 id: keble-circumcision
 uses: gospel:circumcision
+tradition: anglo-catholic
 scripture: St Luke 2:15-21
 source: keble
 start: Nor without God’s special Providence is it ordered, that our year should begin with a great Day
@@ -1083,6 +1119,7 @@ locator: Sermon 18, The Saving Name (The Circumcision)
 
 id: wesley-all-saints
 uses: gospel:all-saints
+tradition: traditional
 scripture: St Matthew 5:1-12
 source: wesley
 start: 2. Let us observe, who it is that is here speaking, that we may take heed how we hear.
@@ -1095,6 +1132,7 @@ locator: Sermon 21, Upon our Lord's Sermon on the Mount, Discourse 1
 
 id: wesley-independence
 uses: gospel:independence
+tradition: traditional
 scripture: St Matthew 5:43-48
 source: wesley
 start: 13. The meekness and love we are to feel, the kindness we are to show to them which persecute us
@@ -1105,6 +1143,7 @@ locator: Sermon 23, Upon our Lord's Sermon on the Mount, Discourse 3
 
 id: wesley-thanksgiving
 uses: gospel:thanksgiving
+tradition: traditional
 scripture: St Matthew 6:25-34
 source: wesley
 start: 18. "Take no thought" of this kind, no uneasy thought
@@ -1181,6 +1220,7 @@ locator: Homily 14
 
 id: calvin-paul
 uses: gospel:paul
+tradition: traditional
 scripture: St Matthew 19:27-30
 source: calvin-harmony
 sourceUrl: https://ccel.org/ccel/calvin/calcom32
@@ -1197,6 +1237,7 @@ locator: On St Matthew 19:27-30
 
 id: calvin-annunciation
 uses: gospel:annunciation
+tradition: traditional
 scripture: St Luke 1:26-38
 source: calvin-harmony
 start: It was a wonderful dispensation of the divine purpose, and far removed from the ordinary judgment of men
@@ -1212,6 +1253,7 @@ locator: On St Luke 1:26-30
 
 id: calvin-baptist
 uses: gospel:baptist
+tradition: traditional
 scripture: St Luke 1:57-80
 source: calvin-harmony
 start: 76. And thou, child Zacharias again returns to commend the grace of Christ
@@ -1232,6 +1274,7 @@ locator: On St Luke 1:76-80
 
 id: calvin-bartholomew
 uses: gospel:bartholomew
+tradition: traditional
 scripture: St Luke 22:24-30
 source: calvin-harmony
 sourceUrl: https://ccel.org/ccel/calvin/calcom32
@@ -1269,6 +1312,7 @@ locator: Homily 32
 
 id: calvin-matthew
 uses: gospel:matthew
+tradition: traditional
 scripture: St Matthew 9:9-13
 source: calvin-harmony
 start: The custom-house has usually been a place noted for plundering and for unjust exactions
@@ -2294,3 +2338,930 @@ fix: from the heavens (LXX., Vulg., A.V.,) and that => from the heavens, and tha
 title: The song of the new creation
 locator: On Psalm 148
 
+
+# --- Reading tradition alternatives (Traditional and Anglo-Catholic) ---
+
+# === 6 TRADITIONAL REPLACEMENTS (for the 6 days moved to Anglo-Catholic) ===
+
+id: calvin-christmas-1
+uses: gospel:christmas-1
+tradition: traditional
+scripture: St Matthew 1:18-25
+source: calvin-harmony
+file: calcom31.txt
+start: When the Son of God came to us clothed in flesh, he received from the Father a name
+end: incorporated by faith in the "one body" (1 Corinthians 12:20) of the Church.
+omit: for the name Jesus is derived from the Hebrew verb ... as commonly used in those days as the name Joshua
+fix: from their sins The first => from their sins. The first
+fix: from sins This deliverance => from sins. This deliverance
+title: He delivers us from our sins
+locator: On St Matthew 1:21
+
+id: calvin-circumcision
+uses: gospel:circumcision
+tradition: traditional
+scripture: St Luke 2:15-21
+source: calvin-harmony
+file: calcom31.txt
+start: 19. Now Mary kept Mary's diligence in contemplating the works of God is laid before us
+end: and was proclaimed by the voice of men.
+fix: Now Mary kept Mary's => Now Mary kept. Mary's
+fix: Mary kept all these things This relates => Mary kept all these things. This relates
+fix: praising God This is => praising God. This is
+fix: be circumcised As to => be circumcised. As to
+fix: Jews ¶ were initiated => Jews were initiated
+fix: was ¶ "made under the law, to redeem them that were under the law," (Galatians 4:4,5.) ¶ By => was "made under the law, to redeem them that were under the law," (Galatians 4:4, 5.) By
+title: He submitted to be circumcised
+locator: On St Luke 2:19-21
+
+id: calvin-epiphany-1
+uses: gospel:epiphany-1
+tradition: traditional
+scripture: St Luke 2:41-52
+source: calvin-harmony
+file: calcom31.txt
+start: 48. And his mother said to him Those who think that the holy virgin spake in this manner
+end: bear the yoke which the Lord has been pleased to lay upon him.
+fix: said to him Those who => said to him. Those who
+fix: belong to my Father This expression => belong to my Father. This expression
+fix: subject to them It was => subject to them. It was
+fix: under grounds) => under ground,)
+title: He voluntarily became subject to mortal creatures
+locator: On St Luke 2:48-51
+
+id: luther-epiphany-4
+uses: gospel:epiphany-4
+tradition: traditional
+scripture: St Matthew 8:1-13
+source: luther
+file: precioussacredwr11luth_djvu.txt
+start: I. Two examples of faith and love are taught in this Gospel: one by the leper, the other by the centurion.
+end: Let this suffice concerning the first example, the leper.
+fix: I. Two examples => 1. Two examples
+fix: been SO bold => been so bold
+fix: lepers tO' mingle => lepers to mingle
+fix: says: ^'Belief cometh => says: "Belief cometh
+fix: include other 'saints also => include other saints also
+fix: faith w^ithout any => faith without any
+fix: Job 31,27-28 says: **If my => Job 31, 27-28 says: "If my
+fix: Psalms 82,6: => Psalms 82, 6:
+fix: through love vv^e become => through love we become
+title: Faith makes of us lords, and love makes of us servants
+locator: Sermon for the Third Sunday after Epiphany
+
+id: calvin-maundy-thursday
+uses: gospel:maundy-thursday
+tradition: traditional
+scripture: St Luke 23:1-49
+source: calvin-harmony
+file: calcom33.txt
+start: Luke 23:34. And Jesus said, Father, forgive them. By this expression Christ gave evidence
+end: drank by faith the blood which they had shed.
+fix: over-coming temptation => overcoming temptation
+title: He had pity on them, and presented himself as their intercessor
+locator: On St Luke 23:34
+
+id: luther-easter-tuesday
+uses: gospel:easter-tuesday
+tradition: traditional
+scripture: St Luke 24:36-48
+source: luther
+file: precioussacredwr11luth_djvu.txt
+start: 1. In the first part of this Gospel we have for our consolation another example showing how Christ manifests himself
+end: while the Good Spirit does the contrary.
+fix: words and vv^orks by => words and works by
+fix: But those wdio are => But those who are
+title: He comes and stands in their midst
+locator: Sermon for Easter Tuesday
+
+# === 7 ANGLO-CATHOLIC RED-LETTER HOLY DAYS ===
+
+id: jerome-stephen
+uses: gospel:stephen
+tradition: anglo-catholic
+scripture: St Matthew 23:34-39
+source: hubert
+author: Saint Jerome
+authorNote: Priest and Doctor, c. 347–420
+work: Commentary on St Matthew
+start: I. The words addressed to the Jews by our Redeemer, when He said: Fill ye up the measure of your fathers
+end: then they would see Jesus Christ and reign with Him.
+omit: IL It is a matter of dispute among commentators ... instead of Barachias.
+fix: (Matt, xxiii. 32) => (Matt. xxiii. 32)
+fix: send to yoti prophets => send to you prophets
+fix: (i Cor. xii. 4) => (1 Cor. xii. 4)
+fix: in cluded in => included in
+fix: con sidered to => considered to
+fix: Con sidering the => Considering the
+fix: own sotds by => own souls by
+fix: the in habitants => the inhabitants
+fix: a for saken and => a forsaken and
+fix: inheritance. IV. In the => inheritance. ¶ IV. In the
+fix: said: / say to you, you shall not see -Me henceforth => said: I say to you, you shall not see Me henceforth
+fix: from the nyth Psalm => from the 117th Psalm
+title: Blessed is He that cometh in the name of the Lord
+locator: Book 4, on St Matthew 23:34-39
+
+id: pusey-paul
+uses: gospel:paul
+tradition: anglo-catholic
+scripture: St Matthew 19:27-30
+source: pusey
+file: a605396203puseuoft_djvu.txt
+work: Parochial Sermons, vol. 3
+sourceUrl: https://archive.org/details/a605396203puseuoft
+start: THE conversion of St. Paul in some respects resembles, in some differs from
+end: that of such as these is the kingdom of heaven.
+fix: THE conversion => The conversion
+fix: " conversion " => "conversion"
+fix: " "Who can say => "Who can say
+fix: Sun of Eighteousness => Sun of Righteousness
+fix: " attained, => "attained,
+fix: when 'once '.we have => when once we have
+fix: " made inheritors => "made inheritors
+fix: " sought it => "sought it
+fix: " under the shadow => "under the shadow
+fix: His strength "Who "hath => His strength Who "hath
+title: Conversion is a course of being conformed to God
+locator: Sermon 2, Conversion (Feast of the Conversion of St Paul)
+
+id: newman-annunciation
+uses: gospel:annunciation
+tradition: anglo-catholic
+scripture: St Luke 1:26-38
+source: newman-2
+start: Now let us consider in what respects the Virgin Mary is Blessed; a title first given her by the Angel
+end: none can bring a clean thing out of an unclean? "
+fix: was iu:ult> the means => was made the means
+fix: found, wlu 'ii we sinned => found, when we sinned
+fix: relations in life, He ¶ II] K needs nothing => relations in life, He needs nothing
+fix: " Thy husband => "Thy husband
+fix: " give honour => "give honour
+fix: of life."1 => of life."
+fix: " Adam was => "Adam was
+fix: transgression/' => transgression."
+fix: " notwithstanding, => "notwithstanding,
+fix: Child-bearing;"2 => Child-bearing;"
+fix: (and this we are ¶ i 1 Pet. iii. 7. 2 1 Tim. ii. 15. ¶ K 2 expressly told) => (and this we are expressly told)
+fix: " that which is => "that which is
+fix: " none can bring a clean thing out of an unclean? " => "none can bring a clean thing out of an unclean?"
+title: All generations shall call her blessed
+locator: Sermon 12, The Reverence Due to Her (Feast of the Annunciation)
+
+id: keble-baptist
+uses: gospel:baptist
+tradition: anglo-catholic
+scripture: St Luke 1:57-80
+source: keble-saints
+start: Iv is now about 1400 years, since it was remarked on this day by a great Bishop of the Church
+end: ever lifting up our hearts, above what we see with our eyes.
+fix: Iv is now => It is now
+fix: Church, 8. Augustine => Church, S. Augustine
+fix: Conversion of 8. Paul => Conversion of S. Paul
+fix: martyrs, igs indeed => martyrs, is indeed
+fix: great person, 8. John => great person, S. John
+fix: ‘‘more than => “more than
+fix: the * Church => the Church
+fix: ‘‘ What manner => “What manner
+fix: example. - Therefore => example. Therefore
+fix: - For, indeed, => For, indeed,
+fix: birth of 8. John => birth of S. John
+fix: one another.. => one another.
+fix: com-_manded => commanded
+fix: love and aftection => love and affection
+fix: the very _ same place => the very same place
+title: Other stars were bright, but this was the morning-star
+locator: Sermon 27, The Mysteries of the Birth of S. John Baptist
+
+id: pusey-bartholomew
+uses: gospel:bartholomew
+tradition: anglo-catholic
+scripture: St Luke 22:24-30
+source: pusey
+file: a605396202puseuoft_djvu.txt
+work: Parochial Sermons, vol. 2
+sourceUrl: https://archive.org/details/a605396202puseuoft
+start: HIDDEN indeed are the saints of God. After the pattern of our Blessed Lord Himself
+end: perfect love is the whole of man."
+fix: HIDDEN indeed => Hidden indeed
+fix: " if the many => "if the many
+fix: mystery of the Eedemption => mystery of the Redemption
+fix: of our Eedeeming Lord => of our Redeeming Lord
+fix: His Eesurrection, He spoke " of a the things => His Resurrection, He spoke "of the things
+fix: "We turn, again => We turn, again
+fix: three years and a ¶ a Acts i. 3. half of His Ministry => three years and a half of His Ministry
+fix: " was moved with => "was moved with
+fix: "What His thoughts were => What His thoughts were
+fix: full mean ing of His Words => full meaning of His Words
+fix: what He said I And => what He said! And
+fix: scarce anything VOL. II. F by Himself => scarce anything by Himself
+fix: " My meat => "My meat
+fix: " My soul => "My soul
+fix: " little children => "little children
+fix: " In the beginning => "In the beginning
+fix: and the "Word was God => and the Word was God
+fix: when theyb told => when they told
+fix: " perfect love => "perfect love
+title: Hidden indeed are the saints of God
+locator: Sermon 4, Humility (Feast of St Bartholomew)
+
+id: newman-matthew
+uses: gospel:matthew
+tradition: anglo-catholic
+scripture: St Matthew 9:9-13
+source: newman-2
+start: TTNLESS we were accustomed to read the New
+end: more Christian state than the possession of it.
+fix: TTNLESS we => Unless we
+fix: New Testa-^ inent from => New Testament from
+fix: chief ivNvanl which => chief reward which
+fix: very aw fulness of => very awfulness of
+fix: " consolation " => "consolation"
+fix: The Promised Spirit, i Matt. v. 4. who has => The Promised Spirit, who has
+fix: " the Comforter." => "the Comforter."
+fix: " Son, remember thou in thy lifetime receivedst iky good things => "Son, remember thou in thy lifetime receivedst thy good things
+fix: " How hardly shall they => "How hardly shall they
+fix: kingdom of God"i => kingdom of God."
+fix: " How hard is it => "How hard is it
+fix: by trusting than ¶ 1 Luke xvi. 25; xviii. 24, 25. makes trusting => by trusting than makes trusting
+fix: " Sell that => "Sell that
+fix: " If thou wilt => "If thou wilt
+fix: " Blessed be => "Blessed be
+fix: " When thou makest => "When thou makest
+fix: love Him?"1 => love Him?"
+fix: according^ to => according to
+title: The Heavenly Gift of the Gospel
+locator: Sermon 28, The Danger of Riches (Feast of St Matthew)
+
+id: neale-all-saints
+uses: gospel:all-saints
+tradition: anglo-catholic
+scripture: St Matthew 5:1-12
+source: neale-sermons
+start: Then comes the question; how do these days help us on in our way to heaven?
+end: after his blessed departure? I say again, God forbid!
+fix: Saints wc have => Saints we have
+fix: " The effectual fervent prayer of a righteous man availeth much/' => "The effectual fervent prayer of a righteous man availeth much."
+fix: directly lie is => directly he is
+fix: " Ask what => "Ask what
+fix: " Moreover I => "Moreover I
+fix: remembrance.'" => remembrance."
+title: I believe in the Communion of Saints
+locator: Sermon 1, What Are These? Whence Came They?
+
+# === 7 ANGLO-CATHOLIC MAJOR FEASTS, FASTS & PROPER WEEKDAYS ===
+
+id: andrewes-ash-wednesday
+uses: gospel:ash-wednesday
+tradition: anglo-catholic
+scripture: St Matthew 6:16-21
+source: andrewes
+file: ninetysixsermons01andr_djvu.txt
+start: The Lessons, which this day have been, and yearly, as upon this day, are read in our ears
+end: how great a one they lose by it, God's reward.
+fix: with fasting." Joel 2. I2. The lesson => with fasting." The lesson
+fix: " Wl^en you fast, &c." => "When you fast, &c."
+fix: Churches meaning => Church's meaning
+fix: " with fasting;" => "with fasting;"
+fix: " When ye fast => "When ye fast
+fix: all out of SERM. season to seek and select Scriptures, what to avoid, how to — behave ourselves, in our fasting, if we mean no such matter; if ¶ it shall be with us, as yesterday and the day before it was, and ¶ no otherwise. => all out of season to seek and select Scriptures, what to avoid, how to behave ourselves, in our fasting, if we mean no such matter; if it shall be with us, as yesterday and the day before it was, and no otherwise.
+fix: Churches intent => Church's intent
+fix: and (no ¶ Rev. 9. 3. remedy,) => and (no remedy,)
+fix: liostes jejuniorum, ' the professed => hostes jejuniorum, 'the professed
+fix: " the mystery => "the mystery
+fix: at the A^ery name => at the very name
+fix: cum Jejunatis => cum jejunatis
+fix: though; ¶ Ezek.3.\9. Uberamus => though; liberamus
+fix: The sura. To follow then => To follow then
+fix: world, ¶ [John 16. and so it is of the "prince of the world," to sophisticate ever ¶ ^'■•^ the best things => world, and so it is of the "prince of the world," to sophisticate ever the best things
+fix: do to Mat. 3. 12, it, as He had done to them before; to sever " the precious [Jer.is.ia] from the vile;" => do to it, as He had done to them before; to sever "the precious from the vile;"
+fix: nolite. His fan; hypocrisy, the chaff" to be => nolite, His fan; hypocrisy, the chaff to be
+fix: beware Luke 12.1. of the sour => beware of the sour
+fix: videamini ah hominibus, " to be seen of men," in your Mat. 6. 5. hearts => videamini ab hominibus, "to be seen of men," in your hearts
+fix: " God your => "God your
+fix: at the first view. The divi-give forth => at the first view give forth
+fix: the duty in I. both words => the duty in both words
+fix: separation and n. casting out => separation and casting out
+fix: " that we be not => "that we be not
+fix: iit videa-mini, " to be seen => ut videamini, "to be seen
+fix: " you have received => "you have received
+title: This being the Church’s intent, this her time, and this her text
+locator: Sermon 5 of Repentance and Fasting, Ash Wednesday 1621
+
+id: andrewes-holy-monday
+uses: gospel:holy-monday
+tradition: anglo-catholic
+scripture: St Mark 14:1-72
+source: andrewes
+file: ninetysixsermons02andr_djvu.txt
+sourceUrl: https://archive.org/details/ninetysixsermons02andr
+start: This action of waste, which by some is brought, and by Christ our Saviour traversed
+end: acknowledged, for that it was bomun opus.
+fix: traversed,.was => traversed, was
+fix: hath it, Joh. 11.2. was Mary => hath it, was Mary
+fix: Of Whom SE^RM. being received => Of Whom being received
+fix: nisi acce-perit, ' which they => nisi acceperit, 'which they
+fix: Lu. 7. 47. And seeking => And seeking
+fix: ver. 8. 6 e'o-^ei/ iTToiTjaev, nothing => ver. 8, ὃ ἔσχεν ἐποίησεν, nothing
+fix: of Tria-rtKr], the chief => of πιστικὴ, the chief
+fix: drop but pom-; not => drop but pour; not
+fix: odour she ¶ Ps. 45. 7. bestowed on Christ for " the oil of gladness," — for the "spiritual anointino;" (as St. John), and the "comfortable ¶ 2 Cor. 2. 14. n \ /' ¶ savour of His knowledge" (as St. Paid calls it). He bestowed on her. => odour she bestowed on Christ for "the oil of gladness," — for the "spiritual anointing" (as St. John), and the "comfortable savour of His knowledge" (as St. Paul calls it), He bestowed on her.
+fix: " a waste;" => "a waste;"
+fix: to disUke of Mary => to dislike of Mary
+fix: against Chiist also => against Christ also
+fix: with lit quid perditio? => with ut quid perditio?
+fix: ages to ¶ Sermons preached in Lent. come, if nothing => ages to come, if nothing
+fix: taketh on Hiui to plead => taketh on Him to plead
+fix: in honum opus => in bonum opus
+fix: was bomun opus. => was bonum opus.
+title: She hath wrought a good work on Me
+locator: Sermon 3 Preached in Lent, 1593
+
+id: keble-holy-wednesday
+uses: gospel:holy-wednesday
+tradition: anglo-catholic
+scripture: St Luke 22:1-71
+source: keble-holyweek
+start: God’s will is done in heaven by the blessed Angels and saints loving each other
+end: bowed His Head, and gave up the Ghost!
+fix: very. few, at eet, moved => very few, at best, moved
+fix: any thing Hilee due => any thing like due
+fix: persons among ¶ the enemies of Christ => persons among the enemies of Christ
+fix: ‘“‘ who were made friends together”? => “who were made friends together”
+fix: well ery out => well cry out
+fix: ‘When will this => “When will this
+fix: in Heaven?”” => in Heaven?”
+fix: ‘Lo, I come => “Lo, I come
+fix: which Hedad prayed => which He had prayed
+fix: ‘‘ Father, forgive => “Father, forgive
+fix: ‘Why hast Thou => “Why hast Thou
+fix: end seemingly. it was => end seemingly it was
+fix: think of Chuist on => think of Christ on
+fix: of it, im such => of it, in such
+title: Thy will be done in earth, as it is in heaven
+locator: Sermon 49, The Lord’s Prayer in Relation to the Passion (Wednesday in Holy Week)
+
+id: keble-easter-even
+uses: gospel:easter-even
+tradition: anglo-catholic
+scripture: St Matthew 27:57-66
+source: keble-holyweek
+start: Tue history of our Lord’s Death and Passion may be called, in a certain sense
+end: as soon ag ever the Sabbath should be past.
+fix: Tue history => The history
+fix: though ¶ it be never-so much => though it be never so much
+fix: there was 8. John => there was S. John
+fix: there was 8. Peter => there was S. Peter
+fix: ‘‘ Truly this => “Truly this
+fix: leave todo so. => leave to do so.
+fix: people ‘smote their breasts,” and returned, ‘> His acquaintance, and the women that followed from Galilee, stood afar off, beholding these things.”’ ¶ a §. Luke viii. 3. b Tb. xxiii. 49. => people “smote their breasts,” and returned, “His acquaintance, and the women that followed from Galilee, stood afar off, beholding these things.”
+fix: in Joseph’, that => in Joseph, that
+fix: though ¢hey both => though they both
+fix: as soon ag ever => as soon as ever
+title: Patterns of devotion at the Sepulchre
+locator: Sermon 19, The Holy Women at the Sepulchre (Easter Eve)
+
+id: pusey-trinity
+uses: gospel:trinity
+tradition: anglo-catholic
+scripture: St John 3:1-15
+source: pusey
+file: a605396202puseuoft_djvu.txt
+work: Parochial Sermons, vol. 2
+sourceUrl: https://archive.org/details/a605396202puseuoft
+start: We cannot conceive bliss without love, and that, love which shall be met with love
+end: whole Godhead of the Father is in the Son.
+fix: God said," It is => God said, "It is
+fix: heard the Yoice of God => heard the Voice of God
+fix: take away tha loneliness => take away the loneliness
+fix: " In the beginning => "In the beginning
+fix: " the Word was => "the Word was
+fix: " was with God; => "was with God;
+fix: " all things were => "all things were
+fix: eternally d, in the secret presence6 of the => eternally, in the secret presence of the
+fix: nothing ¶ 1 CO &v. "lam, is significative of being ever, and being without beginning of Being, really and absolutely." S. Chrys. Horn. 15. in S. Joh. i. 18. p. 124, Oxf. Tr. ¶ e S. Aug. Horn. 3. in S. Joh. § 18. is without God. => nothing is without God.
+fix: 0 wondrous glimpse => O wondrous glimpse
+fix: "af body in a body => "a body in a body
+fix: " which the Father => "which the Father
+fix: Power, "Wisdom, Essence => Power, Wisdom, Essence
+title: In all eternity, God was with God
+locator: Sermon 15, The Rest of Love and Praise (Trinity Sunday)
+
+id: chrysostom-independence
+uses: gospel:independence
+tradition: anglo-catholic
+scripture: St Matthew 5:43-48
+source: chrysostom-matthew
+start: See how He hath set the highest pinnacle on our good deeds.
+end: suffer ten thousand terrors at their hands?
+title: He hath set us on the very summit of virtue
+locator: Homily 18
+
+id: pusey-thanksgiving
+uses: gospel:thanksgiving
+tradition: anglo-catholic
+scripture: St Matthew 6:25-34
+source: pusey-cathedral
+start: STRANGE it is, that we, poor creatures that we are and miserable, should have any thing to give to Almighty God.
+end: The kingdom is departed from thee."
+fix: STRANGE it is => Strange it is
+fix: day or of tener => day or oftener
+fix: ' Thank you ' => 'Thank you'
+fix: commonly < say grace,' => commonly 'say grace,'
+fix: ' thanks' => 'thanks'
+fix: hope, may, thank God => hope, may thank God
+fix: eyes witb the sun's ¶ LIBRARY ST. MARY'S COLLEG? glorious light => eyes with the sun's glorious light
+fix: His upholding, power => His upholding power
+fix: UaAll things => "All things
+fix: "bMy Father => "My Father
+fix: "We remember => We remember
+fix: powers of thought, ¶ a.Ps. cxix. 91. b S.John v. 17. have seen => powers of thought, have seen
+fix: "cls not this => "Is not this
+fix: saying, 0 king => saying, O king
+title: He supplies our needs by an ever-present working
+locator: Sermon 20, Thanksgiving
+
+# === 9 ANGLO-CATHOLIC ADVENT, EPIPHANY, PRE-LENT, LENT, EASTER & WHITSUN SUNDAYS ===
+
+id: gregory-great-advent-2
+uses: gospel:advent-2
+tradition: anglo-catholic
+scripture: St Luke 21:25-33
+source: hubert
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: Homilies on the Gospels
+start: I. As our adorable Saviour will expect at His coming to find us ready
+end: lighted up by a never disappear ing sun of bliss.
+omit: II. Moreover, we say this, beloved brethren ... He so patiently invites them.
+fix: com passion => compassion
+fix: last judg ment => last judgment
+fix: Nation shall vise => Nation shall rise
+fix: great earth quakes => great earthquakes
+fix: (Luke xxi. 10, n) => (Luke xxi. 10, 11)
+fix: its fulfil ment => its fulfilment
+fix: is at ¶ 1 — 2 hand. => is at hand.
+fix: by warn ing us => by warning us
+fix: is await ing us => is awaiting us
+fix: world approach ing => world approaching
+fix: by their "good works => by their good works
+fix: not experi ence => not experience
+fix: fruit, yon know => fruit, you know
+fix: So yon also => So you also
+fix: on the con trary => on the contrary
+fix: disappear ing sun => disappearing sun
+title: Lift up your heads, because your redemption is at hand
+locator: Homily 1
+
+id: gregory-great-advent-4
+uses: gospel:advent-4
+tradition: anglo-catholic
+scripture: St John 1:19-28
+source: hubert
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: Homilies on the Gospels
+start: I. The words of this Gospel, beloved brethren, teach us highly to esteem the humility of St. John.
+end: take up His abode with him,
+fix: con fession => confession
+fix: a great ness => a greatness
+fix: that Pie had spoken => that He had spoken
+fix: answer: / am not. => answer: I am not.
+fix: saying: / am the voice => saying: I am the voice
+fix: (John i. i) => (John i. 1)
+fix: coming pre ceded => coming preceded
+fix: and an nouncing => and announcing
+fix: the mean ing => the meaning
+fix: abode with him, => abode with him.
+title: Teach us highly to esteem the humility of St John
+locator: Homily 7
+
+id: chrysostom-epiphany-6
+uses: gospel:epiphany-6
+tradition: anglo-catholic
+scripture: St Matthew 24:23-31
+source: chrysostom-matthew
+start: Having finished what concerned Jerusalem, He passes on to His own coming
+end: because they crucified Him whom they ought to have adored.
+title: The sign of the Son of Man in Heaven
+locator: Homily 76
+
+id: gregory-great-quinquagesima
+uses: gospel:quinquagesima
+tradition: anglo-catholic
+scripture: St Luke 18:31-43
+source: hubert
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: Homilies on the Gospels
+start: I. Foreseeing that the minds of His Apostles would be troubled by the thought of His suffering
+end: dispels darkness by His Divine light.
+fix: 7—2 II. Note also => II. Note also
+fix: nigh -to Jericho => nigh to Jericho
+fix: says: / am the way => says: I am the way
+fix: is not' begging => is not begging
+fix: our mind' and => our mind and
+fix: should.hold his => should hold his
+fix: mercy on me I Thus => mercy on me! Thus
+fix: and-delivers us => and delivers us
+title: If we persevere in our prayers, Jesus will remain with us
+locator: Homily 2
+
+id: pusey-lent-2
+uses: gospel:lent-2
+tradition: anglo-catholic
+scripture: St Matthew 15:21-28
+source: pusey
+file: a605396202puseuoft_djvu.txt
+work: Parochial Sermons, vol. 2
+sourceUrl: https://archive.org/details/a605396202puseuoft
+start: LENT is especially a season of prayer; and these are in many ways Lenten daysa
+end: the boundless, unfathomable Ocean of His Goodness.
+fix: LENT is => Lent is
+fix: Lenten daysa, => Lenten days,
+fix: " Arise arid help => "Arise and help
+fix: mercies' sake. ' ' => mercies' sake."
+fix: time, from ¶ a Preached at S. Saviour's, Leeds, Lent, 1851. What was temporary and local is omitted. the thanklessness => time, from the thanklessness
+fix: " He could not => "He could not
+fix: " go not into => "go not into
+fix: " I will arise => "I will arise
+fix: " to go forth => "to go forth
+fix: " went forth => "went forth
+fix: sin to theeb. => sin to thee.
+fix: " She cried out." => "She cried out."
+fix: same word c of => same word of
+fix: in the " flesh, => in the flesh,
+fix: says the Psalmistd, => says the Psalmist,
+fix: "He ¶ b To make this clearer by instances. It would be sin for one to hunt who found that hunting always caused him to swear; or for one to frequent a tavern or society, in which he drank too much; or for one to play, who is continually tempted to dishonest play. The cases in which the necessity is most stringent, are those which fall under the seventh commandment. ¶ c 'Efcpavyacre Matt. XV. 22, John xi. 43; /XCTO, K/oavyijs Heb. v. 7. ¶ d Ps. xxii. 24. saith not," says a holy manp, " he was => "He saith not," says a holy man, "he was
+fix: ' there is mercy => 'there is mercy
+fix: Sweet law, whieh => Sweet law, which
+fix: i He cried unto => 'He cried unto
+fix: Father to "Whom => Father to Whom
+fix: called i Thou God => called 'Thou God
+fix: ' Why criest thou unto Me? ' => 'Why criest thou unto Me?'
+fix: " Lord, have => "Lord, have
+fix: daughter' s => daughter's
+fix: * < Have mercy upon me" => "Have mercy upon me"
+fix: in faith, for ¶ e S. Bern. Serin. 16. inPs. qui habitat. she knows => in faith, for she knows
+fix: " for us men and for our salvation, become Man; " Yery God and -Very Man; => "for us men and for our salvation, become Man;" Very God and Very Man;
+fix: her Eedeemer, => her Redeemer,
+title: Faith which Jesus tried, purified and heightened
+locator: Sermon 10, Prayer Heard the More Through Delay (Second Sunday in Lent)
+
+id: bede-lent-3
+uses: gospel:lent-3
+tradition: anglo-catholic
+scripture: St Luke 11:14-28
+source: hubert
+author: Saint Bede the Venerable
+authorNote: Priest and Doctor, c. 673–735
+work: Exposition of the Gospel of St Luke
+start: I. In Matthew (xii. 22) we read that the devil by whom this poor creature was possessed
+end: referred that power to Beelzebub, the prince of devils.
+fix: praise of God* => praise of God.
+fix: (i Kings vii. 10) => (1 Kings vii. 10)
+fix: unre marked => unremarked
+fix: stub bornly => stubbornly
+fix: But Pie, seeing => But He, seeing
+fix: added, say ing: Noiv, if => added, saying: Now, if
+fix: do yonr children => do your children
+fix: There fore, => Therefore,
+title: The works of God in the deliverance of the soul
+locator: Book 4, on St Luke 11:14-28
+
+id: gregory-great-easter-2
+uses: gospel:easter-2
+tradition: anglo-catholic
+scripture: St John 10:11-16
+source: hubert
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: Homilies on the Gospels
+start: I. This Gospel which you have heard, beloved brethren, is to you, both an instruction and a warning
+end: cannot boast of knowing Him.
+fix: gave His^ life => gave His life
+fix: and flieth. II. He is => and flieth. ¶ II. He is
+fix: in he honours => in the honours
+fix: usually under stand => usually understand
+fix: In such circum stances => In such circumstances
+fix: cloak of dis simulation => cloak of dissimulation
+fix: without even attempt ing => without even attempting
+fix: not awakened. neither => not awakened, neither
+fix: the perish able => the perishable
+fix: and try ing => and trying
+title: The Good Shepherd lays down His life for His sheep
+locator: Homily 14
+
+id: andrewes-easter-4
+uses: gospel:easter-4
+tradition: anglo-catholic
+scripture: St John 16:5-14
+source: andrewes
+file: ninetysixsermons03andr_djvu.txt
+sourceUrl: https://archive.org/details/ninetysixsermons03andr
+start: " But if I go, I will send Him to yon." And He did go, and He did send Him
+end: He will come certainly, for He will be sure to send Him.
+fix: " But if I go, I will send Him to yon." => "But if I go, I will send Him to you."
+fix: *the promise of the sending' and *thc sending => 'the promise of the sending' and 'the sending
+fix: the not [coming => the not coming
+fix: whether best the ¶ M 2 Of the Sending ¶ SE^RM. Comforter come, or not come; that is, whether any Whit-' — suntide or no? => whether best the Comforter come, or not come; that is, whether any Whitsuntide or no?
+fix: avrtpaXkofjueva, => ἀντιβαλλόμενα,
+fix: there Cometh => there cometh
+fix: WhitSunday => Whitsunday
+fix: a mittam no going => a mittam, no going
+fix: It did so: ¶ Joh. 16. 6. the very next words before these are, " Your hearts => It did so: the very next words before these are, "Your hearts
+fix: the Apostle ¶ 2 Tim. 4. recount => the Apostle recount
+fix: while, and ¶ Mat. 9. 15. they " the children => while, and they "the children
+fix: Oftke Holy Ghost 3. But => 3. But
+fix: " think they did God good Joh. 16. 2. service." => "think they did God good service."
+fix: " their hearts => "their hearts
+fix: quam incertcs providentm nostrcB. => quam incertæ providentiæ nostræ.
+fix: " But I tell => "But I tell
+fix: as much to say. You => as much to say, You
+fix: " your hearts => "your hearts
+fix: " I tell you true," it is so far from that as impediet^ * it will hinder you,' => "I tell you true," it is so far from that as impediet, 'it will hinder you,'
+fix: expedit vobis^ " it will => expedit vobis, "it will
+fix: gain,in the coming => gain, in the coming
+fix: veniet Sly 'if Christ go. He cometh.' => veniet si, 'if Christ go, He cometh.'
+fix: Him;?io7i veniet Be => Him; non veniet. Be
+fix: I say crv/jL(j)6p6i" " it will benefit you" => I say συμφέρει, "it will benefit you"
+fix: ahducendo ad ahsurdum. => abducendo ad absurdum.
+fix: " if I go Of the Sending ¶ SER^i. not," there will follow a main inconvenience, which by no '- — means is to be admitted, and that is, non veniet Paracletus. => "if I go not," there will follow a main inconvenience, which by no means is to be admitted, and that is, non veniet Paracletus.
+fix: inconvenience ¶ of non veniet. => inconvenience of non veniet.
+title: No going away to bring a loss, but a coming too to make a supply
+locator: Sermon 4 of the Sending of the Holy Ghost, Whitsunday 1611
+
+id: augustine-whit-tuesday
+uses: gospel:whit-tuesday
+tradition: anglo-catholic
+scripture: St John 10:1-10
+source: augustine-john
+start: 1. Our Lord's discourse to the Jews began in connection with the man who was born blind
+end: he that climbeth over the wall, is exalted only to fall.
+title: Enter by the gate into the sheepfold
+locator: Tractate 45
+
+# === 14 ANGLO-CATHOLIC SUNDAYS AFTER TRINITY & NEXT BEFORE ADVENT ===
+
+id: andrewes-trinity-1
+uses: gospel:trinity-1
+tradition: anglo-catholic
+scripture: St Luke 16:19-31
+source: andrewes
+file: ninetysixsermons02andr_djvu.txt
+sourceUrl: https://archive.org/details/ninetysixsermons02andr
+start: There be many sermons of remembrance here on earth; this is one from Heaven
+end: give better ear to Abraham's from Heaven.
+fix: beholding, iCor.iai2. "not in a glass or dark speech," but intuitive, that which he Job. 19.35. telle th us; and " He that => beholding, "not in a glass or dark speech," but intuitive, that which he telleth us; and "He that
+fix: ¶ Sermons preached in Lent. ¶ This remembrance => ¶ This remembrance
+fix: interested in it And => interested in it. And
+fix: If you ask. Why => If you ask, Why
+fix: whereas re-cepisti => whereas recepisti
+fix: our natm-e => our nature
+fix: a fuU diet => a full diet
+fix: hell-gatcs => hell-gates
+fix: other world. He => other world, He
+fix: " Now therefore => "Now therefore
+fix: ¶ Sermons preached in Lent. ¶ SERM. This example is told by our Saviour, in the fourteetith ¶ '■ — verse, to other rich men, and troubled with the same lethargy. ¶ Who when He put them in mind. It would not be amiss Lu. iG. 9. while they were here, " to make them friends of that they had received," that when this failed them, as fail them it must, that " might receive them into everlasting tabernacles;" forgat themselves so far, as they derided His counsel, not [(iriixmri)- in words, but per mycterismum. Which maketh Him fall from alrJc. parables to a plain story, for so it is holden by the best inter-G. \. J preters, both old and later; => ¶ This example is told by our Saviour, in the fourteenth verse, to other rich men, and troubled with the same lethargy. Who when He put them in mind, It would not be amiss while they were here, "to make them friends of that they had received," that when this failed them, as fail them it must, that "might receive them into everlasting tabernacles;" forgat themselves so far, as they derided His counsel, not in words, but per mycterismum. Which maketh Him fall from parables to a plain story, for so it is holden by the best interpreters, both old and later;
+title: A sermon of remembrance from Heaven
+locator: Sermon 5 Preached in Lent, 1596
+
+id: ambrose-trinity-5
+uses: gospel:trinity-5
+tradition: anglo-catholic
+scripture: St Luke 5:1-11
+source: hubert
+author: Saint Ambrose
+authorNote: Bishop of Milan, c. 340–397
+work: Exposition of the Gospel of St Luke
+start: I. Since the Lord wrought so many works of healing, we are not astonished to see
+end: pouring out all His gifts into the hearts of the faithful.
+fix: com mands => commands
+fix: perfect.. => perfect.
+fix: Scripture: / sleep, => Scripture: I sleep,
+fix: ex claimed => exclaimed
+fix: material ele ments => material elements
+fix: super natural => supernatural
+fix: multi tude => multitude
+fix: doctrine of faith, What => doctrine of faith. What
+title: Launch out into the deep
+locator: Book 4, on St Luke 5:1-11
+
+id: augustine-trinity-6
+uses: gospel:trinity-6
+tradition: anglo-catholic
+scripture: St Matthew 5:20-26
+source: hubert
+author: Saint Augustine
+authorNote: Bishop of Hippo, 354–430
+work: On the Lord’s Sermon on the Mount
+start: I. The justice of the Pharisees was not to kill, whereas the justice of those who shall enter
+end: understood without difficulty.
+fix: man slaughter => manslaughter
+fix: sins re ferred => sins referred
+fix: feel ing => feeling
+fix: con demnation => condemnation
+fix: punish ment => punishment
+fix: re proach => reproach
+fix: ex poses => exposes
+fix: punishment. III. Therefore => punishment. ¶ III. Therefore
+fix: sen tence => sentence
+fix: com manded => commanded
+fix: sup pose => suppose
+fix: in ternal => internal
+title: Innocent not only of outward killing, but of anger within
+locator: Book 1, chapter 9
+
+id: hilary-trinity-8
+uses: gospel:trinity-8
+tradition: anglo-catholic
+scripture: St Matthew 7:15-21
+source: hubert
+author: Saint Hilary of Poitiers
+authorNote: Bishop of Poitiers, c. 315–367
+work: Commentary on St Matthew
+start: I. We are here warned by the Author of all truth to value the worth of soft words
+end: having power, and not as their Scribes and Pharisees.
+fix: preach ing => preaching
+fix: know ledge => knowledge
+fix: makijig => making
+title: He that heareth these My words, and doeth them
+locator: Chapter 6, on St Matthew 7:15-21
+
+id: augustine-trinity-9
+uses: gospel:trinity-9
+tradition: anglo-catholic
+scripture: St Luke 15:11-32
+source: augustine-sermons
+start: When a man's love then goes even away from himself to those things which are without
+end: "Let him take up his cross, and follow Me."
+title: He returns to himself, and goes to his Father
+locator: Sermon 46 (Ben. 96)
+
+id: gregory-great-trinity-10
+uses: gospel:trinity-10
+tradition: anglo-catholic
+scripture: St Luke 19:41-47
+source: hubert
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: Homilies on the Gospels
+start: I. No one, that has read the history of the destruction of Jerusalem by the Roman princes
+end: fear to irritate Him by our sins.
+fix: Jeru salem => Jerusalem
+fix: says • The kite => says: The kite
+fix: // thou also => If thou also
+fix: ' Thou wouldst => 'Thou wouldst
+fix: threaten ing => threatening
+fix: destruc tion => destruction
+fix: or^the peace ful => on the peaceful
+fix: afflic tion => affliction
+fix: good ¶ 19 — 2 things => good things
+fix: (i Cor. vii. 30) => (1 Cor. vii. 30)
+fix: begin ning => beginning
+fix: more -terrible => more terrible
+title: In the day of good things be not unmindful of evils
+locator: Homily 39
+
+id: gregory-great-trinity-12
+uses: gospel:trinity-12
+tradition: anglo-catholic
+scripture: St Mark 7:31-37
+source: hubert
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: Homilies on Ezekiel
+start: I. What is the meaning of this fact that, when God, the Creator of all men, was about to heal a deaf
+end: if we perish, it is our own fault.
+fix: touched Us tongue => touched his tongue
+fix: said: ' If I => said: If I
+fix: obedi ence => obedience
+fix: He toiiched => He touched
+fix: also -was loosed => also was loosed
+fix: maybe said => may be said
+fix: exhorta tions => exhortations
+fix: deaf ness => deafness
+fix: Pie that hear eth => He that heareth
+title: He hath done all things well
+locator: Book 1, Homily 10
+
+id: augustine-trinity-14
+uses: gospel:trinity-14
+tradition: anglo-catholic
+scripture: St Luke 17:11-19
+source: hubert
+author: Saint Augustine
+authorNote: Bishop of Hippo, 354–430
+work: Questions on the Gospels
+start: I. The ten lepers met by Jesus when going to Jerusalem lifted up their voice
+end: that you all speak the same thing (i Cor. i. 10).
+fix: priests.- And => priests. And
+fix: know ledge => knowledge
+fix: (i Pet. ii. 9) => (1 Pet. ii. 9)
+fix: suit able => suitable
+fix: persecutest fhou => persecutest thou
+fix: taking Titiis => taking Titus
+fix: I shoiild run => I should run
+fix: (Gal. ii. i) => (Gal. ii. 1)
+fix: confer ence => conference
+fix: doctrine: / beseech => doctrine: I beseech
+fix: (i Cor. i. 10) => (1 Cor. i. 10)
+title: Cleansed by the Good Master
+locator: Book 2, Question 40
+
+id: ambrose-trinity-17
+uses: gospel:trinity-17
+tradition: anglo-catholic
+scripture: St Luke 14:1-11
+source: hubert
+author: Saint Ambrose
+authorNote: Bishop of Milan, c. 340–397
+work: Exposition of the Gospel of St Luke
+start: I. This man, sick of the dropsy, whose disease — that is, the swelling of the body
+end: made unworthy of it.
+fix: some thing => something
+fix: what thou hasty and => what thou hast, and
+fix: (i Cor. vii. 32, 33) => (1 Cor. vii. 32, 33)
+fix: virgin— and => virgin — and
+fix: bonds asundtr; => bonds asunder;
+fix: (John iv. 1 8) => (John iv. 18)
+fix: unchange able => unchangeable
+title: The reward of one that has fought generously
+locator: Book 7, on St Luke 14:1-11
+
+id: chrysostom-trinity-18
+uses: gospel:trinity-18
+tradition: anglo-catholic
+scripture: St Matthew 22:34-46
+source: hubert
+author: Saint John Chrysostom
+authorNote: Archbishop of Constantinople, c. 347–407
+work: Homilies on the Gospel of St Matthew
+start: I. When the Pharisees heard that He had silenced the Sadducees
+end: win them over at least in this way.
+fix: com mandment => commandment
+fix: command-went => commandment
+fix: command ment => commandment
+fix: (Ps. xiii. i) => (Ps. xiii. 1)
+fix: (i Tim. vi. 10) => (1 Tim. vi. 10)
+fix: (i Cor. xiii. 4) => (1 Cor. xiii. 4)
+fix: these'questions => these questions
+fix: Him self => Himself
+fix: testi mony => testimony
+title: To love God is to love one’s neighbour
+locator: Homily 72
+
+id: gregory-great-trinity-20
+uses: gospel:trinity-20
+tradition: anglo-catholic
+scripture: St Matthew 22:1-14
+source: hubert
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: Homilies on the Gospels
+start: I. I remember having often said that in the holy Gospel the Church of God, as she is now
+end: put them to death.
+fix: (Isa. Ixvi. i) => (Isa. lxvi. 1)
+fix: Solo mon => Solomon
+fix: (i Cor. i. 24) => (1 Cor. i. 24)
+fix: (Ps. xviii. i) => (Ps. xviii. 1)
+fix: (Ps. Ixxi. 2) => (Ps. lxxi. 2)
+fix: say ing => saying
+fix: an nounced => announced
+fix: beeves and failings => beeves and fatlings
+fix: every - ¶ 22 — 2 thing => everything
+fix: accord ing => according
+fix: went theiv ways => went their ways
+title: The marriage of the King’s Son
+locator: Homily 38
+
+id: chrysostom-trinity-22
+uses: gospel:trinity-22
+tradition: anglo-catholic
+scripture: St Matthew 18:21-35
+source: chrysostom-matthew
+start: Peter supposed he was saying something great, wherefore also as aiming at greatness
+end: do and speak all things without fear.
+title: Forgiveness is to be perpetual and forever
+locator: Homily 61
+
+id: chrysostom-trinity-23
+uses: gospel:trinity-23
+tradition: anglo-catholic
+scripture: St Matthew 22:15-22
+source: chrysostom-matthew
+start: For "they sent out unto Him their disciples with the Herodians saying
+end: and with gentleness did He silence them.
+title: Render unto Cæsar the things that are Cæsar’s
+locator: Homily 70
+
+id: chrysostom-next-before-advent
+uses: gospel:next-before-advent
+tradition: anglo-catholic
+scripture: St John 6:5-14
+source: chrysostom-john
+start: Ver. 2. "A great multitude followed Him beholding the miracles that He did."
+end: so that the two are entirely different.
+fix: wickedness of. the Jews. => wickedness of the Jews.
+title: He beheld a great company
+locator: Homily 42

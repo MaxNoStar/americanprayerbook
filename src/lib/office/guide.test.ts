@@ -61,6 +61,7 @@ test("first-time guide explains the office, settings, rosary, articles, and priv
   assert.match(all, /A Reading may be left off/);
   assert.match(all, /after the Creed at Morning Prayer, at Evening Prayer, or at both/);
   assert.match(all, /homily on the Gospel of the day/);
+  assert.match(all, /Reading tradition/);
   assert.match(all, /Luther or Calvin/);
 });
 

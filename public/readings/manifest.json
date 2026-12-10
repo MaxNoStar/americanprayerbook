@@ -10,6 +10,7 @@
   "uses": [
    "gospel:advent-2"
   ],
+  "tradition": "traditional",
   "year": 1909,
   "words": 883
  },
@@ -24,6 +25,7 @@
   "uses": [
    "gospel:advent-1"
   ],
+  "tradition": "both",
   "year": 1901,
   "words": 817
  },
@@ -38,6 +40,7 @@
   "uses": [
    "gospel:advent-3"
   ],
+  "tradition": "both",
   "year": 1901,
   "words": 747
  },
@@ -52,6 +55,7 @@
   "uses": [
    "gospel:advent-4"
   ],
+  "tradition": "traditional",
   "year": 1906,
   "words": 719
  },
@@ -66,6 +70,7 @@
   "uses": [
    "gospel:christmas"
   ],
+  "tradition": "both",
   "year": 1895,
   "words": 807
  },
@@ -80,6 +85,7 @@
   "uses": [
    "gospel:christmas-1"
   ],
+  "tradition": "anglo-catholic",
   "year": 1880,
   "words": 774
  },
@@ -94,6 +100,7 @@
   "uses": [
    "gospel:christmas-2"
   ],
+  "tradition": "both",
   "year": 1888,
   "words": 530
  },
@@ -108,6 +115,7 @@
   "uses": [
    "gospel:epiphany"
   ],
+  "tradition": "both",
   "year": 1843,
   "words": 678
  },
@@ -122,6 +130,7 @@
   "uses": [
    "gospel:epiphany-1"
   ],
+  "tradition": "anglo-catholic",
   "year": 1880,
   "words": 763
  },
@@ -136,6 +145,7 @@
   "uses": [
    "gospel:epiphany-2"
   ],
+  "tradition": "both",
   "year": 1894,
   "words": 745
  },
@@ -150,6 +160,7 @@
   "uses": [
    "gospel:epiphany-3"
   ],
+  "tradition": "both",
   "year": 1888,
   "words": 901
  },
@@ -164,6 +175,7 @@
   "uses": [
    "gospel:epiphany-4"
   ],
+  "tradition": "anglo-catholic",
   "year": 1880,
   "words": 581
  },
@@ -178,6 +190,7 @@
   "uses": [
    "gospel:epiphany-5"
   ],
+  "tradition": "both",
   "year": 1888,
   "words": 953
  },
@@ -192,6 +205,7 @@
   "uses": [
    "gospel:epiphany-6"
   ],
+  "tradition": "traditional",
   "year": 1846,
   "words": 862
  },
@@ -206,6 +220,7 @@
   "uses": [
    "gospel:septuagesima"
   ],
+  "tradition": "both",
   "year": 1901,
   "words": 954
  },
@@ -220,6 +235,7 @@
   "uses": [
    "gospel:sexagesima"
   ],
+  "tradition": "both",
   "year": 1901,
   "words": 879
  },
@@ -234,6 +250,7 @@
   "uses": [
    "gospel:quinquagesima"
   ],
+  "tradition": "traditional",
   "year": 1909,
   "words": 720
  },
@@ -248,6 +265,7 @@
   "uses": [
    "gospel:ash-wednesday"
   ],
+  "tradition": "traditional",
   "year": 1872,
   "words": 889
  },
@@ -262,6 +280,7 @@
   "uses": [
    "gospel:lent-1"
   ],
+  "tradition": "both",
   "year": 1895,
   "words": 765
  },
@@ -276,6 +295,7 @@
   "uses": [
    "gospel:lent-2"
   ],
+  "tradition": "traditional",
   "year": 1909,
   "words": 885
  },
@@ -290,6 +310,7 @@
   "uses": [
    "gospel:lent-3"
   ],
+  "tradition": "traditional",
   "year": 1846,
   "words": 607
  },
@@ -304,6 +325,7 @@
   "uses": [
    "gospel:lent-4"
   ],
+  "tradition": "both",
   "year": 1888,
   "words": 715
  },
@@ -318,6 +340,7 @@
   "uses": [
    "gospel:lent-5"
   ],
+  "tradition": "both",
   "year": 1901,
   "words": 665
  },
@@ -332,6 +355,7 @@
   "uses": [
    "gospel:palm-sunday"
   ],
+  "tradition": "both",
   "year": 1888,
   "words": 622
  },
@@ -346,6 +370,7 @@
   "uses": [
    "gospel:holy-monday"
   ],
+  "tradition": "traditional",
   "year": 1846,
   "words": 630
  },
@@ -360,6 +385,7 @@
   "uses": [
    "gospel:holy-wednesday"
   ],
+  "tradition": "traditional",
   "year": 1846,
   "words": 737
  },
@@ -374,6 +400,7 @@
   "uses": [
    "gospel:holy-tuesday"
   ],
+  "tradition": "both",
   "year": 1895,
   "words": 711
  },
@@ -388,6 +415,7 @@
   "uses": [
    "gospel:maundy-thursday"
   ],
+  "tradition": "anglo-catholic",
   "year": 1869,
   "words": 875
  },
@@ -402,6 +430,7 @@
   "uses": [
    "gospel:good-friday"
   ],
+  "tradition": "both",
   "year": 1888,
   "words": 709
  },
@@ -416,6 +445,7 @@
   "uses": [
    "gospel:easter-even"
   ],
+  "tradition": "traditional",
   "year": 1846,
   "words": 862
  },
@@ -430,6 +460,7 @@
   "uses": [
    "gospel:easter"
   ],
+  "tradition": "both",
   "year": 1894,
   "words": 699
  },
@@ -444,6 +475,7 @@
   "uses": [
    "gospel:easter-tuesday"
   ],
+  "tradition": "anglo-catholic",
   "year": 1869,
   "words": 854
  },
@@ -458,6 +490,7 @@
   "uses": [
    "gospel:trinity"
   ],
+  "tradition": "traditional",
   "year": 1872,
   "words": 825
  },
@@ -472,6 +505,7 @@
   "uses": [
    "gospel:trinity-1"
   ],
+  "tradition": "traditional",
   "year": 1872,
   "words": 737
  },
@@ -486,6 +520,7 @@
   "uses": [
    "gospel:trinity-20"
   ],
+  "tradition": "traditional",
   "year": 1872,
   "words": 528
  },
@@ -500,6 +535,7 @@
   "uses": [
    "gospel:trinity-23"
   ],
+  "tradition": "traditional",
   "year": 1906,
   "words": 818
  },
@@ -514,6 +550,7 @@
   "uses": [
    "gospel:trinity-22"
   ],
+  "tradition": "traditional",
   "year": 1906,
   "words": 539
  },
@@ -528,6 +565,7 @@
   "uses": [
    "gospel:easter-monday"
   ],
+  "tradition": "both",
   "year": 1901,
   "words": 766
  },
@@ -542,6 +580,7 @@
   "uses": [
    "gospel:easter-1"
   ],
+  "tradition": "both",
   "year": 1901,
   "words": 567
  },
@@ -556,6 +595,7 @@
   "uses": [
    "gospel:easter-3"
   ],
+  "tradition": "both",
   "year": 1901,
   "words": 684
  },
@@ -570,6 +610,7 @@
   "uses": [
    "gospel:whit-monday"
   ],
+  "tradition": "both",
   "year": 1901,
   "words": 829
  },
@@ -584,6 +625,7 @@
   "uses": [
    "gospel:trinity-4"
   ],
+  "tradition": "both",
   "year": 1901,
   "words": 841
  },
@@ -598,6 +640,7 @@
   "uses": [
    "gospel:trinity-13"
   ],
+  "tradition": "both",
   "year": 1901,
   "words": 912
  },
@@ -612,6 +655,7 @@
   "uses": [
    "gospel:trinity-2"
   ],
+  "tradition": "both",
   "year": 1901,
   "words": 963
  },
@@ -626,6 +670,7 @@
   "uses": [
    "gospel:trinity-3"
   ],
+  "tradition": "both",
   "year": 1901,
   "words": 729
  },
@@ -640,6 +685,7 @@
   "uses": [
    "gospel:easter-2"
   ],
+  "tradition": "traditional",
   "year": 1909,
   "words": 814
  },
@@ -654,6 +700,7 @@
   "uses": [
    "gospel:easter-4"
   ],
+  "tradition": "traditional",
   "year": 1909,
   "words": 925
  },
@@ -668,6 +715,7 @@
   "uses": [
    "gospel:easter-5"
   ],
+  "tradition": "both",
   "year": 1901,
   "words": 703
  },
@@ -682,6 +730,7 @@
   "uses": [
    "gospel:ascension"
   ],
+  "tradition": "both",
   "year": 1895,
   "words": 717
  },
@@ -696,6 +745,7 @@
   "uses": [
    "gospel:ascension-sunday"
   ],
+  "tradition": "both",
   "year": 1894,
   "words": 561
  },
@@ -710,6 +760,7 @@
   "uses": [
    "gospel:whitsunday"
   ],
+  "tradition": "both",
   "year": 1901,
   "words": 743
  },
@@ -724,6 +775,7 @@
   "uses": [
    "gospel:whit-tuesday"
   ],
+  "tradition": "traditional",
   "year": 1909,
   "words": 896
  },
@@ -738,6 +790,7 @@
   "uses": [
    "gospel:trinity-5"
   ],
+  "tradition": "traditional",
   "year": 1846,
   "words": 891
  },
@@ -752,6 +805,7 @@
   "uses": [
    "gospel:trinity-6"
   ],
+  "tradition": "traditional",
   "year": 1872,
   "words": 754
  },
@@ -766,6 +820,7 @@
   "uses": [
    "gospel:trinity-7"
   ],
+  "tradition": "both",
   "year": 1901,
   "words": 920
  },
@@ -780,6 +835,7 @@
   "uses": [
    "gospel:trinity-8"
   ],
+  "tradition": "traditional",
   "year": 1872,
   "words": 908
  },
@@ -794,6 +850,7 @@
   "uses": [
    "gospel:trinity-9"
   ],
+  "tradition": "traditional",
   "year": 1846,
   "words": 768
  },
@@ -808,6 +865,7 @@
   "uses": [
    "gospel:trinity-10"
   ],
+  "tradition": "traditional",
   "year": 1846,
   "words": 765
  },
@@ -822,6 +880,7 @@
   "uses": [
    "gospel:trinity-11"
   ],
+  "tradition": "both",
   "year": 1901,
   "words": 511
  },
@@ -836,6 +895,7 @@
   "uses": [
    "gospel:trinity-12"
   ],
+  "tradition": "traditional",
   "year": 1846,
   "words": 486
  },
@@ -850,6 +910,7 @@
   "uses": [
    "gospel:trinity-14"
   ],
+  "tradition": "traditional",
   "year": 1909,
   "words": 854
  },
@@ -864,6 +925,7 @@
   "uses": [
    "gospel:trinity-15"
   ],
+  "tradition": "both",
   "year": 1888,
   "words": 900
  },
@@ -878,6 +940,7 @@
   "uses": [
    "gospel:trinity-16"
   ],
+  "tradition": "both",
   "year": 1901,
   "words": 874
  },
@@ -892,6 +955,7 @@
   "uses": [
    "gospel:trinity-17"
   ],
+  "tradition": "traditional",
   "year": 1846,
   "words": 814
  },
@@ -906,6 +970,7 @@
   "uses": [
    "gospel:trinity-18"
   ],
+  "tradition": "traditional",
   "year": 1909,
   "words": 924
  },
@@ -920,6 +985,7 @@
   "uses": [
    "gospel:trinity-19"
   ],
+  "tradition": "both",
   "year": 1901,
   "words": 802
  },
@@ -934,6 +1000,7 @@
   "uses": [
    "gospel:trinity-21"
   ],
+  "tradition": "both",
   "year": 1901,
   "words": 861
  },
@@ -948,6 +1015,7 @@
   "uses": [
    "gospel:trinity-24"
   ],
+  "tradition": "both",
   "year": 1888,
   "words": 843
  },
@@ -962,6 +1030,7 @@
   "uses": [
    "gospel:next-before-advent"
   ],
+  "tradition": "traditional",
   "year": 1909,
   "words": 694
  },
@@ -976,6 +1045,7 @@
   "uses": [
    "gospel:stephen"
   ],
+  "tradition": "traditional",
   "year": 1909,
   "words": 655
  },
@@ -990,6 +1060,7 @@
   "uses": [
    "gospel:circumcision"
   ],
+  "tradition": "anglo-catholic",
   "year": 1880,
   "words": 755
  },
@@ -1004,6 +1075,7 @@
   "uses": [
    "gospel:all-saints"
   ],
+  "tradition": "traditional",
   "year": 1872,
   "words": 685
  },
@@ -1018,6 +1090,7 @@
   "uses": [
    "gospel:independence"
   ],
+  "tradition": "traditional",
   "year": 1872,
   "words": 840
  },
@@ -1032,6 +1105,7 @@
   "uses": [
    "gospel:thanksgiving"
   ],
+  "tradition": "traditional",
   "year": 1872,
   "words": 596
  },
@@ -1046,6 +1120,7 @@
   "uses": [
    "gospel:innocents"
   ],
+  "tradition": "both",
   "year": 1888,
   "words": 672
  },
@@ -1060,6 +1135,7 @@
   "uses": [
    "gospel:john"
   ],
+  "tradition": "both",
   "year": 1888,
   "words": 754
  },
@@ -1074,6 +1150,7 @@
   "uses": [
    "gospel:thomas"
   ],
+  "tradition": "both",
   "year": 1890,
   "words": 653
  },
@@ -1088,6 +1165,7 @@
   "uses": [
    "gospel:mark"
   ],
+  "tradition": "both",
   "year": 1888,
   "words": 787
  },
@@ -1102,6 +1180,7 @@
   "uses": [
    "gospel:simon-jude"
   ],
+  "tradition": "both",
   "year": 1888,
   "words": 816
  },
@@ -1116,6 +1195,7 @@
   "uses": [
    "gospel:andrew"
   ],
+  "tradition": "both",
   "year": 1888,
   "words": 684
  },
@@ -1130,6 +1210,7 @@
   "uses": [
    "gospel:paul"
   ],
+  "tradition": "traditional",
   "year": 1846,
   "words": 795
  },
@@ -1144,6 +1225,7 @@
   "uses": [
    "gospel:annunciation"
   ],
+  "tradition": "traditional",
   "year": 1846,
   "words": 742
  },
@@ -1158,6 +1240,7 @@
   "uses": [
    "gospel:baptist"
   ],
+  "tradition": "traditional",
   "year": 1846,
   "words": 685
  },
@@ -1172,6 +1255,7 @@
   "uses": [
    "gospel:bartholomew"
   ],
+  "tradition": "traditional",
   "year": 1846,
   "words": 801
  },
@@ -1186,6 +1270,7 @@
   "uses": [
    "gospel:luke"
   ],
+  "tradition": "both",
   "year": 1888,
   "words": 806
  },
@@ -1200,6 +1285,7 @@
   "uses": [
    "gospel:matthew"
   ],
+  "tradition": "traditional",
   "year": 1846,
   "words": 767
  },
@@ -1214,6 +1300,7 @@
   "uses": [
    "gospel:michael"
   ],
+  "tradition": "both",
   "year": 1888,
   "words": 806
  },
@@ -1228,6 +1315,7 @@
   "uses": [
    "gospel:barnabas"
   ],
+  "tradition": "both",
   "year": 1888,
   "words": 631
  },
@@ -1242,6 +1330,7 @@
   "uses": [
    "gospel:matthias"
   ],
+  "tradition": "both",
   "year": 1888,
   "words": 920
  },
@@ -1256,6 +1345,7 @@
   "uses": [
    "gospel:philip-james"
   ],
+  "tradition": "both",
   "year": 1888,
   "words": 598
  },
@@ -1270,6 +1360,7 @@
   "uses": [
    "gospel:james"
   ],
+  "tradition": "both",
   "year": 1888,
   "words": 943
  },
@@ -1284,6 +1375,7 @@
   "uses": [
    "gospel:peter"
   ],
+  "tradition": "both",
   "year": 1901,
   "words": 681
  },
@@ -1298,6 +1390,7 @@
   "uses": [
    "gospel:purification"
   ],
+  "tradition": "both",
   "year": 1901,
   "words": 682
  },
@@ -1312,6 +1405,7 @@
   "uses": [
    "gospel:transfiguration"
   ],
+  "tradition": "both",
   "year": 1895,
   "words": 780
  },
@@ -1327,6 +1421,7 @@
    "psalm:23",
    "slot:04-ep"
   ],
+  "tradition": "both",
   "year": 1888,
   "words": 446
  },
@@ -1342,6 +1437,7 @@
    "psalm:1",
    "slot:01-mp"
   ],
+  "tradition": "both",
   "year": 1825,
   "words": 879
  },
@@ -1357,6 +1453,7 @@
    "psalm:8",
    "slot:01-ep"
   ],
+  "tradition": "both",
   "year": 1849,
   "words": 677
  },
@@ -1372,6 +1469,7 @@
    "psalm:11",
    "slot:02-mp"
   ],
+  "tradition": "both",
   "year": 1825,
   "words": 678
  },
@@ -1387,6 +1485,7 @@
    "psalm:13",
    "slot:02-ep"
   ],
+  "tradition": "both",
   "year": 1825,
   "words": 708
  },
@@ -1402,6 +1501,7 @@
    "psalm:38",
    "slot:08-mp"
   ],
+  "tradition": "both",
   "year": 1874,
   "words": 780
  },
@@ -1417,6 +1517,7 @@
    "psalm:55",
    "slot:10-ep"
   ],
+  "tradition": "both",
   "year": 1874,
   "words": 538
  },
@@ -1432,6 +1533,7 @@
    "psalm:37",
    "slot:07-ep"
   ],
+  "tradition": "both",
   "year": 1874,
   "words": 582
  },
@@ -1447,6 +1549,7 @@
    "psalm:65",
    "slot:12-ep"
   ],
+  "tradition": "both",
   "year": 1874,
   "words": 557
  },
@@ -1462,6 +1565,7 @@
    "psalm:61",
    "slot:11-ep"
   ],
+  "tradition": "both",
   "year": 1874,
   "words": 569
  },
@@ -1477,6 +1581,7 @@
    "psalm:18",
    "slot:03-ep"
   ],
+  "tradition": "both",
   "year": 1849,
   "words": 588
  },
@@ -1492,6 +1597,7 @@
    "psalm:19",
    "slot:04-mp"
   ],
+  "tradition": "both",
   "year": 1825,
   "words": 566
  },
@@ -1507,6 +1613,7 @@
    "psalm:25",
    "slot:05-mp"
   ],
+  "tradition": "both",
   "year": 1849,
   "words": 760
  },
@@ -1522,6 +1629,7 @@
    "psalm:27",
    "slot:05-ep"
   ],
+  "tradition": "both",
   "year": 1825,
   "words": 708
  },
@@ -1537,6 +1645,7 @@
    "psalm:30",
    "slot:06-mp"
   ],
+  "tradition": "both",
   "year": 1888,
   "words": 865
  },
@@ -1552,6 +1661,7 @@
    "psalm:32",
    "slot:06-ep"
   ],
+  "tradition": "both",
   "year": 1825,
   "words": 748
  },
@@ -1567,6 +1677,7 @@
    "psalm:36",
    "slot:07-mp"
   ],
+  "tradition": "both",
   "year": 1825,
   "words": 589
  },
@@ -1582,6 +1693,7 @@
    "psalm:42",
    "slot:08-ep"
   ],
+  "tradition": "both",
   "year": 1888,
   "words": 793
  },
@@ -1597,6 +1709,7 @@
    "psalm:46",
    "slot:09-mp"
   ],
+  "tradition": "both",
   "year": 1849,
   "words": 779
  },
@@ -1612,6 +1725,7 @@
    "psalm:49",
    "slot:09-ep"
   ],
+  "tradition": "both",
   "year": 1888,
   "words": 599
  },
@@ -1627,6 +1741,7 @@
    "psalm:51",
    "slot:10-mp"
   ],
+  "tradition": "both",
   "year": 1849,
   "words": 642
  },
@@ -1642,6 +1757,7 @@
    "psalm:57",
    "slot:11-mp"
   ],
+  "tradition": "both",
   "year": 1888,
   "words": 557
  },
@@ -1657,6 +1773,7 @@
    "psalm:63",
    "slot:12-mp"
   ],
+  "tradition": "both",
   "year": 1849,
   "words": 686
  },
@@ -1672,6 +1789,7 @@
    "psalm:68",
    "slot:13-mp"
   ],
+  "tradition": "both",
   "year": 1888,
   "words": 799
  },
@@ -1687,6 +1805,7 @@
    "psalm:70",
    "slot:13-ep"
   ],
+  "tradition": "both",
   "year": 1874,
   "words": 500
  },
@@ -1702,6 +1821,7 @@
    "psalm:72",
    "slot:14-mp"
   ],
+  "tradition": "both",
   "year": 1888,
   "words": 584
  },
@@ -1717,6 +1837,7 @@
    "psalm:73",
    "slot:14-ep"
   ],
+  "tradition": "both",
   "year": 1849,
   "words": 573
  },
@@ -1732,6 +1853,7 @@
    "psalm:77",
    "slot:15-mp"
   ],
+  "tradition": "both",
   "year": 1888,
   "words": 580
  },
@@ -1747,6 +1869,7 @@
    "psalm:78",
    "slot:15-ep"
   ],
+  "tradition": "both",
   "year": 1849,
   "words": 784
  },
@@ -1762,6 +1885,7 @@
    "psalm:16",
    "slot:03-mp"
   ],
+  "tradition": "both",
   "year": 1874,
   "words": 507
  },
@@ -1777,6 +1901,7 @@
    "psalm:80",
    "slot:16-mp"
   ],
+  "tradition": "both",
   "year": 1888,
   "words": 965
  },
@@ -1792,6 +1917,7 @@
    "psalm:84",
    "slot:16-ep"
   ],
+  "tradition": "both",
   "year": 1874,
   "words": 785
  },
@@ -1807,6 +1933,7 @@
    "psalm:86",
    "slot:17-mp"
   ],
+  "tradition": "both",
   "year": 1849,
   "words": 579
  },
@@ -1822,6 +1949,7 @@
    "psalm:89",
    "slot:17-ep"
   ],
+  "tradition": "both",
   "year": 1888,
   "words": 571
  },
@@ -1837,6 +1965,7 @@
    "psalm:91",
    "slot:18-mp"
   ],
+  "tradition": "both",
   "year": 1874,
   "words": 735
  },
@@ -1852,6 +1981,7 @@
    "psalm:94",
    "slot:18-ep"
   ],
+  "tradition": "both",
   "year": 1849,
   "words": 805
  },
@@ -1867,6 +1997,7 @@
    "psalm:96",
    "slot:19-mp"
   ],
+  "tradition": "both",
   "year": 1888,
   "words": 784
  },
@@ -1882,6 +2013,7 @@
    "psalm:99",
    "slot:19-ep"
   ],
+  "tradition": "both",
   "year": 1874,
   "words": 566
  },
@@ -1897,6 +2029,7 @@
    "psalm:103",
    "slot:20-mp"
   ],
+  "tradition": "both",
   "year": 1825,
   "words": 768
  },
@@ -1912,6 +2045,7 @@
    "psalm:104",
    "slot:20-ep"
   ],
+  "tradition": "both",
   "year": 1849,
   "words": 650
  },
@@ -1927,6 +2061,7 @@
    "psalm:105",
    "slot:21-mp"
   ],
+  "tradition": "both",
   "year": 1888,
   "words": 675
  },
@@ -1942,6 +2077,7 @@
    "psalm:106",
    "slot:21-ep"
   ],
+  "tradition": "both",
   "year": 1825,
   "words": 520
  },
@@ -1957,6 +2093,7 @@
    "psalm:107",
    "slot:22-mp"
   ],
+  "tradition": "both",
   "year": 1849,
   "words": 766
  },
@@ -1972,6 +2109,7 @@
    "psalm:109",
    "slot:22-ep"
   ],
+  "tradition": "both",
   "year": 1888,
   "words": 521
  },
@@ -1987,6 +2125,7 @@
    "psalm:110",
    "slot:23-mp"
   ],
+  "tradition": "both",
   "year": 1825,
   "words": 499
  },
@@ -2002,6 +2141,7 @@
    "psalm:115",
    "slot:23-ep"
   ],
+  "tradition": "both",
   "year": 1849,
   "words": 753
  },
@@ -2017,6 +2157,7 @@
    "psalm:116",
    "slot:24-mp"
   ],
+  "tradition": "both",
   "year": 1888,
   "words": 754
  },
@@ -2032,6 +2173,7 @@
    "psalm:119:1-32",
    "slot:24-ep"
   ],
+  "tradition": "both",
   "year": 1825,
   "words": 823
  },
@@ -2047,6 +2189,7 @@
    "psalm:119:33-72",
    "slot:25-mp"
   ],
+  "tradition": "both",
   "year": 1888,
   "words": 596
  },
@@ -2062,6 +2205,7 @@
    "psalm:119:73-104",
    "slot:25-ep"
   ],
+  "tradition": "both",
   "year": 1874,
   "words": 606
  },
@@ -2077,6 +2221,7 @@
    "psalm:119:105-144",
    "slot:26-mp"
   ],
+  "tradition": "both",
   "year": 1825,
   "words": 814
  },
@@ -2092,6 +2237,7 @@
    "psalm:119:145-176",
    "slot:26-ep"
   ],
+  "tradition": "both",
   "year": 1888,
   "words": 683
  },
@@ -2107,6 +2253,7 @@
    "psalm:122",
    "slot:27-mp"
   ],
+  "tradition": "both",
   "year": 1825,
   "words": 579
  },
@@ -2122,6 +2269,7 @@
    "psalm:130",
    "slot:27-ep"
   ],
+  "tradition": "both",
   "year": 1849,
   "words": 630
  },
@@ -2137,6 +2285,7 @@
    "psalm:133",
    "slot:28-mp"
   ],
+  "tradition": "both",
   "year": 1825,
   "words": 714
  },
@@ -2152,6 +2301,7 @@
    "psalm:138",
    "slot:28-ep"
   ],
+  "tradition": "both",
   "year": 1874,
   "words": 474
  },
@@ -2167,6 +2317,7 @@
    "psalm:139",
    "slot:29-mp"
   ],
+  "tradition": "both",
   "year": 1849,
   "words": 630
  },
@@ -2182,6 +2333,7 @@
    "psalm:143",
    "slot:29-ep"
   ],
+  "tradition": "both",
   "year": 1874,
   "words": 538
  },
@@ -2197,6 +2349,7 @@
    "psalm:145",
    "slot:30-mp"
   ],
+  "tradition": "both",
   "year": 1825,
   "words": 663
  },
@@ -2212,7 +2365,653 @@
    "psalm:148",
    "slot:30-ep"
   ],
+  "tradition": "both",
   "year": 1874,
   "words": 487
+ },
+ {
+  "id": "calvin-christmas-1",
+  "author": "John Calvin",
+  "authorNote": "Reformer of Geneva, 1509–1564",
+  "work": "Commentary on a Harmony of the Evangelists",
+  "locator": "On St Matthew 1:21",
+  "title": "He delivers us from our sins",
+  "scripture": "St Matthew 1:18-25",
+  "uses": [
+   "gospel:christmas-1"
+  ],
+  "tradition": "traditional",
+  "year": 1846,
+  "words": 471
+ },
+ {
+  "id": "calvin-circumcision",
+  "author": "John Calvin",
+  "authorNote": "Reformer of Geneva, 1509–1564",
+  "work": "Commentary on a Harmony of the Evangelists",
+  "locator": "On St Luke 2:19-21",
+  "title": "He submitted to be circumcised",
+  "scripture": "St Luke 2:15-21",
+  "uses": [
+   "gospel:circumcision"
+  ],
+  "tradition": "traditional",
+  "year": 1846,
+  "words": 677
+ },
+ {
+  "id": "calvin-epiphany-1",
+  "author": "John Calvin",
+  "authorNote": "Reformer of Geneva, 1509–1564",
+  "work": "Commentary on a Harmony of the Evangelists",
+  "locator": "On St Luke 2:48-51",
+  "title": "He voluntarily became subject to mortal creatures",
+  "scripture": "St Luke 2:41-52",
+  "uses": [
+   "gospel:epiphany-1"
+  ],
+  "tradition": "traditional",
+  "year": 1846,
+  "words": 645
+ },
+ {
+  "id": "luther-epiphany-4",
+  "author": "Martin Luther",
+  "authorNote": "Reformer, 1483–1546",
+  "work": "Church Postil: Sermons on the Gospels",
+  "locator": "Sermon for the Third Sunday after Epiphany",
+  "title": "Faith makes of us lords, and love makes of us servants",
+  "scripture": "St Matthew 8:1-13",
+  "uses": [
+   "gospel:epiphany-4"
+  ],
+  "tradition": "traditional",
+  "year": 1909,
+  "words": 1167
+ },
+ {
+  "id": "calvin-maundy-thursday",
+  "author": "John Calvin",
+  "authorNote": "Reformer of Geneva, 1509–1564",
+  "work": "Commentary on a Harmony of the Evangelists",
+  "locator": "On St Luke 23:34",
+  "title": "He had pity on them, and presented himself as their intercessor",
+  "scripture": "St Luke 23:1-49",
+  "uses": [
+   "gospel:maundy-thursday"
+  ],
+  "tradition": "traditional",
+  "year": 1846,
+  "words": 595
+ },
+ {
+  "id": "luther-easter-tuesday",
+  "author": "Martin Luther",
+  "authorNote": "Reformer, 1483–1546",
+  "work": "Church Postil: Sermons on the Gospels",
+  "locator": "Sermon for Easter Tuesday",
+  "title": "He comes and stands in their midst",
+  "scripture": "St Luke 24:36-48",
+  "uses": [
+   "gospel:easter-tuesday"
+  ],
+  "tradition": "traditional",
+  "year": 1909,
+  "words": 620
+ },
+ {
+  "id": "jerome-stephen",
+  "author": "Saint Jerome",
+  "authorNote": "Priest and Doctor, c. 347–420",
+  "work": "Commentary on St Matthew",
+  "locator": "Book 4, on St Matthew 23:34-39",
+  "title": "Blessed is He that cometh in the name of the Lord",
+  "scripture": "St Matthew 23:34-39",
+  "uses": [
+   "gospel:stephen"
+  ],
+  "tradition": "anglo-catholic",
+  "year": 1901,
+  "words": 884
+ },
+ {
+  "id": "pusey-paul",
+  "author": "Edward Bouverie Pusey",
+  "authorNote": "Regius Professor of Hebrew, Oxford, 1800–1882",
+  "work": "Parochial Sermons, vol. 3",
+  "locator": "Sermon 2, Conversion (Feast of the Conversion of St Paul)",
+  "title": "Conversion is a course of being conformed to God",
+  "scripture": "St Matthew 19:27-30",
+  "uses": [
+   "gospel:paul"
+  ],
+  "tradition": "anglo-catholic",
+  "year": 1886,
+  "words": 1037
+ },
+ {
+  "id": "newman-annunciation",
+  "author": "John Henry Newman",
+  "authorNote": "Vicar of St Mary’s, Oxford, 1801–1890",
+  "work": "Parochial and Plain Sermons, vol. 2",
+  "locator": "Sermon 12, The Reverence Due to Her (Feast of the Annunciation)",
+  "title": "All generations shall call her blessed",
+  "scripture": "St Luke 1:26-38",
+  "uses": [
+   "gospel:annunciation"
+  ],
+  "tradition": "anglo-catholic",
+  "year": 1868,
+  "words": 882
+ },
+ {
+  "id": "keble-baptist",
+  "author": "John Keble",
+  "authorNote": "Priest and poet, 1792–1866",
+  "work": "Sermons for the Christian Year: Saints’ Days",
+  "locator": "Sermon 27, The Mysteries of the Birth of S. John Baptist",
+  "title": "Other stars were bright, but this was the morning-star",
+  "scripture": "St Luke 1:57-80",
+  "uses": [
+   "gospel:baptist"
+  ],
+  "tradition": "anglo-catholic",
+  "year": 1877,
+  "words": 962
+ },
+ {
+  "id": "pusey-bartholomew",
+  "author": "Edward Bouverie Pusey",
+  "authorNote": "Regius Professor of Hebrew, Oxford, 1800–1882",
+  "work": "Parochial Sermons, vol. 2",
+  "locator": "Sermon 4, Humility (Feast of St Bartholomew)",
+  "title": "Hidden indeed are the saints of God",
+  "scripture": "St Luke 22:24-30",
+  "uses": [
+   "gospel:bartholomew"
+  ],
+  "tradition": "anglo-catholic",
+  "year": 1886,
+  "words": 1048
+ },
+ {
+  "id": "newman-matthew",
+  "author": "John Henry Newman",
+  "authorNote": "Vicar of St Mary’s, Oxford, 1801–1890",
+  "work": "Parochial and Plain Sermons, vol. 2",
+  "locator": "Sermon 28, The Danger of Riches (Feast of St Matthew)",
+  "title": "The Heavenly Gift of the Gospel",
+  "scripture": "St Matthew 9:9-13",
+  "uses": [
+   "gospel:matthew"
+  ],
+  "tradition": "anglo-catholic",
+  "year": 1868,
+  "words": 1097
+ },
+ {
+  "id": "neale-all-saints",
+  "author": "J. M. Neale",
+  "authorNote": "Warden of Sackville College, 1818–1866",
+  "work": "Sermons Preached in Sackville College Chapel, vol. 4",
+  "locator": "Sermon 1, What Are These? Whence Came They?",
+  "title": "I believe in the Communion of Saints",
+  "scripture": "St Matthew 5:1-12",
+  "uses": [
+   "gospel:all-saints"
+  ],
+  "tradition": "anglo-catholic",
+  "year": 1882,
+  "words": 777
+ },
+ {
+  "id": "andrewes-ash-wednesday",
+  "author": "Lancelot Andrewes",
+  "authorNote": "Bishop of Winchester, 1555–1626",
+  "work": "Ninety-Six Sermons",
+  "locator": "Sermon 5 of Repentance and Fasting, Ash Wednesday 1621",
+  "title": "This being the Church’s intent, this her time, and this her text",
+  "scripture": "St Matthew 6:16-21",
+  "uses": [
+   "gospel:ash-wednesday"
+  ],
+  "tradition": "anglo-catholic",
+  "year": 1843,
+  "words": 1034
+ },
+ {
+  "id": "andrewes-holy-monday",
+  "author": "Lancelot Andrewes",
+  "authorNote": "Bishop of Winchester, 1555–1626",
+  "work": "Ninety-Six Sermons",
+  "locator": "Sermon 3 Preached in Lent, 1593",
+  "title": "She hath wrought a good work on Me",
+  "scripture": "St Mark 14:1-72",
+  "uses": [
+   "gospel:holy-monday"
+  ],
+  "tradition": "anglo-catholic",
+  "year": 1843,
+  "words": 718
+ },
+ {
+  "id": "keble-holy-wednesday",
+  "author": "John Keble",
+  "authorNote": "Priest and poet, 1792–1866",
+  "work": "Sermons for the Christian Year: Holy Week",
+  "locator": "Sermon 49, The Lord’s Prayer in Relation to the Passion (Wednesday in Holy Week)",
+  "title": "Thy will be done in earth, as it is in heaven",
+  "scripture": "St Luke 22:1-71",
+  "uses": [
+   "gospel:holy-wednesday"
+  ],
+  "tradition": "anglo-catholic",
+  "year": 1876,
+  "words": 989
+ },
+ {
+  "id": "keble-easter-even",
+  "author": "John Keble",
+  "authorNote": "Priest and poet, 1792–1866",
+  "work": "Sermons for the Christian Year: Holy Week",
+  "locator": "Sermon 19, The Holy Women at the Sepulchre (Easter Eve)",
+  "title": "Patterns of devotion at the Sepulchre",
+  "scripture": "St Matthew 27:57-66",
+  "uses": [
+   "gospel:easter-even"
+  ],
+  "tradition": "anglo-catholic",
+  "year": 1876,
+  "words": 943
+ },
+ {
+  "id": "pusey-trinity",
+  "author": "Edward Bouverie Pusey",
+  "authorNote": "Regius Professor of Hebrew, Oxford, 1800–1882",
+  "work": "Parochial Sermons, vol. 2",
+  "locator": "Sermon 15, The Rest of Love and Praise (Trinity Sunday)",
+  "title": "In all eternity, God was with God",
+  "scripture": "St John 3:1-15",
+  "uses": [
+   "gospel:trinity"
+  ],
+  "tradition": "anglo-catholic",
+  "year": 1886,
+  "words": 929
+ },
+ {
+  "id": "chrysostom-independence",
+  "author": "Saint John Chrysostom",
+  "authorNote": "Archbishop of Constantinople, c. 347–407",
+  "work": "Homilies on the Gospel of St Matthew",
+  "locator": "Homily 18",
+  "title": "He hath set us on the very summit of virtue",
+  "scripture": "St Matthew 5:43-48",
+  "uses": [
+   "gospel:independence"
+  ],
+  "tradition": "anglo-catholic",
+  "year": 1888,
+  "words": 804
+ },
+ {
+  "id": "pusey-thanksgiving",
+  "author": "Edward Bouverie Pusey",
+  "authorNote": "Regius Professor of Hebrew, Oxford, 1800–1882",
+  "work": "Parochial and Cathedral Sermons",
+  "locator": "Sermon 20, Thanksgiving",
+  "title": "He supplies our needs by an ever-present working",
+  "scripture": "St Matthew 6:25-34",
+  "uses": [
+   "gospel:thanksgiving"
+  ],
+  "tradition": "anglo-catholic",
+  "year": 1882,
+  "words": 931
+ },
+ {
+  "id": "gregory-great-advent-2",
+  "author": "Saint Gregory the Great",
+  "authorNote": "Bishop of Rome, c. 540–604",
+  "work": "Homilies on the Gospels",
+  "locator": "Homily 1",
+  "title": "Lift up your heads, because your redemption is at hand",
+  "scripture": "St Luke 21:25-33",
+  "uses": [
+   "gospel:advent-2"
+  ],
+  "tradition": "anglo-catholic",
+  "year": 1901,
+  "words": 1071
+ },
+ {
+  "id": "gregory-great-advent-4",
+  "author": "Saint Gregory the Great",
+  "authorNote": "Bishop of Rome, c. 540–604",
+  "work": "Homilies on the Gospels",
+  "locator": "Homily 7",
+  "title": "Teach us highly to esteem the humility of St John",
+  "scripture": "St John 1:19-28",
+  "uses": [
+   "gospel:advent-4"
+  ],
+  "tradition": "anglo-catholic",
+  "year": 1901,
+  "words": 862
+ },
+ {
+  "id": "chrysostom-epiphany-6",
+  "author": "Saint John Chrysostom",
+  "authorNote": "Archbishop of Constantinople, c. 347–407",
+  "work": "Homilies on the Gospel of St Matthew",
+  "locator": "Homily 76",
+  "title": "The sign of the Son of Man in Heaven",
+  "scripture": "St Matthew 24:23-31",
+  "uses": [
+   "gospel:epiphany-6"
+  ],
+  "tradition": "anglo-catholic",
+  "year": 1888,
+  "words": 1128
+ },
+ {
+  "id": "gregory-great-quinquagesima",
+  "author": "Saint Gregory the Great",
+  "authorNote": "Bishop of Rome, c. 540–604",
+  "work": "Homilies on the Gospels",
+  "locator": "Homily 2",
+  "title": "If we persevere in our prayers, Jesus will remain with us",
+  "scripture": "St Luke 18:31-43",
+  "uses": [
+   "gospel:quinquagesima"
+  ],
+  "tradition": "anglo-catholic",
+  "year": 1901,
+  "words": 1006
+ },
+ {
+  "id": "pusey-lent-2",
+  "author": "Edward Bouverie Pusey",
+  "authorNote": "Regius Professor of Hebrew, Oxford, 1800–1882",
+  "work": "Parochial Sermons, vol. 2",
+  "locator": "Sermon 10, Prayer Heard the More Through Delay (Second Sunday in Lent)",
+  "title": "Faith which Jesus tried, purified and heightened",
+  "scripture": "St Matthew 15:21-28",
+  "uses": [
+   "gospel:lent-2"
+  ],
+  "tradition": "anglo-catholic",
+  "year": 1886,
+  "words": 1039
+ },
+ {
+  "id": "bede-lent-3",
+  "author": "Saint Bede the Venerable",
+  "authorNote": "Priest and Doctor, c. 673–735",
+  "work": "Exposition of the Gospel of St Luke",
+  "locator": "Book 4, on St Luke 11:14-28",
+  "title": "The works of God in the deliverance of the soul",
+  "scripture": "St Luke 11:14-28",
+  "uses": [
+   "gospel:lent-3"
+  ],
+  "tradition": "anglo-catholic",
+  "year": 1901,
+  "words": 834
+ },
+ {
+  "id": "gregory-great-easter-2",
+  "author": "Saint Gregory the Great",
+  "authorNote": "Bishop of Rome, c. 540–604",
+  "work": "Homilies on the Gospels",
+  "locator": "Homily 14",
+  "title": "The Good Shepherd lays down His life for His sheep",
+  "scripture": "St John 10:11-16",
+  "uses": [
+   "gospel:easter-2"
+  ],
+  "tradition": "anglo-catholic",
+  "year": 1901,
+  "words": 1092
+ },
+ {
+  "id": "andrewes-easter-4",
+  "author": "Lancelot Andrewes",
+  "authorNote": "Bishop of Winchester, 1555–1626",
+  "work": "Ninety-Six Sermons",
+  "locator": "Sermon 4 of the Sending of the Holy Ghost, Whitsunday 1611",
+  "title": "No going away to bring a loss, but a coming too to make a supply",
+  "scripture": "St John 16:5-14",
+  "uses": [
+   "gospel:easter-4"
+  ],
+  "tradition": "anglo-catholic",
+  "year": 1843,
+  "words": 1076
+ },
+ {
+  "id": "augustine-whit-tuesday",
+  "author": "Saint Augustine",
+  "authorNote": "Bishop of Hippo, 354–430",
+  "work": "Tractates on the Gospel of St John",
+  "locator": "Tractate 45",
+  "title": "Enter by the gate into the sheepfold",
+  "scripture": "St John 10:1-10",
+  "uses": [
+   "gospel:whit-tuesday"
+  ],
+  "tradition": "anglo-catholic",
+  "year": 1888,
+  "words": 1023
+ },
+ {
+  "id": "andrewes-trinity-1",
+  "author": "Lancelot Andrewes",
+  "authorNote": "Bishop of Winchester, 1555–1626",
+  "work": "Ninety-Six Sermons",
+  "locator": "Sermon 5 Preached in Lent, 1596",
+  "title": "A sermon of remembrance from Heaven",
+  "scripture": "St Luke 16:19-31",
+  "uses": [
+   "gospel:trinity-1"
+  ],
+  "tradition": "anglo-catholic",
+  "year": 1843,
+  "words": 696
+ },
+ {
+  "id": "ambrose-trinity-5",
+  "author": "Saint Ambrose",
+  "authorNote": "Bishop of Milan, c. 340–397",
+  "work": "Exposition of the Gospel of St Luke",
+  "locator": "Book 4, on St Luke 5:1-11",
+  "title": "Launch out into the deep",
+  "scripture": "St Luke 5:1-11",
+  "uses": [
+   "gospel:trinity-5"
+  ],
+  "tradition": "anglo-catholic",
+  "year": 1901,
+  "words": 827
+ },
+ {
+  "id": "augustine-trinity-6",
+  "author": "Saint Augustine",
+  "authorNote": "Bishop of Hippo, 354–430",
+  "work": "On the Lord’s Sermon on the Mount",
+  "locator": "Book 1, chapter 9",
+  "title": "Innocent not only of outward killing, but of anger within",
+  "scripture": "St Matthew 5:20-26",
+  "uses": [
+   "gospel:trinity-6"
+  ],
+  "tradition": "anglo-catholic",
+  "year": 1901,
+  "words": 923
+ },
+ {
+  "id": "hilary-trinity-8",
+  "author": "Saint Hilary of Poitiers",
+  "authorNote": "Bishop of Poitiers, c. 315–367",
+  "work": "Commentary on St Matthew",
+  "locator": "Chapter 6, on St Matthew 7:15-21",
+  "title": "He that heareth these My words, and doeth them",
+  "scripture": "St Matthew 7:15-21",
+  "uses": [
+   "gospel:trinity-8"
+  ],
+  "tradition": "anglo-catholic",
+  "year": 1901,
+  "words": 859
+ },
+ {
+  "id": "augustine-trinity-9",
+  "author": "Saint Augustine",
+  "authorNote": "Bishop of Hippo, 354–430",
+  "work": "Sermons on Selected Lessons of the New Testament",
+  "locator": "Sermon 46 (Ben. 96)",
+  "title": "He returns to himself, and goes to his Father",
+  "scripture": "St Luke 15:11-32",
+  "uses": [
+   "gospel:trinity-9"
+  ],
+  "tradition": "anglo-catholic",
+  "year": 1888,
+  "words": 845
+ },
+ {
+  "id": "gregory-great-trinity-10",
+  "author": "Saint Gregory the Great",
+  "authorNote": "Bishop of Rome, c. 540–604",
+  "work": "Homilies on the Gospels",
+  "locator": "Homily 39",
+  "title": "In the day of good things be not unmindful of evils",
+  "scripture": "St Luke 19:41-47",
+  "uses": [
+   "gospel:trinity-10"
+  ],
+  "tradition": "anglo-catholic",
+  "year": 1901,
+  "words": 1043
+ },
+ {
+  "id": "gregory-great-trinity-12",
+  "author": "Saint Gregory the Great",
+  "authorNote": "Bishop of Rome, c. 540–604",
+  "work": "Homilies on Ezekiel",
+  "locator": "Book 1, Homily 10",
+  "title": "He hath done all things well",
+  "scripture": "St Mark 7:31-37",
+  "uses": [
+   "gospel:trinity-12"
+  ],
+  "tradition": "anglo-catholic",
+  "year": 1901,
+  "words": 904
+ },
+ {
+  "id": "augustine-trinity-14",
+  "author": "Saint Augustine",
+  "authorNote": "Bishop of Hippo, 354–430",
+  "work": "Questions on the Gospels",
+  "locator": "Book 2, Question 40",
+  "title": "Cleansed by the Good Master",
+  "scripture": "St Luke 17:11-19",
+  "uses": [
+   "gospel:trinity-14"
+  ],
+  "tradition": "anglo-catholic",
+  "year": 1901,
+  "words": 907
+ },
+ {
+  "id": "ambrose-trinity-17",
+  "author": "Saint Ambrose",
+  "authorNote": "Bishop of Milan, c. 340–397",
+  "work": "Exposition of the Gospel of St Luke",
+  "locator": "Book 7, on St Luke 14:1-11",
+  "title": "The reward of one that has fought generously",
+  "scripture": "St Luke 14:1-11",
+  "uses": [
+   "gospel:trinity-17"
+  ],
+  "tradition": "anglo-catholic",
+  "year": 1901,
+  "words": 811
+ },
+ {
+  "id": "chrysostom-trinity-18",
+  "author": "Saint John Chrysostom",
+  "authorNote": "Archbishop of Constantinople, c. 347–407",
+  "work": "Homilies on the Gospel of St Matthew",
+  "locator": "Homily 72",
+  "title": "To love God is to love one’s neighbour",
+  "scripture": "St Matthew 22:34-46",
+  "uses": [
+   "gospel:trinity-18"
+  ],
+  "tradition": "anglo-catholic",
+  "year": 1901,
+  "words": 843
+ },
+ {
+  "id": "gregory-great-trinity-20",
+  "author": "Saint Gregory the Great",
+  "authorNote": "Bishop of Rome, c. 540–604",
+  "work": "Homilies on the Gospels",
+  "locator": "Homily 38",
+  "title": "The marriage of the King’s Son",
+  "scripture": "St Matthew 22:1-14",
+  "uses": [
+   "gospel:trinity-20"
+  ],
+  "tradition": "anglo-catholic",
+  "year": 1901,
+  "words": 815
+ },
+ {
+  "id": "chrysostom-trinity-22",
+  "author": "Saint John Chrysostom",
+  "authorNote": "Archbishop of Constantinople, c. 347–407",
+  "work": "Homilies on the Gospel of St Matthew",
+  "locator": "Homily 61",
+  "title": "Forgiveness is to be perpetual and forever",
+  "scripture": "St Matthew 18:21-35",
+  "uses": [
+   "gospel:trinity-22"
+  ],
+  "tradition": "anglo-catholic",
+  "year": 1888,
+  "words": 557
+ },
+ {
+  "id": "chrysostom-trinity-23",
+  "author": "Saint John Chrysostom",
+  "authorNote": "Archbishop of Constantinople, c. 347–407",
+  "work": "Homilies on the Gospel of St Matthew",
+  "locator": "Homily 70",
+  "title": "Render unto Cæsar the things that are Cæsar’s",
+  "scripture": "St Matthew 22:15-22",
+  "uses": [
+   "gospel:trinity-23"
+  ],
+  "tradition": "anglo-catholic",
+  "year": 1888,
+  "words": 1098
+ },
+ {
+  "id": "chrysostom-next-before-advent",
+  "author": "Saint John Chrysostom",
+  "authorNote": "Archbishop of Constantinople, c. 347–407",
+  "work": "Homilies on the Gospel of St John",
+  "locator": "Homily 42",
+  "title": "He beheld a great company",
+  "scripture": "St John 6:5-14",
+  "uses": [
+   "gospel:next-before-advent"
+  ],
+  "tradition": "anglo-catholic",
+  "year": 1890,
+  "words": 435
  }
 ]

@@ -750,8 +750,9 @@ keeps the thirty-day monthly course, which the rubrics still allow.
   `thanksgivings`, which fill the bracketed spaces printed in the 1928 prayers).
 - **Display, reading, and device settings:** showing or hiding rubrics (`showRubrics`), the
   shorter-office closing (`compactClose`, which takes effect only if the shorter office is
-  turned back on), appearance (`theme`), text size (`fontSize`), RSVP speed and colors
-  (`rsvpWpm`, `rsvpTheme`), and on the Mac the morning and evening reminders.
+  turned back on), the reading tradition (`readingTradition`, which takes effect only if A
+  Reading is turned back on), appearance (`theme`), text size (`fontSize`), RSVP speed and
+  colors (`rsvpWpm`, `rsvpTheme`), and on the Mac the morning and evening reminders.
 
 These buttons change only the preferences in Settings; the calendar and collect rules recorded
 in items 13 to 17 and item 22 apply as resolved above.
@@ -760,6 +761,47 @@ in items 13 to 17 and item 22 apply as resolved above.
 `src/components/settings/RubricPresets.tsx`, pinned by `settings.test.ts` and
 `settings-store.test.ts` (and mirrored in `macApp/` `Preferences.swift` and
 `SettingsView.swift`).
+
+### 24. Reading traditions for the Reading after the Creed — *added*
+
+The optional Reading after the Creed is this book's own addition, not printed in the 1928
+Prayer Book (item 23). Settings now offers **Reading tradition** inside the **A Reading**
+card whenever A Reading is turned on, with two choices: **Traditional** (the default) and
+**Anglo-Catholic**.
+
+**Judgment, said here so it can be overruled.** At the user's request, the two traditions
+distinguish the Gospel homilies read on Sundays and holy days while sharing the ordinary
+weekday commentaries:
+
+- **Shared across both traditions (111 Readings):** all 60 weekday psalm commentaries
+  (Augustine, Calvin, George Horne, and J. M. Neale and R. F. Littledale) and 51 Gospel
+  homilies (50 from the Church Fathers and Lancelot Andrewes on the Epiphany).
+- **Traditional (43 additional Gospel Readings, 154 active):** pairs the shared Fathers with
+  the Reformers and classic High Church divines (John Calvin, Martin Luther, John Wesley,
+  and Hugh Latimer) on the remaining 43 Sundays and holy days, including six new Calvin and
+  Luther homilies for the Sunday after Christmas, the Circumcision, the First and Fourth
+  Sundays after the Epiphany, Maundy Thursday, and Easter Tuesday.
+- **Anglo-Catholic (43 additional Gospel Readings, 154 active):** pairs the shared Fathers
+  with patristic homilies (Saint John Chrysostom, Saint Gregory the Great, Saint Augustine,
+  Saint Ambrose, Saint Jerome, Saint Bede the Venerable, and Saint Hilary of Poitiers) and
+  Caroline and Oxford divines (Lancelot Andrewes, John Keble, John Henry Newman, Edward
+  Bouverie Pusey, and J. M. Neale), including all seven red-letter feasts that previously had
+  Reformer or Wesley homilies (St. Stephen, Conversion of St. Paul, the Annunciation, St.
+  John Baptist, St. Bartholomew, St. Matthew, and All Saints).
+
+Every text is in the public domain in the United States, drawn from editions published
+between 1825 and 1909. The new sources added to `scripts/ingest-readings.py` are John Henry
+Newman, *Parochial and Plain Sermons*, vol. 2 (London, 1868); John Keble, *Sermons for the
+Christian Year*, vols. 5 and 8 (Oxford, 1876–1877); Edward Bouverie Pusey, *Parochial
+Sermons*, vols. 2 and 3 (Oxford, 1878–1886) and *Parochial and Cathedral Sermons* (Oxford,
+1882); and J. M. Neale, *Sermons Preached in Sackville College Chapel*, vol. 4 (London,
+1882). The **1928 office defaults** buttons turn A Reading off and leave `readingTradition`
+unchanged.
+
+`scripts/ingest-readings.py`, `scripts/readings/selections.txt`, `src/lib/office/readings.ts`,
+`src/lib/office/settings.ts`, `src/components/settings/LessonSettings.tsx`, and
+`src/components/articles/ReadingsView.tsx`, pinned by `readings.test.ts`, `settings.test.ts`,
+`settings-store.test.ts`, and `office-document.test.ts` (and mirrored in `macApp/`).
 
 ## Open
 

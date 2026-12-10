@@ -103,6 +103,7 @@ function DevotionalKalendar() {
 
 function OfficeReadingCard() {
   const [value, set] = useSetting("officeReading");
+  const [tradition, setTradition] = useSetting("readingTradition");
   return (
     <div className="my-4 rounded-[var(--radius-lg)] border border-rule bg-paper-deep/70 px-4 py-4">
       <p className="font-ui text-[0.65rem] uppercase tracking-[0.16em] text-rubric">Optional</p>
@@ -125,6 +126,27 @@ function OfficeReadingCard() {
           ]}
         />
       </div>
+      {value !== "off" ? (
+        <div className="mt-4 border-t border-rule/70 pt-3">
+          <p className="font-ui text-xs uppercase tracking-[0.12em] text-muted">Reading tradition</p>
+          <div className="mt-2">
+            <Segmented
+              look="panel"
+              value={tradition}
+              onChange={setTradition}
+              options={[
+                { id: "traditional", label: "Traditional" },
+                { id: "anglo-catholic", label: "Anglo-Catholic" },
+              ]}
+            />
+          </div>
+          <p className="mt-2 text-xs leading-snug text-muted">
+            Traditional keeps the Fathers with the Reformers and the classic High Church divines on
+            Sundays and holy days. Anglo-Catholic keeps the Fathers with the Caroline and Oxford divines
+            on those days. On ordinary weekdays both share the same commentaries on the psalms.
+          </p>
+        </div>
+      ) : null}
     </div>
   );
 }

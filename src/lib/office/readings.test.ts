@@ -9,16 +9,20 @@ import { documentToVerses } from "./homilies.ts";
 import { resolveOffice } from "./lectionary.ts";
 import {
   gospelKey,
+  matchesReadingFilter,
   officeReading,
   readingCredit,
   readingHeading,
+  readingTraditionLabel,
   type Reading,
   type ReadingMeta,
   type ReadingSchedule,
 } from "./readings.ts";
 import { tokenizeVerses } from "./rsvp.ts";
 import { sanitizeSettings } from "./settings.ts";
-import type { OfficeId, PsalmRef, Settings } from "./types.ts";
+import type { OfficeId, PsalmRef, ReadingTraditionId, Settings } from "./types.ts";
+
+const TRADITIONS: readonly ReadingTraditionId[] = ["traditional", "anglo-catholic"];
 
 const on = (y: number, m: number, d: number) => new Date(y, m - 1, d);
 const key = (y: number, m: number, d: number) => gospelKey(liturgicalDay(on(y, m, d)));
@@ -81,7 +85,14 @@ function choose(
   officeReadingSetting: Settings["officeReading"],
   appointed: PsalmRef[] = [{ psalm: 1 }],
 ) {
-  return officeReading(office, date, liturgicalDay(date), { officeReading: officeReadingSetting }, appointed, FAKE);
+  return officeReading(
+    office,
+    date,
+    liturgicalDay(date),
+    { officeReading: officeReadingSetting, readingTradition: "traditional" },
+    appointed,
+    FAKE,
+  );
 }
 
 test("the Gospel's homily is read in the morning, or in the evening when only the evening has a Reading", () => {
@@ -130,6 +141,21 @@ test("a Reading's heading and credit say each thing once", () => {
   assert.equal(readingCredit({ translator: "", edition: "Sermons (London, 1872)" }), "Sermons (London, 1872).");
 });
 
+test("reading tradition filters and labels each scope cleanly", () => {
+  assert.equal(matchesReadingFilter("both", "traditional"), true);
+  assert.equal(matchesReadingFilter("both", "anglo-catholic"), true);
+  assert.equal(matchesReadingFilter("both", "all"), true);
+  assert.equal(matchesReadingFilter("traditional", "traditional"), true);
+  assert.equal(matchesReadingFilter("traditional", "anglo-catholic"), false);
+  assert.equal(matchesReadingFilter("traditional", "all"), true);
+  assert.equal(matchesReadingFilter("anglo-catholic", "traditional"), false);
+  assert.equal(matchesReadingFilter("anglo-catholic", "anglo-catholic"), true);
+  assert.equal(matchesReadingFilter("anglo-catholic", "all"), true);
+  assert.equal(readingTraditionLabel("both"), null);
+  assert.equal(readingTraditionLabel("traditional"), "Traditional");
+  assert.equal(readingTraditionLabel("anglo-catholic"), "Anglo-Catholic");
+});
+
 // --- the Readings themselves ---
 
 const PUBLIC = new URL("../../../public/readings/", import.meta.url);
@@ -138,12 +164,49 @@ const manifest = (): ReadingMeta[] => JSON.parse(readFileSync(new URL("manifest.
 const reading = (id: string): Reading => JSON.parse(readFileSync(new URL(`${id}.json`, PUBLIC), "utf8"));
 const words = (r: Reading) => r.parts.flatMap((p) => p.paragraphs).join(" ").split(/\s+/).length;
 
-test("every day of the Gospel and every office of the thirty-day psalter has a Reading", { skip: !hasReadings }, () => {
-  assert.deepEqual(Object.keys(PROPERS_1928).filter((k) => !READING_FOR_GOSPEL[k]), []);
-  for (let dd = 1; dd <= 30; dd++) {
-    for (const office of ["mp", "ep"]) {
-      const slot = `${String(dd).padStart(2, "0")}-${office}`;
-      assert.ok(READING_FOR_SLOT[slot], `no reading for ${slot}`);
+test("reading tradition selects hand-checked homilies on red-letter days and feasts, and shares ferias", { skip: !hasReadings }, () => {
+  const pick = (d: Date, office: OfficeId, readingTradition: ReadingTraditionId) => {
+    const settings = { ...sanitizeSettings({}), officeReading: "both" as const, readingTradition };
+    const resolved = resolveOffice(d, office, settings);
+    return officeReading(office, d, resolved.calendar, settings, resolved.psalms);
+  };
+  const pairs: [Date, string, string][] = [
+    [on(2026, 3, 25), "calvin-annunciation", "newman-annunciation"], // Annunciation
+    [on(2026, 11, 1), "wesley-all-saints", "neale-all-saints"], // All Saints
+    [on(2026, 12, 26), "luther-stephen", "jerome-stephen"], // St. Stephen
+    [on(2026, 1, 25), "calvin-paul", "pusey-paul"], // Conversion of St. Paul
+    [on(2026, 6, 24), "calvin-baptist", "keble-baptist"], // St. John Baptist
+    [on(2026, 8, 24), "calvin-bartholomew", "pusey-bartholomew"], // St. Bartholomew
+    [on(2026, 9, 21), "calvin-matthew", "newman-matthew"], // St. Matthew
+    [on(2026, 4, 2), "calvin-maundy-thursday", "newman-maundy-thursday"], // Maundy Thursday
+    [on(2026, 4, 7), "luther-easter-tuesday", "newman-easter-tuesday"], // Easter Tuesday
+    [on(2029, 12, 30), "calvin-christmas-1", "keble-christmas-1"], // Sunday after Christmas (not Dec 26–28)
+    [on(2026, 1, 1), "calvin-circumcision", "keble-circumcision"], // Circumcision
+    [on(2026, 1, 11), "calvin-epiphany-1", "keble-epiphany-1"], // Epiphany I
+    [on(2028, 1, 30), "luther-epiphany-4", "keble-epiphany-4"], // Epiphany IV (Easter 2028 is 16 April)
+    [on(2026, 11, 29), "ambrose-advent-1", "ambrose-advent-1"], // Advent I (shared)
+    [on(2026, 1, 6), "andrewes-epiphany", "andrewes-epiphany"], // Epiphany (shared)
+  ];
+  for (const [date, tradId, acId] of pairs) {
+    assert.deepEqual(pick(date, "mp", "traditional"), { id: tradId, why: "gospel" }, `${date.toDateString()} traditional`);
+    assert.deepEqual(pick(date, "mp", "anglo-catholic"), { id: acId, why: "gospel" }, `${date.toDateString()} anglo-catholic`);
+  }
+  // Ordinary weekdays share the same psalm commentaries in both traditions.
+  for (const d of [on(2026, 12, 2), on(2027, 2, 11), on(2026, 7, 15)]) {
+    for (const office of ["mp", "ep"] as const) {
+      assert.deepEqual(pick(d, office, "traditional"), pick(d, office, "anglo-catholic"), `${d.toDateString()} ${office}`);
+    }
+  }
+});
+
+test("every day of the Gospel and every office of the thirty-day psalter has a Reading in both traditions", { skip: !hasReadings }, () => {
+  for (const t of TRADITIONS) {
+    assert.deepEqual(Object.keys(PROPERS_1928).filter((k) => !READING_FOR_GOSPEL[t][k]), [], t);
+    for (let dd = 1; dd <= 30; dd++) {
+      for (const office of ["mp", "ep"]) {
+        const slot = `${String(dd).padStart(2, "0")}-${office}`;
+        assert.ok(READING_FOR_SLOT[t][slot], `no reading for ${slot} (${t})`);
+      }
     }
   }
 });
@@ -152,25 +215,30 @@ test("every psalm reading is on a psalm, or a portion of Psalm 119, of the thirt
   const portions = new Set(
     Object.values(PSALTER_30).flatMap((d) => [...d.mp, ...d.ep]).map((r) => (r.from ? `${r.psalm}:${r.from}-${r.to}` : String(r.psalm))),
   );
-  for (const k of Object.keys(READINGS_FOR_PSALM)) assert.ok(portions.has(k), `no psalm ${k}`);
+  for (const t of TRADITIONS) {
+    for (const k of Object.keys(READINGS_FOR_PSALM[t])) assert.ok(portions.has(k), `no psalm ${k} (${t})`);
+  }
 });
 
 test("the manifest, the files and the schedule agree", { skip: !hasReadings }, () => {
-  const ids = manifest().map((m) => m.id);
+  const items = manifest();
+  const ids = items.map((m) => m.id);
   assert.equal(new Set(ids).size, ids.length, "an id twice");
   const files = readdirSync(PUBLIC).filter((f) => f !== "manifest.json").map((f) => f.replace(/\.json$/, ""));
   assert.deepEqual([...files].sort(), [...ids].sort());
-  const scheduled = [
-    ...Object.values(READING_FOR_GOSPEL),
-    ...Object.values(READINGS_FOR_PSALM).flat(),
-    ...Object.values(READING_FOR_SLOT),
-  ];
+  const scheduled = TRADITIONS.flatMap((t) => [
+    ...Object.values(READING_FOR_GOSPEL[t]),
+    ...Object.values(READINGS_FOR_PSALM[t]).flat(),
+    ...Object.values(READING_FOR_SLOT[t]),
+  ]);
   for (const id of scheduled) assert.ok(ids.includes(id), `${id} is kept for a day, but is not here`);
   for (const id of ids) assert.ok(scheduled.includes(id), `${id} is kept for no day`);
-  for (const m of manifest()) {
+  for (const m of items) {
     const r = reading(m.id);
     assert.equal(r.id, m.id);
     assert.equal(r.title, m.title);
+    assert.equal(r.tradition, m.tradition);
+    assert.ok(m.tradition === "both" || m.tradition === "traditional" || m.tradition === "anglo-catholic", m.id);
     assert.equal(words(r), m.words, `${m.id}: words`);
   }
 });
@@ -191,22 +259,24 @@ test("every Reading is public domain, of a length to be read, and clean of its s
 });
 
 test("RSVP reads a Reading word for word", { skip: !hasReadings }, () => {
-  for (const m of manifest().slice(0, 40)) {
+  for (const m of manifest()) {
     const r = reading(m.id);
     const said = tokenizeVerses(documentToVerses(r)).map((w) => w.text).join(" ");
     assert.equal(said, r.parts.flatMap((p) => p.paragraphs).join(" ").split(/\s+/).join(" "), m.id);
   }
 });
 
-test("every office from 2026 to 2040 under either psalter has a Reading that is here", { skip: !hasReadings }, () => {
+test("every office from 2026 to 2040 under either psalter and tradition has a Reading that is here", { skip: !hasReadings }, () => {
   const ids = new Set(manifest().map((m) => m.id));
   for (const psalter of ["30day", "1928"] as const) {
-    const settings = { ...sanitizeSettings({}), psalter, officeReading: "both" as const };
-    for (const d of days(on(2026, 1, 1), on(2041, 1, 1))) {
-      for (const office of ["mp", "ep"] as const) {
-        const resolved = resolveOffice(d, office, settings);
-        const choice = officeReading(office, d, resolved.calendar, settings, resolved.psalms);
-        assert.ok(choice && ids.has(choice.id), `${d.toDateString()} ${office} ${psalter}: ${choice?.id}`);
+    for (const readingTradition of TRADITIONS) {
+      const settings = { ...sanitizeSettings({}), psalter, officeReading: "both" as const, readingTradition };
+      for (const d of days(on(2026, 1, 1), on(2041, 1, 1))) {
+        for (const office of ["mp", "ep"] as const) {
+          const resolved = resolveOffice(d, office, settings);
+          const choice = officeReading(office, d, resolved.calendar, settings, resolved.psalms);
+          assert.ok(choice && ids.has(choice.id), `${d.toDateString()} ${office} ${psalter} ${readingTradition}: ${choice?.id}`);
+        }
       }
     }
   }

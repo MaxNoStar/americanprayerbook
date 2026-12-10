@@ -1,20 +1,31 @@
-import { useCallback } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { DocumentReader } from "@/components/articles/DocumentReader";
 import { Notice } from "@/components/ui/notice";
+import { Segmented } from "@/components/ui/segmented";
 import { getCollect } from "@/data/collects";
 import { PROPERS_1928 } from "@/data/propers-1928";
 import {
   loadReading,
   loadReadingCatalog,
+  matchesReadingFilter,
   readingCredit,
   readingHeading,
+  readingTraditionLabel,
   type Reading,
   type ReadingMeta,
 } from "@/lib/office/readings";
+import type { ReadingFilter, ReadingTraditionScope } from "@/lib/office/types";
+import { useSetting } from "@/lib/office/use-setting";
 import { useLoaded } from "@/lib/use-loaded";
 import { cn } from "@/lib/utils";
 
 const DAY_ORDER = Object.keys(PROPERS_1928);
+
+const TRADITION_ORDER: Record<ReadingTraditionScope, number> = {
+  both: 0,
+  traditional: 1,
+  "anglo-catholic": 2,
+};
 
 /** The day or the psalm a Reading is for, as it is listed. */
 function readingFor(r: Pick<ReadingMeta, "uses" | "scripture">): string {
@@ -34,8 +45,14 @@ function rank(r: ReadingMeta): [number, number, number] {
 
 function byRank(a: ReadingMeta, b: ReadingMeta): number {
   const [x, y] = [rank(a), rank(b)];
-  return x[0] - y[0] || x[1] - y[1] || x[2] - y[2];
+  return x[0] - y[0] || x[1] - y[1] || x[2] - y[2] || TRADITION_ORDER[a.tradition] - TRADITION_ORDER[b.tradition];
 }
+
+const FILTER_OPTIONS: readonly { id: ReadingFilter; label: string }[] = [
+  { id: "traditional", label: "Traditional" },
+  { id: "anglo-catholic", label: "Anglo-Catholic" },
+  { id: "all", label: "All" },
+];
 
 const GROUPS = [
   {
@@ -61,6 +78,12 @@ export function ReadingsView({
   readingId: string | null;
   onOpen: (id: string | null) => void;
 }) {
+  const [settingTradition] = useSetting("readingTradition");
+  const [filter, setFilter] = useState<ReadingFilter>(settingTradition);
+  useEffect(() => {
+    setFilter(settingTradition);
+  }, [settingTradition]);
+
   const catalog = useLoaded(loadReadingCatalog);
   const load = useCallback(() => loadReading(readingId ?? ""), [readingId]);
   const reading = useLoaded(readingId ? load : null);
@@ -90,10 +113,18 @@ export function ReadingsView({
       <p className="text-center font-ui text-xs tracking-widest uppercase text-rubric mb-3">
         From the Fathers, the Reformers and the English divines
       </p>
-      <p className="rubric text-center mb-10">
+      <p className="rubric text-center mb-6">
         These are read after the Creed when A Reading is turned on in Settings. Each is taken from a
         translation or an edition published before 1931.
       </p>
+      <div className="mb-10 flex justify-center">
+        <Segmented
+          look="panel"
+          value={filter}
+          onChange={setFilter}
+          options={FILTER_OPTIONS}
+        />
+      </div>
 
       {catalog.state === "loading" ? (
         <Notice>Loading the Readings…</Notice>
@@ -102,7 +133,11 @@ export function ReadingsView({
       ) : (
         GROUPS.map((group) => {
           const items = catalog.value
-            .filter((r) => r.uses.some((u) => u.startsWith("gospel:")) === group.gospel)
+            .filter(
+              (r) =>
+                r.uses.some((u) => u.startsWith("gospel:")) === group.gospel &&
+                matchesReadingFilter(r.tradition, filter),
+            )
             .sort(byRank);
           return (
             <section key={group.title} className="mb-12">
@@ -110,20 +145,25 @@ export function ReadingsView({
               <h2 className="font-display text-2xl text-balance mb-2">{group.title}</h2>
               <p className="rubric mb-5">{group.blurb}</p>
               <div className="space-y-1">
-                {items.map((r) => (
-                  <button
-                    key={r.id}
-                    type="button"
-                    onClick={() => onOpen(r.id)}
-                    className="w-full text-left min-h-11 px-3 py-2 rounded-[var(--radius-md)] hover:bg-paper-deep"
-                  >
-                    <span className="block font-ui text-xs tracking-[0.14em] uppercase text-rubric">
-                      {readingFor(r)}
-                    </span>
-                    <span className="font-display text-lg leading-snug">{r.title}</span>
-                    <span className="block font-ui text-xs text-muted mt-0.5">{r.author}</span>
-                  </button>
-                ))}
+                {items.map((r) => {
+                  const tag = filter === "all" ? readingTraditionLabel(r.tradition) : null;
+                  return (
+                    <button
+                      key={r.id}
+                      type="button"
+                      onClick={() => onOpen(r.id)}
+                      className="w-full text-left min-h-11 px-3 py-2 rounded-[var(--radius-md)] hover:bg-paper-deep"
+                    >
+                      <span className="block font-ui text-xs tracking-[0.14em] uppercase text-rubric">
+                        {readingFor(r)}
+                      </span>
+                      <span className="font-display text-lg leading-snug">{r.title}</span>
+                      <span className="block font-ui text-xs text-muted mt-0.5">
+                        {tag ? `${r.author} · ${tag}` : r.author}
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
             </section>
           );

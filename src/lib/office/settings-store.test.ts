@@ -27,6 +27,7 @@ const CHANGED: Settings = {
   marianAnthems: true,
   hymns: false,
   officeReading: "both",
+  readingTradition: "anglo-catholic",
   layReader: true,
   compactOffice: true,
   compactClose: "grace",
@@ -87,6 +88,7 @@ test("patching a 1928 preset updates stored rubric settings while keeping in-off
   assert.equal(state.extraPrayers, CHANGED.extraPrayers);
   assert.equal(state.showRubrics, CHANGED.showRubrics);
   assert.equal(state.layReader, CHANGED.layReader);
+  assert.equal(state.readingTradition, CHANGED.readingTradition);
   assert.deepEqual(state.intercessions, CHANGED.intercessions);
   assert.deepEqual(state.thanksgivings, CHANGED.thanksgivings);
   assert.equal(stored().state.psalter, "1928");

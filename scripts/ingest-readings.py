@@ -163,12 +163,56 @@ SOURCES: dict[str, dict] = {
         translator="", edition="Sermons for the Christian Year (Oxford: James Parker, 1875–1880)", year=1880,
         sourceUrl="https://archive.org/details/sermonsforchrist0002kebl",
     ),
+    "keble-holyweek": dict(
+        kind="djvu", dir="keble", files=["sermonsforchrist0005kebl_djvu.txt"], numbers=False,
+        author="John Keble", authorNote="Priest and poet, 1792–1866",
+        work="Sermons for the Christian Year: Holy Week",
+        translator="", edition="Sermons for the Christian Year (Oxford: James Parker, 1876)", year=1876,
+        sourceUrl="https://archive.org/details/sermonsforchrist0005kebl",
+    ),
+    "keble-saints": dict(
+        kind="djvu", dir="keble", files=["sermonsforchrist0008kebl_djvu.txt"], numbers=False,
+        author="John Keble", authorNote="Priest and poet, 1792–1866",
+        work="Sermons for the Christian Year: Saints' Days",
+        translator="", edition="Sermons for the Christian Year (Oxford: James Parker, 1877)", year=1877,
+        sourceUrl="https://archive.org/details/sermonsforchrist0008kebl",
+    ),
     "newman": dict(
         kind="djvu", files=["parochialandp01newmuoft_djvu.txt"], numbers=False,
         author="John Henry Newman", authorNote="Vicar of St Mary's, Oxford, 1801–1890",
         work="Parochial and Plain Sermons, vol. 1",
         translator="", edition="Parochial and Plain Sermons, new edition (London: Rivingtons, 1869)", year=1869,
         sourceUrl="https://archive.org/details/parochialandp01newmuoft",
+    ),
+    "newman-2": dict(
+        kind="djvu", dir="newman", files=["parochialandp02newmuoft_djvu.txt"], numbers=False,
+        author="John Henry Newman", authorNote="Vicar of St Mary's, Oxford, 1801–1890",
+        work="Parochial and Plain Sermons, vol. 2",
+        translator="", edition="Parochial and Plain Sermons, new edition (London: Rivingtons, 1868)", year=1868,
+        sourceUrl="https://archive.org/details/parochialandp02newmuoft",
+    ),
+    "pusey": dict(
+        kind="djvu",
+        files=[f"a60539620{n}puseuoft_djvu.txt" for n in range(1, 4)],
+        numbers=False,
+        author="Edward Bouverie Pusey", authorNote="Regius Professor of Hebrew, Oxford, 1800–1882",
+        work="Parochial Sermons",
+        translator="", edition="Parochial Sermons (Oxford: James Parker, 1868–1886)", year=1886,
+        sourceUrl="https://archive.org/details/a605396201puseuoft",
+    ),
+    "pusey-cathedral": dict(
+        kind="djvu", dir="pusey", files=["a605392800puseuoft_djvu.txt"], numbers=False,
+        author="Edward Bouverie Pusey", authorNote="Regius Professor of Hebrew, Oxford, 1800–1882",
+        work="Parochial and Cathedral Sermons",
+        translator="", edition="Parochial and Cathedral Sermons (London: Parker, 1882)", year=1882,
+        sourceUrl="https://archive.org/details/a605392800puseuoft",
+    ),
+    "neale-sermons": dict(
+        kind="djvu", files=["sermonspreachedi04neal_djvu.txt"], numbers=False,
+        author="J. M. Neale", authorNote="Warden of Sackville College, 1818–1866",
+        work="Sermons Preached in Sackville College Chapel, vol. 4",
+        translator="", edition="Sermons Preached in Sackville College Chapel, 4th ed. (London: Joseph Masters, 1882)", year=1882,
+        sourceUrl="https://archive.org/details/sermonspreachedi04neal",
     ),
     "horne": dict(
         kind="djvu", files=[f"commentaryonbook0{n}horn_djvu.txt" for n in range(1, 4)], numbers=True,
@@ -373,7 +417,7 @@ def cleaned(sources: Path, key: str) -> list[tuple[str, str]]:
     src = SOURCES[key]
     out = []
     for name in src["files"]:
-        p = sources / key / name
+        p = sources / src.get("dir", key) / name
         if not p.exists():
             raise SystemExit(f"missing source file {p}")
         raw = p.read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n")
@@ -520,6 +564,8 @@ def curl(s: str) -> str:
 
 
 USE = re.compile(r"^(gospel:[a-z0-9-]+|psalm:\d{1,3}(?::\d{1,3}-\d{1,3})?|slot:(?:0[1-9]|[12]\d|30)-(?:mp|ep))$")
+TRADITIONS = ("traditional", "anglo-catholic")
+VALID_TRADITION_SCOPES = ("both", *TRADITIONS)
 
 
 def build(sources: Path, sel: dict) -> dict:
@@ -531,6 +577,9 @@ def build(sources: Path, sel: dict) -> dict:
     for u in uses:
         if not USE.match(u):
             raise SystemExit(f"{sel['id']}: bad use {u!r}")
+    tradition = sel.get("tradition", "both")
+    if tradition not in VALID_TRADITION_SCOPES:
+        raise SystemExit(f"{sel['id']}: bad tradition {tradition!r}")
     paras = finish(cut(sources, sel), src.get("numbers", False))
     credit = {f: sel.get(f, src.get(f, "")) for f in CREDIT_FIELDS}
     credit["year"] = int(credit["year"])
@@ -543,6 +592,7 @@ def build(sources: Path, sel: dict) -> dict:
         "title": curl(sel["title"]),
         "scripture": sel["scripture"],
         "uses": uses,
+        "tradition": tradition,
         **{k: credit[k] for k in ("translator", "edition", "year", "sourceUrl")},
         "source": sel["source"],
         "parts": [{"n": 1, "title": curl(sel["title"]), "paragraphs": paras}],
@@ -567,29 +617,35 @@ def suspicious(r: dict, vocab: set[str]) -> list[str]:
 
 
 def schedule_ts(readings: list[dict]) -> str:
-    gospel: dict[str, str] = {}
-    psalms: dict[str, list[str]] = {}
-    slots: dict[str, str] = {}
+    gospel: dict[str, dict[str, str]] = {t: {} for t in TRADITIONS}
+    psalms: dict[str, dict[str, list[str]]] = {t: {} for t in TRADITIONS}
+    slots: dict[str, dict[str, str]] = {t: {} for t in TRADITIONS}
     for r in readings:
-        for u in r["uses"]:
-            kind, _, val = u.partition(":")
-            if kind == "gospel":
-                if val in gospel:
-                    raise SystemExit(f"gospel {val} given to both {gospel[val]} and {r['id']}")
-                gospel[val] = r["id"]
-            elif kind == "psalm":
-                psalms.setdefault(val, []).append(r["id"])
-            elif kind == "slot":
-                if val in slots:
-                    raise SystemExit(f"slot {val} given to both {slots[val]} and {r['id']}")
-                slots[val] = r["id"]
+        targets = TRADITIONS if r["tradition"] == "both" else (r["tradition"],)
+        for t in targets:
+            for u in r["uses"]:
+                kind, _, val = u.partition(":")
+                if kind == "gospel":
+                    if val in gospel[t]:
+                        raise SystemExit(f"gospel {val} ({t}) given to both {gospel[t][val]} and {r['id']}")
+                    gospel[t][val] = r["id"]
+                elif kind == "psalm":
+                    psalms[t].setdefault(val, []).append(r["id"])
+                elif kind == "slot":
+                    if val in slots[t]:
+                        raise SystemExit(f"slot {val} ({t}) given to both {slots[t][val]} and {r['id']}")
+                    slots[t][val] = r["id"]
 
-    def obj(d: dict, key=lambda k: k) -> str:
+    def obj(d: dict, key=lambda k: k, indent: str = "  ") -> str:
         rows = []
         for k in sorted(d, key=key):
             v = d[k]
-            rows.append(f"  {json.dumps(k)}: {json.dumps(v, ensure_ascii=False)},")
-        return "{\n" + "\n".join(rows) + "\n}"
+            rows.append(f"{indent}{json.dumps(k)}: {json.dumps(v, ensure_ascii=False)},")
+        return "{\n" + "\n".join(rows) + "\n" + indent[:-2] + "}"
+
+    def by_tradition(m: dict[str, dict], key=lambda k: k) -> str:
+        blocks = [f"  {json.dumps(t)}: {obj(m[t], key, '    ')}," for t in TRADITIONS]
+        return "{\n" + "\n".join(blocks) + "\n}"
 
     def psalm_key(k: str) -> tuple:
         n, _, rng = k.partition(":")
@@ -597,12 +653,13 @@ def schedule_ts(readings: list[dict]) -> str:
 
     return (
         "// Generated by scripts/ingest-readings.py from scripts/readings/selections.txt. Do not edit.\n\n"
-        "/** The Reading on the Gospel, by the key of the day's Collect, Epistle and Gospel. */\n"
-        f"export const READING_FOR_GOSPEL: Record<string, string> = {obj(gospel)};\n\n"
-        "/** Readings on a psalm (\"119:33-72\" for a portion of Psalm 119), in the order they rotate by month. */\n"
-        f"export const READINGS_FOR_PSALM: Record<string, string[]> = {obj(psalms, psalm_key)};\n\n"
-        "/** The Reading for each office of the thirty-day psalter (\"04-ep\"), when no appointed psalm has one. */\n"
-        f"export const READING_FOR_SLOT: Record<string, string> = {obj(slots)};\n"
+        "import type { ReadingTraditionId } from \"../lib/office/types\";\n\n"
+        "/** The Reading on the Gospel, by tradition and the key of the day's Collect, Epistle and Gospel. */\n"
+        f"export const READING_FOR_GOSPEL: Record<ReadingTraditionId, Record<string, string>> = {by_tradition(gospel)};\n\n"
+        "/** Readings on a psalm (\"119:33-72\" for a portion of Psalm 119), by tradition, in the order they rotate by month. */\n"
+        f"export const READINGS_FOR_PSALM: Record<ReadingTraditionId, Record<string, string[]>> = {by_tradition(psalms, psalm_key)};\n\n"
+        "/** The Reading for each office of the thirty-day psalter (\"04-ep\"), by tradition, when no appointed psalm has one. */\n"
+        f"export const READING_FOR_SLOT: Record<ReadingTraditionId, Record<string, string>> = {by_tradition(slots)};\n"
     )
 
 
@@ -648,7 +705,7 @@ def main() -> None:
                 continue
             n = word_count(r)
             flag = "" if 400 <= n <= 1300 else "  <-- length"
-            print(f"{r['id']:28s} {n:5d}  {' '.join(r['uses'])}  {r['author']}: {r['title']}{flag}")
+            print(f"{r['id']:32s} {r['tradition']:14s} {n:5d}  {' '.join(r['uses'])}  {r['author']}: {r['title']}{flag}")
         print(f"{len(selections) - failed} readings cut, {failed} failed")
         return
 
@@ -674,7 +731,7 @@ def main() -> None:
         (OUT_DIR / f"{r['id']}.json").write_text(json.dumps(r, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         n = word_count(r)
         manifest.append(
-            {k: r[k] for k in ("id", "author", "authorNote", "work", "locator", "title", "scripture", "uses", "year")}
+            {k: r[k] for k in ("id", "author", "authorNote", "work", "locator", "title", "scripture", "uses", "tradition", "year")}
             | {"words": n}
         )
         print(f"{r['id']:28s} {n:5d}  {r['author']}: {r['title']}")
