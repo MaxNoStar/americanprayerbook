@@ -1,7 +1,7 @@
 {
   "name": "american-daily-office",
   "private": true,
-  "version": "1.0.14",
+  "version": "1.0.15",
   "type": "module",
   "sideEffects": false,
   "description": "Morning and Evening Prayer from the 1928 Book of Common Prayer, in a web app that keeps working offline.",
