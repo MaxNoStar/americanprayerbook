@@ -100,8 +100,33 @@ test("a proper collect stands first, or follows the day’s, by the rule", () =>
       first++;
       assert.equal(said.collects[0]!.text, proper.text, when);
       assert.equal(said.collects[0]!.title, proper.title ?? devotion.name, when);
-      const follow = day.isSunday ? appointed.collects : day.seasonalCollects;
-      assert.deepEqual(said.collects.slice(1).map((c) => c.id), follow, when);
+      const after = said.collects.slice(1);
+      // Never repeat two identical collect texts back to back (e.g. Christmas I and Christmas Day).
+      const texts = said.collects.map((c) => c.text);
+      assert.equal(new Set(texts).size, texts.length, `duplicate collect text on ${when}`);
+      if (day.isSunday) {
+        assert.deepEqual(after.map((c) => c.id), appointed.collects, when);
+      } else if (day.seasonalCollects.length === 0) {
+        assert.deepEqual(after, [], `${when}: ordinary weekday has no collect after the saint’s`);
+      } else {
+        // Every repeating seasonal collect stands at the end, in order.
+        assert.deepEqual(
+          after.slice(-day.seasonalCollects.length).map((c) => c.id),
+          day.seasonalCollects,
+          `${when}: seasonal collects must close the Collect of the Day`,
+        );
+        // When the week’s collect carries a text distinct from the seasonal collect
+        // (Advent II–IV, Lent I–V, Epiphany I, Ascension Sunday, Trinity in All Saints Octave),
+        // it sits between the saint’s collect and the seasonal collect; otherwise none sits there.
+        const seasonalTexts = new Set(day.seasonalCollects.map((id) => getCollect(id).text));
+        const weeklyId = day.collects[0]!;
+        const middle = after.slice(0, -day.seasonalCollects.length).map((c) => c.id);
+        assert.deepEqual(
+          middle,
+          seasonalTexts.has(getCollect(weeklyId).text) ? [] : [weeklyId],
+          `${when}: weekly collect between saint and season`,
+        );
+      }
       assert.equal(said.eve, null, when);
       assert.deepEqual(said.saint!.section, others, when);
     } else {
@@ -121,15 +146,43 @@ const kept = (iso: string, office: "mp" | "ep") => {
 };
 const ids = (said: ReturnType<typeof collectsAt>) => said.collects.map((c) => c.id);
 
-test("Tuesday 8 December 2026, the Conception: her collect stands first, and the Advent collect follows", () => {
+test("Tuesday 8 December 2026, the Conception: her collect, then Advent II, then Advent I", () => {
   const conception = properCollectOn(12, 8)!;
   for (const office of ["mp", "ep"] as const) {
     const said = kept("2026-12-08", office);
-    assert.deepEqual(ids(said), ["saint-12-8", "advent-1"], office);
+    assert.deepEqual(ids(said), ["saint-12-8", "advent-2", "advent-1"], office);
     assert.equal(said.collects[0]!.title, "The Conception of the Blessed Virgin Mary");
     assert.equal(said.collects[0]!.text, conception.text);
     assert.deepEqual(said.saint!.section, []);
   }
+});
+
+test("leading proper collects across seasons and octaves keep the weekly collect whenever a seasonal collect is said", () => {
+  // Advent I: weekly and seasonal are both Advent I (never duplicated).
+  assert.deepEqual(ids(kept("2026-12-03", "mp")), ["saint-12-3", "advent-1"]);
+  // Christmas Octave after First Sunday: St. Thomas of Canterbury keeps Christmas Day once.
+  assert.deepEqual(ids(kept("2026-12-29", "mp")), ["saint-12-29", "christmas"]);
+  // Epiphany Octave after First Sunday: St. Hilary keeps Epiphany I, then Epiphany.
+  assert.deepEqual(ids(kept("2027-01-13", "mp")), ["saint-1-13", "epiphany-1", "epiphany"]);
+  // Days after Ash Wednesday before Lent I: St. Chad keeps Ash Wednesday alone (never Quinquagesima).
+  assert.deepEqual(ids(kept("2028-03-02", "mp")), ["saint-3-2", "ash-wednesday"]);
+  // Lent I and Lent V: weekly Lent collect, then Ash Wednesday.
+  assert.deepEqual(ids(kept("2028-03-07", "mp")), ["saint-3-7", "lent-1", "ash-wednesday"]);
+  assert.deepEqual(ids(kept("2027-03-17", "mp")), ["saint-3-17", "lent-5", "ash-wednesday"]);
+  // Easter Week Saturday (morning): St. Richard keeps Easter alone.
+  assert.deepEqual(ids(kept("2027-04-03", "mp")), ["saint-4-3", "easter"]);
+  // Friday after Ascension Day before Sunday: St. Dunstan keeps Ascension alone (never Easter V).
+  assert.deepEqual(ids(kept("2023-05-19", "mp")), ["saint-5-19", "ascension"]);
+  // Ascension Octave after Ascension Sunday: St. Dunstan keeps Ascension Sunday, then Ascension.
+  assert.deepEqual(ids(kept("2026-05-19", "mp")), ["saint-5-19", "ascension-sunday", "ascension"]);
+  // Whitsun Week Thursday: St. Bede keeps Whitsunday alone.
+  assert.deepEqual(ids(kept("2021-05-27", "mp")), ["saint-5-27", "whitsunday"]);
+  // Octave of All Saints: St. Leonard keeps Trinity XXII, then All Saints.
+  assert.deepEqual(ids(kept("2026-11-06", "mp")), ["saint-11-6", "trinity-22", "all-saints"]);
+  // Ordinary weeks with no repeating seasonal collect keep only the saint's proper collect.
+  assert.deepEqual(ids(kept("2026-11-17", "mp")), ["saint-11-17"]);
+  assert.deepEqual(ids(kept("2026-04-23", "mp")), ["saint-4-23"]);
+  assert.deepEqual(ids(kept("2027-01-18", "mp")), ["saint-1-18"]);
 });
 
 test("Sunday 13 December 2026, St. Lucy: the Sunday’s collect and the Advent collect, then hers", () => {
@@ -146,8 +199,8 @@ test("Sunday 8 December 2030, the Conception: her collect, then the Sunday’s, 
   assert.deepEqual(ids(kept("2030-12-08", "ep")), ["saint-12-8", "advent-2", "advent-1"]);
 });
 
-test("Saturday 20 March 2027, St. Cuthbert: first in the morning, after the Sunday’s on the eve of Palm Sunday", () => {
-  assert.deepEqual(ids(kept("2027-03-20", "mp")), ["saint-3-20", "ash-wednesday"]);
+test("Saturday 20 March 2027, St. Cuthbert: first in the morning with Lent V and Ash Wednesday, after Palm Sunday at evening", () => {
+  assert.deepEqual(ids(kept("2027-03-20", "mp")), ["saint-3-20", "lent-5", "ash-wednesday"]);
   const evening = kept("2027-03-20", "ep");
   assert.deepEqual(ids(evening), ["palm-sunday"]);
   assert.ok(evening.eve);

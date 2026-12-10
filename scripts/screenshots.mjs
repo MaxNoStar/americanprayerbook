@@ -209,7 +209,7 @@ shot(["venite-antiphon", "office-psalms", "office-lesson", "canticle-choice", "o
 
 shot("office-proper-collect", async () => {
   // A weekday in Advent whose saint has a collect of its own (the Conception, 8 December):
-  // it is said first, in the place of the Collect of the Day, and the Advent collect follows.
+  // it is said first, followed by the week's collect (Advent II) and Advent I.
   const page = await open("/office/2026-12-08?o=mp");
   const main = page.locator("main");
   await band(page, "office-proper-collect", main.locator("#prayers"), {
@@ -378,7 +378,7 @@ shot(["settings-lessons", "settings-optional", "settings-office", "settings-pray
   "settings-offline", "settings-updates"], async () => {
   // A window tall enough that the whole panel shows without scrolling it.
   const page = await open(ADVENT, {
-    viewport: { width: 1280, height: 3800 },
+    viewport: { width: 1280, height: 4000 },
     settings: { intercessions: PRAYERS, thanksgivings: THANKS },
   });
   await page.getByRole("button", { name: "Settings" }).first().click();

@@ -349,10 +349,13 @@ in Whitsun Week, the Ember Days, the Rogation Days, and Independence Day.
 
 Two judgments, said here so they can be overruled. **An Ember Day or Rogation Day reads its
 own Collect as the Collect of the day**, in place of the Sunday's, because the book appoints
-one and the Sunday's serves the week only "where it is not in this Book otherwise ordered";
-a Holy Day on an Ember Day is the Holy Day. **Independence Day** is not in the Tables of
-Precedence, so on a weekday its Collect is the day's and on a Sunday it follows the Sunday's.
-Its Lessons are not in the app's table and the week's are read.
+one and the Sunday's serves the week only "where it is not in this Book otherwise ordered".
+**A red-letter Holy Day on an Ember Day** keeps the feast's Collect first, as the Tables of
+Precedence order, followed by the Ember Collect in place of the week's Sunday Collect and
+then any repeating seasonal Collect; that is a judgment made at the user's request, whereas
+the printed 1928 rubric gives the feast's Collect only (see item 22). **Independence Day** is
+not in the Tables of Precedence, so on a weekday its Collect is the day's and on a Sunday it
+follows the Sunday's. Its Lessons are not in the app's table and the week's are read.
 
 ### 15. Slips in the text of the office — *fixed*
 
@@ -646,6 +649,117 @@ hymns given to each theme, are this book's choice and none of the sources'.
 `src/lib/office/proper-saint.ts` (`collectsAt`, `properLeads`) decides where the collect is
 said, and `src/lib/office/hymns.ts` the hymn. They are pinned by `proper-saint.test.ts`,
 `proper-collects.test.ts` and `hymns.test.ts`.
+
+### 22. The collect of the week on proper-saint and red-letter weekdays — *changed*
+
+The printed 1928 Tables of Precedence (BCP p. li, quoted in item 13) say:
+
+> On these Holy Days the Collect, Epistle and Gospel for the Feast shall be used; but on
+> Sundays the Collect for the Feast shall be followed by the Collect for the Sunday.
+
+On a weekday, therefore, the printed 1928 rubric gives a red-letter Holy Day its own Collect
+only, followed by any repeating seasonal or octave collect ordered in the Propers (such as
+Advent I, Ash Wednesday, or Christmas Day). It does not add the Collect of the Sunday of the
+week on a weekday. The app’s earlier order on weekday red-letter feasts followed the printed
+book and was not an error. The devotional kalendar is this book’s own addition (item 21), so
+the 1928 rubrics do not govern it; under item 21, a saint’s proper collect that stood first
+on an ordinary weekday replaced the Collect of the Day and was followed only by the repeating
+seasonal collects.
+
+**Judgment, said here so it can be overruled.** Whenever a repeating seasonal or octave
+collect is ordered (`seasonalCollects` non-empty), both a leading proper collect of the
+devotional kalendar and a weekday red-letter feast are now followed by the week’s Sunday
+Collect and then the repeating seasonal or octave collect, before the Collects for Peace and
+for Grace (or Aid). That keeps the Sunday Collect of the week (such as Advent II–IV or Lent
+I–V) in the office throughout the seasons and octaves that carry a repeating collect. On
+weekday red-letter Holy Days in Advent II–IV and Lent I–V (St. Thomas, St. Matthias, and the
+Annunciation when kept on a weekday in those weeks), this is a deliberate departure from the
+printed 1928 rubric.
+
+**A red-letter Holy Day on an Ember Day** follows a further judgment made at the user’s
+request. The printed 1928 Tables of Precedence (p. li) give a weekday feast its own Collect
+only (followed by any repeating seasonal collect). By this judgment, when a red-letter Holy
+Day falls on an Ember Day, the feast’s Collect still stands first, followed by the Ember
+Collect in the place the week’s Sunday Collect would otherwise hold, and then any seasonal
+collect, whether or not a repeating seasonal collect is in force. Thus Friday 21 December
+2029 (St. Thomas) reads `thomas`, `ember`, `advent-1`; Saturday 24 February 2029 (St.
+Matthias) reads `matthias`, `ember`, `ash-wednesday`; and Friday 21 September 2029 (St.
+Matthew) reads `matthew`, `ember`.
+
+| Season or octave | Weekday order (before Peace and Grace/Aid) |
+|---|---|
+| Advent I | Feast/saint → Advent I |
+| Advent II–IV | Feast/saint → Advent II–IV → Advent I |
+| Octave of Christmas (Dec 26–Jan 1) | Feast/saint → Christmas Day (Christmas I shares the exact wording of Christmas Day, so it is not repeated) |
+| Octave of the Epiphany (Jan 7–13) | Before Epiphany I: saint → Epiphany. After Epiphany I (for example St. Hilary, Jan 13): saint → Epiphany I → Epiphany |
+| Thu–Sat after Ash Wednesday | Feast/saint → Ash Wednesday (Ash Wednesday’s collect serves unto Lent I, never Quinquagesima) |
+| Lent I–V | Feast/saint → Lent I–V → Ash Wednesday |
+| Easter Week (Wed–Sat) and Whitsun Week (Thu) | Saint → Easter Day / Whitsunday |
+| Fri–Sat after Ascension Day | Feast/saint → Ascension Day (Ascension’s collect serves unto the Sunday after, never Easter V) |
+| Octave of Ascension, Mon–Thu after Ascension Sunday | Saint → Sunday after Ascension → Ascension Day |
+| Octave of All Saints (Nov 2–8) | Saint → Sunday after Trinity → All Saints |
+| Red-letter Holy Day on an Ember Day | Feast → Ember (→ seasonal collect, if in Advent or Lent) |
+| Ordinary weeks with no repeating seasonal collect (Jan 2–5, Epiphany II–VI after Jan 13, Pre-Lent, Easter I–V before Ascension, Fri–Sat after Ascension Octave, ordinary Trinity) | Unchanged (feast or saint alone on a weekday, except a feast on an Ember Day above) |
+
+Evening Prayer on the eve of a weekday red-letter feast in these seasons, or of a feast that
+falls on an Ember Day (for example Thursday 20 December 2029 for St. Thomas, or Friday 20
+September 2030 for St. Matthew), inherits the feast’s collects in the same order. Ordinary
+Ember Days without a red-letter feast keep their own Collect followed by the seasonal
+collect, as in item 14; Ember Saturday’s Evening Prayer keeps the Sunday’s Collect, and
+Ember Days keep the season’s hymns.
+
+`src/lib/office/calendar.ts`, `src/lib/office/proper-saint.ts`, pinned by `calendar.test.ts`,
+`proper-saint.test.ts` and `office-document.test.ts` (and mirrored in `macApp/`).
+
+### 23. The 1928 office defaults buttons in Settings — *added*
+
+Settings now opens with **1928 office defaults**, offering two buttons, **Lectionary psalter**
+and **30-day psalter**, for praying Morning and Evening Prayer as the 1928 book orders it,
+without the app’s optional additions. Both psalter cycles belong to the 1928 book: the 1945
+Table of Lessons appoints psalms for each day of the Christian year, while the Psalter itself
+keeps the thirty-day monthly course, which the rubrics still allow.
+
+**What either button sets, and why:**
+
+| Setting | Value set | Reason |
+|---|---|---|
+| Daily lessons (`lectionary`) | `"1928"` (American) | The 1945 American table carried in later printings of the 1928 book (item 6), rather than 1662 or 1871. |
+| Psalm cycle (`psalter`) | `"1928"` or `"30day"` | The cycle named on the button chosen. |
+| Psalm text (`psalmText`) | `"bcp1928"` (1928 Prayer Book) | The Coverdale Psalter as printed in 1928, rather than the chosen Bible translation. |
+| Sundays & holy days (`propers`) | `"1928"` | The 1928 proper lessons for Sundays, red-letter Holy Days, and their eves, rather than 1662. |
+| Proper psalms (`useProperPsalms`) | `true` | Directed by the 1945 table on the named greater days and their eves (item 17), and provided for the thirty-day course in the 1928 Table of Proper Psalms (item 4). |
+| Shorter office (`compactOffice`) | `false` | Restores the full order of Morning and Evening Prayer. Although the 1928 rubrics allow shortening the office, these buttons set the full printed office. |
+| Devotional kalendar (`devotionalKalendar`) | `false` | The 117-day devotional kalendar is this app’s own addition (item 21); the 1928 book appoints only the red-letter Holy Days. |
+| Hymns (`hymns`) | `false` | The 1928 Morning and Evening Prayer rubrics do not appoint an office hymn before *Benedictus* or *Magnificat*. |
+| Marian anthems (`marianAnthems`) | `false` | The seasonal Marian anthems after the third collect are this app’s own addition (item 16), not printed in 1928. |
+| A Reading (`officeReading`) | `"off"` | The patristic, Reformation, or Anglican reading after the Creed is this app’s own addition, not printed in 1928. |
+
+**What both buttons leave as they were, and why:**
+
+- **Choices the 1928 book itself allows in the office:** the Creed (`creed`, since the 1928
+  rubric allows either the Apostles’ Creed or the Nicene Creed), what follows the third
+  Collect (`afterCollects`, since the 1928 rubric permits the Litany, the Penitential Office,
+  or both in place of the closing Prayers), and the full exhortation before the Confession
+  (`extraPrayers`, since the 1928 book prints both *"Dearly beloved brethren"* and *"Let us
+  humbly confess our sins unto Almighty God"*). The buttons do not override choices the 1928
+  rubrics leave to the reader.
+- **Bible, lay reader, and prayer lists:** the Bible translation (`translation`, since the
+  1928 book does not print the text of the lessons), **Said by a lay reader** (`layReader`,
+  so a lay person who does not pronounce the priestly Absolution is not silently switched back
+  to it; see item 18), and the reader’s intercessions and thanksgivings (`intercessions`,
+  `thanksgivings`, which fill the bracketed spaces printed in the 1928 prayers).
+- **Display, reading, and device settings:** showing or hiding rubrics (`showRubrics`), the
+  shorter-office closing (`compactClose`, which takes effect only if the shorter office is
+  turned back on), appearance (`theme`), text size (`fontSize`), RSVP speed and colors
+  (`rsvpWpm`, `rsvpTheme`), and on the Mac the morning and evening reminders.
+
+These buttons change only the preferences in Settings; the calendar and collect rules recorded
+in items 13 to 17 and item 22 apply as resolved above.
+
+`src/lib/office/settings.ts` (`rubric1928Preset`, `matchesRubric1928`) and
+`src/components/settings/RubricPresets.tsx`, pinned by `settings.test.ts` and
+`settings-store.test.ts` (and mirrored in `macApp/` `Preferences.swift` and
+`SettingsView.swift`).
 
 ## Open
 

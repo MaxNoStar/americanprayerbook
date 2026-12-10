@@ -70,11 +70,12 @@ function said(id: string): SaidCollect {
  * (null when it is not kept, or the day has none).
  *
  * With no proper collect, the common collect is said after the day’s, as before.
- * A proper collect that leads takes the place of the Collect of the Day; the
- * Collects the rubrics order after it still follow, and on a Sunday of the Blessed
- * Virgin the Sunday’s own follows as well. At Evening Prayer on the eve of a greater
- * day, whose Collects are then said, the proper follows them. On a shared day whose
- * collect names one saint, the common collect names the others after it.
+ * A proper collect that leads takes the place of the Collect of the Day; in a season
+ * or octave with a repeating seasonal collect, the week’s Sunday collect and the
+ * seasonal collect both follow it (and on a Sunday of the Blessed Virgin, the Sunday’s
+ * own collects follow as well). At Evening Prayer on the eve of a greater day, whose
+ * Collects are then said, the proper follows them. On a shared day whose collect
+ * names one saint, the common collect names the others after it.
  */
 export function collectsAt(date: Date, office: OfficeId, devotion: KalendarDay | null): OfficeCollects {
   const appointed = officeCollects(date, office);
@@ -97,7 +98,13 @@ export function collectsAt(date: Date, office: OfficeId, devotion: KalendarDay |
   }
 
   const first: SaidCollect = { id: `saint-${devotion.month}-${devotion.day}`, title: proper.title ?? devotion.name, text: proper.text };
-  const after = day.isSunday ? appointed.collects : day.seasonalCollects;
+  const after = day.isSunday
+    ? appointed.collects
+    : day.seasonalCollects.length
+      ? day.collects.map((id) =>
+          id === "christmas-1" && day.seasonalCollects.includes("christmas") ? "christmas" : id,
+        )
+      : [];
   return {
     collects: [first, ...after.map(said)],
     eve: null,

@@ -466,10 +466,11 @@ test("a saint of the kalendar has a Collect after that of the day, if the kalend
   assert.equal(heading(ASH_WEDNESDAY, "ep", { devotionalKalendar: false }).saint, null);
 });
 
-test("a saint’s own collect stands first on a weekday, and the season’s follows; it has no section of its own", () => {
+test("a saint’s own collect stands first on a weekday, with the weekly and seasonal collects following; it has no section of its own", () => {
   const conception = outline(on(2026, 12, 8), "mp");
   assert.deepEqual(between(conception, "The Collect of the Day", "A Collect for Peace"), [
     "Collect: The Conception of the Blessed Virgin Mary",
+    "Collect: The Second Sunday in Advent",
     "Collect: The First Sunday in Advent",
   ]);
   assert.ok(!conception.includes("#saint"));

@@ -140,8 +140,12 @@ the third collect. On a saint's day the collect, lessons and psalms of the feast
 are read, and a hymn from 1916 may stand before Benedictus and Magnificat.
 Where a saint of the devotional kalendar has a collect of its own from an older
 book, it is said: on an ordinary weekday in the place of the Collect of the
-Day, with the seasonal collects after it, and on a Sunday after the Sunday's
-collect, except on a day of the Blessed Virgin, whose collect is said first.
+Day, and on a Sunday after the Sunday's collect, except on a day of the Blessed
+Virgin, whose collect is said first. In Advent, Lent and the octaves, the
+collect of the week and the seasonal collect both follow a leading saint's
+collect or a weekday red-letter feast. When a red-letter feast falls on an
+Ember Day, the Ember collect follows the feast's collect in place of the
+week's, followed by any seasonal collect.
 
 <img src="docs/screenshots/canticle-choice.png" width="640" alt="The choice of canticle after the first lesson">
 
@@ -177,7 +181,7 @@ have the common collect for a saint's day, with the saint's name set into it.
 
 <img src="docs/screenshots/office-header-ember.png" width="640" alt="The heading of Morning Prayer on an Ember Day">
 
-<img src="docs/screenshots/office-proper-collect.png" width="640" alt="The collect of the Conception said first on a weekday in Advent, with the Advent collect after it">
+<img src="docs/screenshots/office-proper-collect.png" width="640" alt="The collect of the Conception said first on a weekday in Advent, followed by the week's collect and the Advent collect">
 
 Wiki: [The Kalendar and the Church Year](https://github.com/MaxNoStar/americanprayerbook/wiki/The-Kalendar-and-the-Church-Year)
 
@@ -248,11 +252,16 @@ Wiki: [One Word at a Time](https://github.com/MaxNoStar/americanprayerbook/wiki/
 
 ### Settings and appearance
 
-The settings are opened from the button at the top right of the office. They choose the Bible,
-the table of lessons, the psalm cycle and text, the propers, the devotional
-kalendar and the Reading; whether the rubrics, the long exhortation, the Marian
-anthem and the hymns are shown; the lay reader's form; the size of the type;
-and a light, dark or automatic theme. They are kept in this browser alone.
+The settings are opened from the button at the top right of the office. At the
+top, under **1928 office defaults**, two buttons (**Lectionary psalter** and
+**30-day psalter**) set the 1928 tables and the full office and turn off the
+optional additions, leaving the Bible, the Creed, the Litany, the exhortation,
+the rubrics, the lay reader and the prayer lists as they were. Below them, the
+settings choose the Bible, the table of lessons, the psalm cycle and text, the
+propers, the devotional kalendar and the Reading; whether the rubrics, the long
+exhortation, the Marian anthem and the hymns are shown; the lay reader's form;
+the size of the type; and a light, dark or automatic theme. They are kept in
+this browser alone.
 
 <img src="docs/screenshots/settings-office.png" width="640" alt="The Office text settings">
 

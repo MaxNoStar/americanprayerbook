@@ -1,6 +1,13 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { LIST_MAX_ITEMS, LIST_MAX_LENGTH, sanitizeList, sanitizeSettings } from "./settings.ts";
+import {
+  LIST_MAX_ITEMS,
+  LIST_MAX_LENGTH,
+  matchesRubric1928,
+  rubric1928Preset,
+  sanitizeList,
+  sanitizeSettings,
+} from "./settings.ts";
 
 test("unknown preference values fall back instead of being trusted", () => {
   // A stale lectionary used to fall through resolveOffice's if/else chain to
@@ -82,4 +89,74 @@ test("prayer lists keep only real names, trimmed, once each, within bounds", () 
   const s = sanitizeSettings({ thanksgivings: ["a safe journey"], intercessions: "not a list" });
   assert.deepEqual(s.thanksgivings, ["a safe journey"]);
   assert.deepEqual(s.intercessions, []);
+});
+
+test("the 1928 office defaults apply 1928 tables and full office without overriding in-office or personal choices", () => {
+  const custom = sanitizeSettings({
+    translation: "web",
+    lectionary: "1662",
+    psalter: "30day",
+    psalmText: "bible",
+    propers: "1662",
+    useProperPsalms: false,
+    devotionalKalendar: true,
+    officeReading: "both",
+    showRubrics: false,
+    extraPrayers: false,
+    marianAnthems: true,
+    hymns: true,
+    layReader: true,
+    compactOffice: true,
+    compactClose: "grace",
+    intercessions: ["Anna"],
+    thanksgivings: ["the harvest"],
+    creed: "nicene",
+    afterCollects: "litany",
+    theme: "dark",
+    fontSize: "lg",
+    rsvpWpm: 450,
+    rsvpTheme: "lamp",
+  });
+
+  for (const psalter of ["1928", "30day"] as const) {
+    const applied = { ...custom, ...rubric1928Preset(psalter) };
+    assert.equal(matchesRubric1928(applied, psalter), true);
+    assert.equal(matchesRubric1928(applied, psalter === "1928" ? "30day" : "1928"), false);
+    assert.equal(applied.lectionary, "1928");
+    assert.equal(applied.psalter, psalter);
+    assert.equal(applied.psalmText, "bcp1928");
+    assert.equal(applied.propers, "1928");
+    assert.equal(applied.useProperPsalms, true);
+    assert.equal(applied.devotionalKalendar, false);
+    assert.equal(applied.officeReading, "off");
+    assert.equal(applied.marianAnthems, false);
+    assert.equal(applied.hymns, false);
+    assert.equal(applied.compactOffice, false);
+    // Choices permitted by the 1928 rubrics and personal/display choices are preserved.
+    assert.equal(applied.translation, "web");
+    assert.equal(applied.creed, "nicene");
+    assert.equal(applied.afterCollects, "litany");
+    assert.equal(applied.extraPrayers, false);
+    assert.equal(applied.showRubrics, false);
+    assert.equal(applied.layReader, true);
+    assert.equal(applied.compactClose, "grace");
+    assert.deepEqual(applied.intercessions, ["Anna"]);
+    assert.deepEqual(applied.thanksgivings, ["the harvest"]);
+    assert.equal(applied.theme, "dark");
+    assert.equal(applied.fontSize, "lg");
+    assert.equal(applied.rsvpWpm, 450);
+    assert.equal(applied.rsvpTheme, "lamp");
+    // Changing an in-office 1928 choice keeps the preset matched.
+    assert.equal(matchesRubric1928({ ...applied, creed: "apostles" }, psalter), true);
+    assert.equal(matchesRubric1928({ ...applied, afterCollects: "both" }, psalter), true);
+    // Changing any table, full-office, or optional-addition setting moves off the preset.
+    assert.equal(matchesRubric1928({ ...applied, hymns: true }, psalter), false);
+    assert.equal(matchesRubric1928({ ...applied, devotionalKalendar: true }, psalter), false);
+    assert.equal(matchesRubric1928({ ...applied, compactOffice: true }, psalter), false);
+    assert.equal(matchesRubric1928({ ...applied, lectionary: "1662" }, psalter), false);
+  }
+  // App defaults include devotional kalendar and hymns, so they do not match either strict preset.
+  const defaults = sanitizeSettings({});
+  assert.equal(matchesRubric1928(defaults, "1928"), false);
+  assert.equal(matchesRubric1928(defaults, "30day"), false);
 });

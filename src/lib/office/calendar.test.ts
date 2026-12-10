@@ -395,6 +395,11 @@ test("Advent: the first Collect is repeated every day until Christmas Day", () =
   assert.deepEqual(collects("2026-12-02"), ["advent-1"]);
   assert.deepEqual(collects("2026-12-09"), ["advent-2", "advent-1"]);
   assert.deepEqual(collects("2025-12-01"), ["andrew", "advent-1"]);
+  assert.deepEqual(collects("2026-11-30"), ["andrew", "advent-1"]);
+  // St. Thomas in Advent IV and III keeps the weekly collect before Advent I.
+  assert.deepEqual(collects("2026-12-21"), ["thomas", "advent-4", "advent-1"]);
+  assert.deepEqual(collects("2025-12-22"), ["thomas", "advent-4", "advent-1"]);
+  assert.deepEqual(collects("2028-12-21"), ["thomas", "advent-3", "advent-1"]);
   assert.deepEqual(collects("2026-12-24"), ["advent-4", "advent-1"]);
   assert.deepEqual(collects("2026-12-25"), ["christmas"]);
 });
@@ -421,6 +426,10 @@ test("Lent: Ash Wednesday's Collect serves to the Sunday, and follows the day's 
   assert.deepEqual(collects("2027-02-10"), ["ash-wednesday"]);
   assert.deepEqual(collects("2027-02-11"), ["ash-wednesday"]);
   assert.deepEqual(collects("1993-02-25"), ["matthias", "ash-wednesday"]);
+  // In Lent weeks 1-5, a red-letter day keeps the weekly Lent collect before Ash Wednesday's.
+  assert.deepEqual(collects("2026-02-24"), ["matthias", "lent-1", "ash-wednesday"]);
+  assert.deepEqual(collects("2027-02-24"), ["matthias", "lent-2", "ash-wednesday"]);
+  assert.deepEqual(collects("2026-03-25"), ["annunciation", "lent-5", "ash-wednesday"]);
   assert.deepEqual(collects("2027-02-14"), ["lent-1", "ash-wednesday"]);
   assert.deepEqual(collects("2027-03-20"), ["lent-5", "ash-wednesday"]);
   assert.deepEqual(collects("2027-03-21"), ["palm-sunday"]);
@@ -449,9 +458,15 @@ test("Ascensiontide and Whitsun Week", () => {
   // after, unto the next Sunday, except upon the Feast of St. Philip and St. James."
   assert.deepEqual(collects("2027-05-06"), ["ascension"]);
   assert.deepEqual(collects("2027-05-07"), ["ascension"]);
+  // SS. Philip and James transferred to the Friday after Ascension Day keeps no Easter V collect.
+  assert.deepEqual(collects("2008-05-02"), ["philip-james", "ascension"]);
   assert.deepEqual(collects("2027-05-09"), ["ascension-sunday", "ascension"]);
   assert.deepEqual(collects("2027-05-13"), ["ascension-sunday", "ascension"]);
   assert.deepEqual(collects("2027-05-14"), ["ascension-sunday"]);
+  // Weekday red-letter days outside seasonal-collect seasons keep their own collect alone.
+  assert.deepEqual(collects("2026-08-24"), ["bartholomew"]);
+  assert.deepEqual(collects("2026-04-25"), ["mark"]);
+  assert.deepEqual(collects("2027-01-25"), ["paul"]);
   // Whitsunday: "to be said daily throughout Whitsun Week."
   assert.deepEqual(collects("2027-05-16"), ["whitsunday"]);
   assert.deepEqual(collects("2027-05-17"), ["whit-monday", "whitsunday"]);
@@ -471,7 +486,11 @@ test("the Ember Days, the Rogation Days, Independence Day and Thanksgiving Day r
   // It is not in the Tables of Precedence, so on a Sunday the Sunday comes first.
   assert.deepEqual(collects("2027-07-04"), ["trinity-6", "independence"]);
   assert.deepEqual(collects("2026-11-26"), ["thanksgiving"]);
-  // A Holy Day on an Ember Day is the Holy Day.
+  // A Holy Day on an Ember Day is followed by the Ember collect, then any seasonal collect.
+  assert.deepEqual(collects("2029-12-21"), ["thomas", "ember", "advent-1"]);
+  assert.deepEqual(collects("2029-02-24"), ["matthias", "ember", "ash-wednesday"]);
+  assert.deepEqual(collects("2029-09-21"), ["matthew", "ember"]);
+  // St. Matthew on an ordinary Tuesday (not an Ember Day) keeps its own collect alone.
   assert.deepEqual(collects("2027-09-21"), ["matthew"]);
 });
 
@@ -518,9 +537,12 @@ test("the great Feasts begin at Evening Prayer on their eves", () => {
 });
 
 test("a Holy Day's eve takes its Collect, but a greater day keeps its own", () => {
-  // The eve of the Purification, and of St. Thomas in Advent
+  // The eve of the Purification, and of St. Thomas in Advent IV
   assert.deepEqual(at("2027-02-01", "ep"), ["purification"]);
-  assert.deepEqual(at("2027-12-20", "ep"), ["thomas", "advent-1"]);
+  assert.deepEqual(at("2027-12-20", "ep"), ["thomas", "advent-4", "advent-1"]);
+  // The eve of a Holy Day that falls on an Ember Day takes the feast's collects in the same order.
+  assert.deepEqual(at("2029-12-20", "ep"), ["thomas", "ember", "advent-1"]);
+  assert.deepEqual(at("2030-09-20", "ep"), ["matthew", "ember"]);
   // Advent Sunday keeps its Collect on the eve of St. Andrew
   assert.deepEqual(at("2026-11-29", "ep"), ["advent-1"]);
   // Christmas Day keeps its Collect on the eve of St. Stephen

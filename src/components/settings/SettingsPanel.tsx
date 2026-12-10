@@ -7,6 +7,7 @@ import { LessonSettings } from "./LessonSettings";
 import { Notices } from "./Notices";
 import { OfficeSettings } from "./OfficeSettings";
 import { OfflineSection } from "./OfflineSection";
+import { RubricPresets } from "./RubricPresets";
 import { UpdatePrompt } from "./UpdatePrompt";
 import { UpdatesSection } from "./UpdatesSection";
 
@@ -28,6 +29,7 @@ export function SettingsPanel() {
           closeLabel="Close settings"
         />
         <div className="flex-1 overflow-y-auto px-5 pb-10">
+          <RubricPresets />
           <LessonSettings />
           <OfficeSettings />
           <AppearanceSettings />

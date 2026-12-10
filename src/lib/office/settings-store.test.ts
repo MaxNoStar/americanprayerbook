@@ -10,7 +10,8 @@ const localStorage = {
   removeItem: (k: string) => void saved.delete(k),
 };
 Object.defineProperty(globalThis, "window", { configurable: true, value: { localStorage } });
-const { sanitizeSettings, selectSettings, useOfficeStore } = await import("./settings.ts");
+const { matchesRubric1928, rubric1928Preset, sanitizeSettings, selectSettings, useOfficeStore } =
+  await import("./settings.ts");
 
 /** Every preference, none of them as it comes. */
 const CHANGED: Settings = {
@@ -73,4 +74,26 @@ test("what an earlier version saved is read for its preferences alone", async ()
     lectionary: "1871",
   });
   assert.deepEqual(Object.keys(stored().state).sort(), [...Object.keys(CHANGED), "seenGuide"].sort());
+});
+
+test("patching a 1928 preset updates stored rubric settings while keeping in-office and personal ones", () => {
+  useOfficeStore.getState().patch(CHANGED);
+  useOfficeStore.getState().patch(rubric1928Preset("1928"));
+  const state = selectSettings(useOfficeStore.getState());
+  assert.equal(matchesRubric1928(state, "1928"), true);
+  assert.equal(state.translation, CHANGED.translation);
+  assert.equal(state.creed, CHANGED.creed);
+  assert.equal(state.afterCollects, CHANGED.afterCollects);
+  assert.equal(state.extraPrayers, CHANGED.extraPrayers);
+  assert.equal(state.showRubrics, CHANGED.showRubrics);
+  assert.equal(state.layReader, CHANGED.layReader);
+  assert.deepEqual(state.intercessions, CHANGED.intercessions);
+  assert.deepEqual(state.thanksgivings, CHANGED.thanksgivings);
+  assert.equal(stored().state.psalter, "1928");
+  assert.equal(stored().state.devotionalKalendar, false);
+  assert.equal(stored().state.hymns, false);
+
+  useOfficeStore.getState().patch(rubric1928Preset("30day"));
+  assert.equal(matchesRubric1928(selectSettings(useOfficeStore.getState()), "30day"), true);
+  assert.equal(stored().state.psalter, "30day");
 });

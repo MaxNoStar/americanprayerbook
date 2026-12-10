@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import type { Settings } from "./types";
+import type { PsalterId, Settings } from "./types";
 
 /** The most names a prayer list keeps, and the longest any one may be. */
 export const LIST_MAX_ITEMS = 50;
@@ -95,6 +95,37 @@ export function sanitizeSettings(raw: unknown): Settings {
   const out = {} as Record<string, unknown>;
   for (const k of KEYS) out[k] = SPEC[k].read(input[k]);
   return out as Settings;
+}
+
+/**
+ * Morning and Evening Prayer with the 1928 tables and full office, and all
+ * optional additions turned off. Leaves 1928-permitted choices (Creed, Litany,
+ * exhortation), display settings (rubrics, appearance, text size, RSVP), Bible
+ * translation, lay-reader setting, and prayer lists untouched.
+ */
+const RUBRIC_1928_BASE = {
+  lectionary: "1928",
+  psalmText: "bcp1928",
+  propers: "1928",
+  useProperPsalms: true,
+  devotionalKalendar: false,
+  officeReading: "off",
+  marianAnthems: false,
+  hymns: false,
+  compactOffice: false,
+} as const satisfies Partial<Settings>;
+
+export type Rubric1928Patch = typeof RUBRIC_1928_BASE & { psalter: PsalterId };
+
+/** The settings patch for strict 1928 rubrics with the chosen psalter cycle. */
+export function rubric1928Preset(psalter: PsalterId): Rubric1928Patch {
+  return { ...RUBRIC_1928_BASE, psalter };
+}
+
+/** Whether `settings` currently matches the 1928 rubric preset for `psalter`. */
+export function matchesRubric1928(settings: Settings, psalter: PsalterId): boolean {
+  const preset = rubric1928Preset(psalter);
+  return (Object.keys(preset) as (keyof Rubric1928Patch)[]).every((k) => settings[k] === preset[k]);
 }
 
 /**

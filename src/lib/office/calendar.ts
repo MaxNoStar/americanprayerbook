@@ -486,13 +486,54 @@ export function liturgicalDay(input: Date): LiturgicalDay {
   const after = (a: Date, b: Date) => dayNumber(a) > dayNumber(b);
   const md = (date.getMonth() + 1) * 100 + date.getDate();
 
+  // The Collects the rubrics order to be said after the Collect of the day. They are
+  // kept apart as well, for a saint's proper collect that takes the place of the
+  // Collect of the day and is followed by them all.
+  const seasonalCollects: string[] = [];
+  // "to be repeated every day, after the other Collects in Advent, until Christmas Day"
+  if (season === "advent") seasonalCollects.push("advent-1");
+  // "to be said daily throughout the Octave"
+  if (md >= 1226 || md === 101) seasonalCollects.push("christmas");
+  if (md >= 107 && md <= 113) seasonalCollects.push("epiphany");
+  if (md >= 1102 && md <= 1108) seasonalCollects.push("all-saints");
+  if (after(date, ascension) && dayNumber(date) <= dayNumber(ascension) + 7) seasonalCollects.push("ascension");
+  // "every day in Lent, after the Collect appointed for the day, until Palm Sunday"
+  if (after(date, ash) && date < palm) seasonalCollects.push("ash-wednesday");
+  // "every day, after the Collect appointed for the day, until Good Friday"
+  if (after(date, palm) && date < goodFriday) seasonalCollects.push("palm-sunday");
+  // "daily throughout Easter Week", "daily throughout Whitsun Week"
+  if (after(date, easterForSeason) && date < addDays(easterForSeason, 7)) seasonalCollects.push("easter");
+  if (after(date, pentecost) && date < trinity) seasonalCollects.push("whitsunday");
+
+  const afterAshBeforeLent1 = after(date, ash) && date < lent1;
+  const afterAscensionBeforeSunday = after(date, ascension) && date < sundayAfterAscension;
+
   let collects: string[];
   if (isThanksgiving) {
     collects = ["thanksgiving"];
   } else if (observeHoly && holy) {
     // "On these Holy Days the Collect, Epistle and Gospel for the Feast shall be used; but
     // on Sundays the Collect for the Feast shall be followed by the Collect for the Sunday."
-    collects = isSunday ? [holy.collectId, collectId] : [holy.collectId];
+    // On a weekday that is also an Ember Day, the Ember collect follows the feast's collect
+    // in the place the week's Sunday collect would otherwise hold, whether or not a seasonal
+    // collect is in force. Otherwise, in a season or octave that carries a repeating seasonal
+    // collect, a weekday Holy Day keeps the week's Sunday collect before the seasonal collect
+    // when they differ (excluding the days after Ash Wednesday and Ascension Day before the
+    // Sunday, and Christmas I where it repeats Christmas Day's text).
+    if (isSunday) {
+      collects = [holy.collectId, collectId];
+    } else if (isEmberDay) {
+      collects = [holy.collectId, "ember"];
+    } else {
+      const weeklyFollows =
+        seasonalCollects.length > 0 &&
+        !afterAshBeforeLent1 &&
+        !afterAscensionBeforeSunday &&
+        collectId !== holy.collectId &&
+        !seasonalCollects.includes(collectId) &&
+        !(collectId === "christmas-1" && seasonalCollects.includes("christmas"));
+      collects = weeklyFollows ? [holy.collectId, collectId] : [holy.collectId];
+    }
   } else if (collectId === "good-friday") {
     collects = ["good-friday", "good-friday-2", "good-friday-3"];
   } else if (isEmberDay) {
@@ -502,40 +543,21 @@ export function liturgicalDay(input: Date): LiturgicalDay {
   } else if (independenceDay) {
     // Not in the Tables of Precedence, so a Sunday keeps its own Collect first.
     collects = isSunday ? [collectId, "independence"] : ["independence"];
-  } else if (after(date, ash) && date < lent1) {
+  } else if (afterAshBeforeLent1) {
     // Ash Wednesday: "The same Collect, Epistle, and Gospel shall serve for every day
     // after, unto the next Sunday, except upon the Feast of St. Matthias."
     collects = ["ash-wednesday"];
-  } else if (after(date, ascension) && date < sundayAfterAscension) {
+  } else if (afterAscensionBeforeSunday) {
     // Ascension Day: the same, "except upon the Feast of St. Philip and St. James."
     collects = ["ascension"];
   } else {
     collects = [collectId];
   }
 
-  // The Collects the rubrics order to be said after the Collect of the day. They are
-  // kept apart as well, for a saint's proper collect that takes the place of the
-  // Collect of the day and is followed by them all.
-  const seasonalCollects: string[] = [];
-  const also = (id: string) => {
-    seasonalCollects.push(id);
+  for (const id of seasonalCollects) {
     const same = id === "christmas" && collects.includes("christmas-1"); // one text, two titles
     if (!same && !collects.includes(id)) collects.push(id);
-  };
-  // "to be repeated every day, after the other Collects in Advent, until Christmas Day"
-  if (season === "advent") also("advent-1");
-  // "to be said daily throughout the Octave"
-  if (md >= 1226 || md === 101) also("christmas");
-  if (md >= 107 && md <= 113) also("epiphany");
-  if (md >= 1102 && md <= 1108) also("all-saints");
-  if (after(date, ascension) && dayNumber(date) <= dayNumber(ascension) + 7) also("ascension");
-  // "every day in Lent, after the Collect appointed for the day, until Palm Sunday"
-  if (after(date, ash) && date < palm) also("ash-wednesday");
-  // "every day, after the Collect appointed for the day, until Good Friday"
-  if (after(date, palm) && date < goodFriday) also("palm-sunday");
-  // "daily throughout Easter Week", "daily throughout Whitsun Week"
-  if (after(date, easterForSeason) && date < addDays(easterForSeason, 7)) also("easter");
-  if (after(date, pentecost) && date < trinity) also("whitsunday");
+  }
 
   const independenceWeekday = independenceDay && !isSunday && !observeHoly;
 
