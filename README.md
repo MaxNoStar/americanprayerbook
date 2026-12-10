@@ -6,7 +6,7 @@
 
 **Morning and Evening Prayer from the 1928 American Book of Common Prayer**
 
-[![Licence: MIT](https://img.shields.io/badge/licence-MIT-8f2d3a)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-8f2d3a)](LICENSE)
 [![Version](https://img.shields.io/github/package-json/v/MaxNoStar/americanprayerbook?color=6e6458)](package.json)
 [![Deploy](https://github.com/MaxNoStar/americanprayerbook/actions/workflows/deploy.yml/badge.svg)](https://github.com/MaxNoStar/americanprayerbook/actions/workflows/deploy.yml)
 [![Works offline](https://img.shields.io/badge/works-offline-3d342a)](#installing)
@@ -39,7 +39,7 @@ analytics; the settings stay in the browser, and nothing is sent anywhere.
   &nbsp;
   <img src="docs/screenshots/office-phone-dark.png" width="240" alt="Morning Prayer on a phone, in the dark theme">
   &nbsp;
-  <img src="docs/screenshots/rsvp-phone.png" width="240" alt="The first lesson shown one word at a time, in the night colours">
+  <img src="docs/screenshots/rsvp-phone.png" width="240" alt="The first lesson shown one word at a time, in the night colors">
 </p>
 
 <table>
@@ -103,7 +103,7 @@ analytics; the settings stay in the browser, and nothing is sent anywhere.
 - [Project layout](#project-layout)
 - [The texts, and where they come from](#the-texts-and-where-they-come-from)
 - [About this book](#about-this-book)
-- [Credits and licence](#credits-and-licence)
+- [Credits and license](#credits-and-license)
 
 ## What it does
 
@@ -117,7 +117,7 @@ analytics; the settings stay in the browser, and nothing is sent anywhere.
 | **The Hymnal** | *The Hymnal, 1916*: 563 hymns in 80 sections, with a hymn before Benedictus and Magnificat. |
 | **The Rosary** | Three forms: Anglican, Pre-Trent and Trent, with the Joyful, Sorrowful, Glorious and Luminous mysteries. |
 | **The library** | The Thirty-nine Articles, the 33 Homilies, six confessions of the Reformation, and 154 Readings for the office. |
-| **The reader** | Any passage shown one word at a time, in parchment, night or lamplight colours. |
+| **The reader** | Any passage shown one word at a time, in parchment, night or lamplight colors. |
 | **Offline** | Every text may be saved on the device and prayed with no connection at all. |
 | **Private** | No account, no analytics and no cookie. The settings and prayer lists stay in the browser. |
 
@@ -240,12 +240,12 @@ Every lesson, psalm, Bible chapter, part of a homily and Reading has an RSVP
 button, which opens a reader that shows the passage one word at a time, with
 the eye held on a single letter. A tap plays or pauses it; the bar may be
 dragged, and there are buttons to step a verse at a time. The pace runs from
-200 to 500 words a minute, in parchment, night or lamplight colours. A psalm is
+200 to 500 words a minute, in parchment, night or lamplight colors. A psalm is
 read without its Gloria Patri.
 
 <p align="center">
-  <img src="docs/screenshots/rsvp-night.png" width="420" alt="The reader in the night colours">
-  <img src="docs/screenshots/rsvp-lamp.png" width="420" alt="The reader in lamplight colours">
+  <img src="docs/screenshots/rsvp-night.png" width="420" alt="The reader in the night colors">
+  <img src="docs/screenshots/rsvp-lamp.png" width="420" alt="The reader in lamplight colors">
 </p>
 
 Wiki: [One Word at a Time](https://github.com/MaxNoStar/americanprayerbook/wiki/One-Word-at-a-Time)
@@ -380,7 +380,7 @@ Wiki: [Building from Source](https://github.com/MaxNoStar/americanprayerbook/wik
 index.html              the document shell
 src/routes/             one file per URL; navigation lives here
 src/components/         the views: office, bible, hymnal, rosary, rsvp, settings, …
-src/components/ui/      what the views share: sheets, headers, toggles, verses
+src/components/ui/      what the views share: sheets, headers, choices, verses
 src/lib/                how content is fetched, and what is open over the page
 src/lib/office/         the liturgical engine: calendar, lectionary, psalter, office
 src/data/               the texts, as TypeScript modules and JSON
@@ -436,7 +436,7 @@ This is an independent book of devotion, not an official publication of any
 church or denomination. It is offered freely and as is, without warranty of
 any kind.
 
-## Credits and licence
+## Credits and license
 
 The code is MIT; see [LICENSE](LICENSE). The liturgical and scriptural texts
 are in the public domain, as set out above, and are not covered by it.

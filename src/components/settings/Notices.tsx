@@ -3,7 +3,7 @@ import { asset } from "@/lib/base-path";
 const GITHUB_PRIVACY =
   "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement";
 
-/** What this book is, what becomes of your preferences, and the licences. */
+/** What this book is, what becomes of your preferences, and the licenses. */
 export function Notices() {
   return (
     <>
@@ -11,8 +11,8 @@ export function Notices() {
         This is the Daily Office according to the Book of Common Prayer of 1928. The psalms may be
         read from the Prayer Book Psalter, or from the King James Version or the World English Bible,
         both in the public domain and both with the Apocrypha. It is an independent book of devotion,
-        not an official publication of any church or denomination, and it is offered as is, without
-        warranty of any kind.
+        not an official publication of any church or denomination. It is offered freely and as is,
+        without warranty of any kind.
       </p>
       <p className="mt-3 text-xs text-muted leading-relaxed">
         Preferences are kept in this browser alone. Nothing is collected here: there is no account, no

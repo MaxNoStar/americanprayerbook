@@ -35,7 +35,7 @@ const DAILY_1662 = lect1662 as Record<string, DayOffice>;
 const DAILY_1871 = lect1871 as Record<string, DayOffice>;
 
 export const LECTIONARY_LABEL: Record<LectionaryId, string> = {
-  "1928": "1928 lectionary",
+  "1928": "American lectionary (Christian year)",
   "1662": "1662 Table of Lessons (civil year)",
   "1871": "1871 Revised Tables (civil year)",
 };

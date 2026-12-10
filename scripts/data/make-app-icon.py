@@ -1,30 +1,26 @@
 #!/usr/bin/env python3
-"""Export the iOS home-screen icon at every size Safari and the manifest need."""
+"""Export the home-screen and browser icons at every size Safari and the manifest need.
+
+The master is public/icon-1024.png. It was made once from an original painting,
+which is not kept in the repository, by a square crop and a gentle lift of
+contrast and color so that the cross still reads at 180px on a home screen.
+This script makes the smaller sizes from that master and leaves the master as
+it is, so running it again gives the same icons.
+
+Usage: python3 scripts/data/make-app-icon.py [output-folder]
+The output folder defaults to public/.
+"""
 
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 
-from PIL import Image, ImageEnhance, ImageFilter
+from PIL import Image, ImageFilter
 
 REPO = Path(__file__).resolve().parents[2]
 
-ROOT = REPO / "public"
-MASTER = REPO / "artifacts/imagine_images/c7fa432b-95fb-4c60-aa92-47935c4ea672.jpg"
-
-
-def load_master() -> Image.Image:
-    img = Image.open(MASTER).convert("RGB")
-    # Square crop in case of stray margin, then a gentle contrast lift so the
-    # cross still reads at 180px on a home screen.
-    w, h = img.size
-    side = min(w, h)
-    left = (w - side) // 2
-    top = (h - side) // 2
-    img = img.crop((left, top, left + side, top + side))
-    img = ImageEnhance.Contrast(img).enhance(1.06)
-    img = ImageEnhance.Color(img).enhance(1.04)
-    return img
+MASTER = REPO / "public" / "icon-1024.png"
 
 
 def save(master_1024: Image.Image, path: Path, size: int) -> None:
@@ -37,28 +33,25 @@ def save(master_1024: Image.Image, path: Path, size: int) -> None:
 
 
 def main() -> None:
-    raw = load_master()
-    master = raw.resize((1024, 1024), Image.Resampling.LANCZOS)
-    ROOT.mkdir(parents=True, exist_ok=True)
-    master.save(ROOT / "icon-1024.png", format="PNG", optimize=True)
-    copies_180 = [
-        ROOT / "apple-touch-icon.png",
-        ROOT / "apple-touch-icon-v3.png",
-        ROOT / "apple-touch-icon-precomposed.png",
-        ROOT / "apple-touch-icon-180x180.png",
-        ROOT / "apple-touch-icon-180x180-precomposed.png",
-        ROOT / "__grok" / "icon-180.png",
-    ]
-    for path in copies_180:
-        save(master, path, 180)
-    save(master, ROOT / "apple-touch-icon-152x152.png", 152)
-    save(master, ROOT / "apple-touch-icon-167x167.png", 167)
-    save(master, ROOT / "apple-touch-icon-120x120.png", 120)
-    save(master, ROOT / "icon-192.png", 192)
-    save(master, ROOT / "icon-512.png", 512)
-    save(master, ROOT / "icon-512-v3.png", 512)
-    save(master, ROOT / "favicon-32.png", 32)
-
+    root = Path(sys.argv[1]) if len(sys.argv) > 1 else REPO / "public"
+    master = Image.open(MASTER).convert("RGB")
+    if master.size != (1024, 1024):
+        raise SystemExit(f"{MASTER} should be 1024 by 1024, not {master.size}")
+    for name in (
+        "apple-touch-icon.png",
+        "apple-touch-icon-v3.png",
+        "apple-touch-icon-precomposed.png",
+        "apple-touch-icon-180x180.png",
+        "apple-touch-icon-180x180-precomposed.png",
+    ):
+        save(master, root / name, 180)
+    save(master, root / "apple-touch-icon-152x152.png", 152)
+    save(master, root / "apple-touch-icon-167x167.png", 167)
+    save(master, root / "apple-touch-icon-120x120.png", 120)
+    save(master, root / "icon-192.png", 192)
+    save(master, root / "icon-512.png", 512)
+    save(master, root / "icon-512-v3.png", 512)
+    save(master, root / "favicon-32.png", 32)
 
 
 if __name__ == "__main__":

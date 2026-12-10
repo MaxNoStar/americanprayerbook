@@ -35,16 +35,6 @@ export function todayIso(now: Date = new Date()): string {
 }
 
 /**
- * Which office to open on.
- *
- * The office used to be persisted, so praying Evening Prayer left the app
- * opening on Evening Prayer the next morning.
- */
-export function suggestOffice(now: Date = new Date()): OfficeId {
-  return officeNow(now).office;
-}
-
-/**
  * The office for a date given without one: the office of the hour when the date is
  * its day, and otherwise Morning or Evening Prayer by the hour alone.
  */

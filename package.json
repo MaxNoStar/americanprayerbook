@@ -4,8 +4,11 @@
   "version": "1.0.14",
   "type": "module",
   "sideEffects": false,
-  "description": "Morning and Evening Prayer from the 1928 Book of Common Prayer — an offline-first web app.",
+  "description": "Morning and Evening Prayer from the 1928 Book of Common Prayer, in a web app that keeps working offline.",
   "license": "SEE LICENSE IN LICENSE",
+  "engines": {
+    "node": ">=22.6"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",

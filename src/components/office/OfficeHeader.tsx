@@ -70,7 +70,7 @@ export function OfficeHeader({
           disabled={!kalendar}
           aria-haspopup="dialog"
           aria-expanded={kalendarOpen}
-          aria-label={`${longDate(date)} — open the kalendar`}
+          aria-label={`${longDate(date)}: open the kalendar`}
           className="inline-flex items-center gap-2 font-ui text-sm text-ink-soft disabled:cursor-default disabled:opacity-100"
         >
           <CalendarDays className="size-4" />

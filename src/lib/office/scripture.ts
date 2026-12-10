@@ -362,7 +362,3 @@ export function formatPsalmRef(p: PsalmRef): string {
   if (p.from && p.to) return `Psalm ${p.psalm}:${p.from}–${p.to}`;
   return `Psalm ${p.psalm}`;
 }
-
-export function formatLesson(ref: string): string {
-  return ref.replace(/\s+/g, " ").trim();
-}

@@ -45,7 +45,7 @@ Where it is weak, most costly first:
 Faults that follow from the above, found by reading the code:
 
 - A homily or confession that cannot be loaded, or whose id is unknown, says
-  "Loading…" for ever. A catalogue that cannot be loaded says the same, or is
+  "Loading…" for ever. A catalog that cannot be loaded says the same, or is
   empty.
 - A lesson or psalm that cannot be loaded leaves a blank in the office, with no
   message. The Bible tab shows one for the same failure.
@@ -62,7 +62,7 @@ Faults that follow from the above, found by reading the code:
 
 ## The stages
 
-Behaviour stays the same, except for the faults above. No wording of the
+Behavior stays the same, except for the faults above. No wording of the
 liturgical texts changes.
 
 ### Stage 1: one way to load content

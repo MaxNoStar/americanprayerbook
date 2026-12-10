@@ -84,7 +84,6 @@ export type RsvpTheme = "parchment" | "night" | "lamp";
 /** Page theme. "auto" follows the device. */
 export type ThemeId = "auto" | "light" | "dark";
 
-export type AppSection = "office" | "bible" | "rosary" | "hymnal" | "articles" | "guide";
 export type ArticlesPane = "articles" | "homilies" | "confessions" | "readings";
 export type BiblePane = "lessons" | "browse";
 /** Nothing; a time for reflection; or reflection, All Conditions and the General Thanksgiving. */

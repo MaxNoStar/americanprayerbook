@@ -16,7 +16,7 @@ import { useUiStore } from "@/lib/ui-store";
 import { addDays, cn, isoDate } from "@/lib/utils";
 
 const LECTIONARIES: SegmentedOption<LectionaryId>[] = [
-  { id: "1928", label: "1928" },
+  { id: "1928", label: "American" },
   { id: "1662", label: "1662" },
   { id: "1871", label: "1871" },
 ];

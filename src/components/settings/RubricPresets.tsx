@@ -14,7 +14,7 @@ const PRESETS: readonly { psalter: PsalterId; label: string }[] = [
   { psalter: "30day", label: "30-day psalter" },
 ];
 
-/** One-click presets for saying Morning and Evening Prayer strictly by the 1928 rubrics. */
+/** The 1928 office defaults: two buttons that set Morning and Evening Prayer as the 1928 rubrics order them. */
 export function RubricPresets() {
   const settings = useOfficeStore(useShallow(selectSettings));
   const patch = useOfficeStore((s) => s.patch);
