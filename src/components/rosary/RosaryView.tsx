@@ -1,9 +1,11 @@
-import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from "react";
-import { ChevronDown, ChevronLeft, ChevronRight, RotateCcw } from "lucide-react";
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { ChevronDown, ChevronLeft, ChevronRight, RotateCcw, ZoomIn, ZoomOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/ui/page-header";
 import { Segmented, type SegmentedOption } from "@/components/ui/segmented";
 import { SettingsButton } from "@/components/settings/SettingsButton";
+import { RosaryMobileOverlay, type LoopRect } from "./RosaryMobileOverlay";
+import { MysteryCard, PrayerCard, RosaryPrayerModal } from "./RosaryPrayerModal";
 import {
   activeLandmarkId,
   anglicanSteps,
@@ -27,6 +29,16 @@ const KINDS: SegmentedOption<RosaryKind>[] = [
   { id: "trent", label: "Trent" },
 ];
 
+function triggerBeadHaptic(bead: RosaryStep["bead"]): void {
+  try {
+    if (typeof navigator === "undefined" || typeof navigator.vibrate !== "function") return;
+    const pattern = bead === "small" || bead === "week" ? 12 : [18, 28, 12];
+    navigator.vibrate(pattern);
+  } catch {
+    // Graceful no-op where vibration is unavailable or blocked.
+  }
+}
+
 export function RosaryView({
   kind,
   set,
@@ -39,8 +51,17 @@ export function RosaryView({
   onSetChange: (set: RosarySet) => void;
 }) {
   const [jumpOpen, setJumpOpen] = useState(false);
+  const [modalOpen, setModalOpen] = useState(false);
   const [step, setStep] = useState(0);
   const [webglFailed, setWebglFailed] = useState(false);
+  const [loopRect, setLoopRect] = useState<LoopRect | null>(null);
+  const [mobileZoomed, setMobileZoomed] = useState(false);
+  const [zoomRequestId, setZoomRequestId] = useState(0);
+  const stepRef = useRef(step);
+
+  useEffect(() => {
+    stepRef.current = step;
+  }, [step]);
 
   const steps = useMemo(() => {
     if (kind === "anglican") return anglicanSteps();
@@ -53,8 +74,10 @@ export function RosaryView({
   );
 
   useEffect(() => {
+    stepRef.current = 0;
     setStep(0);
     setJumpOpen(false);
+    setModalOpen(false);
   }, [kind, set]);
 
   useEffect(() => {
@@ -62,7 +85,7 @@ export function RosaryView({
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === "SELECT" || tag === "INPUT" || tag === "TEXTAREA") return;
       // A dialog owns the keyboard while it is open.
-      if (jumpOpen || overlayOpen()) return;
+      if (modalOpen || jumpOpen || overlayOpen()) return;
       if (e.key === "ArrowRight" || e.key === " ") {
         e.preventDefault();
         setStep((s) => Math.min(steps.length - 1, s + 1));
@@ -78,7 +101,7 @@ export function RosaryView({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [steps.length, jumpOpen]);
+  }, [steps.length, jumpOpen, modalOpen]);
 
   const current = steps[step] ?? steps[0]!;
   const atEnd = step >= steps.length - 1;
@@ -92,9 +115,73 @@ export function RosaryView({
   const activeMark = landmarks.length ? activeLandmarkId(step, landmarks) : "";
   const show3d = rosaryView === "beads" && !webglFailed;
 
-  const jumpTo = useCallback((index: number) => {
-    setStep(index);
+  useEffect(() => {
+    if (!show3d) {
+      setModalOpen(false);
+      setMobileZoomed(false);
+    }
+  }, [show3d]);
+
+  const jumpTo = useCallback(
+    (index: number) => {
+      const clamped = Math.max(0, Math.min(steps.length - 1, index));
+      stepRef.current = clamped;
+      setStep(clamped);
+      setJumpOpen(false);
+      const dest = steps[clamped];
+      if (dest) triggerBeadHaptic(dest.bead);
+    },
+    [steps],
+  );
+
+  const handleAdvanceStep = useCallback(() => {
+    const next = Math.min(steps.length - 1, stepRef.current + 1);
+    if (next !== stepRef.current) {
+      stepRef.current = next;
+      setStep(next);
+    }
+    const dest = steps[next];
+    if (dest) triggerBeadHaptic(dest.bead);
+  }, [steps]);
+
+  const handlePrevStep = useCallback(() => {
+    const prev = Math.max(0, stepRef.current - 1);
+    if (prev === stepRef.current) return;
+    stepRef.current = prev;
+    setStep(prev);
+    const dest = steps[prev];
+    if (dest) triggerBeadHaptic(dest.bead);
+  }, [steps]);
+
+  const handleRestart = useCallback(() => {
+    stepRef.current = 0;
+    setStep(0);
     setJumpOpen(false);
+    const dest = steps[0];
+    if (dest) triggerBeadHaptic(dest.bead);
+  }, [steps]);
+
+  const handleLoopRect = useCallback((next: LoopRect) => {
+    setLoopRect((prev) =>
+      prev &&
+      prev.left === next.left &&
+      prev.top === next.top &&
+      prev.width === next.width &&
+      prev.height === next.height &&
+      Math.round(prev.zoomProgress * 100) === Math.round(next.zoomProgress * 100)
+        ? prev
+        : next,
+    );
+  }, []);
+
+  const handleToggleZoom = useCallback(() => {
+    setMobileZoomed((z) => !z);
+    setZoomRequestId((n) => n + 1);
+    triggerBeadHaptic("small");
+  }, []);
+
+  const handleZoomChange = useCallback((next: boolean) => {
+    setMobileZoomed(next);
   }, []);
 
   const handleFallback = useCallback(() => {
@@ -118,10 +205,7 @@ export function RosaryView({
             <Button
               variant="ghost"
               size="icon"
-              onClick={() => {
-                setStep(0);
-                setJumpOpen(false);
-              }}
+              onClick={handleRestart}
               disabled={atStart}
               aria-label="Start the rosary from the beginning"
               title="Start over"
@@ -132,7 +216,7 @@ export function RosaryView({
           </>
         }
       >
-        <div className="mx-auto max-w-3xl px-4 pb-3">
+        <div className="mx-auto max-w-3xl px-4 pb-2 md:pb-3">
           <Segmented look="bar-small" value={kind} options={KINDS} onChange={onKindChange} />
           {kind !== "anglican" ? (
             <>
@@ -155,7 +239,7 @@ export function RosaryView({
 
       {show3d ? (
         <main className="flex-1 min-h-0 flex flex-col md:flex-row overflow-hidden">
-          <div className="h-[44%] md:h-full md:w-[54%] shrink-0 border-b border-rule/50 md:border-b-0 md:border-r">
+          <div className="relative h-full w-full flex-1 min-h-0 md:flex-none md:h-full md:w-[54%] md:shrink-0 md:border-r md:border-rule/50">
             <Suspense fallback={<div className="h-full w-full" aria-hidden />}>
               <RosaryCanvas
                 kind={kind}
@@ -164,12 +248,38 @@ export function RosaryView({
                 color={rosaryColor}
                 finish={rosaryFinish}
                 metal={rosaryMetal}
+                zoomed={mobileZoomed}
+                zoomRequestId={zoomRequestId}
                 onSelectStep={jumpTo}
+                onAdvanceStep={handleAdvanceStep}
+                onLoopRect={handleLoopRect}
+                onZoomChange={handleZoomChange}
                 onFallback={handleFallback}
               />
             </Suspense>
+            <RosaryMobileOverlay
+              current={current}
+              loopRect={loopRect}
+              fs={fs}
+              showRubrics={showRubrics}
+              onOpenModal={() => setModalOpen(true)}
+            />
+            <button
+              type="button"
+              onClick={handleToggleZoom}
+              aria-pressed={mobileZoomed}
+              aria-label={mobileZoomed ? "Zoom out to the full rosary" : "Zoom in on the beads"}
+              className="md:hidden absolute bottom-3 right-3 z-10 inline-flex min-h-11 items-center gap-1.5 rounded-full border border-rule/80 bg-paper/90 px-3.5 font-ui text-xs font-medium text-ink-soft shadow-[var(--shadow-border)] backdrop-blur-[2px] transition-transform duration-150 hover:text-ink active:scale-95"
+            >
+              {mobileZoomed ? (
+                <ZoomOut className="size-4 text-rubric" />
+              ) : (
+                <ZoomIn className="size-4 text-rubric" />
+              )}
+              <span>{mobileZoomed ? "Full view" : "Zoom in"}</span>
+            </button>
           </div>
-          <div className={cn("flex-1 min-h-0 md:w-[46%] overflow-y-auto office-prose", fs)}>
+          <div className={cn("hidden md:block flex-1 min-h-0 md:w-[46%] overflow-y-auto office-prose", fs)}>
             <div className="flex flex-col min-h-full mx-auto w-full max-w-xl px-5 py-5 md:px-8 md:py-8">
               <div className="my-auto">
                 <IntroNote atStart={atStart} kind={kind} className="mb-6" />
@@ -194,12 +304,27 @@ export function RosaryView({
         </main>
       )}
 
+      {show3d ? (
+        <RosaryPrayerModal
+          open={modalOpen}
+          onClose={() => setModalOpen(false)}
+          current={current}
+          step={step}
+          totalSteps={steps.length}
+          fs={fs}
+          showRubrics={showRubrics}
+          onPrev={handlePrevStep}
+          onNext={handleAdvanceStep}
+          onRestart={handleRestart}
+        />
+      ) : null}
+
       <div className="rosary-dock">
         <div className="mx-auto max-w-2xl px-4 h-full flex items-center gap-2">
           <Button
             variant="ghost"
-            className="min-h-11 px-4"
-            onClick={() => setStep((s) => Math.max(0, s - 1))}
+            className="min-h-11 px-4 transition-all duration-150 active:scale-95"
+            onClick={handlePrevStep}
             disabled={atStart}
             aria-label="Previous bead"
           >
@@ -207,16 +332,21 @@ export function RosaryView({
             Prev
           </Button>
           <p className="flex-1 text-center font-ui text-sm text-muted tabular-nums">
-            {step + 1} of {steps.length}
+            <span key={step} className="rosary-step-pop inline-block">
+              {step + 1} of {steps.length}
+            </span>
           </p>
           {atEnd ? (
-            <Button className="min-h-11 px-4" onClick={() => setStep(0)}>
+            <Button
+              className="min-h-11 px-4 transition-all duration-150 active:scale-95"
+              onClick={handleRestart}
+            >
               Begin again
             </Button>
           ) : (
             <Button
-              className="min-h-11 px-4"
-              onClick={() => setStep((s) => Math.min(steps.length - 1, s + 1))}
+              className="min-h-11 px-4 transition-all duration-150 active:scale-95"
+              onClick={handleAdvanceStep}
               aria-label="Next bead"
             >
               Next
@@ -239,14 +369,14 @@ function SetToggle({
   onChange: (v: RosarySet) => void;
 }) {
   return (
-    <div className={cn("grid gap-1 mt-2", sets.length === 3 ? "grid-cols-3" : "grid-cols-2 sm:grid-cols-4")}>
+    <div className={cn("grid gap-1 mt-1.5 sm:mt-2", sets.length === 3 ? "grid-cols-3" : "grid-cols-4")}>
       {sets.map((id) => (
         <button
           key={id}
           type="button"
           onClick={() => onChange(id)}
           className={cn(
-            "flex-1 min-h-11 px-2 text-xs rounded-[var(--radius-sm)] font-ui capitalize",
+            "flex-1 min-h-10 sm:min-h-11 px-1.5 sm:px-2 text-[0.75rem] sm:text-xs rounded-[var(--radius-sm)] font-ui capitalize",
             value === id ? "bg-ink text-paper" : "bg-paper-deep text-muted",
           )}
         >
@@ -272,14 +402,14 @@ function JumpMenu({
 }) {
   const current = landmarks.find((m) => m.id === activeId);
   return (
-    <div className="mt-2">
+    <div className="mt-1.5 sm:mt-2">
       <button
         type="button"
         onClick={onToggle}
         aria-expanded={open}
         aria-controls="rosary-jump"
         aria-label={current ? `Go to, currently ${current.roman ? `${current.roman}. ${current.label}` : current.label}` : "Go to a part of the rosary"}
-        className="w-full min-h-11 px-3 rounded-[var(--radius-sm)] font-ui text-sm text-left bg-paper-deep text-ink flex items-center gap-2"
+        className="w-full min-h-10 sm:min-h-11 px-3 rounded-[var(--radius-sm)] font-ui text-sm text-left bg-paper-deep text-ink flex items-center gap-2"
       >
         <span className="text-muted">Go to</span>
         <span className="flex-1 truncate">
@@ -442,50 +572,4 @@ function IntroNote({
           : "In the Pre-Trent rosary the Hail Mary ends at the Holy Name, and the last Glorious mysteries are the Communion of Saints and the coming of the new heaven and the new earth."}
     </p>
   );
-}
-
-function MysteryCard({ current }: { current: RosaryStep }) {
-  if (!current.mystery) return null;
-  return (
-    <div className="mb-6 text-center">
-      <p className="font-ui text-xs tracking-widest uppercase text-rubric mb-1">
-        {current.decade ? `${ordinal(current.decade)} Mystery` : ""}
-      </p>
-      <h2 className="font-display text-2xl text-balance">{current.mystery.title}</h2>
-      <p className="mt-1 font-ui text-xs tracking-wide text-muted">Fruit: {current.mystery.fruit}</p>
-      <p className="mt-3 text-ink-soft italic">{current.mystery.verse}</p>
-      <p className="mt-1 font-ui text-xs text-muted">{current.mystery.ref}</p>
-    </div>
-  );
-}
-
-function PrayerCard({
-  current,
-  showRubrics,
-  className,
-}: {
-  current: RosaryStep;
-  showRubrics: boolean;
-  className?: string;
-}) {
-  return (
-    <section className={className} aria-live="polite">
-      <p className="font-ui text-xs tracking-[0.14em] uppercase text-rubric mb-2 text-center">
-        {current.label}
-      </p>
-      {current.rubric && showRubrics ? <p className="rubric mb-4 text-center">{current.rubric}</p> : null}
-      <div className={cn("space-y-3", current.prayer.length > 200 ? "text-left" : "text-center")}>
-        {current.prayer.split("\n\n").map((paragraph, i) => (
-          <p key={i}>{paragraph}</p>
-        ))}
-      </div>
-      {current.response ? (
-        <p className="mt-3 italic text-ink-soft text-center">{current.response}</p>
-      ) : null}
-    </section>
-  );
-}
-
-function ordinal(n: number): string {
-  return ["", "First", "Second", "Third", "Fourth", "Fifth"][n] ?? String(n);
 }

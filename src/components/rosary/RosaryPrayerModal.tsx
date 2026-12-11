@@ -1,0 +1,172 @@
+import { useEffect, useRef } from "react";
+import * as Dialog from "@radix-ui/react-dialog";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useReturnFocus } from "@/components/ui/use-return-focus";
+import type { RosaryStep } from "@/data/rosary";
+import { cn } from "@/lib/utils";
+
+function ordinal(n: number): string {
+  return ["", "First", "Second", "Third", "Fourth", "Fifth"][n] ?? String(n);
+}
+
+export function MysteryCard({ current }: { current: RosaryStep }) {
+  if (!current.mystery) return null;
+  return (
+    <div className="mb-6 text-center">
+      <p className="font-ui text-xs tracking-widest uppercase text-rubric mb-1">
+        {current.decade ? `${ordinal(current.decade)} Mystery` : ""}
+      </p>
+      <h2 className="font-display text-2xl text-balance">{current.mystery.title}</h2>
+      <p className="mt-1 font-ui text-xs tracking-wide text-muted">
+        Fruit: {current.mystery.fruit}
+      </p>
+      <p className="mt-3 text-ink-soft italic">{current.mystery.verse}</p>
+      <p className="mt-1 font-ui text-xs text-muted">{current.mystery.ref}</p>
+    </div>
+  );
+}
+
+export function PrayerCard({
+  current,
+  showRubrics,
+  className,
+}: {
+  current: RosaryStep;
+  showRubrics: boolean;
+  className?: string;
+}) {
+  return (
+    <section className={className} aria-live="polite">
+      <p className="font-ui text-xs tracking-[0.14em] uppercase text-rubric mb-2 text-center">
+        {current.label}
+      </p>
+      {current.rubric && showRubrics ? (
+        <p className="rubric mb-4 text-center">{current.rubric}</p>
+      ) : null}
+      <div className={cn("space-y-3", current.prayer.length > 200 ? "text-left" : "text-center")}>
+        {current.prayer.split("\n\n").map((paragraph, i) => (
+          <p key={i}>{paragraph}</p>
+        ))}
+      </div>
+      {current.response ? (
+        <p className="mt-3 italic text-ink-soft text-center">{current.response}</p>
+      ) : null}
+    </section>
+  );
+}
+
+export function RosaryPrayerModal({
+  open,
+  onClose,
+  current,
+  step,
+  totalSteps,
+  fs,
+  showRubrics,
+  onPrev,
+  onNext,
+  onRestart,
+}: {
+  open: boolean;
+  onClose: () => void;
+  current: RosaryStep;
+  step: number;
+  totalSteps: number;
+  fs: string;
+  showRubrics: boolean;
+  onPrev: () => void;
+  onNext: () => void;
+  onRestart: () => void;
+}) {
+  const { remember, restore } = useReturnFocus();
+  const bodyRef = useRef<HTMLDivElement | null>(null);
+  const atStart = step === 0;
+  const atEnd = step >= totalSteps - 1;
+
+  useEffect(() => {
+    if (open && bodyRef.current) {
+      bodyRef.current.scrollTop = 0;
+    }
+  }, [open, step]);
+
+  return (
+    <Dialog.Root
+      open={open}
+      onOpenChange={(next) => {
+        if (!next) onClose();
+      }}
+    >
+      <Dialog.Portal>
+        <Dialog.Overlay className="sheet-backdrop fixed inset-0 z-50 bg-ink/40" />
+        <Dialog.Content
+          aria-describedby={undefined}
+          onOpenAutoFocus={() => {
+            remember();
+          }}
+          onCloseAutoFocus={restore}
+          className="prayer-modal z-50 flex max-h-[82dvh] w-[calc(100%-2rem)] max-w-md flex-col rounded-[var(--radius-lg)] border border-rule bg-paper text-ink shadow-xl"
+        >
+          <header className="flex shrink-0 items-center justify-between gap-3 border-b border-rule/80 px-5 py-3">
+            <Dialog.Title className="font-display text-lg leading-snug text-ink text-balance">
+              {current.mystery ? current.mystery.title : current.label}
+            </Dialog.Title>
+            <Dialog.Close asChild>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="min-h-11 min-w-11 shrink-0"
+                aria-label="Close prayer"
+              >
+                <X className="size-5" />
+              </Button>
+            </Dialog.Close>
+          </header>
+
+          <div
+            ref={bodyRef}
+            className={cn("min-h-0 flex-1 overflow-y-auto px-5 py-5 office-prose", fs)}
+          >
+            <MysteryCard current={current} />
+            <PrayerCard current={current} showRubrics={showRubrics} />
+          </div>
+
+          <footer className="flex shrink-0 items-center gap-2 border-t border-rule/80 px-4 py-2.5">
+            <Button
+              variant="ghost"
+              className="min-h-11 px-3 transition-all duration-150 active:scale-95"
+              onClick={onPrev}
+              disabled={atStart}
+              aria-label="Previous bead"
+            >
+              <ChevronLeft className="size-5" />
+              Prev
+            </Button>
+            <p className="flex-1 text-center font-ui text-sm text-muted tabular-nums">
+              <span key={step} className="rosary-step-pop inline-block">
+                {step + 1} of {totalSteps}
+              </span>
+            </p>
+            {atEnd ? (
+              <Button
+                className="min-h-11 px-3 transition-all duration-150 active:scale-95"
+                onClick={onRestart}
+              >
+                Begin again
+              </Button>
+            ) : (
+              <Button
+                className="min-h-11 px-3 transition-all duration-150 active:scale-95"
+                onClick={onNext}
+                aria-label="Next bead"
+              >
+                Next
+                <ChevronRight className="size-5" />
+              </Button>
+            )}
+          </footer>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
+  );
+}

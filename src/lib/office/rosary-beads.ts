@@ -151,6 +151,13 @@ export type RosaryBounds = {
   height: number;
 };
 
+export type RosaryLoopBounds = {
+  cx: number;
+  cy: number;
+  halfW: number;
+  halfH: number;
+};
+
 export type RosaryLayout = {
   model: RosaryModel;
   nodes: RosaryNode[];
@@ -398,9 +405,101 @@ function buildFiveDecadeLayout(): RosaryLayout {
 const ANGLICAN_LAYOUT = buildAnglicanLayout();
 const FIVE_DECADE_LAYOUT = buildFiveDecadeLayout();
 
+function pointToRectDistance(
+  px: number,
+  py: number,
+  cx: number,
+  cy: number,
+  halfW: number,
+  halfH: number,
+): number {
+  const ox = Math.abs(px - cx) - halfW;
+  const oy = Math.abs(py - cy) - halfH;
+  if (ox <= 0 && oy <= 0) return -Math.min(-ox, -oy);
+  return Math.hypot(Math.max(0, ox), Math.max(0, oy));
+}
+
+/**
+ * Computes the largest clean axis-aligned rectangle centered inside a rosary's open bead ring,
+ * keeping comfortable clearance from every bead (including caps and active halo) and chain segment.
+ */
+function computeLoopBounds(layout: RosaryLayout): RosaryLoopBounds {
+  const loopNodes = layout.model === "anglican" ? layout.nodes.slice(2) : layout.nodes.slice(7);
+  let cx = loopNodes.reduce((sum, n) => sum + n.x, 0) / loopNodes.length;
+  const cy = loopNodes.reduce((sum, n) => sum + n.y, 0) / loopNodes.length;
+  if (Math.abs(cx) < 1e-12) cx = 0;
+
+  // Breathing clearance beyond each bead's radius (covers metallic caps and active halo ring)
+  // and from chain segments so no corner encroaches on a gap between beads.
+  const nodeMargin = 0.35;
+  const chainMargin = 0.38;
+
+  const fits = (halfW: number, halfH: number): boolean => {
+    for (const n of layout.nodes) {
+      if (pointToRectDistance(n.x, n.y, cx, cy, halfW, halfH) < n.radius + nodeMargin) {
+        return false;
+      }
+    }
+    for (const [a, b] of layout.edges) {
+      const na = layout.nodes[a]!;
+      const nb = layout.nodes[b]!;
+      for (let k = 1; k <= 3; k++) {
+        const t = k / 4;
+        const x = na.x + (nb.x - na.x) * t;
+        const y = na.y + (nb.y - na.y) * t;
+        if (pointToRectDistance(x, y, cx, cy, halfW, halfH) < chainMargin) {
+          return false;
+        }
+      }
+    }
+    return true;
+  };
+
+  let maxLoopRx = 0;
+  let maxLoopRy = 0;
+  for (const n of loopNodes) {
+    const dx = Math.abs(n.x - cx);
+    const dy = Math.abs(n.y - cy);
+    if (dx > maxLoopRx) maxLoopRx = dx;
+    if (dy > maxLoopRy) maxLoopRy = dy;
+  }
+
+  let bestArea = 0;
+  let bestHalfW = 0;
+  let bestHalfH = 0;
+  const widthSteps = 160;
+  for (let i = 1; i <= widthSteps; i++) {
+    const halfW = (maxLoopRx * i) / widthSteps;
+    if (!fits(halfW, 0.01)) continue;
+    let lo = 0;
+    let hi = maxLoopRy;
+    for (let it = 0; it < 20; it++) {
+      const mid = (lo + hi) / 2;
+      if (fits(halfW, mid)) lo = mid;
+      else hi = mid;
+    }
+    const area = 4 * halfW * lo;
+    if (area > bestArea) {
+      bestArea = area;
+      bestHalfW = halfW;
+      bestHalfH = lo;
+    }
+  }
+
+  return { cx, cy, halfW: bestHalfW, halfH: bestHalfH };
+}
+
+const ANGLICAN_LOOP_BOUNDS = computeLoopBounds(ANGLICAN_LAYOUT);
+const FIVE_DECADE_LOOP_BOUNDS = computeLoopBounds(FIVE_DECADE_LAYOUT);
+
 /** Returns the deterministic 3D physical bead layout for the Anglican (34) or five-decade (61) rosary. */
 export function rosaryLayout(model: RosaryModel): RosaryLayout {
   return model === "anglican" ? ANGLICAN_LAYOUT : FIVE_DECADE_LAYOUT;
+}
+
+/** Returns the largest clean inscribed rectangle centered inside the open bead ring. */
+export function rosaryLoopBounds(model: RosaryModel): RosaryLoopBounds {
+  return model === "anglican" ? ANGLICAN_LOOP_BOUNDS : FIVE_DECADE_LOOP_BOUNDS;
 }
 
 /** Maps a prayer step index in `steps` to its physical node index in `rosaryLayout(rosaryModelFor(kind))`. */
@@ -528,4 +627,125 @@ export function passedNodeIndices(
     if (node !== active) passed.add(node);
   }
   return passed;
+}
+
+export const ROSARY_MIN_ZOOM = 1;
+export const ROSARY_MAX_ZOOM = 2.8;
+export const ROSARY_ZOOM_DOCK_END = 1.85;
+/** Screen-space vertical NDC where the active bead rests when zoomed in (~68% down from top). */
+export const ROSARY_ZOOM_ACTIVE_NDC_Y = -0.36;
+
+export type ScreenRect = {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+};
+
+export type RosaryOverlayRect = ScreenRect & {
+  zoomProgress: number;
+};
+
+/** Default one-handed close-up zoom per model so even small five-decade beads are easy to tap. */
+export function rosaryCloseupZoom(model: RosaryModel): number {
+  return model === "anglican" ? 2.0 : 2.45;
+}
+
+/** Smooth 0..1 transition from overview (zoom <= 1) to top-docked prayer text (zoom >= 1.85). */
+export function rosaryZoomProgress(zoom: number): number {
+  if (!Number.isFinite(zoom) || zoom <= ROSARY_MIN_ZOOM) return 0;
+  const u = Math.min(1, (zoom - ROSARY_MIN_ZOOM) / (ROSARY_ZOOM_DOCK_END - ROSARY_MIN_ZOOM));
+  return u * u * (3 - 2 * u);
+}
+
+/** Keeps manual panning anchored near the rosary so the beads never drift out of reach. */
+export function clampRosaryCameraTarget(
+  layout: RosaryLayout,
+  x: number,
+  y: number,
+): { x: number; y: number } {
+  const b = layout.bounds;
+  const padX = 0.9;
+  const padY = 1.4;
+  return {
+    x: Math.max(b.minX - padX, Math.min(b.maxX + padX, x)),
+    y: Math.max(b.minY - padY, Math.min(b.maxY + padY, y)),
+  };
+}
+
+/**
+ * Computes the 3D camera center (x, y) for a given zoom factor so the active bead
+ * glides smoothly from the full-rosary overview into the lower thumb zone as zoom increases.
+ */
+export function rosaryZoomCameraTarget(
+  layout: RosaryLayout,
+  activeNodeIndex: number,
+  nextNodeIndex: number,
+  zoom: number,
+  visibleHeightAtZoom: number,
+): { x: number; y: number } {
+  const t = rosaryZoomProgress(zoom);
+  if (t <= 0 || layout.nodes.length === 0) return { x: 0, y: 0 };
+
+  const active = layout.nodes[activeNodeIndex] ?? layout.nodes[0]!;
+  const next = layout.nodes[nextNodeIndex] ?? active;
+
+  // Gently frame the next bead ahead when stepping along an adjacent strand edge.
+  const jumpDist = Math.hypot(next.x - active.x, next.y - active.y);
+  const lookAhead = jumpDist > 0.01 && jumpDist < 1.35 ? 0.16 : 0;
+  const focusX = active.x + (next.x - active.x) * lookAhead;
+  const focusY = active.y + (next.y - active.y) * lookAhead;
+
+  const halfVisH = Math.max(0, visibleHeightAtZoom) * 0.5;
+  const targetX = focusX;
+  const targetY = focusY - ROSARY_ZOOM_ACTIVE_NDC_Y * halfVisH;
+
+  return {
+    x: targetX * t,
+    y: targetY * t,
+  };
+}
+
+/**
+ * Smoothly moves and widens the mobile prayer region from inside the bead loop (overview)
+ * to a top reading band above the zoomed beads as zoom increases.
+ */
+export function rosaryOverlayRect(
+  overviewLoop: ScreenRect,
+  viewWidth: number,
+  viewHeight: number,
+  zoom: number,
+): RosaryOverlayRect {
+  const t = rosaryZoomProgress(zoom);
+  if (t <= 0) {
+    return {
+      left: Math.round(overviewLoop.left),
+      top: Math.round(overviewLoop.top),
+      width: Math.max(0, Math.round(overviewLoop.width)),
+      height: Math.max(0, Math.round(overviewLoop.height)),
+      zoomProgress: 0,
+    };
+  }
+
+  const marginX = viewWidth < 360 ? 10 : 14;
+  const top = 10;
+  const dockedWidth = Math.max(0, Math.min(viewWidth - marginX * 2, 480));
+  const dockedLeft = (viewWidth - dockedWidth) * 0.5;
+  const dockedHeight = Math.max(
+    84,
+    Math.min(Math.round(viewHeight * 0.44) - top, Math.max(84, viewHeight - 120)),
+  );
+
+  const left = overviewLoop.left + (dockedLeft - overviewLoop.left) * t;
+  const rectTop = overviewLoop.top + (top - overviewLoop.top) * t;
+  const width = overviewLoop.width + (dockedWidth - overviewLoop.width) * t;
+  const height = overviewLoop.height + (dockedHeight - overviewLoop.height) * t;
+
+  return {
+    left: Math.round(left),
+    top: Math.round(rectTop),
+    width: Math.max(0, Math.round(width)),
+    height: Math.max(0, Math.round(height)),
+    zoomProgress: Math.round(t * 1000) / 1000,
+  };
 }

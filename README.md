@@ -214,8 +214,12 @@ The Pre-Trent rosary has the older Hail Mary, which ends at the Holy Name. The
 Rosary of Trent has the full Hail Mary, the Fatima prayer and Hail, holy Queen.
 The beads are shown in three dimensions by default, with separate models for
 the Anglican rosary and the five-decade rosary; any bead may be tapped to move
-there or dragged on screen, and its color, finish (marble, solid, wood or
-pearl) and metal (silver or brass) may be chosen in Settings, or switched to
+there or dragged on screen, and tapping the lit bead moves on to the next. On a
+phone, the beads fill the screen with the prayer set in the middle of the ring
+when it fits, or a title that opens the full prayer when it does not; zooming
+in by pinching or with the button at the bottom glides the prayer to the top
+and follows each bead along the strand. Its color, finish (marble, solid, wood
+or pearl) and metal (silver or brass) may be chosen in Settings, or switched to
 the classic flat layout. The prayers may be begun again at any point, or taken
 up at a chosen mystery.
 

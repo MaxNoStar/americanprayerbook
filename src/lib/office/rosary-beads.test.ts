@@ -4,11 +4,19 @@ import { anglicanSteps, fiveDecadeSteps, trentSteps } from "../../data/rosary.ts
 import {
   ROSARY_COLORS,
   ROSARY_COLOR_IDS,
+  ROSARY_MAX_ZOOM,
   ROSARY_METALS,
+  ROSARY_MIN_ZOOM,
+  clampRosaryCameraTarget,
   nodeToStepIndex,
   passedNodeIndices,
+  rosaryCloseupZoom,
   rosaryLayout,
+  rosaryLoopBounds,
   rosaryModelFor,
+  rosaryOverlayRect,
+  rosaryZoomCameraTarget,
+  rosaryZoomProgress,
   stepToNodeIndex,
 } from "./rosary-beads.ts";
 import type { RosarySet } from "./types.ts";
@@ -183,5 +191,152 @@ test("every Pre-Trent (69) and Trent (76) step across all four mystery sets maps
       assert.equal(finalPassed.size, 60);
       assert.equal(finalPassed.has(0), false);
     }
+  }
+});
+
+test("rosaryLoopBounds returns a generous safe rectangle strictly clear of every bead and the centerpiece medal", () => {
+  for (const model of ["anglican", "five-decade"] as const) {
+    const layout = rosaryLayout(model);
+    const loop = rosaryLoopBounds(model);
+    const loopNodes = model === "anglican" ? layout.nodes.slice(2) : layout.nodes.slice(7);
+
+    // Generous positive inscribed dimensions centered inside the bead ring.
+    assert.ok(loop.halfW > 0.9, `${model} halfW should be generous (${loop.halfW})`);
+    assert.ok(loop.halfH > 1.0, `${model} halfH should be generous (${loop.halfH})`);
+    assert.ok(Math.abs(loop.cx) < 0.05, `${model} cx sits on the symmetry axis (${loop.cx})`);
+
+    const minLoopX = Math.min(...loopNodes.map((n) => n.x));
+    const maxLoopX = Math.max(...loopNodes.map((n) => n.x));
+    const minLoopY = Math.min(...loopNodes.map((n) => n.y));
+    const maxLoopY = Math.max(...loopNodes.map((n) => n.y));
+    assert.ok(loop.cx - loop.halfW > minLoopX, `${model} left edge inside loop`);
+    assert.ok(loop.cx + loop.halfW < maxLoopX, `${model} right edge inside loop`);
+    assert.ok(loop.cy - loop.halfH > minLoopY, `${model} bottom edge inside loop`);
+    assert.ok(loop.cy + loop.halfH < maxLoopY, `${model} top edge inside loop`);
+
+    if (model === "anglican") {
+      const centroidY = loopNodes.reduce((sum, n) => sum + n.y, 0) / loopNodes.length;
+      assert.ok(
+        Math.abs(loop.cy - centroidY) < 0.05,
+        `Anglican loop bounds centered at loop centroid (${loop.cy} vs ${centroidY})`,
+      );
+    } else {
+      const medal = layout.nodes[6]!;
+      assert.equal(medal.kind, "medal");
+      assert.ok(
+        loop.cy - loop.halfH > medal.y + medal.radius + 0.5,
+        `Five-decade bottom edge sits well above centerpiece medal`,
+      );
+    }
+
+    const left = loop.cx - loop.halfW;
+    const right = loop.cx + loop.halfW;
+    const bottom = loop.cy - loop.halfH;
+    const top = loop.cy + loop.halfH;
+    const corners: [number, number][] = [
+      [left, bottom],
+      [left, top],
+      [right, bottom],
+      [right, top],
+    ];
+
+    // Independent check: every node in the rosary lies strictly outside the rectangle
+    // with comfortable clearance beyond its radius (at least node.radius + 0.12, and >= 0.34 in practice).
+    for (const node of layout.nodes) {
+      const inside = node.x >= left && node.x <= right && node.y >= bottom && node.y <= top;
+      assert.equal(inside, false, `${model} node ${node.index} (${node.label}) lies outside loop rect`);
+
+      const closestX = Math.max(left, Math.min(right, node.x));
+      const closestY = Math.max(bottom, Math.min(top, node.y));
+      const distToEdge = Math.hypot(node.x - closestX, node.y - closestY);
+      assert.ok(
+        distToEdge >= node.radius + 0.12,
+        `${model} node ${node.index} clears rectangle edges by >= r + 0.12 (dist=${distToEdge}, r=${node.radius})`,
+      );
+      assert.ok(
+        distToEdge >= node.radius + 0.34,
+        `${model} node ${node.index} keeps breathing margin beyond caps/halo (dist=${distToEdge}, r=${node.radius})`,
+      );
+
+      for (const [kx, ky] of corners) {
+        const cornerDist = Math.hypot(node.x - kx, node.y - ky);
+        assert.ok(
+          cornerDist >= node.radius + 0.12,
+          `${model} node ${node.index} clears corner (${kx}, ${ky})`,
+        );
+      }
+    }
+  }
+});
+
+test("zoom camera target keeps every active bead in the lower thumb area while overview stays centered", () => {
+  assert.equal(rosaryZoomProgress(1), 0);
+  assert.equal(rosaryZoomProgress(0.5), 0);
+  assert.equal(rosaryZoomProgress(Number.NaN), 0);
+  assert.ok(rosaryZoomProgress(1.4) > 0.3 && rosaryZoomProgress(1.4) < 0.7);
+  assert.equal(rosaryZoomProgress(2.0), 1);
+  assert.equal(rosaryZoomProgress(ROSARY_MAX_ZOOM), 1);
+
+  for (const model of ["anglican", "five-decade"] as const) {
+    const layout = rosaryLayout(model);
+    const closeup = rosaryCloseupZoom(model);
+    assert.ok(closeup > ROSARY_MIN_ZOOM && closeup <= ROSARY_MAX_ZOOM);
+
+    // At 1x overview, camera remains centered at origin regardless of active bead.
+    assert.deepEqual(rosaryZoomCameraTarget(layout, 0, 1, 1, 9), { x: 0, y: 0 });
+    assert.deepEqual(rosaryZoomCameraTarget(layout, 12, 13, 1, 9), { x: 0, y: 0 });
+
+    // When zoomed in, every single node projects into the lower half of the viewport
+    // (between 55% and 80% down from top), leaving the top reading band clear.
+    const visH = layout.bounds.height / closeup;
+    for (let i = 0; i < layout.nodes.length; i++) {
+      const next = (i + 1) % layout.nodes.length;
+      const target = rosaryZoomCameraTarget(layout, i, next, closeup, visH);
+      const clamped = clampRosaryCameraTarget(layout, target.x, target.y);
+      // Camera target for every bead stays strictly within pan bounds (never clipped).
+      assert.equal(clamped.x, target.x, `${model} node ${i} target x not clipped by clamp`);
+      assert.equal(clamped.y, target.y, `${model} node ${i} target y not clipped by clamp`);
+
+      const node = layout.nodes[i]!;
+      const screenFracY = 0.5 - (node.y - target.y) / visH;
+      assert.ok(
+        screenFracY >= 0.56 && screenFracY <= 0.78,
+        `${model} node ${i} (${node.label}) should sit in lower thumb zone (got ${(screenFracY * 100).toFixed(1)}%)`,
+      );
+    }
+
+    // Extreme manual pan values are pulled back near the rosary bounds.
+    const far = clampRosaryCameraTarget(layout, 50, -50);
+    assert.ok(far.x <= layout.bounds.maxX + 1.0);
+    assert.ok(far.y >= layout.bounds.minY - 1.5);
+  }
+});
+
+test("rosaryOverlayRect glides smoothly from inside the bead loop to a wide top reading zone above the beads", () => {
+  const phones = [
+    { name: "iPhone 14", w: 390, h: 520, loop: { left: 112, top: 158, width: 166, height: 188 } },
+    { name: "iPhone SE", w: 375, h: 340, loop: { left: 136, top: 94, width: 103, height: 118 } },
+  ];
+
+  for (const phone of phones) {
+    const atOne = rosaryOverlayRect(phone.loop, phone.w, phone.h, 1);
+    assert.deepEqual(atOne, { ...phone.loop, zoomProgress: 0 });
+
+    const mid = rosaryOverlayRect(phone.loop, phone.w, phone.h, 1.425);
+    const zoomed = rosaryOverlayRect(phone.loop, phone.w, phone.h, 2.45);
+
+    // Smooth monotonic glide upward and widening toward the top of the screen.
+    assert.ok(mid.top < atOne.top && zoomed.top < mid.top, `${phone.name} top moves upward`);
+    assert.ok(mid.width > atOne.width && zoomed.width > mid.width, `${phone.name} width widens`);
+    assert.ok(mid.zoomProgress > 0.4 && mid.zoomProgress < 0.6, `${phone.name} midpoint progress`);
+    assert.equal(zoomed.zoomProgress, 1);
+
+    // Top reading zone fits inside canvas and ends well above the 68% active bead line.
+    assert.ok(zoomed.left >= 10 && zoomed.left + zoomed.width <= phone.w - 10, `${phone.name} horizontal margins`);
+    assert.ok(zoomed.top >= 8 && zoomed.top <= 16, `${phone.name} docked near top`);
+    assert.ok(
+      zoomed.top + zoomed.height <= Math.round(phone.h * 0.46),
+      `${phone.name} bottom of prayer band (${zoomed.top + zoomed.height}) clears lower beads`,
+    );
   }
 });
