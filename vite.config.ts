@@ -21,6 +21,7 @@ const LICENSES = "third-party-licenses.txt";
 
 export default defineConfig({
   base,
+  assetsInclude: ["**/*.glb"],
   plugins: [
     tanstackRouter({ target: "react", autoCodeSplitting: true }),
     tailwindcss(),

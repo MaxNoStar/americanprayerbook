@@ -34,6 +34,17 @@ import {
   createGlowTexture,
   createStudioEnvironment,
 } from "./rosary-textures";
+import {
+  getCachedCrucifixTemplate,
+  instantiateCrucifix,
+  loadCrucifixTemplate,
+  preloadCrucifix,
+  type CrucifixMaterials,
+} from "./crucifix-loader";
+
+if (typeof window !== "undefined") {
+  preloadCrucifix();
+}
 
 export type LoopRect = RosaryOverlayRect;
 
@@ -69,6 +80,9 @@ type ModelObjects = {
   hitMeshes: THREE.Mesh[];
   chainLinks: THREE.InstancedMesh;
   chainPins: THREE.InstancedMesh;
+  crucifixSlot: THREE.Group | null;
+  crucifixLoaded: boolean;
+  crucifixFallbackDisposables: { dispose: () => void }[];
   disposables: { dispose: () => void }[];
   restPos: THREE.Vector3[];
   pos: THREE.Vector3[];
@@ -229,7 +243,7 @@ function buildAnglicanCross(
   return group;
 }
 
-function buildCrucifix(
+function buildFallbackCrucifix(
   metalMat: THREE.MeshStandardMaterial,
   accentMat: THREE.MeshStandardMaterial,
   disposables: { dispose: () => void }[],
@@ -468,12 +482,16 @@ function buildModelObjects(
   beadMat: THREE.MeshPhysicalMaterial,
   metalMat: THREE.MeshStandardMaterial,
   accentMat: THREE.MeshStandardMaterial,
+  crucifixMaterials: CrucifixMaterials,
 ): ModelObjects {
   const layout = rosaryLayout(model);
   const group = new THREE.Group();
   const disposables: { dispose: () => void }[] = [];
+  const crucifixFallbackDisposables: { dispose: () => void }[] = [];
   const nodes: NodeVisual[] = [];
   const hitMeshes: THREE.Mesh[] = [];
+  let crucifixSlot: THREE.Group | null = null;
+  let crucifixLoaded = false;
 
   // Shared bead and collar geometries per radius/kind.
   const sphereGeos = new Map<number, THREE.SphereGeometry>();
@@ -512,7 +530,17 @@ function buildModelObjects(
     if (node.kind === "cross") {
       nodeGroup.add(buildAnglicanCross(metalMat, accentMat, disposables));
     } else if (node.kind === "crucifix") {
-      nodeGroup.add(buildCrucifix(metalMat, accentMat, disposables));
+      crucifixSlot = new THREE.Group();
+      const cachedCrucifix = getCachedCrucifixTemplate();
+      if (cachedCrucifix) {
+        crucifixSlot.add(instantiateCrucifix(cachedCrucifix, crucifixMaterials));
+        crucifixLoaded = true;
+      } else {
+        crucifixSlot.add(
+          buildFallbackCrucifix(metalMat, accentMat, crucifixFallbackDisposables),
+        );
+      }
+      nodeGroup.add(crucifixSlot);
     } else if (node.kind === "medal") {
       nodeGroup.add(buildCenterpieceMedal(metalMat, accentMat, disposables));
     } else if (node.kind === "cruciform") {
@@ -603,6 +631,9 @@ function buildModelObjects(
     hitMeshes,
     chainLinks,
     chainPins,
+    crucifixSlot,
+    crucifixLoaded,
+    crucifixFallbackDisposables,
     disposables,
     restPos,
     pos,
@@ -615,6 +646,7 @@ function buildModelObjects(
 function disposeModelObjects(obj: ModelObjects, parent: THREE.Object3D): void {
   parent.remove(obj.group);
   for (const d of obj.disposables) d.dispose();
+  for (const d of obj.crucifixFallbackDisposables) d.dispose();
 }
 
 function haloRadiusFor(node: RosaryNode): number {
@@ -817,6 +849,14 @@ export default function RosaryCanvas({
     const metalMat = new THREE.MeshStandardMaterial();
     const accentMat = new THREE.MeshStandardMaterial();
     const passedCollarMat = new THREE.MeshStandardMaterial();
+    const crucifixMetalMat = new THREE.MeshStandardMaterial({ vertexColors: true });
+    const crucifixRecessMat = new THREE.MeshStandardMaterial({ vertexColors: true });
+    const crucifixCorpusMat = new THREE.MeshStandardMaterial({ vertexColors: true });
+    const crucifixMaterials: CrucifixMaterials = {
+      metal: crucifixMetalMat,
+      recess: crucifixRecessMat,
+      corpus: crucifixCorpusMat,
+    };
 
     // Glowing rubric halo ring + soft radial glow sprite + warm local light.
     const haloGroup = new THREE.Group();
@@ -894,6 +934,28 @@ export default function RosaryCanvas({
       passedCollarMat.envMapIntensity = theme.isDark ? 1.25 : 1.05;
       passedCollarMat.needsUpdate = true;
 
+      crucifixMetalMat.color.set(mSpec.base);
+      crucifixMetalMat.metalness = mSpec.metalness;
+      crucifixMetalMat.roughness = mSpec.roughness;
+      crucifixMetalMat.envMapIntensity = theme.isDark ? 1.42 : 1.18;
+      crucifixMetalMat.needsUpdate = true;
+
+      crucifixRecessMat.color
+        .set(mSpec.dark)
+        .lerp(new THREE.Color(mSpec.base), 0.28);
+      crucifixRecessMat.metalness = Math.max(0.72, mSpec.metalness - 0.1);
+      crucifixRecessMat.roughness = Math.min(0.46, mSpec.roughness + 0.16);
+      crucifixRecessMat.envMapIntensity = theme.isDark ? 1.15 : 0.98;
+      crucifixRecessMat.needsUpdate = true;
+
+      crucifixCorpusMat.color
+        .set(mSpec.accent)
+        .lerp(new THREE.Color(0xffffff), 0.14);
+      crucifixCorpusMat.metalness = Math.min(0.96, mSpec.metalness + 0.03);
+      crucifixCorpusMat.roughness = Math.max(0.14, mSpec.roughness - 0.06);
+      crucifixCorpusMat.envMapIntensity = theme.isDark ? 1.58 : 1.32;
+      crucifixCorpusMat.needsUpdate = true;
+
       haloRingMat.color.copy(theme.rubric);
       haloSpriteMat.color.copy(theme.rubric);
       haloSpriteMat.opacity = theme.isDark ? 0.56 : 0.42;
@@ -908,8 +970,35 @@ export default function RosaryCanvas({
 
     syncMaterials();
 
-    let currentModel = buildModelObjects(stateRef.current.model, upcomingMat, metalMat, accentMat);
+    let disposed = false;
+    let modelGeneration = 0;
+
+    const attachCrucifixAsync = (mObj: ModelObjects, generation: number) => {
+      if (!mObj.crucifixSlot || mObj.crucifixLoaded) return;
+      loadCrucifixTemplate()
+        .then((template) => {
+          if (disposed || generation !== modelGeneration || currentModel !== mObj) return;
+          if (!mObj.crucifixSlot) return;
+          mObj.crucifixSlot.clear();
+          for (const d of mObj.crucifixFallbackDisposables) d.dispose();
+          mObj.crucifixFallbackDisposables.length = 0;
+          mObj.crucifixSlot.add(instantiateCrucifix(template, crucifixMaterials));
+          mObj.crucifixLoaded = true;
+        })
+        .catch(() => {
+          // Keep the procedural fallback if the bundled GLB fails to load.
+        });
+    };
+
+    let currentModel = buildModelObjects(
+      stateRef.current.model,
+      upcomingMat,
+      metalMat,
+      accentMat,
+      crucifixMaterials,
+    );
     rosaryRoot.add(currentModel.group);
+    attachCrucifixAsync(currentModel, ++modelGeneration);
 
     // Initialize halo directly at the starting active node.
     const initialNode =
@@ -1540,8 +1629,15 @@ export default function RosaryCanvas({
 
       if (currentModel.model !== s.model) {
         disposeModelObjects(currentModel, rosaryRoot);
-        currentModel = buildModelObjects(s.model, upcomingMat, metalMat, accentMat);
+        currentModel = buildModelObjects(
+          s.model,
+          upcomingMat,
+          metalMat,
+          accentMat,
+          crucifixMaterials,
+        );
         rosaryRoot.add(currentModel.group);
+        attachCrucifixAsync(currentModel, ++modelGeneration);
         grabbedNode = -1;
         pressedNode = -1;
         panOffsetX = 0;
@@ -1889,6 +1985,7 @@ export default function RosaryCanvas({
     rafId = requestAnimationFrame(tick);
 
     return () => {
+      disposed = true;
       cancelAnimationFrame(rafId);
       resizeObserver.disconnect();
       themeObserver.disconnect();
@@ -1917,6 +2014,9 @@ export default function RosaryCanvas({
       metalMat.dispose();
       accentMat.dispose();
       passedCollarMat.dispose();
+      crucifixMetalMat.dispose();
+      crucifixRecessMat.dispose();
+      crucifixCorpusMat.dispose();
       textureCache.dispose();
       envTarget.dispose();
       renderer.dispose();
