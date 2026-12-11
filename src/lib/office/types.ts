@@ -98,6 +98,18 @@ export type ReadingTraditionScope = "both" | ReadingTraditionId;
 export type ReadingFilter = "all" | ReadingTraditionId;
 export type RosaryKind = "five-decade" | "anglican" | "trent";
 export type RosarySet = "joyful" | "sorrowful" | "glorious" | "luminous";
+export type RosaryViewId = "beads" | "classic";
+export type RosaryColorId =
+  | "blue"
+  | "ivory"
+  | "garnet"
+  | "violet"
+  | "forest"
+  | "walnut"
+  | "obsidian"
+  | "rose";
+export type RosaryFinishId = "marble" | "solid" | "wood" | "pearl";
+export type RosaryMetalId = "silver" | "brass";
 
 export type Settings = {
   translation: Translation;
@@ -140,4 +152,8 @@ export type Settings = {
   fontSize: "sm" | "md" | "lg";
   rsvpWpm: number;
   rsvpTheme: RsvpTheme;
+  rosaryView: RosaryViewId;
+  rosaryColor: RosaryColorId;
+  rosaryFinish: RosaryFinishId;
+  rosaryMetal: RosaryMetalId;
 };

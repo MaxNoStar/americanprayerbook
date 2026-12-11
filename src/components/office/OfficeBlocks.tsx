@@ -79,6 +79,17 @@ function OfficeBlock({ block, onChoose }: { block: Block; onChoose: Choose }) {
     case "source":
       return <p className="mt-1 text-sm italic text-ink-soft">{block.text}</p>;
     case "said":
+      if (block.paragraphs) {
+        return (
+          <div className={cn(block.space && SPACE[block.space], "space-y-3")}>
+            {block.text.split("\n\n").map((paragraph, i) => (
+              <p key={i} className={i === 0 ? "drop flow-root" : undefined}>
+                {paragraph}
+              </p>
+            ))}
+          </div>
+        );
+      }
       return (
         <p className={cn("drop", block.asSet && "whitespace-pre-wrap", block.space && SPACE[block.space])}>
           {block.text}

@@ -1453,7 +1453,7 @@
    "psalm:8",
    "slot:01-ep"
   ],
-  "tradition": "both",
+  "tradition": "traditional",
   "year": 1849,
   "words": 677
  },
@@ -1581,7 +1581,7 @@
    "psalm:18",
    "slot:03-ep"
   ],
-  "tradition": "both",
+  "tradition": "traditional",
   "year": 1849,
   "words": 588
  },
@@ -1613,7 +1613,7 @@
    "psalm:25",
    "slot:05-mp"
   ],
-  "tradition": "both",
+  "tradition": "traditional",
   "year": 1849,
   "words": 760
  },
@@ -1709,7 +1709,7 @@
    "psalm:46",
    "slot:09-mp"
   ],
-  "tradition": "both",
+  "tradition": "traditional",
   "year": 1849,
   "words": 779
  },
@@ -1741,7 +1741,7 @@
    "psalm:51",
    "slot:10-mp"
   ],
-  "tradition": "both",
+  "tradition": "traditional",
   "year": 1849,
   "words": 642
  },
@@ -1773,7 +1773,7 @@
    "psalm:63",
    "slot:12-mp"
   ],
-  "tradition": "both",
+  "tradition": "traditional",
   "year": 1849,
   "words": 686
  },
@@ -1837,7 +1837,7 @@
    "psalm:73",
    "slot:14-ep"
   ],
-  "tradition": "both",
+  "tradition": "traditional",
   "year": 1849,
   "words": 573
  },
@@ -1869,7 +1869,7 @@
    "psalm:78",
    "slot:15-ep"
   ],
-  "tradition": "both",
+  "tradition": "traditional",
   "year": 1849,
   "words": 784
  },
@@ -1933,7 +1933,7 @@
    "psalm:86",
    "slot:17-mp"
   ],
-  "tradition": "both",
+  "tradition": "traditional",
   "year": 1849,
   "words": 579
  },
@@ -1981,7 +1981,7 @@
    "psalm:94",
    "slot:18-ep"
   ],
-  "tradition": "both",
+  "tradition": "traditional",
   "year": 1849,
   "words": 805
  },
@@ -2045,7 +2045,7 @@
    "psalm:104",
    "slot:20-ep"
   ],
-  "tradition": "both",
+  "tradition": "traditional",
   "year": 1849,
   "words": 650
  },
@@ -2093,7 +2093,7 @@
    "psalm:107",
    "slot:22-mp"
   ],
-  "tradition": "both",
+  "tradition": "traditional",
   "year": 1849,
   "words": 766
  },
@@ -2141,7 +2141,7 @@
    "psalm:115",
    "slot:23-ep"
   ],
-  "tradition": "both",
+  "tradition": "traditional",
   "year": 1849,
   "words": 753
  },
@@ -2269,7 +2269,7 @@
    "psalm:130",
    "slot:27-ep"
   ],
-  "tradition": "both",
+  "tradition": "traditional",
   "year": 1849,
   "words": 630
  },
@@ -2317,7 +2317,7 @@
    "psalm:139",
    "slot:29-mp"
   ],
-  "tradition": "both",
+  "tradition": "traditional",
   "year": 1849,
   "words": 630
  },
@@ -3013,5 +3013,245 @@
   "tradition": "anglo-catholic",
   "year": 1890,
   "words": 435
+ },
+ {
+  "id": "augustine-psalm-8",
+  "author": "Saint Augustine",
+  "authorNote": "Bishop of Hippo, 354–430",
+  "work": "Expositions on the Book of Psalms",
+  "locator": "On Psalm 8",
+  "title": "With glory and with honour hast Thou crowned Him",
+  "scripture": "Psalm 8",
+  "uses": [
+   "psalm:8",
+   "slot:01-ep"
+  ],
+  "tradition": "anglo-catholic",
+  "year": 1888,
+  "words": 832
+ },
+ {
+  "id": "augustine-psalm-18",
+  "author": "Saint Augustine",
+  "authorNote": "Bishop of Hippo, 354–430",
+  "work": "Expositions on the Book of Psalms",
+  "locator": "On Psalm 18",
+  "title": "I will love Thee, O Lord, My strength",
+  "scripture": "Psalm 18",
+  "uses": [
+   "psalm:18",
+   "slot:03-ep"
+  ],
+  "tradition": "anglo-catholic",
+  "year": 1888,
+  "words": 878
+ },
+ {
+  "id": "pusey-psalm-25",
+  "author": "Edward Bouverie Pusey",
+  "authorNote": "Regius Professor of Hebrew, Oxford, 1800–1882",
+  "work": "Parochial Sermons, vol. 2",
+  "locator": "Sermon 14, The Teaching of God Within and Without",
+  "title": "The secret of the Lord is with them that fear Him",
+  "scripture": "Psalm 25",
+  "uses": [
+   "psalm:25",
+   "slot:05-mp"
+  ],
+  "tradition": "anglo-catholic",
+  "year": 1886,
+  "words": 894
+ },
+ {
+  "id": "neale-psalm-46",
+  "author": "J. M. Neale and R. F. Littledale",
+  "authorNote": "Priests, 1818–1866 and 1833–1890",
+  "work": "A Commentary on the Psalms from Primitive and Mediaeval Writers",
+  "locator": "On Psalm 46",
+  "title": "God is in the midst of her",
+  "scripture": "Psalm 46",
+  "uses": [
+   "psalm:46",
+   "slot:09-mp"
+  ],
+  "tradition": "anglo-catholic",
+  "year": 1874,
+  "words": 846
+ },
+ {
+  "id": "pusey-psalm-51",
+  "author": "Edward Bouverie Pusey",
+  "authorNote": "Regius Professor of Hebrew, Oxford, 1800–1882",
+  "work": "Parochial Sermons, vol. 2",
+  "locator": "Sermon 11, Re-Creation of the Penitent",
+  "title": "Create in me a clean heart, O God",
+  "scripture": "Psalm 51",
+  "uses": [
+   "psalm:51",
+   "slot:10-mp"
+  ],
+  "tradition": "anglo-catholic",
+  "year": 1886,
+  "words": 954
+ },
+ {
+  "id": "augustine-psalm-63",
+  "author": "Saint Augustine",
+  "authorNote": "Bishop of Hippo, 354–430",
+  "work": "Expositions on the Book of Psalms",
+  "locator": "On Psalm 63",
+  "title": "My soul hath thirsted for Thee",
+  "scripture": "Psalm 63",
+  "uses": [
+   "psalm:63",
+   "slot:12-mp"
+  ],
+  "tradition": "anglo-catholic",
+  "year": 1888,
+  "words": 775
+ },
+ {
+  "id": "neale-psalm-73",
+  "author": "J. M. Neale and R. F. Littledale",
+  "authorNote": "Priests, 1818–1866 and 1833–1890",
+  "work": "A Commentary on the Psalms from Primitive and Mediaeval Writers",
+  "locator": "On Psalm 73",
+  "title": "Whom have I in heaven but thee?",
+  "scripture": "Psalm 73",
+  "uses": [
+   "psalm:73",
+   "slot:14-ep"
+  ],
+  "tradition": "anglo-catholic",
+  "year": 1874,
+  "words": 1111
+ },
+ {
+  "id": "andrewes-psalm-78",
+  "author": "Lancelot Andrewes",
+  "authorNote": "Bishop of Winchester, 1555–1626",
+  "work": "Ninety-Six Sermons",
+  "locator": "Sermon 1 of Repentance and Fasting, 4 March 1598",
+  "title": "Undelayed repentance, and the timely fruits of it",
+  "scripture": "Psalm 78",
+  "uses": [
+   "psalm:78",
+   "slot:15-ep"
+  ],
+  "tradition": "anglo-catholic",
+  "year": 1843,
+  "words": 809
+ },
+ {
+  "id": "augustine-psalm-86",
+  "author": "Saint Augustine",
+  "authorNote": "Bishop of Hippo, 354–430",
+  "work": "Expositions on the Book of Psalms",
+  "locator": "On Psalm 86",
+  "title": "He prays for us, and prays in us, and is prayed to by us",
+  "scripture": "Psalm 86",
+  "uses": [
+   "psalm:86",
+   "slot:17-mp"
+  ],
+  "tradition": "anglo-catholic",
+  "year": 1888,
+  "words": 636
+ },
+ {
+  "id": "augustine-psalm-94",
+  "author": "Saint Augustine",
+  "authorNote": "Bishop of Hippo, 354–430",
+  "work": "Expositions on the Book of Psalms",
+  "locator": "On Psalm 94",
+  "title": "Bitter wounds, and sweet remedies",
+  "scripture": "Psalm 94",
+  "uses": [
+   "psalm:94",
+   "slot:18-ep"
+  ],
+  "tradition": "anglo-catholic",
+  "year": 1888,
+  "words": 634
+ },
+ {
+  "id": "newman-psalm-104",
+  "author": "John Henry Newman",
+  "authorNote": "Vicar of St Mary’s, Oxford, 1801–1890",
+  "work": "Parochial and Plain Sermons, vol. 2",
+  "locator": "Sermon 29, The Powers of Nature (Feast of St Michael and All Angels)",
+  "title": "Nature is not inanimate; its daily toil is intelligent",
+  "scripture": "Psalm 104",
+  "uses": [
+   "psalm:104",
+   "slot:20-ep"
+  ],
+  "tradition": "anglo-catholic",
+  "year": 1868,
+  "words": 971
+ },
+ {
+  "id": "horne-psalm-107",
+  "author": "George Horne",
+  "authorNote": "Bishop of Norwich, 1730–1792",
+  "work": "A Commentary on the Book of Psalms",
+  "locator": "On Psalm 107",
+  "title": "So he bringeth them unto their desired haven",
+  "scripture": "Psalm 107",
+  "uses": [
+   "psalm:107",
+   "slot:22-mp"
+  ],
+  "tradition": "anglo-catholic",
+  "year": 1825,
+  "words": 858
+ },
+ {
+  "id": "neale-psalm-115",
+  "author": "J. M. Neale and R. F. Littledale",
+  "authorNote": "Priests, 1818–1866 and 1833–1890",
+  "work": "A Commentary on the Psalms from Primitive and Mediaeval Writers",
+  "locator": "On Psalm 115",
+  "title": "Not unto us, O Lord, but unto thy Name give the praise",
+  "scripture": "Psalm 115",
+  "uses": [
+   "psalm:115",
+   "slot:23-ep"
+  ],
+  "tradition": "anglo-catholic",
+  "year": 1874,
+  "words": 843
+ },
+ {
+  "id": "augustine-psalm-130",
+  "author": "Saint Augustine",
+  "authorNote": "Bishop of Hippo, 354–430",
+  "work": "Expositions on the Book of Psalms",
+  "locator": "On Psalm 130",
+  "title": "Out of the deep have I called unto Thee",
+  "scripture": "Psalm 130",
+  "uses": [
+   "psalm:130",
+   "slot:27-ep"
+  ],
+  "tradition": "anglo-catholic",
+  "year": 1888,
+  "words": 934
+ },
+ {
+  "id": "horne-psalm-139",
+  "author": "George Horne",
+  "authorNote": "Bishop of Norwich, 1730–1792",
+  "work": "A Commentary on the Book of Psalms",
+  "locator": "On Psalm 139",
+  "title": "Never out of the sight and protection of our Maker",
+  "scripture": "Psalm 139",
+  "uses": [
+   "psalm:139",
+   "slot:29-mp"
+  ],
+  "tradition": "anglo-catholic",
+  "year": 1825,
+  "words": 727
  }
 ]

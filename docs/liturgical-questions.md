@@ -748,11 +748,12 @@ keeps the thirty-day monthly course, which the rubrics still allow.
   so a lay person who does not pronounce the priestly Absolution is not silently switched back
   to it; see item 18), and the reader's intercessions and thanksgivings (`intercessions`,
   `thanksgivings`, which fill the bracketed spaces printed in the 1928 prayers).
-- **Display, reading, and device settings:** showing or hiding rubrics (`showRubrics`), the
+- **Display, reading, rosary, and device settings:** showing or hiding rubrics (`showRubrics`), the
   shorter-office closing (`compactClose`, which takes effect only if the shorter office is
   turned back on), the reading tradition (`readingTradition`, which takes effect only if A
   Reading is turned back on), appearance (`theme`), text size (`fontSize`), RSVP speed and
-  colors (`rsvpWpm`, `rsvpTheme`), and on the Mac the morning and evening reminders.
+  colors (`rsvpWpm`, `rsvpTheme`), the Rosary display and bead appearance (`rosaryView`,
+  `rosaryColor`, `rosaryFinish`, `rosaryMetal`), and on the Mac the morning and evening reminders.
 
 These buttons change only the preferences in Settings; the calendar and collect rules recorded
 in items 13 to 17 and item 22 apply as resolved above.
@@ -770,24 +771,32 @@ card whenever A Reading is turned on, with two choices: **Traditional** (the def
 **Anglo-Catholic**.
 
 **Judgment, said here so it can be overruled.** At the user's request, the two traditions
-distinguish the Gospel homilies read on Sundays and holy days while sharing the ordinary
-weekday commentaries:
+distinguish the Gospel homilies read on Sundays and holy days, and Anglo-Catholic also
+replaces John Calvin's fifteen weekday psalm commentaries with the Fathers and High Church
+divines while sharing the rest of the weekday psalter commentaries:
 
-- **Shared across both traditions (111 Readings):** all 60 weekday psalm commentaries
-  (Augustine, Calvin, George Horne, and J. M. Neale and R. F. Littledale) and 51 Gospel
-  homilies (50 from the Church Fathers and Lancelot Andrewes on the Epiphany).
-- **Traditional (43 additional Gospel Readings, 154 active):** pairs the shared Fathers with
-  the Reformers and classic High Church divines (John Calvin, Martin Luther, John Wesley,
-  and Hugh Latimer) on the remaining 43 Sundays and holy days, including six new Calvin and
-  Luther homilies for the Sunday after Christmas, the Circumcision, the First and Fourth
-  Sundays after the Epiphany, Maundy Thursday, and Easter Tuesday.
-- **Anglo-Catholic (43 additional Gospel Readings, 154 active):** pairs the shared Fathers
-  with patristic homilies (Saint John Chrysostom, Saint Gregory the Great, Saint Augustine,
+- **Shared across both traditions (96 Readings):** 45 weekday psalm commentaries (Augustine,
+  George Horne, and J. M. Neale and R. F. Littledale) and 51 Gospel homilies (50 from the
+  Church Fathers and Lancelot Andrewes on the Epiphany).
+- **Traditional (58 additional Readings, 154 active):** pairs the shared Fathers with the
+  Reformers and classic High Church divines (John Calvin, Martin Luther, John Wesley, and
+  Hugh Latimer) on the remaining 43 Sundays and holy days (including six Calvin and Luther
+  homilies for the Sunday after Christmas, the Circumcision, the First and Fourth Sundays
+  after the Epiphany, Maundy Thursday, and Easter Tuesday), and keeps John Calvin's fifteen
+  weekday psalm commentaries (Psalms 8, 18, 25, 46, 51, 63, 73, 78, 86, 94, 104, 107, 115,
+  130, and 139).
+- **Anglo-Catholic (58 additional Readings, 154 active):** pairs the shared Fathers with
+  patristic homilies (Saint John Chrysostom, Saint Gregory the Great, Saint Augustine,
   Saint Ambrose, Saint Jerome, Saint Bede the Venerable, and Saint Hilary of Poitiers) and
   Caroline and Oxford divines (Lancelot Andrewes, John Keble, John Henry Newman, Edward
   Bouverie Pusey, and J. M. Neale), including all seven red-letter feasts that previously had
   Reformer or Wesley homilies (St. Stephen, Conversion of St. Paul, the Annunciation, St.
-  John Baptist, St. Bartholomew, St. Matthew, and All Saints).
+  John Baptist, St. Bartholomew, St. Matthew, and All Saints), and replaces all fifteen of
+  Calvin's weekday psalm commentaries with commentaries and psalm sermons by Saint Augustine
+  (Psalms 8, 18, 63, 86, 94, 130), J. M. Neale and R. F. Littledale (Psalms 46, 73, 115),
+  Edward Bouverie Pusey (Psalms 25, 51), George Horne (Psalms 107, 139), Lancelot Andrewes
+  (Psalm 78), and John Henry Newman (Psalm 104). No writing of John Calvin appears in the
+  Anglo-Catholic schedule or filtered Readings library.
 
 Every text is in the public domain in the United States, drawn from editions published
 between 1825 and 1909. The new sources added to `scripts/ingest-readings.py` are John Henry

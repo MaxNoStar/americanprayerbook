@@ -164,7 +164,7 @@ const manifest = (): ReadingMeta[] => JSON.parse(readFileSync(new URL("manifest.
 const reading = (id: string): Reading => JSON.parse(readFileSync(new URL(`${id}.json`, PUBLIC), "utf8"));
 const words = (r: Reading) => r.parts.flatMap((p) => p.paragraphs).join(" ").split(/\s+/).length;
 
-test("reading tradition selects hand-checked homilies on red-letter days and feasts, and shares ferias", { skip: !hasReadings }, () => {
+test("reading tradition selects hand-checked homilies on red-letter days, feasts and weekdays", { skip: !hasReadings }, () => {
   const pick = (d: Date, office: OfficeId, readingTradition: ReadingTraditionId) => {
     const settings = { ...sanitizeSettings({}), officeReading: "both" as const, readingTradition };
     const resolved = resolveOffice(d, office, settings);
@@ -191,12 +191,53 @@ test("reading tradition selects hand-checked homilies on red-letter days and fea
     assert.deepEqual(pick(date, "mp", "traditional"), { id: tradId, why: "gospel" }, `${date.toDateString()} traditional`);
     assert.deepEqual(pick(date, "mp", "anglo-catholic"), { id: acId, why: "gospel" }, `${date.toDateString()} anglo-catholic`);
   }
-  // Ordinary weekdays share the same psalm commentaries in both traditions.
-  for (const d of [on(2026, 12, 2), on(2027, 2, 11), on(2026, 7, 15)]) {
-    for (const office of ["mp", "ep"] as const) {
-      assert.deepEqual(pick(d, office, "traditional"), pick(d, office, "anglo-catholic"), `${d.toDateString()} ${office}`);
-    }
+  // Shared weekday psalm commentaries (Horne, Augustine, Neale) match in both traditions.
+  const sharedWeekdays: [Date, OfficeId, string][] = [
+    [on(2026, 12, 2), "mp", "horne-psalm-11"],
+    [on(2026, 12, 2), "ep", "horne-psalm-13"],
+    [on(2027, 2, 11), "mp", "augustine-psalm-57"],
+    [on(2027, 2, 11), "ep", "neale-psalm-61"],
+    [on(2026, 7, 15), "mp", "augustine-psalm-77"],
+  ];
+  for (const [d, office, id] of sharedWeekdays) {
+    assert.deepEqual(pick(d, office, "traditional"), { id, why: "psalm" }, `${d.toDateString()} ${office} traditional`);
+    assert.deepEqual(pick(d, office, "anglo-catholic"), { id, why: "psalm" }, `${d.toDateString()} ${office} anglo-catholic`);
   }
+  // Former-Calvin weekday psalm slots keep Calvin in Traditional and select Patristic or High Church readings in Anglo-Catholic.
+  const weekdayPairs: [Date, OfficeId, string, string][] = [
+    [on(2026, 7, 1), "ep", "calvin-psalm-8", "augustine-psalm-8"], // Day 1 EP, Psalm 8
+    [on(2026, 7, 9), "mp", "calvin-psalm-46", "neale-psalm-46"], // Day 9 MP, Psalm 46
+    [on(2026, 7, 10), "mp", "calvin-psalm-51", "pusey-psalm-51"], // Day 10 MP, Psalm 51
+    [on(2026, 7, 15), "ep", "calvin-psalm-78", "andrewes-psalm-78"], // Day 15 EP, Psalm 78
+    [on(2026, 7, 20), "ep", "calvin-psalm-104", "newman-psalm-104"], // Day 20 EP, Psalm 104
+    [on(2026, 7, 27), "ep", "calvin-psalm-130", "augustine-psalm-130"], // Day 27 EP, Psalm 130
+    [on(2026, 7, 29), "mp", "calvin-psalm-139", "horne-psalm-139"], // Day 29 MP, Psalm 139
+  ];
+  for (const [d, office, tradId, acId] of weekdayPairs) {
+    assert.deepEqual(pick(d, office, "traditional"), { id: tradId, why: "psalm" }, `${d.toDateString()} ${office} traditional`);
+    assert.deepEqual(pick(d, office, "anglo-catholic"), { id: acId, why: "psalm" }, `${d.toDateString()} ${office} anglo-catholic`);
+  }
+});
+
+test("anglo-catholic has no readings by John Calvin, while traditional keeps all fifteen Calvin psalm commentaries", { skip: !hasReadings }, () => {
+  const items = manifest();
+  const byId = new Map(items.map((m) => [m.id, m]));
+  const isCalvin = (id: string) => byId.get(id)?.author === "John Calvin";
+
+  assert.deepEqual(Object.values(READING_FOR_GOSPEL["anglo-catholic"]).filter(isCalvin), []);
+  assert.deepEqual(Object.values(READINGS_FOR_PSALM["anglo-catholic"]).flat().filter(isCalvin), []);
+  assert.deepEqual(Object.values(READING_FOR_SLOT["anglo-catholic"]).filter(isCalvin), []);
+  assert.deepEqual(
+    items.filter((m) => matchesReadingFilter(m.tradition, "anglo-catholic") && m.author === "John Calvin").map((m) => m.id),
+    [],
+  );
+
+  const traditionalCalvinPsalms = Object.values(READING_FOR_SLOT.traditional).filter(isCalvin);
+  assert.equal(traditionalCalvinPsalms.length, 15);
+  assert.equal(
+    Object.values(READINGS_FOR_PSALM.traditional).flat().filter(isCalvin).length,
+    15,
+  );
 });
 
 test("every day of the Gospel and every office of the thirty-day psalter has a Reading in both traditions", { skip: !hasReadings }, () => {

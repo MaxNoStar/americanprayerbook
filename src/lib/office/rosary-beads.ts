@@ -1,0 +1,531 @@
+import type { RosaryStep } from "../../data/rosary.ts";
+import type { RosaryColorId, RosaryKind, RosaryMetalId } from "./types.ts";
+
+export type RosaryModel = "anglican" | "five-decade";
+
+export type RosaryNodeKind =
+  | "cross"
+  | "crucifix"
+  | "medal"
+  | "invitatory"
+  | "cruciform"
+  | "week"
+  | "large"
+  | "small";
+
+export type RosaryColorSpec = {
+  id: RosaryColorId;
+  label: string;
+  base: string;
+  vein: string;
+  deep: string;
+  sheen: string;
+};
+
+export type RosaryMetalSpec = {
+  id: RosaryMetalId;
+  label: string;
+  base: string;
+  accent: string;
+  dark: string;
+  metalness: number;
+  roughness: number;
+};
+
+export const ROSARY_COLOR_IDS: readonly RosaryColorId[] = [
+  "blue",
+  "ivory",
+  "garnet",
+  "violet",
+  "forest",
+  "walnut",
+  "obsidian",
+  "rose",
+];
+
+/** Eight liturgical bead palettes, from Marian lapis blue to antique rose. */
+export const ROSARY_COLORS: Record<RosaryColorId, RosaryColorSpec> = {
+  blue: {
+    id: "blue",
+    label: "Blue",
+    base: "#264c82",
+    vein: "#f3eee4",
+    deep: "#142a4c",
+    sheen: "#7ca6da",
+  },
+  ivory: {
+    id: "ivory",
+    label: "Ivory",
+    base: "#e5dac5",
+    vein: "#fbf7ef",
+    deep: "#b3a182",
+    sheen: "#ffffff",
+  },
+  garnet: {
+    id: "garnet",
+    label: "Garnet",
+    base: "#7a212f",
+    vein: "#ecd3d4",
+    deep: "#420f17",
+    sheen: "#c66170",
+  },
+  violet: {
+    id: "violet",
+    label: "Violet",
+    base: "#4f326b",
+    vein: "#e8dff0",
+    deep: "#28153b",
+    sheen: "#9b7ab8",
+  },
+  forest: {
+    id: "forest",
+    label: "Forest",
+    base: "#234c3c",
+    vein: "#dfe7de",
+    deep: "#10281f",
+    sheen: "#6ba088",
+  },
+  walnut: {
+    id: "walnut",
+    label: "Walnut",
+    base: "#694429",
+    vein: "#d4ae86",
+    deep: "#382111",
+    sheen: "#a87c54",
+  },
+  obsidian: {
+    id: "obsidian",
+    label: "Obsidian",
+    base: "#27292f",
+    vein: "#bfb9af",
+    deep: "#101115",
+    sheen: "#787e8c",
+  },
+  rose: {
+    id: "rose",
+    label: "Rose",
+    base: "#a95b6a",
+    vein: "#f5e4e7",
+    deep: "#682d39",
+    sheen: "#e1a1ae",
+  },
+};
+
+export const ROSARY_METALS: Record<RosaryMetalId, RosaryMetalSpec> = {
+  silver: {
+    id: "silver",
+    label: "Silver",
+    base: "#b6bec9",
+    accent: "#eef2f8",
+    dark: "#656e7b",
+    metalness: 0.92,
+    roughness: 0.22,
+  },
+  brass: {
+    id: "brass",
+    label: "Brass",
+    base: "#c89b49",
+    accent: "#efd695",
+    dark: "#74541f",
+    metalness: 0.88,
+    roughness: 0.26,
+  },
+};
+
+export type RosaryNode = {
+  index: number;
+  kind: RosaryNodeKind;
+  x: number;
+  y: number;
+  z: number;
+  radius: number;
+  label: string;
+};
+
+export type RosaryBounds = {
+  minX: number;
+  maxX: number;
+  minY: number;
+  maxY: number;
+  width: number;
+  height: number;
+};
+
+export type RosaryLayout = {
+  model: RosaryModel;
+  nodes: RosaryNode[];
+  edges: [number, number][];
+  bounds: RosaryBounds;
+};
+
+export function rosaryModelFor(kind: RosaryKind): RosaryModel {
+  return kind === "anglican" ? "anglican" : "five-decade";
+}
+
+function centerLayout(
+  model: RosaryModel,
+  rawNodes: RosaryNode[],
+  edges: [number, number][],
+): RosaryLayout {
+  let minX = Infinity;
+  let maxX = -Infinity;
+  let minY = Infinity;
+  let maxY = -Infinity;
+
+  for (const n of rawNodes) {
+    const padX = n.kind === "cross" || n.kind === "crucifix" ? 0.38 : n.radius;
+    const padY =
+      n.kind === "cross" || n.kind === "crucifix" ? 0.6 : n.kind === "medal" ? 0.27 : n.radius;
+    if (n.x - padX < minX) minX = n.x - padX;
+    if (n.x + padX > maxX) maxX = n.x + padX;
+    if (n.y - padY < minY) minY = n.y - padY;
+    if (n.y + padY > maxY) maxY = n.y + padY;
+  }
+
+  const shiftX = (minX + maxX) / 2;
+  const shiftY = (minY + maxY) / 2;
+  const nodes = rawNodes.map((n) => ({
+    ...n,
+    x: n.x - shiftX,
+    y: n.y - shiftY,
+  }));
+
+  const bounds: RosaryBounds = {
+    minX: minX - shiftX,
+    maxX: maxX - shiftX,
+    minY: minY - shiftY,
+    maxY: maxY - shiftY,
+    width: maxX - minX,
+    height: maxY - minY,
+  };
+
+  return { model, nodes, edges, bounds };
+}
+
+function sampleClosedCurve(
+  pointAt: (u: number) => [number, number, number],
+  samples = 1024,
+): { cumulative: number[]; points: [number, number, number][]; total: number } {
+  const points: [number, number, number][] = [];
+  const cumulative: number[] = [0];
+  let total = 0;
+
+  for (let i = 0; i <= samples; i++) {
+    const p = pointAt(i / samples);
+    points.push(p);
+    if (i > 0) {
+      const prev = points[i - 1]!;
+      total += Math.hypot(p[0] - prev[0], p[1] - prev[1], p[2] - prev[2]);
+      cumulative.push(total);
+    }
+  }
+  return { cumulative, points, total };
+}
+
+function pointAtArcFraction(
+  curve: { cumulative: number[]; points: [number, number, number][]; total: number },
+  fraction: number,
+): [number, number, number] {
+  const target = ((fraction % 1) + 1) % 1 * curve.total;
+  const { cumulative, points } = curve;
+  let lo = 0;
+  let hi = cumulative.length - 1;
+  while (lo + 1 < hi) {
+    const mid = (lo + hi) >> 1;
+    if (cumulative[mid]! <= target) lo = mid;
+    else hi = mid;
+  }
+  const segLen = cumulative[hi]! - cumulative[lo]!;
+  const t = segLen > 0 ? (target - cumulative[lo]!) / segLen : 0;
+  const a = points[lo]!;
+  const b = points[hi]!;
+  return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+}
+
+function buildAnglicanLayout(): RosaryLayout {
+  const rx = 2.15;
+  const ry = 2.25;
+  const cy = 0.85;
+
+  // Slightly wider breathing gaps flanking each of the four cruciform beads.
+  const gapWeight = 1.48;
+  const weekStepWeight = 1.0;
+  const quadrantWeight = 2 * gapWeight + 6 * weekStepWeight;
+  const totalWeight = 4 * quadrantWeight;
+
+  const curve = sampleClosedCurve((u) => {
+    const theta = -Math.PI / 2 - u * Math.PI * 2;
+    const x = rx * Math.cos(theta);
+    const y = cy + ry * Math.sin(theta);
+    const z = 0.04 * Math.cos(theta * 2);
+    return [x, y, z];
+  });
+
+  const nodes: RosaryNode[] = [
+    { index: 0, kind: "cross", x: 0, y: -3.12, z: 0.02, radius: 0.42, label: "The Cross" },
+    { index: 1, kind: "invitatory", x: 0, y: -2.12, z: 0.01, radius: 0.18, label: "The Invitatory" },
+  ];
+
+  let cursor = 0;
+  for (let w = 1; w <= 4; w++) {
+    const [cx, cY, cz] = pointAtArcFraction(curve, cursor / totalWeight);
+    nodes.push({
+      index: nodes.length,
+      kind: "cruciform",
+      x: cx,
+      y: cY,
+      z: cz,
+      radius: 0.21,
+      label: `Cruciform ${w}`,
+    });
+    cursor += gapWeight;
+
+    for (let i = 1; i <= 7; i++) {
+      const [wx, wy, wz] = pointAtArcFraction(curve, cursor / totalWeight);
+      nodes.push({
+        index: nodes.length,
+        kind: "week",
+        x: wx,
+        y: wy,
+        z: wz,
+        radius: 0.145,
+        label: `Week ${w}, bead ${i}`,
+      });
+      cursor += i < 7 ? weekStepWeight : gapWeight;
+    }
+  }
+
+  const edges: [number, number][] = [
+    [0, 1],
+    [1, 2],
+  ];
+  for (let i = 2; i < 33; i++) {
+    edges.push([i, i + 1]);
+  }
+  edges.push([33, 2]);
+
+  return centerLayout("anglican", nodes, edges);
+}
+
+function buildFiveDecadeLayout(): RosaryLayout {
+  const rx = 2.4;
+  const ry = 2.6;
+  const cy = 1.25;
+
+  // Draped teardrop oval rising smoothly from the centerpiece medal at bottom.
+  const curve = sampleClosedCurve((u) => {
+    const theta = -Math.PI / 2 - u * Math.PI * 2;
+    const s = (1 - Math.sin(theta)) * 0.5; // 0 at top, 1 at bottom medal
+    const taper = 1 - 0.17 * Math.pow(s, 1.45);
+    const x = rx * Math.cos(theta) * taper;
+    const y = cy + ry * Math.sin(theta);
+    const z = 0.035 * Math.cos(theta * 2);
+    return [x, y, z];
+  });
+
+  const medalY = cy - ry;
+
+  // Pendant tail: Crucifix (0) -> OF 1 (1) -> 3 HMs (2, 3, 4) -> OF 2 / Decade 1 OF (5) -> Medal (6)
+  const nodes: RosaryNode[] = [
+    { index: 0, kind: "crucifix", x: 0, y: medalY - 2.86, z: 0.02, radius: 0.44, label: "The Crucifix" },
+    { index: 1, kind: "large", x: 0, y: medalY - 1.92, z: 0.01, radius: 0.135, label: "Opening Our Father" },
+    { index: 2, kind: "small", x: 0, y: medalY - 1.5, z: 0.01, radius: 0.095, label: "Hail Mary for Faith" },
+    { index: 3, kind: "small", x: 0, y: medalY - 1.25, z: 0.01, radius: 0.095, label: "Hail Mary for Hope" },
+    { index: 4, kind: "small", x: 0, y: medalY - 1.0, z: 0.01, radius: 0.095, label: "Hail Mary for Charity" },
+    { index: 5, kind: "large", x: 0, y: medalY - 0.58, z: 0.01, radius: 0.135, label: "First Decade Our Father" },
+    { index: 6, kind: "medal", x: 0, y: medalY, z: 0.02, radius: 0.22, label: "The Centerpiece Medal" },
+  ];
+
+  // Loop intervals: 55 edges around from Medal (6) -> 7..60 -> Medal (6).
+  // Weights give extra chain breathing room around each Our Father bead and the centerpiece medal.
+  const smallStep = 1.0;
+  const largeGap = 1.85;
+  const medalGap = 2.25;
+
+  // Build ordered loop node descriptors (54 beads: nodes 7..60) with step weights before each bead.
+  type LoopItem = { kind: "small" | "large"; label: string; gapBefore: number };
+  const loopItems: LoopItem[] = [];
+  for (let d = 1; d <= 5; d++) {
+    if (d > 1) {
+      loopItems.push({
+        kind: "large",
+        label: `Decade ${d} Our Father`,
+        gapBefore: largeGap,
+      });
+    }
+    for (let i = 1; i <= 10; i++) {
+      loopItems.push({
+        kind: "small",
+        label: `Decade ${d}, Hail Mary ${i}`,
+        gapBefore: i === 1 ? (d === 1 ? medalGap : largeGap) : smallStep,
+      });
+    }
+  }
+
+  const totalWeight = loopItems.reduce((sum, item) => sum + item.gapBefore, 0) + medalGap;
+  let cursor = 0;
+
+  for (const item of loopItems) {
+    cursor += item.gapBefore;
+    const [x, y, z] = pointAtArcFraction(curve, cursor / totalWeight);
+    nodes.push({
+      index: nodes.length,
+      kind: item.kind,
+      x,
+      y,
+      z,
+      radius: item.kind === "large" ? 0.135 : 0.095,
+      label: item.label,
+    });
+  }
+
+  const edges: [number, number][] = [
+    [0, 1],
+    [1, 2],
+    [2, 3],
+    [3, 4],
+    [4, 5],
+    [5, 6],
+  ];
+  for (let i = 6; i < 60; i++) {
+    edges.push([i, i + 1]);
+  }
+  edges.push([60, 6]);
+
+  return centerLayout("five-decade", nodes, edges);
+}
+
+const ANGLICAN_LAYOUT = buildAnglicanLayout();
+const FIVE_DECADE_LAYOUT = buildFiveDecadeLayout();
+
+/** Returns the deterministic 3D physical bead layout for the Anglican (34) or five-decade (61) rosary. */
+export function rosaryLayout(model: RosaryModel): RosaryLayout {
+  return model === "anglican" ? ANGLICAN_LAYOUT : FIVE_DECADE_LAYOUT;
+}
+
+/** Maps a prayer step index in `steps` to its physical node index in `rosaryLayout(rosaryModelFor(kind))`. */
+export function stepToNodeIndex(
+  kind: RosaryKind,
+  steps: readonly RosaryStep[],
+  stepIndex: number,
+): number {
+  if (steps.length === 0) return 0;
+  const clamped = Math.max(0, Math.min(steps.length - 1, stepIndex));
+  const step = steps[clamped]!;
+
+  if (kind === "anglican") {
+    if (step.bead === "cross") return 0;
+    if (step.bead === "invitatory") return 1;
+    const week = step.decade ?? 1;
+    const base = 2 + (week - 1) * 8;
+    if (step.bead === "cruciform") return base;
+    if (step.bead === "week") return base + (step.hailIndex ?? 1);
+    return 0;
+  }
+
+  // Five-decade (both Pre-Trent and Trent).
+  switch (step.id) {
+    case "sign-open":
+    case "creed":
+    case "sign-close":
+      return 0;
+    case "of-open":
+      return 1;
+    case "hm-faith":
+      return 2;
+    case "hm-hope":
+      return 3;
+    case "hm-charity":
+      return 4;
+    case "gb-open":
+    case "d1-of":
+      return 5;
+    case "hail-holy-queen":
+    case "collect":
+    case "st-michael":
+      return 6;
+    default:
+      break;
+  }
+
+  const decade = step.decade ?? 0;
+  if (decade >= 1 && decade <= 5) {
+    if (step.id === `d${decade}-of`) {
+      return decade === 1 ? 5 : 6 + (decade - 1) * 11;
+    }
+    if (step.bead === "small" && step.hailIndex && step.hailIndex >= 1 && step.hailIndex <= 10) {
+      return 7 + (decade - 1) * 11 + (step.hailIndex - 1);
+    }
+    if (step.id === `d${decade}-gb` || step.id === `d${decade}-fatima`) {
+      return decade < 5 ? 6 + decade * 11 : 6;
+    }
+  }
+
+  return 0;
+}
+
+/** Maps a clicked/selected physical node index back to the primary prayer step index on that node. */
+export function nodeToStepIndex(
+  kind: RosaryKind,
+  steps: readonly RosaryStep[],
+  nodeIndex: number,
+): number {
+  if (steps.length === 0) return 0;
+
+  const findId = (id: string): number => {
+    const idx = steps.findIndex((s) => s.id === id);
+    return idx >= 0 ? idx : 0;
+  };
+
+  if (kind === "anglican") {
+    if (nodeIndex <= 0) return findId("a-cross");
+    if (nodeIndex === 1) return findId("a-inv");
+    if (nodeIndex >= 2 && nodeIndex <= 33) {
+      const offset = nodeIndex - 2;
+      const week = Math.floor(offset / 8) + 1;
+      const rem = offset % 8;
+      return rem === 0 ? findId(`a-cf${week}`) : findId(`a-w${week}-${rem}`);
+    }
+    return 0;
+  }
+
+  // Five-decade (both Pre-Trent and Trent).
+  if (nodeIndex <= 0) return findId("sign-open");
+  if (nodeIndex === 1) return findId("of-open");
+  if (nodeIndex === 2) return findId("hm-faith");
+  if (nodeIndex === 3) return findId("hm-hope");
+  if (nodeIndex === 4) return findId("hm-charity");
+  if (nodeIndex === 5) return findId("d1-of");
+  if (nodeIndex === 6) {
+    const queen = steps.findIndex((s) => s.id === "hail-holy-queen");
+    return queen >= 0 ? queen : findId("collect");
+  }
+  if (nodeIndex >= 7 && nodeIndex <= 60) {
+    const offset = nodeIndex - 7;
+    const decade = Math.floor(offset / 11) + 1;
+    const pos = offset % 11;
+    if (pos < 10) return findId(`d${decade}-hm${pos + 1}`);
+    return findId(`d${decade + 1}-of`);
+  }
+  return 0;
+}
+
+/**
+ * Physical node indices already prayed prior to `stepIndex`, excluding the
+ * currently active node so progress around the loop stays clear at a glance.
+ */
+export function passedNodeIndices(
+  kind: RosaryKind,
+  steps: readonly RosaryStep[],
+  stepIndex: number,
+): Set<number> {
+  const passed = new Set<number>();
+  if (steps.length === 0 || stepIndex <= 0) return passed;
+  const clamped = Math.max(0, Math.min(steps.length - 1, stepIndex));
+  const active = stepToNodeIndex(kind, steps, clamped);
+  for (let i = 0; i < clamped; i++) {
+    const node = stepToNodeIndex(kind, steps, i);
+    if (node !== active) passed.add(node);
+  }
+  return passed;
+}

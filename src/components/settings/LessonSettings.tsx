@@ -142,8 +142,10 @@ function OfficeReadingCard() {
           </div>
           <p className="mt-2 text-xs leading-snug text-muted">
             Traditional keeps the Fathers with the Reformers and the classic High Church divines on
-            Sundays and holy days. Anglo-Catholic keeps the Fathers with the Caroline and Oxford divines
-            on those days. On ordinary weekdays both share the same commentaries on the psalms.
+            Sundays and holy days, and keeps Calvin among the weekday psalm commentaries.
+            Anglo-Catholic keeps the Fathers with the Caroline and Oxford divines on Sundays and
+            holy days, and replaces Calvin’s weekday psalm commentaries with the Fathers and High
+            Church divines while sharing the rest.
           </p>
         </div>
       ) : null}

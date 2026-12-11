@@ -52,9 +52,10 @@ export type Block =
   | { kind: "source"; text: string }
   /**
    * Said in full, with a large first letter. `space` is the room about it, if more than its heading's. `asSet`
-   * keeps the text's own line ends, and the space after a first word of one letter.
+   * keeps the text's own line ends, and the space after a first word of one letter. `paragraphs` splits the
+   * text on blank lines so later paragraphs clear a floated drop capital.
    */
-  | { kind: "said"; text: string; space?: "apart" | "wide"; asSet?: true }
+  | { kind: "said"; text: string; space?: "apart" | "wide"; asSet?: true; paragraphs?: true }
   /** A bidding, such as “Let us pray.” */
   | { kind: "bidding"; text: string }
   | { kind: "antiphon"; text: string }

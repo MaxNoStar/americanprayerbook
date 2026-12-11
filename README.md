@@ -65,7 +65,7 @@ analytics; the settings stay in the browser, and nothing is sent anywhere.
         <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/rosary-anglican-dark.png">
         <img src="docs/screenshots/rosary-anglican.png" alt="The Anglican rosary at the fourth bead of the first week">
       </picture>
-      <br><sub><b>The Rosary.</b> The Anglican rosary of thirty-three beads, and the Pre-Trent and Trent forms.</sub>
+      <br><sub><b>The Rosary.</b> The Anglican rosary of thirty-three beads, and the Pre-Trent and Trent forms, with interactive three-dimensional beads or the classic flat layout.</sub>
     </td>
     <td width="50%">
       <picture>
@@ -115,8 +115,8 @@ analytics; the settings stay in the browser, and nothing is sent anywhere.
 | **The year** | The Church year reckoned for any date, with the red-letter days, the fasts and the Ember Days, and a devotional kalendar of 118 saints' days. |
 | **The Bible** | The King James Version and the World English Bible, both with the Apocrypha, by the day's lessons or straight through. |
 | **The Hymnal** | *The Hymnal, 1916*: 563 hymns in 80 sections, with a hymn before Benedictus and Magnificat. |
-| **The Rosary** | Three forms: Anglican, Pre-Trent and Trent, with the Joyful, Sorrowful, Glorious and Luminous mysteries. |
-| **The library** | The Thirty-nine Articles, the 33 Homilies, six confessions of the Reformation, and 197 Readings for the office. |
+| **The Rosary** | Three forms (Anglican, Pre-Trent and Trent) with the Joyful, Sorrowful, Glorious and Luminous mysteries, prayed with interactive three-dimensional beads or the classic flat layout. |
+| **The library** | The Thirty-nine Articles, the 33 Homilies, six confessions of the Reformation, and 212 Readings for the office. |
 | **The reader** | Any passage shown one word at a time, in parchment, night or lamplight colors. |
 | **Offline** | Every text may be saved on the device and prayed with no connection at all. |
 | **Private** | No account, no analytics and no cookie. The settings and prayer lists stay in the browser. |
@@ -212,7 +212,12 @@ Three forms, each prayed bead by bead. The Anglican rosary has thirty-three
 beads, with the Trisagion on the cruciforms and the Jesus Prayer on the weeks.
 The Pre-Trent rosary has the older Hail Mary, which ends at the Holy Name. The
 Rosary of Trent has the full Hail Mary, the Fatima prayer and Hail, holy Queen.
-The prayers may be begun again at any point, or taken up at a chosen mystery.
+The beads are shown in three dimensions by default, with separate models for
+the Anglican rosary and the five-decade rosary; any bead may be tapped to move
+there or dragged on screen, and its color, finish (marble, solid, wood or
+pearl) and metal (silver or brass) may be chosen in Settings, or switched to
+the classic flat layout. The prayers may be begun again at any point, or taken
+up at a chosen mystery.
 
 <img src="docs/screenshots/rosary-trent.png" width="640" alt="The Rosary of Trent at the first Glorious mystery">
 
@@ -225,12 +230,13 @@ two Books of Homilies in the English of 1687, and the Augsburg Confession, the
 Scots Confession, the Heidelberg Catechism, the Canons of Dort, and the
 Westminster Confession of Faith and Shorter Catechism.
 
-It also holds the Readings: 197 passages from Augustine, Chrysostom, Leo,
+It also holds the Readings: 212 passages from Augustine, Chrysostom, Leo,
 Luther, Calvin, Latimer, Andrewes, Keble, Newman, Pusey, Wesley and others.
 When the Reading is turned on it follows the Creed: on Sundays and holy days a
 homily on the Gospel of the day, chosen in Settings under **Reading tradition**
-(**Traditional** or **Anglo-Catholic**), and on other days a shared commentary
-on one of the psalms appointed.
+(**Traditional** or **Anglo-Catholic**), and on other days a commentary on one
+of the psalms appointed, where Anglo-Catholic replaces Calvin's psalm
+commentaries with the Fathers and High Church divines while sharing the rest.
 
 <img src="docs/screenshots/office-reading.png" width="640" alt="A Reading after the Creed at Morning Prayer">
 
@@ -262,8 +268,9 @@ the rubrics, the lay reader and the prayer lists as they were. Below them, the
 settings choose the Bible, the table of lessons, the psalm cycle and text, the
 propers, the devotional kalendar, the Reading and its tradition; whether the rubrics, the long
 exhortation, the Marian anthem and the hymns are shown; the lay reader's form;
-the size of the type; and a light, dark or automatic theme. They are kept in
-this browser alone.
+the size of the type; a light, dark or automatic theme; the RSVP reader; and
+the Rosary display, bead color, bead finish and metal. They are kept in this
+browser alone.
 
 <img src="docs/screenshots/settings-office.png" width="640" alt="The Office text settings">
 

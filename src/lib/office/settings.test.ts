@@ -19,6 +19,10 @@ test("unknown preference values fall back instead of being trusted", () => {
   assert.equal(sanitizeSettings({ creed: "athanasian" }).creed, "apostles");
   assert.equal(sanitizeSettings({ readingTradition: "broad" }).readingTradition, "traditional");
   assert.equal(sanitizeSettings({ rsvpTheme: "neon" }).rsvpTheme, "parchment");
+  assert.equal(sanitizeSettings({ rosaryView: "flat" }).rosaryView, "beads");
+  assert.equal(sanitizeSettings({ rosaryColor: "gold" }).rosaryColor, "blue");
+  assert.equal(sanitizeSettings({ rosaryFinish: "glass" }).rosaryFinish, "marble");
+  assert.equal(sanitizeSettings({ rosaryMetal: "iron" }).rosaryMetal, "silver");
 });
 
 test("recognised values are kept", () => {
@@ -32,6 +36,10 @@ test("recognised values are kept", () => {
     showRubrics: false,
     hymns: false,
     layReader: true,
+    rosaryView: "classic",
+    rosaryColor: "garnet",
+    rosaryFinish: "wood",
+    rosaryMetal: "brass",
   });
   assert.equal(s.lectionary, "1662");
   assert.equal(s.translation, "web");
@@ -42,6 +50,10 @@ test("recognised values are kept", () => {
   assert.equal(s.showRubrics, false);
   assert.equal(s.hymns, false);
   assert.equal(s.layReader, true);
+  assert.equal(s.rosaryView, "classic");
+  assert.equal(s.rosaryColor, "garnet");
+  assert.equal(s.rosaryFinish, "wood");
+  assert.equal(s.rosaryMetal, "brass");
 });
 
 test("booleans are not coerced from strings or numbers", () => {
@@ -66,6 +78,10 @@ test("junk, null and missing input all give the defaults", () => {
     assert.equal(s.rsvpWpm, 300);
     // The office is said as a Priest says it unless a lay reader is chosen.
     assert.equal(s.layReader, false);
+    assert.equal(s.rosaryView, "beads");
+    assert.equal(s.rosaryColor, "blue");
+    assert.equal(s.rosaryFinish, "marble");
+    assert.equal(s.rosaryMetal, "silver");
   }
 });
 
@@ -120,6 +136,10 @@ test("the 1928 office defaults apply 1928 tables and full office without overrid
     fontSize: "lg",
     rsvpWpm: 450,
     rsvpTheme: "lamp",
+    rosaryView: "classic",
+    rosaryColor: "garnet",
+    rosaryFinish: "wood",
+    rosaryMetal: "brass",
   });
 
   for (const psalter of ["1928", "30day"] as const) {
@@ -151,6 +171,10 @@ test("the 1928 office defaults apply 1928 tables and full office without overrid
     assert.equal(applied.fontSize, "lg");
     assert.equal(applied.rsvpWpm, 450);
     assert.equal(applied.rsvpTheme, "lamp");
+    assert.equal(applied.rosaryView, "classic");
+    assert.equal(applied.rosaryColor, "garnet");
+    assert.equal(applied.rosaryFinish, "wood");
+    assert.equal(applied.rosaryMetal, "brass");
     // Changing an in-office 1928 choice keeps the preset matched.
     assert.equal(matchesRubric1928({ ...applied, creed: "apostles" }, psalter), true);
     assert.equal(matchesRubric1928({ ...applied, afterCollects: "both" }, psalter), true);

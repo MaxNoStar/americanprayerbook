@@ -310,8 +310,9 @@ shot(["rosary-anglican", "rosary-anglican-dark", "rosary-pre-trent", "rosary-tre
     ["rosary-trent", "/rosary?form=trent&set=glorious", false, 11],
   ]) {
     const page = await open(path, { dark });
+    await page.locator("canvas").waitFor({ timeout: 5000 }).catch(() => {});
     for (let i = 0; i < beads; i++) await page.keyboard.press("ArrowRight");
-    await page.waitForTimeout(400);
+    await page.waitForTimeout(800);
     await view(page, name);
     await close(page);
   }
@@ -378,7 +379,7 @@ shot(["settings-lessons", "settings-optional", "settings-office", "settings-pray
   "settings-offline", "settings-updates"], async () => {
   // A window tall enough that the whole panel shows without scrolling it.
   const page = await open(ADVENT, {
-    viewport: { width: 1280, height: 4000 },
+    viewport: { width: 1280, height: 4800 },
     settings: { officeReading: "both", intercessions: PRAYERS, thanksgivings: THANKS },
   });
   await page.getByRole("button", { name: "Settings" }).first().click();

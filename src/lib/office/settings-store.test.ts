@@ -39,6 +39,10 @@ const CHANGED: Settings = {
   fontSize: "lg",
   rsvpWpm: 450,
   rsvpTheme: "lamp",
+  rosaryView: "classic",
+  rosaryColor: "garnet",
+  rosaryFinish: "wood",
+  rosaryMetal: "brass",
 };
 
 function stored(): { state: Record<string, unknown>; version: number } {
@@ -91,6 +95,10 @@ test("patching a 1928 preset updates stored rubric settings while keeping in-off
   assert.equal(state.readingTradition, CHANGED.readingTradition);
   assert.deepEqual(state.intercessions, CHANGED.intercessions);
   assert.deepEqual(state.thanksgivings, CHANGED.thanksgivings);
+  assert.equal(state.rosaryView, CHANGED.rosaryView);
+  assert.equal(state.rosaryColor, CHANGED.rosaryColor);
+  assert.equal(state.rosaryFinish, CHANGED.rosaryFinish);
+  assert.equal(state.rosaryMetal, CHANGED.rosaryMetal);
   assert.equal(stored().state.psalter, "1928");
   assert.equal(stored().state.devotionalKalendar, false);
   assert.equal(stored().state.hymns, false);

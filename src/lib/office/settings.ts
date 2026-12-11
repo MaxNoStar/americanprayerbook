@@ -86,6 +86,10 @@ const SPEC = {
   fontSize: oneOf("md", ["sm", "md", "lg"]),
   rsvpWpm: int(300, 100, 500),
   rsvpTheme: oneOf("parchment", ["parchment", "night", "lamp"]),
+  rosaryView: oneOf("beads", ["beads", "classic"]),
+  rosaryColor: oneOf("blue", ["blue", "ivory", "garnet", "violet", "forest", "walnut", "obsidian", "rose"]),
+  rosaryFinish: oneOf("marble", ["marble", "solid", "wood", "pearl"]),
+  rosaryMetal: oneOf("silver", ["silver", "brass"]),
 } satisfies { [K in keyof Settings]: Field<Settings[K]> };
 
 const KEYS = Object.keys(SPEC) as (keyof Settings)[];

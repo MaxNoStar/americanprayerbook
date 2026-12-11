@@ -257,7 +257,7 @@ function creed({ settings, rubric }: Context): Block[] {
       kind: "said",
       text: settings.creed === "nicene" ? L.NICENE_CREED : L.APOSTLES_CREED,
       space: "apart",
-      asSet: true,
+      paragraphs: true,
     },
   ];
 }

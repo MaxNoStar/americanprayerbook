@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from "react";
 import { ChevronDown, ChevronLeft, ChevronRight, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/ui/page-header";
@@ -19,6 +19,8 @@ import type { RosaryKind, RosarySet } from "@/lib/office/types";
 import { overlayOpen } from "@/lib/ui-store";
 import { cn } from "@/lib/utils";
 
+const RosaryCanvas = lazy(() => import("./RosaryCanvas"));
+
 const KINDS: SegmentedOption<RosaryKind>[] = [
   { id: "anglican", label: "Anglican" },
   { id: "five-decade", label: "Pre-Trent" },
@@ -38,6 +40,7 @@ export function RosaryView({
 }) {
   const [jumpOpen, setJumpOpen] = useState(false);
   const [step, setStep] = useState(0);
+  const [webglFailed, setWebglFailed] = useState(false);
 
   const steps = useMemo(() => {
     if (kind === "anglican") return anglicanSteps();
@@ -82,12 +85,21 @@ export function RosaryView({
   const atStart = step === 0;
   const fs = useFontSizeClass();
   const showRubrics = useOfficeStore((s) => s.showRubrics);
+  const rosaryView = useOfficeStore((s) => s.rosaryView);
+  const rosaryColor = useOfficeStore((s) => s.rosaryColor);
+  const rosaryFinish = useOfficeStore((s) => s.rosaryFinish);
+  const rosaryMetal = useOfficeStore((s) => s.rosaryMetal);
   const activeMark = landmarks.length ? activeLandmarkId(step, landmarks) : "";
+  const show3d = rosaryView === "beads" && !webglFailed;
 
-  function jumpTo(index: number) {
+  const jumpTo = useCallback((index: number) => {
     setStep(index);
     setJumpOpen(false);
-  }
+  }, []);
+
+  const handleFallback = useCallback(() => {
+    setWebglFailed(true);
+  }, []);
 
   return (
     <div className="rosary-page text-ink">
@@ -141,45 +153,46 @@ export function RosaryView({
         </div>
       </PageHeader>
 
-      <main className={cn("flex-1 min-h-0 overflow-y-auto office-prose mx-auto w-full max-w-2xl px-5 py-6", fs)}>
-        {atStart ? (
-          <p className="mb-8 font-ui text-xs text-muted leading-snug text-center">
-            {kind === "anglican"
-              ? "The beads are the Cross, an invitatory bead, four cruciforms and four weeks of seven. The Trisagion is said on the cruciforms, and the Jesus Prayer on the weeks."
-              : kind === "trent"
-                ? "The Hail Mary is the full form fixed by the time of Trent. The Glorious mysteries close with the Assumption and the Coronation, and the Luminous mysteries may also be said. The Fatima prayer follows each Glory be. Hail, holy Queen follows the decades."
-                : "In the Pre-Trent rosary the Hail Mary ends at the Holy Name, and the last Glorious mysteries are the Communion of Saints and the coming of the new heaven and the new earth."}
-          </p>
-        ) : null}
-        {current.mystery ? (
-          <div className="mb-6 text-center">
-            <p className="font-ui text-xs tracking-widest uppercase text-rubric mb-1">
-              {current.decade ? `${ordinal(current.decade)} Mystery` : ""}
-            </p>
-            <h2 className="font-display text-2xl text-balance">{current.mystery.title}</h2>
-            <p className="mt-1 font-ui text-xs tracking-wide text-muted">Fruit: {current.mystery.fruit}</p>
-            <p className="mt-3 text-ink-soft italic">{current.mystery.verse}</p>
-            <p className="mt-1 font-ui text-xs text-muted">{current.mystery.ref}</p>
+      {show3d ? (
+        <main className="flex-1 min-h-0 flex flex-col md:flex-row overflow-hidden">
+          <div className="h-[44%] md:h-full md:w-[54%] shrink-0 border-b border-rule/50 md:border-b-0 md:border-r">
+            <Suspense fallback={<div className="h-full w-full" aria-hidden />}>
+              <RosaryCanvas
+                kind={kind}
+                steps={steps}
+                stepIndex={step}
+                color={rosaryColor}
+                finish={rosaryFinish}
+                metal={rosaryMetal}
+                onSelectStep={jumpTo}
+                onFallback={handleFallback}
+              />
+            </Suspense>
           </div>
-        ) : null}
+          <div className={cn("flex-1 min-h-0 md:w-[46%] overflow-y-auto office-prose", fs)}>
+            <div className="flex flex-col min-h-full mx-auto w-full max-w-xl px-5 py-5 md:px-8 md:py-8">
+              <div className="my-auto">
+                <IntroNote atStart={atStart} kind={kind} className="mb-6" />
+                <MysteryCard current={current} />
+                <PrayerCard current={current} showRubrics={showRubrics} />
+              </div>
+            </div>
+          </div>
+        </main>
+      ) : (
+        <main className={cn("flex-1 min-h-0 overflow-y-auto office-prose mx-auto w-full max-w-2xl px-5 py-6", fs)}>
+          <IntroNote atStart={atStart} kind={kind} className="mb-8" />
+          <MysteryCard current={current} />
 
-        {kind === "anglican" ? (
-          <AnglicanBeads steps={steps} index={step} />
-        ) : (
-          <DecadeBeads step={current} />
-        )}
+          {kind === "anglican" ? (
+            <AnglicanBeads steps={steps} index={step} />
+          ) : (
+            <DecadeBeads step={current} />
+          )}
 
-        <section className="mt-8" aria-live="polite">
-          <p className="font-ui text-xs tracking-[0.14em] uppercase text-rubric mb-2 text-center">
-            {current.label}
-          </p>
-          {current.rubric && showRubrics ? <p className="rubric mb-4 text-center">{current.rubric}</p> : null}
-          <p className={cn("whitespace-pre-wrap", current.prayer.length > 200 ? "text-left" : "text-center")}>{current.prayer}</p>
-          {current.response ? (
-            <p className="mt-3 italic text-ink-soft text-center">{current.response}</p>
-          ) : null}
-        </section>
-      </main>
+          <PrayerCard current={current} showRubrics={showRubrics} className="mt-8" />
+        </main>
+      )}
 
       <div className="rosary-dock">
         <div className="mx-auto max-w-2xl px-4 h-full flex items-center gap-2">
@@ -407,6 +420,69 @@ function AnglicanBeads({ steps, index }: { steps: RosaryStep[]; index: number })
               : `Week ${week}`}
       </p>
     </div>
+  );
+}
+
+function IntroNote({
+  atStart,
+  kind,
+  className,
+}: {
+  atStart: boolean;
+  kind: RosaryKind;
+  className?: string;
+}) {
+  if (!atStart) return null;
+  return (
+    <p className={cn("font-ui text-xs text-muted leading-snug text-center", className)}>
+      {kind === "anglican"
+        ? "The beads are the Cross, an invitatory bead, four cruciforms and four weeks of seven. The Trisagion is said on the cruciforms, and the Jesus Prayer on the weeks."
+        : kind === "trent"
+          ? "The Hail Mary is the full form fixed by the time of Trent. The Glorious mysteries close with the Assumption and the Coronation, and the Luminous mysteries may also be said. The Fatima prayer follows each Glory be. Hail, holy Queen follows the decades."
+          : "In the Pre-Trent rosary the Hail Mary ends at the Holy Name, and the last Glorious mysteries are the Communion of Saints and the coming of the new heaven and the new earth."}
+    </p>
+  );
+}
+
+function MysteryCard({ current }: { current: RosaryStep }) {
+  if (!current.mystery) return null;
+  return (
+    <div className="mb-6 text-center">
+      <p className="font-ui text-xs tracking-widest uppercase text-rubric mb-1">
+        {current.decade ? `${ordinal(current.decade)} Mystery` : ""}
+      </p>
+      <h2 className="font-display text-2xl text-balance">{current.mystery.title}</h2>
+      <p className="mt-1 font-ui text-xs tracking-wide text-muted">Fruit: {current.mystery.fruit}</p>
+      <p className="mt-3 text-ink-soft italic">{current.mystery.verse}</p>
+      <p className="mt-1 font-ui text-xs text-muted">{current.mystery.ref}</p>
+    </div>
+  );
+}
+
+function PrayerCard({
+  current,
+  showRubrics,
+  className,
+}: {
+  current: RosaryStep;
+  showRubrics: boolean;
+  className?: string;
+}) {
+  return (
+    <section className={className} aria-live="polite">
+      <p className="font-ui text-xs tracking-[0.14em] uppercase text-rubric mb-2 text-center">
+        {current.label}
+      </p>
+      {current.rubric && showRubrics ? <p className="rubric mb-4 text-center">{current.rubric}</p> : null}
+      <div className={cn("space-y-3", current.prayer.length > 200 ? "text-left" : "text-center")}>
+        {current.prayer.split("\n\n").map((paragraph, i) => (
+          <p key={i}>{paragraph}</p>
+        ))}
+      </div>
+      {current.response ? (
+        <p className="mt-3 italic text-ink-soft text-center">{current.response}</p>
+      ) : null}
+    </section>
   );
 }
 

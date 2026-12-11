@@ -535,10 +535,23 @@ test("each choice is followed by what was chosen", () => {
   // The Creed is a setting, and not a choice for the day.
   const creed = (id: Settings["creed"]) =>
     officeDocument(FERIA, "mp", { ...sanitizeSettings({}), creed: id }, FIRST_CHOICES).blocks.find(
-      (b) => b.kind === "said" && b.text.startsWith("I BELIEVE"),
+      (b): b is Extract<Block, { kind: "said" }> => b.kind === "said" && b.text.startsWith("I BELIEVE"),
     );
-  assert.match(JSON.stringify(creed("nicene")), /of one substance with the Father/);
-  assert.match(JSON.stringify(creed("apostles")), /conceived by the Holy Ghost/);
+  const apostles = creed("apostles");
+  const nicene = creed("nicene");
+  assert.ok(apostles && nicene);
+  assert.equal(apostles.paragraphs, true);
+  assert.equal(apostles.asSet, undefined);
+  assert.equal(apostles.space, "apart");
+  assert.equal(apostles.text.split("\n\n").length, 3);
+  assert.match(apostles.text, /conceived by the Holy Ghost/);
+  assert.match(apostles.text.split("\n\n")[2]!, /^I believe in the Holy Ghost/);
+  assert.equal(nicene.paragraphs, true);
+  assert.equal(nicene.asSet, undefined);
+  assert.equal(nicene.space, "apart");
+  assert.equal(nicene.text.split("\n\n").length, 3);
+  assert.match(nicene.text, /of one substance with the Father/);
+  assert.match(nicene.text.split("\n\n")[2]!, /^And I believe in the Holy Ghost/);
 });
 
 test("on every day of the year, both offices keep their order", () => {

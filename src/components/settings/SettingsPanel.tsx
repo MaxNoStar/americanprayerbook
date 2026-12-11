@@ -7,6 +7,7 @@ import { LessonSettings } from "./LessonSettings";
 import { Notices } from "./Notices";
 import { OfficeSettings } from "./OfficeSettings";
 import { OfflineSection } from "./OfflineSection";
+import { RosarySettings } from "./RosarySettings";
 import { RubricPresets } from "./RubricPresets";
 import { UpdatePrompt } from "./UpdatePrompt";
 import { UpdatesSection } from "./UpdatesSection";
@@ -33,6 +34,7 @@ export function SettingsPanel() {
           <LessonSettings />
           <OfficeSettings />
           <AppearanceSettings />
+          <RosarySettings />
           <Notices />
           <OfflineSection offline={offline} />
           <UpdatesSection offline={offline} />
