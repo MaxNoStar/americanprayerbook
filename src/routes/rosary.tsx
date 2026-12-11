@@ -1,6 +1,9 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { RosaryView } from "@/components/rosary/RosaryView";
-import { suggestedSet } from "@/data/rosary";
+import {
+  resolveInitialRosaryRoute,
+  saveRosarySelection,
+} from "@/lib/office/rosary-progress";
 import type { RosaryKind, RosarySet } from "@/lib/office/types";
 
 const KINDS: RosaryKind[] = ["anglican", "trent", "five-decade"];
@@ -18,16 +21,23 @@ function Rosary() {
   const { form, set } = Route.useSearch();
   const navigate = useNavigate();
 
-  const kind = form ?? "anglican";
-  // The mystery set follows the day of the week unless one is pinned in the URL.
-  const mysterySet = set ?? suggestedSet(new Date().getDay());
+  const { kind, set: mysterySet } = resolveInitialRosaryRoute(
+    { form, set },
+    new Date().getDay(),
+  );
 
   return (
     <RosaryView
       kind={kind}
       set={mysterySet}
-      onKindChange={(next) => void navigate({ to: "/rosary", search: { form: next, set } })}
-      onSetChange={(next) => void navigate({ to: "/rosary", search: { form, set: next } })}
+      onKindChange={(next) => {
+        saveRosarySelection(next, set);
+        void navigate({ to: "/rosary", search: { form: next, set } });
+      }}
+      onSetChange={(next) => {
+        saveRosarySelection(kind, next);
+        void navigate({ to: "/rosary", search: { form: form ?? kind, set: next } });
+      }}
     />
   );
 }

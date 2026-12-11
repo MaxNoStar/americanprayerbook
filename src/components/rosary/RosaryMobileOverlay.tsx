@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { RosaryStep } from "@/data/rosary";
-import type { RosaryOverlayRect } from "@/lib/office/rosary-beads";
+import type { RosaryOverlayRect, RosarySpotProgress } from "@/lib/office/rosary-beads";
 import { cn } from "@/lib/utils";
 
 export type LoopRect = RosaryOverlayRect;
@@ -21,12 +21,44 @@ function compactRubric(step: RosaryStep): string | undefined {
   return step.rubric;
 }
 
+function SpotDots({
+  progress,
+  className,
+}: {
+  progress?: RosarySpotProgress;
+  className?: string;
+}) {
+  if (!progress || progress.total <= 1) return null;
+  return (
+    <span
+      className={cn("inline-flex items-center justify-center gap-1", className)}
+      aria-label={`Prayer ${progress.index} of ${progress.total} here`}
+    >
+      {Array.from({ length: progress.total }, (_, i) => (
+        <span
+          key={i}
+          aria-hidden="true"
+          className={cn(
+            "size-1.5 rounded-full transition-colors duration-150",
+            i + 1 === progress.index
+              ? "bg-rubric"
+              : i + 1 < progress.index
+                ? "bg-ink-soft/70"
+                : "bg-rule",
+          )}
+        />
+      ))}
+    </span>
+  );
+}
+
 function InlinePrayerContent({
   current,
   rubricText,
   showRubrics,
   docked,
   interactive,
+  spotProgress,
   onOpenModal,
 }: {
   current: RosaryStep;
@@ -34,6 +66,7 @@ function InlinePrayerContent({
   showRubrics: boolean;
   docked: boolean;
   interactive: boolean;
+  spotProgress?: RosarySpotProgress;
   onOpenModal?: () => void;
 }) {
   return (
@@ -57,17 +90,21 @@ function InlinePrayerContent({
         </div>
       ) : null}
       {docked && showRubrics && rubricText ? (
-        <div className="mb-1 flex flex-wrap items-baseline justify-center gap-x-2">
+        <div className="mb-1 flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5">
           <p className="font-ui text-[0.68rem] uppercase tracking-[0.13em] leading-tight text-rubric">
             {current.label}
           </p>
           <p className="rubric text-[0.82em] leading-tight">{rubricText}</p>
+          <SpotDots progress={spotProgress} />
         </div>
       ) : (
         <>
-          <p className="mb-1 font-ui text-[0.68rem] uppercase tracking-[0.13em] leading-tight text-rubric">
-            {current.label}
-          </p>
+          <div className="mb-1 flex items-center justify-center gap-2">
+            <p className="font-ui text-[0.68rem] uppercase tracking-[0.13em] leading-tight text-rubric">
+              {current.label}
+            </p>
+            <SpotDots progress={spotProgress} />
+          </div>
           {showRubrics && rubricText ? (
             <div className="mb-1.5 text-[0.88em]">
               <p className="rubric">{rubricText}</p>
@@ -94,12 +131,14 @@ export function RosaryMobileOverlay({
   loopRect,
   fs,
   showRubrics,
+  spotProgress,
   onOpenModal,
 }: {
   current: RosaryStep;
   loopRect: LoopRect | null;
   fs: string;
   showRubrics: boolean;
+  spotProgress?: RosarySpotProgress;
   onOpenModal: () => void;
 }) {
   const measureRef = useRef<HTMLDivElement | null>(null);
@@ -176,6 +215,7 @@ export function RosaryMobileOverlay({
               showRubrics={showRubrics}
               docked={docked}
               interactive={false}
+              spotProgress={spotProgress}
             />
           </div>
 
@@ -197,6 +237,7 @@ export function RosaryMobileOverlay({
                 showRubrics={showRubrics}
                 docked={docked}
                 interactive={true}
+                spotProgress={spotProgress}
                 onOpenModal={onOpenModal}
               />
             </div>
@@ -212,17 +253,19 @@ export function RosaryMobileOverlay({
                     <span className="block truncate font-display text-[0.95rem] leading-tight text-ink">
                       {current.mystery.title}
                     </span>
-                    <span className="mt-0.5 flex flex-wrap items-baseline gap-x-1.5 font-ui text-xs leading-tight text-ink-soft">
+                    <span className="mt-0.5 flex flex-wrap items-center gap-x-1.5 font-ui text-xs leading-tight text-ink-soft">
                       <span className="font-medium">{current.label}</span>
                       {showRubrics && rubricText ? (
                         <span className="rubric text-[0.78rem]">{rubricText}</span>
                       ) : null}
+                      <SpotDots progress={spotProgress} />
                     </span>
                   </>
                 ) : (
                   <>
-                    <span className="block truncate font-display text-base leading-snug text-ink">
-                      {current.label}
+                    <span className="flex items-center gap-2 font-display text-base leading-snug text-ink">
+                      <span className="truncate">{current.label}</span>
+                      <SpotDots progress={spotProgress} className="shrink-0" />
                     </span>
                     {showRubrics && rubricText ? (
                       <span className="mt-0.5 block truncate text-[0.8rem]">
@@ -289,6 +332,7 @@ export function RosaryMobileOverlay({
                   <span className="rubric">{rubricText}</span>
                 </span>
               ) : null}
+              <SpotDots progress={spotProgress} className="mt-1 shrink-0" />
               <span
                 className={cn(
                   "shrink-0 whitespace-nowrap font-ui uppercase leading-tight text-rubric",

@@ -314,40 +314,130 @@ function buildAnglicanLayout(): RosaryLayout {
   return centerLayout("anglican", nodes, edges);
 }
 
-function buildFiveDecadeLayout(): RosaryLayout {
-  const rx = 2.4;
-  const ry = 2.6;
-  const cy = 1.25;
+export type RosaryStepTarget =
+  | { type: "node"; node: number }
+  | { type: "chain"; from: number; to: number };
 
-  // Draped teardrop oval rising smoothly from the centerpiece medal at bottom.
-  const curve = sampleClosedCurve((u) => {
-    const theta = -Math.PI / 2 - u * Math.PI * 2;
-    const s = (1 - Math.sin(theta)) * 0.5; // 0 at top, 1 at bottom medal
-    const taper = 1 - 0.17 * Math.pow(s, 1.45);
-    const x = rx * Math.cos(theta) * taper;
-    const y = cy + ry * Math.sin(theta);
-    const z = 0.035 * Math.cos(theta * 2);
-    return [x, y, z];
+export type RosarySpotProgress = {
+  index: number;
+  total: number;
+};
+
+function sampleOpenCurve(
+  pointAt: (u: number) => [number, number, number],
+  samples = 1024,
+): { cumulative: number[]; points: [number, number, number][]; total: number } {
+  const points: [number, number, number][] = [];
+  const cumulative: number[] = [0];
+  let total = 0;
+
+  for (let i = 0; i <= samples; i++) {
+    const p = pointAt(i / samples);
+    points.push(p);
+    if (i > 0) {
+      const prev = points[i - 1]!;
+      total += Math.hypot(p[0] - prev[0], p[1] - prev[1], p[2] - prev[2]);
+      cumulative.push(total);
+    }
+  }
+  return { cumulative, points, total };
+}
+
+function pointAtOpenArcFraction(
+  curve: { cumulative: number[]; points: [number, number, number][]; total: number },
+  fraction: number,
+): [number, number, number] {
+  const clamped = Math.max(0, Math.min(1, fraction));
+  const target = clamped * curve.total;
+  const { cumulative, points } = curve;
+  let lo = 0;
+  let hi = cumulative.length - 1;
+  while (lo + 1 < hi) {
+    const mid = (lo + hi) >> 1;
+    if (cumulative[mid]! <= target) lo = mid;
+    else hi = mid;
+  }
+  const segLen = cumulative[hi]! - cumulative[lo]!;
+  const t = segLen > 0 ? (target - cumulative[lo]!) / segLen : 0;
+  const a = points[lo]!;
+  const b = points[hi]!;
+  return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+}
+
+function cubicBezier2D(
+  p0: readonly [number, number],
+  c1: readonly [number, number],
+  c2: readonly [number, number],
+  p3: readonly [number, number],
+  t: number,
+): [number, number] {
+  const mt = 1 - t;
+  const a = mt * mt * mt;
+  const b = 3 * mt * mt * t;
+  const c = 3 * mt * t * t;
+  const d = t * t * t;
+  return [
+    a * p0[0] + b * c1[0] + c * c2[0] + d * p3[0],
+    a * p0[1] + b * c1[1] + c * c2[1] + d * p3[1],
+  ];
+}
+
+function buildFiveDecadeLayout(): RosaryLayout {
+  const medalY = -2.1;
+  const eyeY = medalY + 0.2;
+  const halfW = 3.1;
+  const shoulderY = 4.35;
+  const archTopY = 7.05;
+  const lowerHandle = 1.75;
+  const kappa = 0.5523;
+  const archH = archTopY - shoulderY;
+
+  // Mirrored C1 cubic Bezier loop starting at the medal's upper-left eyelet (-0.105, eyeY),
+  // sweeping up and out at a natural hanging V (~41 deg), rounding the upper crown, and
+  // flowing symmetrically downward into the medal's upper-right eyelet (+0.105, eyeY).
+  const p0: readonly [number, number] = [-0.105, eyeY];
+  const c1: readonly [number, number] = [-1.35, eyeY + 1.08];
+  const shoulder: readonly [number, number] = [-halfW, eyeY + shoulderY];
+  const c2: readonly [number, number] = [-halfW, eyeY + shoulderY - lowerHandle];
+  const c3: readonly [number, number] = [-halfW, eyeY + shoulderY + kappa * archH];
+  const c4: readonly [number, number] = [-halfW * kappa, eyeY + archTopY];
+  const crown: readonly [number, number] = [0, eyeY + archTopY];
+
+  const halfPoint = (s: number): [number, number] => {
+    if (s <= 0.55) {
+      return cubicBezier2D(p0, c1, c2, shoulder, s / 0.55);
+    }
+    return cubicBezier2D(shoulder, c3, c4, crown, (s - 0.55) / 0.45);
+  };
+
+  const curve = sampleOpenCurve((u) => {
+    const z = 0.02 + 0.02 * Math.sin(u * Math.PI) * Math.cos(u * Math.PI * 4);
+    if (u <= 0.5) {
+      const [x, y] = halfPoint(u * 2);
+      return [x, y, z];
+    }
+    const [x, y] = halfPoint((1 - u) * 2);
+    return [-x, y, z];
   });
 
-  const medalY = cy - ry;
-
-  // Pendant tail: Crucifix (0) -> OF 1 (1) -> 3 HMs (2, 3, 4) -> OF 2 / Decade 1 OF (5) -> Medal (6)
+  // Pendant tail hanging straight down from the medal's bottom eyelet to the Crucifix.
+  // Crucifix (0) -> OF 1 (1) -> 3 HMs (2, 3, 4) -> OF 2 / Decade 1 OF (5) -> Medal (6).
   const nodes: RosaryNode[] = [
-    { index: 0, kind: "crucifix", x: 0, y: medalY - 2.86, z: 0.02, radius: 0.44, label: "The Crucifix" },
-    { index: 1, kind: "large", x: 0, y: medalY - 1.92, z: 0.01, radius: 0.135, label: "Opening Our Father" },
-    { index: 2, kind: "small", x: 0, y: medalY - 1.5, z: 0.01, radius: 0.095, label: "Hail Mary for Faith" },
-    { index: 3, kind: "small", x: 0, y: medalY - 1.25, z: 0.01, radius: 0.095, label: "Hail Mary for Hope" },
-    { index: 4, kind: "small", x: 0, y: medalY - 1.0, z: 0.01, radius: 0.095, label: "Hail Mary for Charity" },
-    { index: 5, kind: "large", x: 0, y: medalY - 0.58, z: 0.01, radius: 0.135, label: "First Decade Our Father" },
+    { index: 0, kind: "crucifix", x: 0, y: medalY - 3.36, z: 0.02, radius: 0.44, label: "The Crucifix" },
+    { index: 1, kind: "large", x: 0, y: medalY - 2.44, z: 0.01, radius: 0.135, label: "Opening Our Father" },
+    { index: 2, kind: "small", x: 0, y: medalY - 1.89, z: 0.01, radius: 0.095, label: "Hail Mary for Faith" },
+    { index: 3, kind: "small", x: 0, y: medalY - 1.56, z: 0.01, radius: 0.095, label: "Hail Mary for Hope" },
+    { index: 4, kind: "small", x: 0, y: medalY - 1.23, z: 0.01, radius: 0.095, label: "Hail Mary for Charity" },
+    { index: 5, kind: "large", x: 0, y: medalY - 0.68, z: 0.01, radius: 0.135, label: "First Decade Our Father" },
     { index: 6, kind: "medal", x: 0, y: medalY, z: 0.02, radius: 0.22, label: "The Centerpiece Medal" },
   ];
 
   // Loop intervals: 55 edges around from Medal (6) -> 7..60 -> Medal (6).
-  // Weights give extra chain breathing room around each Our Father bead and the centerpiece medal.
+  // Generous spacing leaves visible metallic chain links between adjacent Hail Mary beads,
+  // with wider chain spans flanking each Our Father bead and the centerpiece medal.
   const smallStep = 1.0;
-  const largeGap = 1.85;
-  const medalGap = 2.25;
+  const largeGap = 1.75;
+  const medalGap = 1.7;
 
   // Build ordered loop node descriptors (54 beads: nodes 7..60) with step weights before each bead.
   type LoopItem = { kind: "small" | "large"; label: string; gapBefore: number };
@@ -374,7 +464,7 @@ function buildFiveDecadeLayout(): RosaryLayout {
 
   for (const item of loopItems) {
     cursor += item.gapBefore;
-    const [x, y, z] = pointAtArcFraction(curve, cursor / totalWeight);
+    const [x, y, z] = pointAtOpenArcFraction(curve, cursor / totalWeight);
     nodes.push({
       index: nodes.length,
       kind: item.kind,
@@ -610,8 +700,111 @@ export function nodeToStepIndex(
 }
 
 /**
+ * Maps a prayer step to its physical resting place on the rosary: either a bead/cross/medal
+ * node, or the chain space between two adjacent nodes (used for the Glory be and Fatima prayer).
+ */
+export function stepTarget(
+  kind: RosaryKind,
+  steps: readonly RosaryStep[],
+  stepIndex: number,
+): RosaryStepTarget {
+  if (steps.length === 0) return { type: "node", node: 0 };
+  const clamped = Math.max(0, Math.min(steps.length - 1, stepIndex));
+  const step = steps[clamped]!;
+
+  if (kind !== "anglican") {
+    if (step.id === "gb-open") {
+      return { type: "chain", from: 4, to: 5 };
+    }
+    const decade = step.decade ?? 0;
+    if (
+      decade >= 1 &&
+      decade <= 5 &&
+      (step.id === `d${decade}-gb` || step.id === `d${decade}-fatima`)
+    ) {
+      return decade < 5
+        ? { type: "chain", from: 6 + decade * 11 - 1, to: 6 + decade * 11 }
+        : { type: "chain", from: 60, to: 6 };
+    }
+  }
+
+  return { type: "node", node: stepToNodeIndex(kind, steps, clamped) };
+}
+
+export function sameStepTarget(a: RosaryStepTarget, b: RosaryStepTarget): boolean {
+  if (a.type !== b.type) return false;
+  return a.type === "node"
+    ? a.node === (b as { type: "node"; node: number }).node
+    : a.from === (b as { type: "chain"; from: number; to: number }).from &&
+        a.to === (b as { type: "chain"; from: number; to: number }).to;
+}
+
+/**
+ * Returns the 1-based position and total count of consecutive steps that share the same
+ * physical bead or chain space (e.g. Glory be and the Fatima prayer on the chain gap, or
+ * Sign of the Cross and Apostles' Creed on the Crucifix).
+ */
+export function stepSpotProgress(
+  kind: RosaryKind,
+  steps: readonly RosaryStep[],
+  stepIndex: number,
+): RosarySpotProgress {
+  if (steps.length === 0) return { index: 1, total: 1 };
+  const clamped = Math.max(0, Math.min(steps.length - 1, stepIndex));
+  const target = stepTarget(kind, steps, clamped);
+  let start = clamped;
+  while (start > 0 && sameStepTarget(stepTarget(kind, steps, start - 1), target)) {
+    start--;
+  }
+  let end = clamped;
+  while (end < steps.length - 1 && sameStepTarget(stepTarget(kind, steps, end + 1), target)) {
+    end++;
+  }
+  return { index: clamped - start + 1, total: end - start + 1 };
+}
+
+/**
+ * Resolves a tap/click on `tappedNodeIndex` into the next step index:
+ * - Tapping the active bead advances by one step.
+ * - While on a chain space (Glory be / Fatima prayer), tapping the bead ahead advances through
+ *   those chain prayers and then onto that bead.
+ * - When the next step moves onto the chain space leading into `tappedNodeIndex`, or directly
+ *   onto `tappedNodeIndex`, advance sequentially so closing prayers are never skipped.
+ * - Any out-of-sequence tap jumps directly to the primary prayer on that bead (e.g. starting
+ *   directly on any Mystery's Our Father bead).
+ */
+export function selectNodeStep(
+  kind: RosaryKind,
+  steps: readonly RosaryStep[],
+  currentStepIndex: number,
+  tappedNodeIndex: number,
+): number {
+  if (steps.length === 0) return 0;
+  const current = Math.max(0, Math.min(steps.length - 1, currentStepIndex));
+  const curTarget = stepTarget(kind, steps, current);
+  const next = Math.min(steps.length - 1, current + 1);
+  const nextTarget = stepTarget(kind, steps, next);
+
+  if (curTarget.type === "node" && curTarget.node === tappedNodeIndex) {
+    return next;
+  }
+  if (curTarget.type === "chain" && curTarget.to === tappedNodeIndex) {
+    return next;
+  }
+  if (next !== current && nextTarget.type === "chain" && nextTarget.to === tappedNodeIndex) {
+    return next;
+  }
+  if (next !== current && nextTarget.type === "node" && nextTarget.node === tappedNodeIndex) {
+    return next;
+  }
+  return nodeToStepIndex(kind, steps, tappedNodeIndex);
+}
+
+/**
  * Physical node indices already prayed prior to `stepIndex`, excluding the
  * currently active node so progress around the loop stays clear at a glance.
+ * On a chain space, the completed decade's 10th Hail Mary is marked passed while
+ * the upcoming Our Father bead (or medal) remains unlit until its prayer begins.
  */
 export function passedNodeIndices(
   kind: RosaryKind,
@@ -621,16 +814,19 @@ export function passedNodeIndices(
   const passed = new Set<number>();
   if (steps.length === 0 || stepIndex <= 0) return passed;
   const clamped = Math.max(0, Math.min(steps.length - 1, stepIndex));
-  const active = stepToNodeIndex(kind, steps, clamped);
+  const active = stepTarget(kind, steps, clamped);
+  const activeNode = active.type === "node" ? active.node : -1;
   for (let i = 0; i < clamped; i++) {
-    const node = stepToNodeIndex(kind, steps, i);
-    if (node !== active) passed.add(node);
+    const t = stepTarget(kind, steps, i);
+    if (t.type === "node" && t.node !== activeNode) {
+      passed.add(t.node);
+    }
   }
   return passed;
 }
 
 export const ROSARY_MIN_ZOOM = 1;
-export const ROSARY_MAX_ZOOM = 2.8;
+export const ROSARY_MAX_ZOOM = 3.8;
 export const ROSARY_ZOOM_DOCK_END = 1.85;
 /** Screen-space vertical NDC where the active bead rests when zoomed in (~68% down from top). */
 export const ROSARY_ZOOM_ACTIVE_NDC_Y = -0.36;
@@ -646,9 +842,9 @@ export type RosaryOverlayRect = ScreenRect & {
   zoomProgress: number;
 };
 
-/** Default one-handed close-up zoom per model so even small five-decade beads are easy to tap. */
+/** Default one-handed close-up zoom per model, preserving comfortable bead size with airy spacing. */
 export function rosaryCloseupZoom(model: RosaryModel): number {
-  return model === "anglican" ? 2.0 : 2.45;
+  return model === "anglican" ? 2.0 : 3.2;
 }
 
 /** Smooth 0..1 transition from overview (zoom <= 1) to top-docked prayer text (zoom >= 1.85). */
@@ -656,6 +852,25 @@ export function rosaryZoomProgress(zoom: number): number {
   if (!Number.isFinite(zoom) || zoom <= ROSARY_MIN_ZOOM) return 0;
   const u = Math.min(1, (zoom - ROSARY_MIN_ZOOM) / (ROSARY_ZOOM_DOCK_END - ROSARY_MIN_ZOOM));
   return u * u * (3 - 2 * u);
+}
+
+/** Rest 2D coordinates for either a physical node or the midpoint of a chain space. */
+export function stepTargetRestPosition(
+  layout: RosaryLayout,
+  target: RosaryStepTarget | number,
+): { x: number; y: number } {
+  if (layout.nodes.length === 0) return { x: 0, y: 0 };
+  if (typeof target === "number") {
+    const n = layout.nodes[target] ?? layout.nodes[0]!;
+    return { x: n.x, y: n.y };
+  }
+  if (target.type === "node") {
+    const n = layout.nodes[target.node] ?? layout.nodes[0]!;
+    return { x: n.x, y: n.y };
+  }
+  const a = layout.nodes[target.from] ?? layout.nodes[0]!;
+  const b = layout.nodes[target.to] ?? a;
+  return { x: (a.x + b.x) * 0.5, y: (a.y + b.y) * 0.5 };
 }
 
 /** Keeps manual panning anchored near the rosary so the beads never drift out of reach. */
@@ -674,23 +889,23 @@ export function clampRosaryCameraTarget(
 }
 
 /**
- * Computes the 3D camera center (x, y) for a given zoom factor so the active bead
- * glides smoothly from the full-rosary overview into the lower thumb zone as zoom increases.
+ * Computes the 3D camera center (x, y) for a given zoom factor so the active bead or chain
+ * space glides smoothly from the full-rosary overview into the lower thumb zone as zoom increases.
  */
 export function rosaryZoomCameraTarget(
   layout: RosaryLayout,
-  activeNodeIndex: number,
-  nextNodeIndex: number,
+  activeTarget: RosaryStepTarget | number,
+  nextTarget: RosaryStepTarget | number,
   zoom: number,
   visibleHeightAtZoom: number,
 ): { x: number; y: number } {
   const t = rosaryZoomProgress(zoom);
   if (t <= 0 || layout.nodes.length === 0) return { x: 0, y: 0 };
 
-  const active = layout.nodes[activeNodeIndex] ?? layout.nodes[0]!;
-  const next = layout.nodes[nextNodeIndex] ?? active;
+  const active = stepTargetRestPosition(layout, activeTarget);
+  const next = stepTargetRestPosition(layout, nextTarget);
 
-  // Gently frame the next bead ahead when stepping along an adjacent strand edge.
+  // Gently frame the next bead or chain space ahead when stepping along an adjacent edge.
   const jumpDist = Math.hypot(next.x - active.x, next.y - active.y);
   const lookAhead = jumpDist > 0.01 && jumpDist < 1.35 ? 0.16 : 0;
   const focusX = active.x + (next.x - active.x) * lookAhead;

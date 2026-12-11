@@ -6,7 +6,6 @@ import {
   ROSARY_METALS,
   ROSARY_MIN_ZOOM,
   clampRosaryCameraTarget,
-  nodeToStepIndex,
   passedNodeIndices,
   rosaryCloseupZoom,
   rosaryLayout,
@@ -15,11 +14,14 @@ import {
   rosaryOverlayRect,
   rosaryZoomCameraTarget,
   rosaryZoomProgress,
-  stepToNodeIndex,
+  sameStepTarget,
+  selectNodeStep,
+  stepTarget,
   type RosaryLayout,
   type RosaryModel,
   type RosaryNode,
   type RosaryOverlayRect,
+  type RosaryStepTarget,
   type ScreenRect,
 } from "@/lib/office/rosary-beads";
 import type {
@@ -577,13 +579,15 @@ function buildModelObjects(
       collars.push(topCap, botCap);
     }
 
-    // Generous invisible hit sphere for effortless tapping and grabbing.
+    // Generous invisible hit sphere for effortless tapping and grabbing without overlapping neighbors.
     const hitRadius =
       node.kind === "cross" || node.kind === "crucifix"
         ? 0.56
         : node.kind === "medal"
           ? 0.3
-          : Math.max(0.175, node.radius * 1.55);
+          : node.kind === "small"
+            ? 0.15
+            : Math.max(0.175, node.radius * 1.55);
     const hitGeo = new THREE.SphereGeometry(hitRadius, 12, 8);
     disposables.push(hitGeo);
     const hitMesh = new THREE.Mesh(hitGeo, hitMat);
@@ -649,6 +653,8 @@ function disposeModelObjects(obj: ModelObjects, parent: THREE.Object3D): void {
   for (const d of obj.crucifixFallbackDisposables) d.dispose();
 }
 
+const CHAIN_HALO_RADIUS = 0.145;
+
 function haloRadiusFor(node: RosaryNode): number {
   switch (node.kind) {
     case "cross":
@@ -686,7 +692,8 @@ export default function RosaryCanvas({
 }: RosaryCanvasProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
 
-  const activeNode = stepToNodeIndex(kind, steps, stepIndex);
+  const activeTarget = stepTarget(kind, steps, stepIndex);
+  const activeNode = activeTarget.type === "node" ? activeTarget.node : -1;
   const passedSet = passedNodeIndices(kind, steps, stepIndex);
   const model = rosaryModelFor(kind);
 
@@ -696,6 +703,7 @@ export default function RosaryCanvas({
     steps,
     stepIndex,
     model,
+    activeTarget,
     activeNode,
     passedSet,
     color,
@@ -712,25 +720,26 @@ export default function RosaryCanvas({
     stepNudgePending: false,
     stepNudgeStrength: 1,
     recenterPending: false,
-    ripplePendingNode: -1,
+    ripplePendingTarget: null as RosaryStepTarget | null,
     lastTappedTargetStep: -1,
     lastPluckedNode: -1,
     prevKind: kind,
     prevSteps: steps,
     prevStepIndex: stepIndex,
-    prevActiveNode: activeNode,
+    prevActiveTarget: activeTarget,
   });
 
   useEffect(() => {
     const s = stateRef.current;
     const sameRosary = s.prevKind === kind && s.prevSteps === steps && s.model === model;
     const stepChanged = sameRosary && s.prevStepIndex !== stepIndex;
-    const nodeChanged = sameRosary && s.prevActiveNode !== activeNode;
+    const targetChanged = sameRosary && !sameStepTarget(s.prevActiveTarget, activeTarget);
     const appearanceChanged = s.color !== color || s.finish !== finish || s.metal !== metal;
     s.kind = kind;
     s.steps = steps;
     s.stepIndex = stepIndex;
     s.model = model;
+    s.activeTarget = activeTarget;
     s.activeNode = activeNode;
     s.passedSet = passedSet;
     s.color = color;
@@ -747,15 +756,15 @@ export default function RosaryCanvas({
     if (stepChanged) {
       s.recenterPending = true;
       const fromTap = s.lastTappedTargetStep === stepIndex;
-      const alreadyPlucked = fromTap && s.lastPluckedNode === activeNode;
+      const alreadyPlucked = fromTap && (s.lastPluckedNode === activeNode || s.lastPluckedNode === -2);
       s.lastTappedTargetStep = -1;
       s.lastPluckedNode = -1;
       if (!fromTap) {
-        s.ripplePendingNode = activeNode;
+        s.ripplePendingTarget = activeTarget;
       }
       if (!alreadyPlucked) {
         s.stepNudgePending = true;
-        s.stepNudgeStrength = nodeChanged ? 1 : 0.7;
+        s.stepNudgeStrength = targetChanged ? 1 : 0.7;
       }
     } else if (!sameRosary) {
       s.recenterPending = true;
@@ -765,12 +774,13 @@ export default function RosaryCanvas({
     s.prevKind = kind;
     s.prevSteps = steps;
     s.prevStepIndex = stepIndex;
-    s.prevActiveNode = activeNode;
+    s.prevActiveTarget = activeTarget;
   }, [
     kind,
     steps,
     stepIndex,
     model,
+    activeTarget,
     activeNode,
     passedSet,
     color,
@@ -903,6 +913,15 @@ export default function RosaryCanvas({
     rippleRing.renderOrder = 2;
     rosaryRoot.add(rippleRing);
 
+    // Invisible tap target centered on the active (or immediately upcoming) chain space.
+    const chainHitGeo = new THREE.SphereGeometry(0.18, 12, 8);
+    const chainHitMat = new THREE.MeshBasicMaterial({ visible: false });
+    const chainHitMesh = new THREE.Mesh(chainHitGeo, chainHitMat);
+    chainHitMesh.userData.isChainSpace = true;
+    rosaryRoot.add(chainHitMesh);
+    let chainHitActive = false;
+    const chainHitPos = new THREE.Vector3();
+
     let theme = readThemePalette();
     let baseActiveLightIntensity = theme.isDark ? 1.55 : 1.15;
     let baseActiveEmissive = 0.13;
@@ -1000,14 +1019,26 @@ export default function RosaryCanvas({
     rosaryRoot.add(currentModel.group);
     attachCrucifixAsync(currentModel, ++modelGeneration);
 
-    // Initialize halo directly at the starting active node.
+    // Initialize halo directly at the starting active target.
+    const initialTarget = stateRef.current.activeTarget;
     const initialNode =
-      currentModel.layout.nodes[stateRef.current.activeNode] ?? currentModel.layout.nodes[0]!;
-    const haloPos = new THREE.Vector3(initialNode.x, initialNode.y, initialNode.z);
-    let haloRadius = haloRadiusFor(initialNode);
+      initialTarget.type === "node"
+        ? (currentModel.layout.nodes[initialTarget.node] ?? currentModel.layout.nodes[0]!)
+        : null;
+    const haloPos = new THREE.Vector3();
+    if (initialTarget.type === "node" && initialNode) {
+      haloPos.set(initialNode.x, initialNode.y, initialNode.z);
+    } else if (initialTarget.type === "chain") {
+      const a = currentModel.layout.nodes[initialTarget.from] ?? currentModel.layout.nodes[0]!;
+      const b = currentModel.layout.nodes[initialTarget.to] ?? a;
+      haloPos.set((a.x + b.x) * 0.5, (a.y + b.y) * 0.5, (a.z + b.z) * 0.5);
+    }
+    let haloRadius = initialNode ? haloRadiusFor(initialNode) : CHAIN_HALO_RADIUS;
     haloGroup.position.copy(haloPos);
     haloRing.geometry =
-      initialNode.kind === "cross" || initialNode.kind === "crucifix" ? crossHaloGeo : beadHaloGeo;
+      initialNode && (initialNode.kind === "cross" || initialNode.kind === "crucifix")
+        ? crossHaloGeo
+        : beadHaloGeo;
     haloRing.scale.setScalar(haloRadius);
     haloSprite.scale.setScalar(haloRadius * 3.1);
 
@@ -1035,10 +1066,10 @@ export default function RosaryCanvas({
       return 2 * zDist * Math.tan((camera.fov * Math.PI) / 360);
     };
 
-    const nextNodeForActive = (): number => {
+    const nextTargetForActive = (): RosaryStepTarget => {
       const s = stateRef.current;
       const nextStep = Math.min(s.steps.length - 1, s.stepIndex + 1);
-      return stepToNodeIndex(s.kind, s.steps, nextStep);
+      return stepTarget(s.kind, s.steps, nextStep);
     };
 
     const syncReportedZoom = (force = false) => {
@@ -1192,23 +1223,93 @@ export default function RosaryCanvas({
     // Ripple and glow-burst animation state.
     let rippleActive = false;
     let rippleElapsed = 0;
-    let rippleNodeIdx = -1;
+    let rippleTarget: RosaryStepTarget | null = null;
     let rippleBaseRadius = 0.2;
     let glowBurst = 0;
 
-    const triggerRipple = (nodeIdx: number) => {
+    // Scratch math objects reused each frame to avoid GC churn.
+    const tmpA = new THREE.Vector3();
+    const tmpB = new THREE.Vector3();
+    const tmpDir = new THREE.Vector3();
+    const tmpMid = new THREE.Vector3();
+    const tmpQuat = new THREE.Quaternion();
+    const tmpRoll = new THREE.Quaternion();
+    const tmpFinalQuat = new THREE.Quaternion();
+    const tmpScale = new THREE.Vector3();
+    const tmpMat = new THREE.Matrix4();
+    const tmpTarget = new THREE.Vector3();
+    const tmpTan = new THREE.Vector3();
+    const chainTmpA = new THREE.Vector3();
+    const chainTmpB = new THREE.Vector3();
+    const liveTargetPos = new THREE.Vector3();
+
+    const attachmentPoint = (
+      mObj: ModelObjects,
+      nodeIdx: number,
+      otherIdx: number,
+      out: THREE.Vector3,
+    ): THREE.Vector3 => {
+      const vis = mObj.nodes[nodeIdx]!;
+      const node = vis.node;
+      const p = mObj.pos[nodeIdx]!;
+      const q = mObj.pos[otherIdx]!;
+
+      if (node.kind === "cross" || node.kind === "crucifix") {
+        const bailY = node.kind === "crucifix" ? 0.56 : 0.54;
+        out.set(0, bailY, 0).applyQuaternion(vis.group.quaternion).add(p);
+        return out;
+      }
+      if (node.kind === "medal") {
+        if (otherIdx === 5) {
+          out.set(0, -0.228, 0).applyQuaternion(vis.group.quaternion).add(p);
+        } else if (otherIdx === 7) {
+          out.set(-0.105, 0.198, 0).applyQuaternion(vis.group.quaternion).add(p);
+        } else {
+          out.set(0.105, 0.198, 0).applyQuaternion(vis.group.quaternion).add(p);
+        }
+        return out;
+      }
+      out.copy(q).sub(p);
+      if (out.lengthSq() > 1e-8) {
+        out.normalize().multiplyScalar(node.radius * 0.96).add(p);
+      } else {
+        out.copy(p);
+      }
+      return out;
+    };
+
+    const resolveTargetPos = (
+      mObj: ModelObjects,
+      target: RosaryStepTarget,
+      out: THREE.Vector3,
+    ): THREE.Vector3 => {
+      if (target.type === "node") {
+        const p = mObj.pos[target.node] ?? mObj.pos[0]!;
+        return out.copy(p);
+      }
+      attachmentPoint(mObj, target.from, target.to, chainTmpA);
+      attachmentPoint(mObj, target.to, target.from, chainTmpB);
+      return out.copy(chainTmpA).add(chainTmpB).multiplyScalar(0.5);
+    };
+
+    const triggerRipple = (target: RosaryStepTarget) => {
       if (reducedMotion) return;
-      const nodeDef = currentModel.layout.nodes[nodeIdx];
-      if (!nodeDef) return;
       rippleActive = true;
       rippleElapsed = 0;
-      rippleNodeIdx = nodeIdx;
-      rippleBaseRadius = haloRadiusFor(nodeDef);
+      rippleTarget = target;
+      if (target.type === "node") {
+        const nodeDef = currentModel.layout.nodes[target.node];
+        if (!nodeDef) return;
+        rippleBaseRadius = haloRadiusFor(nodeDef);
+        const isCrossLike = nodeDef.kind === "cross" || nodeDef.kind === "crucifix";
+        rippleRing.geometry = isCrossLike ? crossRippleGeo : beadRippleGeo;
+      } else {
+        rippleBaseRadius = CHAIN_HALO_RADIUS;
+        rippleRing.geometry = beadRippleGeo;
+      }
       glowBurst = 1;
-      const isCrossLike = nodeDef.kind === "cross" || nodeDef.kind === "crucifix";
-      rippleRing.geometry = isCrossLike ? crossRippleGeo : beadRippleGeo;
-      const rp = currentModel.pos[nodeIdx]!;
-      rippleRing.position.set(rp.x, rp.y, rp.z - 0.03);
+      resolveTargetPos(currentModel, target, liveTargetPos);
+      rippleRing.position.set(liveTargetPos.x, liveTargetPos.y, liveTargetPos.z - 0.03);
       rippleRing.scale.setScalar(rippleBaseRadius);
       rippleMat.opacity = 0.78;
       rippleRing.visible = true;
@@ -1237,6 +1338,7 @@ export default function RosaryCanvas({
     let activeTapLimit = 6;
     let grabbedNode = -1;
     let pressedNode = -1;
+    let pressedChain = false;
     let draggingBg = false;
     let panningBg = false;
     let pointerDownX = 0;
@@ -1263,8 +1365,8 @@ export default function RosaryCanvas({
       const worldPerPx = visH / Math.max(1, viewHeight);
       const auto = rosaryZoomCameraTarget(
         currentModel.layout,
-        stateRef.current.activeNode,
-        nextNodeForActive(),
+        stateRef.current.activeTarget,
+        nextTargetForActive(),
         Math.max(zoom, targetZoom),
         visH,
       );
@@ -1283,27 +1385,34 @@ export default function RosaryCanvas({
       pointerNdc.y = -(((clientY - rect.top) / Math.max(1, rect.height)) * 2 - 1);
     };
 
-    const hitTestBead = (clientX: number, clientY: number, pointerType: string): number => {
+    type HitTarget = { kind: "node"; index: number } | { kind: "chain" } | null;
+
+    const hitTestTarget = (clientX: number, clientY: number, pointerType: string): HitTarget => {
       const rect = canvas.getBoundingClientRect();
       const width = Math.max(1, rect.width);
       const height = Math.max(1, rect.height);
       pointerNdc.x = ((clientX - rect.left) / width) * 2 - 1;
       pointerNdc.y = -(((clientY - rect.top) / height) * 2 - 1);
       raycaster.setFromCamera(pointerNdc, camera);
-      const hits = raycaster.intersectObjects(currentModel.hitMeshes, false);
+      const targets = chainHitActive
+        ? [...currentModel.hitMeshes, chainHitMesh]
+        : currentModel.hitMeshes;
+      const hits = raycaster.intersectObjects(targets, false);
       if (hits.length > 0) {
-        const idx = hits[0]!.object.userData.nodeIndex;
-        if (typeof idx === "number") return idx;
+        const hitObj = hits[0]!.object;
+        if (hitObj.userData.isChainSpace) return { kind: "chain" };
+        const idx = hitObj.userData.nodeIndex;
+        if (typeof idx === "number") return { kind: "node", index: idx };
       }
 
       if (pointerType !== "touch" && !coarsePointer && width >= 560) {
-        return -1;
+        return null;
       }
 
       rosaryRoot.updateMatrixWorld();
       const pointerX = clientX - rect.left;
       const pointerY = clientY - rect.top;
-      let bestIdx = -1;
+      let bestTarget: HitTarget = null;
       let bestDist = Infinity;
       for (let i = 0; i < currentModel.nodes.length; i++) {
         snapTmp.copy(currentModel.pos[i]!).applyMatrix4(rosaryRoot.matrixWorld).project(camera);
@@ -1316,10 +1425,22 @@ export default function RosaryCanvas({
           nodeKind === "cross" || nodeKind === "crucifix" || nodeKind === "medal" ? 36 : 28;
         if (dist <= snapRadius && dist < bestDist) {
           bestDist = dist;
-          bestIdx = i;
+          bestTarget = { kind: "node", index: i };
         }
       }
-      return bestIdx;
+      if (chainHitActive) {
+        snapTmp.copy(chainHitPos).applyMatrix4(rosaryRoot.matrixWorld).project(camera);
+        if (snapTmp.z >= -1 && snapTmp.z <= 1) {
+          const sx = (snapTmp.x + 1) * 0.5 * width;
+          const sy = (1 - snapTmp.y) * 0.5 * height;
+          const dist = Math.hypot(sx - pointerX, sy - pointerY);
+          if (dist <= 30 && dist < bestDist) {
+            bestDist = dist;
+            bestTarget = { kind: "chain" };
+          }
+        }
+      }
+      return bestTarget;
     };
 
     const onPointerDown = (e: PointerEvent) => {
@@ -1336,6 +1457,7 @@ export default function RosaryCanvas({
           activePointerId = null;
           grabbedNode = -1;
           pressedNode = -1;
+          pressedChain = false;
           draggingBg = false;
           panningBg = false;
           targetRotX = 0;
@@ -1358,14 +1480,15 @@ export default function RosaryCanvas({
       pointerDownY = e.clientY;
       maxPointerMove = 0;
 
-      const hit = hitTestBead(e.clientX, e.clientY, e.pointerType);
-      if (hit >= 0) {
-        grabbedNode = hit;
-        pressedNode = hit;
+      const hit = hitTestTarget(e.clientX, e.clientY, e.pointerType);
+      if (hit?.kind === "node") {
+        grabbedNode = hit.index;
+        pressedNode = hit.index;
+        pressedChain = false;
         draggingBg = false;
         panningBg = false;
         rosaryRoot.updateMatrixWorld();
-        const worldPos = currentModel.pos[hit]!.clone().applyMatrix4(rosaryRoot.matrixWorld);
+        const worldPos = currentModel.pos[hit.index]!.clone().applyMatrix4(rosaryRoot.matrixWorld);
         const camDir = new THREE.Vector3();
         camera.getWorldDirection(camDir);
         dragPlane.setFromNormalAndCoplanarPoint(camDir.negate(), worldPos);
@@ -1375,17 +1498,25 @@ export default function RosaryCanvas({
         if (raycaster.ray.intersectPlane(dragPlane, dragHit)) {
           dragLocalTarget.copy(dragHit);
           rosaryRoot.worldToLocal(dragLocalTarget);
-          dragOffset.copy(currentModel.pos[hit]!).sub(dragLocalTarget);
+          dragOffset.copy(currentModel.pos[hit.index]!).sub(dragLocalTarget);
         } else {
           dragOffset.set(0, 0, 0);
         }
 
-        prevDragLocal.copy(currentModel.pos[hit]!);
+        prevDragLocal.copy(currentModel.pos[hit.index]!);
         releaseVel.set(0, 0, 0);
         canvas.style.cursor = "grabbing";
+      } else if (hit?.kind === "chain") {
+        grabbedNode = -1;
+        pressedNode = -1;
+        pressedChain = true;
+        draggingBg = false;
+        panningBg = false;
+        canvas.style.cursor = "pointer";
       } else {
         grabbedNode = -1;
         pressedNode = -1;
+        pressedChain = false;
         draggingBg = true;
         panningBg = isMobileViewport && targetZoom > 1.08;
         lastBgX = e.clientX;
@@ -1426,13 +1557,20 @@ export default function RosaryCanvas({
       if (pinchCooldown) return;
 
       if (activePointerId !== e.pointerId) {
-        const hover = hitTestBead(e.clientX, e.clientY, e.pointerType);
-        canvas.style.cursor = hover >= 0 ? "grab" : "default";
+        const hover = hitTestTarget(e.clientX, e.clientY, e.pointerType);
+        canvas.style.cursor = hover?.kind === "node" ? "grab" : hover?.kind === "chain" ? "pointer" : "default";
         return;
       }
 
       const travel = Math.hypot(e.clientX - pointerDownX, e.clientY - pointerDownY);
       if (travel > maxPointerMove) maxPointerMove = travel;
+
+      if (pressedChain) {
+        if (maxPointerMove >= activeTapLimit) {
+          pressedChain = false;
+        }
+        return;
+      }
 
       if (grabbedNode >= 0) {
         if (maxPointerMove < activeTapLimit) {
@@ -1510,29 +1648,52 @@ export default function RosaryCanvas({
 
       if (activePointerId !== e.pointerId) return;
 
-      if (grabbedNode >= 0) {
-        const nodeIdx = grabbedNode;
-        const tapLimit = e.pointerType === "touch" ? 10 : 6;
+      const tapLimit = e.pointerType === "touch" ? 10 : 6;
+      if (pressedChain) {
         if (!cancelled && maxPointerMove < tapLimit) {
-          // Tapping the active bead advances; tapping another bead jumps to its prayer.
           const s = stateRef.current;
-          let rippleNode = nodeIdx;
-          if (nodeIdx === s.activeNode && s.onAdvanceStep) {
-            const nextStep = Math.min(s.steps.length - 1, s.stepIndex + 1);
-            rippleNode = stepToNodeIndex(s.kind, s.steps, nextStep);
-            s.lastTappedTargetStep = nextStep !== s.stepIndex ? nextStep : -1;
-            s.lastPluckedNode = nodeIdx;
+          const nextStep = Math.min(s.steps.length - 1, s.stepIndex + 1);
+          const nextT = stepTarget(s.kind, s.steps, nextStep);
+          s.lastTappedTargetStep = nextStep !== s.stepIndex ? nextStep : -1;
+          s.lastPluckedNode = -2;
+          if (s.onAdvanceStep) {
             s.onAdvanceStep();
           } else {
-            const targetStep = nodeToStepIndex(s.kind, s.steps, nodeIdx);
-            s.lastTappedTargetStep = targetStep !== s.stepIndex ? targetStep : -1;
-            s.lastPluckedNode = nodeIdx;
+            s.onSelectStep(nextStep);
+          }
+          if (!reducedMotion) {
+            const chainT =
+              s.activeTarget.type === "chain"
+                ? s.activeTarget
+                : nextT.type === "chain"
+                  ? nextT
+                  : null;
+            if (chainT) {
+              currentModel.vel[chainT.from]!.z += 1.2;
+              currentModel.vel[chainT.to]!.z += 1.2;
+            }
+            triggerRipple(nextT);
+          }
+        }
+      } else if (grabbedNode >= 0) {
+        const nodeIdx = grabbedNode;
+        if (!cancelled && maxPointerMove < tapLimit) {
+          // Flow-aware tap: advances through active bead / chain prayers (Glory be & Fatima)
+          // when stepping in order, or jumps straight to any Mystery when tapped out of sequence.
+          const s = stateRef.current;
+          const targetStep = selectNodeStep(s.kind, s.steps, s.stepIndex, nodeIdx);
+          const destTarget = stepTarget(s.kind, s.steps, targetStep);
+          s.lastTappedTargetStep = targetStep !== s.stepIndex ? targetStep : -1;
+          s.lastPluckedNode = nodeIdx;
+          if (targetStep === Math.min(s.steps.length - 1, s.stepIndex + 1) && s.onAdvanceStep) {
+            s.onAdvanceStep();
+          } else {
             s.onSelectStep(targetStep);
           }
           if (!reducedMotion) {
             currentModel.vel[nodeIdx]!.z += 2.3;
             currentModel.vel[nodeIdx]!.y -= 0.7;
-            triggerRipple(rippleNode);
+            triggerRipple(destTarget);
           }
         } else if (!reducedMotion) {
           currentModel.vel[nodeIdx]!.copy(releaseVel).clampLength(0, 6.5);
@@ -1547,6 +1708,7 @@ export default function RosaryCanvas({
       activePointerId = null;
       grabbedNode = -1;
       pressedNode = -1;
+      pressedChain = false;
       draggingBg = false;
       panningBg = false;
       canvas.style.cursor = "default";
@@ -1559,54 +1721,6 @@ export default function RosaryCanvas({
     canvas.addEventListener("pointermove", onPointerMove);
     canvas.addEventListener("pointerup", onPointerUp);
     canvas.addEventListener("pointercancel", onPointerCancel);
-
-    // Scratch math objects reused each frame to avoid GC churn.
-    const tmpA = new THREE.Vector3();
-    const tmpB = new THREE.Vector3();
-    const tmpDir = new THREE.Vector3();
-    const tmpMid = new THREE.Vector3();
-    const tmpQuat = new THREE.Quaternion();
-    const tmpRoll = new THREE.Quaternion();
-    const tmpFinalQuat = new THREE.Quaternion();
-    const tmpScale = new THREE.Vector3();
-    const tmpMat = new THREE.Matrix4();
-    const tmpTarget = new THREE.Vector3();
-    const tmpTan = new THREE.Vector3();
-
-    const attachmentPoint = (
-      mObj: ModelObjects,
-      nodeIdx: number,
-      otherIdx: number,
-      out: THREE.Vector3,
-    ): THREE.Vector3 => {
-      const vis = mObj.nodes[nodeIdx]!;
-      const node = vis.node;
-      const p = mObj.pos[nodeIdx]!;
-      const q = mObj.pos[otherIdx]!;
-
-      if (node.kind === "cross" || node.kind === "crucifix") {
-        const bailY = node.kind === "crucifix" ? 0.56 : 0.54;
-        out.set(0, bailY, 0).applyQuaternion(vis.group.quaternion).add(p);
-        return out;
-      }
-      if (node.kind === "medal") {
-        if (otherIdx === 5) {
-          out.set(0, -0.228, 0).applyQuaternion(vis.group.quaternion).add(p);
-        } else if (otherIdx === 7) {
-          out.set(-0.105, 0.198, 0).applyQuaternion(vis.group.quaternion).add(p);
-        } else {
-          out.set(0.105, 0.198, 0).applyQuaternion(vis.group.quaternion).add(p);
-        }
-        return out;
-      }
-      out.copy(q).sub(p);
-      if (out.lengthSq() > 1e-8) {
-        out.normalize().multiplyScalar(node.radius * 0.96).add(p);
-      } else {
-        out.copy(p);
-      }
-      return out;
-    };
 
     let rafId = 0;
     let lastTime = performance.now();
@@ -1640,19 +1754,22 @@ export default function RosaryCanvas({
         attachCrucifixAsync(currentModel, ++modelGeneration);
         grabbedNode = -1;
         pressedNode = -1;
+        pressedChain = false;
         panOffsetX = 0;
         panOffsetY = 0;
         if (isMobileViewport && targetZoom > 1.08) {
           targetZoom = rosaryCloseupZoom(currentModel.model);
         }
         rippleActive = false;
+        rippleTarget = null;
         rippleRing.visible = false;
         rippleMat.opacity = 0;
         glowBurst = 0;
         fitCamera();
-        const n = currentModel.layout.nodes[s.activeNode] ?? currentModel.layout.nodes[0]!;
-        haloPos.set(n.x, n.y, n.z);
-        haloRadius = haloRadiusFor(n);
+        resolveTargetPos(currentModel, s.activeTarget, haloPos);
+        const initDef =
+          s.activeTarget.type === "node" ? currentModel.layout.nodes[s.activeTarget.node] : null;
+        haloRadius = initDef ? haloRadiusFor(initDef) : CHAIN_HALO_RADIUS;
       }
 
       // Apply external mobile zoom button toggles and clear manual pan on step change.
@@ -1675,15 +1792,28 @@ export default function RosaryCanvas({
       if (s.stepNudgePending) {
         s.stepNudgePending = false;
         const strength = s.stepNudgeStrength;
-        if (!reducedMotion && currentModel.vel[s.activeNode]) {
-          currentModel.vel[s.activeNode]!.z += 1.65 * strength;
-          currentModel.vel[s.activeNode]!.y += 0.35 * strength;
+        if (!reducedMotion) {
+          if (s.activeTarget.type === "node" && currentModel.vel[s.activeTarget.node]) {
+            currentModel.vel[s.activeTarget.node]!.z += 1.65 * strength;
+            currentModel.vel[s.activeTarget.node]!.y += 0.35 * strength;
+          } else if (s.activeTarget.type === "chain") {
+            const vFrom = currentModel.vel[s.activeTarget.from];
+            const vTo = currentModel.vel[s.activeTarget.to];
+            if (vFrom) {
+              vFrom.z += 0.95 * strength;
+              vFrom.y += 0.2 * strength;
+            }
+            if (vTo) {
+              vTo.z += 0.95 * strength;
+              vTo.y += 0.2 * strength;
+            }
+          }
         }
       }
-      if (s.ripplePendingNode >= 0) {
-        const pendingNode = s.ripplePendingNode;
-        s.ripplePendingNode = -1;
-        triggerRipple(pendingNode);
+      if (s.ripplePendingTarget) {
+        const pendingTarget = s.ripplePendingTarget;
+        s.ripplePendingTarget = null;
+        triggerRipple(pendingTarget);
       }
 
       // 1. Spring-chain physics update (2 substeps for smooth stability).
@@ -1891,25 +2021,46 @@ export default function RosaryCanvas({
       currentModel.chainPins.count = pinIdx;
       currentModel.chainPins.instanceMatrix.needsUpdate = true;
 
-      // 4. Smoothly glide rubric halo onto the active node.
-      const targetNodePos = currentModel.pos[s.activeNode] ?? currentModel.pos[0]!;
-      const targetNodeDef = currentModel.layout.nodes[s.activeNode] ?? currentModel.layout.nodes[0]!;
+      // 4. Position invisible chain-space hit target and glide rubric halo onto active bead or chain space.
+      const nextStepTarget = nextTargetForActive();
+      const tappableChain =
+        s.activeTarget.type === "chain"
+          ? s.activeTarget
+          : s.stepIndex < s.steps.length - 1 && nextStepTarget.type === "chain"
+            ? nextStepTarget
+            : null;
+      if (tappableChain) {
+        resolveTargetPos(currentModel, tappableChain, chainHitPos);
+        chainHitMesh.position.copy(chainHitPos);
+        chainHitActive = true;
+      } else {
+        chainHitActive = false;
+      }
+
+      resolveTargetPos(currentModel, s.activeTarget, liveTargetPos);
+      const targetNodeDef =
+        s.activeTarget.type === "node"
+          ? (currentModel.layout.nodes[s.activeTarget.node] ?? currentModel.layout.nodes[0]!)
+          : null;
       const haloAlpha = reducedMotion ? 1 : 1 - Math.exp(-12 * dt);
-      haloPos.lerp(targetNodePos, haloAlpha);
-      const targetHaloR = haloRadiusFor(targetNodeDef);
+      haloPos.lerp(liveTargetPos, haloAlpha);
+      const targetHaloR = targetNodeDef ? haloRadiusFor(targetNodeDef) : CHAIN_HALO_RADIUS;
       haloRadius += (targetHaloR - haloRadius) * haloAlpha;
 
       haloGroup.position.copy(haloPos);
       haloGroup.position.z -= 0.04;
-      const wantCrossHalo = targetNodeDef.kind === "cross" || targetNodeDef.kind === "crucifix";
+      const wantCrossHalo =
+        targetNodeDef !== null &&
+        (targetNodeDef.kind === "cross" || targetNodeDef.kind === "crucifix");
       haloRing.geometry = wantCrossHalo ? crossHaloGeo : beadHaloGeo;
       haloRing.scale.setScalar(haloRadius);
-      haloSprite.scale.setScalar(haloRadius * 3.15);
+      haloSprite.scale.setScalar(haloRadius * (targetNodeDef ? 3.15 : 3.4));
 
       // 5. Animate expanding 3D pulse ripple and specular glow burst.
       if (rippleActive) {
-        if (reducedMotion) {
+        if (reducedMotion || !rippleTarget) {
           rippleActive = false;
+          rippleTarget = null;
           rippleRing.visible = false;
           rippleMat.opacity = 0;
         } else {
@@ -1917,13 +2068,12 @@ export default function RosaryCanvas({
           const t = Math.min(1, rippleElapsed / RIPPLE_DURATION);
           if (t >= 1) {
             rippleActive = false;
+            rippleTarget = null;
             rippleRing.visible = false;
             rippleMat.opacity = 0;
           } else {
-            const rp = currentModel.pos[rippleNodeIdx];
-            if (rp) {
-              rippleRing.position.set(rp.x, rp.y, rp.z - 0.03);
-            }
+            resolveTargetPos(currentModel, rippleTarget, liveTargetPos);
+            rippleRing.position.set(liveTargetPos.x, liveTargetPos.y, liveTargetPos.z - 0.03);
             const easeOut = 1 - Math.pow(1 - t, 3);
             const fadeOut = (1 - t) * (1 - t);
             rippleRing.scale.setScalar(rippleBaseRadius * (1 + 1.45 * easeOut));
@@ -1953,8 +2103,8 @@ export default function RosaryCanvas({
         const visH = visibleHeightAt(zoom);
         const autoTarget = rosaryZoomCameraTarget(
           currentModel.layout,
-          s.activeNode,
-          nextNodeForActive(),
+          s.activeTarget,
+          nextStepTarget,
           zoom,
           visH,
         );
@@ -2000,6 +2150,8 @@ export default function RosaryCanvas({
       canvas.removeEventListener("pointercancel", onPointerCancel);
 
       disposeModelObjects(currentModel, rosaryRoot);
+      chainHitGeo.dispose();
+      chainHitMat.dispose();
       beadHaloGeo.dispose();
       crossHaloGeo.dispose();
       haloRingMat.dispose();

@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useReturnFocus } from "@/components/ui/use-return-focus";
 import type { RosaryStep } from "@/data/rosary";
+import type { RosarySpotProgress } from "@/lib/office/rosary-beads";
 import { cn } from "@/lib/utils";
 
 function ordinal(n: number): string {
@@ -30,17 +31,42 @@ export function MysteryCard({ current }: { current: RosaryStep }) {
 export function PrayerCard({
   current,
   showRubrics,
+  spotProgress,
   className,
 }: {
   current: RosaryStep;
   showRubrics: boolean;
+  spotProgress?: RosarySpotProgress;
   className?: string;
 }) {
   return (
     <section className={className} aria-live="polite">
-      <p className="font-ui text-xs tracking-[0.14em] uppercase text-rubric mb-2 text-center">
-        {current.label}
-      </p>
+      <div className="mb-2 flex items-center justify-center gap-2">
+        <p className="font-ui text-xs tracking-[0.14em] uppercase text-rubric text-center">
+          {current.label}
+        </p>
+        {spotProgress && spotProgress.total > 1 ? (
+          <span
+            className="inline-flex items-center gap-1"
+            aria-label={`Prayer ${spotProgress.index} of ${spotProgress.total} here`}
+          >
+            {Array.from({ length: spotProgress.total }, (_, i) => (
+              <span
+                key={i}
+                aria-hidden="true"
+                className={cn(
+                  "size-1.5 rounded-full transition-colors duration-150",
+                  i + 1 === spotProgress.index
+                    ? "bg-rubric"
+                    : i + 1 < spotProgress.index
+                      ? "bg-ink-soft/70"
+                      : "bg-rule",
+                )}
+              />
+            ))}
+          </span>
+        ) : null}
+      </div>
       {current.rubric && showRubrics ? (
         <p className="rubric mb-4 text-center">{current.rubric}</p>
       ) : null}
@@ -64,6 +90,7 @@ export function RosaryPrayerModal({
   totalSteps,
   fs,
   showRubrics,
+  spotProgress,
   onPrev,
   onNext,
   onRestart,
@@ -75,6 +102,7 @@ export function RosaryPrayerModal({
   totalSteps: number;
   fs: string;
   showRubrics: boolean;
+  spotProgress?: RosarySpotProgress;
   onPrev: () => void;
   onNext: () => void;
   onRestart: () => void;
@@ -128,7 +156,7 @@ export function RosaryPrayerModal({
             className={cn("min-h-0 flex-1 overflow-y-auto px-5 py-5 office-prose", fs)}
           >
             <MysteryCard current={current} />
-            <PrayerCard current={current} showRubrics={showRubrics} />
+            <PrayerCard current={current} showRubrics={showRubrics} spotProgress={spotProgress} />
           </div>
 
           <footer className="flex shrink-0 items-center gap-2 border-t border-rule/80 px-4 py-2.5">

@@ -15,6 +15,8 @@ import {
   type RosaryLandmark,
   type RosaryStep,
 } from "@/data/rosary";
+import { stepSpotProgress } from "@/lib/office/rosary-beads";
+import { loadSavedRosaryStep, saveRosaryStep } from "@/lib/office/rosary-progress";
 import { useOfficeStore } from "@/lib/office/settings";
 import { useFontSizeClass } from "@/lib/office/use-font-size";
 import type { RosaryKind, RosarySet } from "@/lib/office/types";
@@ -50,19 +52,6 @@ export function RosaryView({
   onKindChange: (kind: RosaryKind) => void;
   onSetChange: (set: RosarySet) => void;
 }) {
-  const [jumpOpen, setJumpOpen] = useState(false);
-  const [modalOpen, setModalOpen] = useState(false);
-  const [step, setStep] = useState(0);
-  const [webglFailed, setWebglFailed] = useState(false);
-  const [loopRect, setLoopRect] = useState<LoopRect | null>(null);
-  const [mobileZoomed, setMobileZoomed] = useState(false);
-  const [zoomRequestId, setZoomRequestId] = useState(0);
-  const stepRef = useRef(step);
-
-  useEffect(() => {
-    stepRef.current = step;
-  }, [step]);
-
   const steps = useMemo(() => {
     if (kind === "anglican") return anglicanSteps();
     if (kind === "trent") return trentSteps(set);
@@ -73,12 +62,41 @@ export function RosaryView({
     [kind, steps],
   );
 
+  const [jumpOpen, setJumpOpen] = useState(false);
+  const [modalOpen, setModalOpen] = useState(false);
+  const [step, setStep] = useState(() => loadSavedRosaryStep(kind, set, steps.length));
+  const [webglFailed, setWebglFailed] = useState(false);
+  const [loopRect, setLoopRect] = useState<LoopRect | null>(null);
+  const [mobileZoomed, setMobileZoomed] = useState(false);
+  const [zoomRequestId, setZoomRequestId] = useState(0);
+  const stepRef = useRef(step);
+  const mountedKeyRef = useRef(`${kind}:${set}`);
+
   useEffect(() => {
-    stepRef.current = 0;
-    setStep(0);
+    stepRef.current = step;
+  }, [step]);
+
+  useEffect(() => {
+    const key = `${kind}:${set}`;
+    if (mountedKeyRef.current === key) return;
+    mountedKeyRef.current = key;
+    const restored = loadSavedRosaryStep(kind, set, steps.length);
+    stepRef.current = restored;
+    setStep(restored);
     setJumpOpen(false);
     setModalOpen(false);
-  }, [kind, set]);
+  }, [kind, set, steps.length]);
+
+  const commitStep = useCallback(
+    (next: number) => {
+      const clamped = Math.max(0, Math.min(steps.length - 1, next));
+      stepRef.current = clamped;
+      setStep(clamped);
+      saveRosaryStep(kind, set, clamped, steps.length);
+      return clamped;
+    },
+    [kind, set, steps.length],
+  );
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -88,22 +106,23 @@ export function RosaryView({
       if (modalOpen || jumpOpen || overlayOpen()) return;
       if (e.key === "ArrowRight" || e.key === " ") {
         e.preventDefault();
-        setStep((s) => Math.min(steps.length - 1, s + 1));
+        commitStep(stepRef.current + 1);
       }
       if (e.key === "ArrowLeft") {
         e.preventDefault();
-        setStep((s) => Math.max(0, s - 1));
+        commitStep(stepRef.current - 1);
       }
       if (e.key === "Home") {
         e.preventDefault();
-        setStep(0);
+        commitStep(0);
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [steps.length, jumpOpen, modalOpen]);
+  }, [commitStep, jumpOpen, modalOpen]);
 
   const current = steps[step] ?? steps[0]!;
+  const spotProgress = useMemo(() => stepSpotProgress(kind, steps, step), [kind, steps, step]);
   const atEnd = step >= steps.length - 1;
   const atStart = step === 0;
   const fs = useFontSizeClass();
@@ -124,42 +143,37 @@ export function RosaryView({
 
   const jumpTo = useCallback(
     (index: number) => {
-      const clamped = Math.max(0, Math.min(steps.length - 1, index));
-      stepRef.current = clamped;
-      setStep(clamped);
+      const clamped = commitStep(index);
       setJumpOpen(false);
       const dest = steps[clamped];
       if (dest) triggerBeadHaptic(dest.bead);
     },
-    [steps],
+    [commitStep, steps],
   );
 
   const handleAdvanceStep = useCallback(() => {
     const next = Math.min(steps.length - 1, stepRef.current + 1);
     if (next !== stepRef.current) {
-      stepRef.current = next;
-      setStep(next);
+      commitStep(next);
     }
     const dest = steps[next];
     if (dest) triggerBeadHaptic(dest.bead);
-  }, [steps]);
+  }, [commitStep, steps]);
 
   const handlePrevStep = useCallback(() => {
     const prev = Math.max(0, stepRef.current - 1);
     if (prev === stepRef.current) return;
-    stepRef.current = prev;
-    setStep(prev);
+    commitStep(prev);
     const dest = steps[prev];
     if (dest) triggerBeadHaptic(dest.bead);
-  }, [steps]);
+  }, [commitStep, steps]);
 
   const handleRestart = useCallback(() => {
-    stepRef.current = 0;
-    setStep(0);
+    commitStep(0);
     setJumpOpen(false);
     const dest = steps[0];
     if (dest) triggerBeadHaptic(dest.bead);
-  }, [steps]);
+  }, [commitStep, steps]);
 
   const handleLoopRect = useCallback((next: LoopRect) => {
     setLoopRect((prev) =>
@@ -228,6 +242,7 @@ export function RosaryView({
               <JumpMenu
                 open={jumpOpen}
                 onToggle={() => setJumpOpen((v) => !v)}
+                onClose={() => setJumpOpen(false)}
                 landmarks={landmarks}
                 activeId={activeMark}
                 onJump={jumpTo}
@@ -262,6 +277,7 @@ export function RosaryView({
               loopRect={loopRect}
               fs={fs}
               showRubrics={showRubrics}
+              spotProgress={spotProgress}
               onOpenModal={() => setModalOpen(true)}
             />
             <button
@@ -284,7 +300,11 @@ export function RosaryView({
               <div className="my-auto">
                 <IntroNote atStart={atStart} kind={kind} className="mb-6" />
                 <MysteryCard current={current} />
-                <PrayerCard current={current} showRubrics={showRubrics} />
+                <PrayerCard
+                  current={current}
+                  showRubrics={showRubrics}
+                  spotProgress={spotProgress}
+                />
               </div>
             </div>
           </div>
@@ -313,6 +333,7 @@ export function RosaryView({
           totalSteps={steps.length}
           fs={fs}
           showRubrics={showRubrics}
+          spotProgress={spotProgress}
           onPrev={handlePrevStep}
           onNext={handleAdvanceStep}
           onRestart={handleRestart}
@@ -390,19 +411,44 @@ function SetToggle({
 function JumpMenu({
   open,
   onToggle,
+  onClose,
   landmarks,
   activeId,
   onJump,
 }: {
   open: boolean;
   onToggle: () => void;
+  onClose: () => void;
   landmarks: RosaryLandmark[];
   activeId: string;
   onJump: (index: number) => void;
 }) {
+  const wrapRef = useRef<HTMLDivElement | null>(null);
   const current = landmarks.find((m) => m.id === activeId);
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (e: PointerEvent) => {
+      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) {
+        onClose();
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        onClose();
+      }
+    };
+    window.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open, onClose]);
+
   return (
-    <div className="mt-1.5 sm:mt-2">
+    <div ref={wrapRef} className="relative mt-1.5 sm:mt-2">
       <button
         type="button"
         onClick={onToggle}
@@ -418,7 +464,10 @@ function JumpMenu({
         <ChevronDown className={cn("size-4 text-muted shrink-0 transition-transform duration-150", open ? "rotate-180" : "")} />
       </button>
       {open ? (
-        <ul id="rosary-jump" className="mt-1 rounded-[var(--radius-md)] bg-paper-deep p-1">
+        <ul
+          id="rosary-jump"
+          className="absolute inset-x-0 top-full z-30 mt-1 max-h-[60dvh] overflow-y-auto rounded-[var(--radius-md)] border border-rule bg-paper-deep p-1 shadow-lg"
+        >
           {landmarks.map((m) => {
             const active = m.id === activeId;
             return (

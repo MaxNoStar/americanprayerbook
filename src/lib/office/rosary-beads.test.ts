@@ -17,6 +17,10 @@ import {
   rosaryOverlayRect,
   rosaryZoomCameraTarget,
   rosaryZoomProgress,
+  selectNodeStep,
+  stepSpotProgress,
+  stepTarget,
+  stepTargetRestPosition,
   stepToNodeIndex,
 } from "./rosary-beads.ts";
 import type { RosarySet } from "./types.ts";
@@ -88,13 +92,67 @@ test("five-decade layout has 61 non-overlapping nodes, pendant tail, centerpiece
   assert.equal(layout.nodes[4]!.kind, "small");
   assert.equal(layout.nodes[5]!.kind, "large");
   assert.equal(layout.nodes[6]!.kind, "medal");
-  // Pendant tail climbs vertically from crucifix to medal.
+  // Pendant tail climbs vertically from crucifix to medal along x = 0.
   for (let i = 0; i < 6; i++) {
     assert.ok(layout.nodes[i]!.y < layout.nodes[i + 1]!.y, `pendant climbs ${i} -> ${i + 1}`);
+    assert.ok(Math.abs(layout.nodes[i]!.x) < 1e-6, `pendant node ${i} hangs straight down`);
   }
-  // Our Father beads around the loop sit at 17, 28, 39, 50.
+  assert.ok(Math.abs(layout.nodes[6]!.x) < 1e-6, "centerpiece medal hangs centered");
+
+  // Natural gravity drape: the lowest loop beads (7 and 60) sit strictly ABOVE the medal's
+  // upper eyelets (medal.y + 0.20) so both strands of the loop flow smoothly downward into it.
+  const medal = layout.nodes[6]!;
+  const hm1 = layout.nodes[7]!;
+  const hm50 = layout.nodes[60]!;
+  const medalTopEyeletY = medal.y + 0.2;
+  assert.ok(
+    hm1.y > medalTopEyeletY + 0.15,
+    `Decade 1 HM 1 (${hm1.y}) must sit well above medal top eyelet (${medalTopEyeletY})`,
+  );
+  assert.ok(
+    hm50.y > medalTopEyeletY + 0.15,
+    `Decade 5 HM 10 (${hm50.y}) must sit well above medal top eyelet (${medalTopEyeletY})`,
+  );
+  assert.ok(Math.abs(hm1.x + hm50.x) < 1e-6 && hm1.x < -0.35, "left/right loop strands symmetric");
+  assert.ok(Math.abs(hm1.y - hm50.y) < 1e-6, "left/right entry beads at matching height");
+
+  // Generous decade bead spacing: every adjacent pair of Hail Mary beads leaves visible room
+  // for metallic chain links (>= 0.30 center-to-center, > 0.09 clear cap gap), and Our Father
+  // gaps remain distinctly wider so each decade clusters cleanly.
+  for (let d = 0; d < 5; d++) {
+    const start = 7 + d * 11;
+    for (let i = 0; i < 9; i++) {
+      const a = layout.nodes[start + i]!;
+      const b = layout.nodes[start + i + 1]!;
+      const dist = Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z);
+      assert.ok(
+        dist >= 0.3,
+        `Decade ${d + 1} HM ${i + 1}-${i + 2} should have generous spacing (got ${dist.toFixed(4)})`,
+      );
+      const capGap = dist - 2 * (a.radius * 1.09);
+      assert.ok(
+        capGap > 0.09,
+        `Decade ${d + 1} HM ${i + 1}-${i + 2} clear cap gap should exceed chain-link threshold (got ${capGap.toFixed(4)})`,
+      );
+    }
+  }
+  // Opening three Hail Mary beads on the pendant share the same airy spacing.
+  for (const [aIdx, bIdx] of [
+    [2, 3],
+    [3, 4],
+  ] as const) {
+    const a = layout.nodes[aIdx]!;
+    const b = layout.nodes[bIdx]!;
+    assert.ok(b.y - a.y >= 0.3, `opening Hail Marys ${aIdx}-${bIdx} well spaced`);
+  }
+  // Our Father beads around the loop sit at 17, 28, 39, 50 with generous flanking chain spaces.
   for (const idx of [17, 28, 39, 50]) {
     assert.equal(layout.nodes[idx]!.kind, "large");
+    const prev = layout.nodes[idx - 1]!;
+    const ofBead = layout.nodes[idx]!;
+    const next = layout.nodes[idx + 1]!;
+    assert.ok(Math.hypot(ofBead.x - prev.x, ofBead.y - prev.y) >= 0.5, `chain space before OF ${idx}`);
+    assert.ok(Math.hypot(next.x - ofBead.x, next.y - ofBead.y) >= 0.5, `chain space after OF ${idx}`);
   }
   const smallLoop = layout.nodes.slice(7).filter((n) => n.kind === "small");
   assert.equal(smallLoop.length, 50);
@@ -192,6 +250,119 @@ test("every Pre-Trent (69) and Trent (76) step across all four mystery sets maps
       assert.equal(finalPassed.has(0), false);
     }
   }
+});
+
+test("Glory be and Fatima prayer rest on the chain space between decades, leaving the next Our Father bead unlit", () => {
+  const trent = trentSteps("joyful");
+  const preTrent = fiveDecadeSteps("joyful");
+
+  // Opening Glory be sits on the chain between HM for Charity (4) and First Decade OF (5).
+  const gbOpen = trent.findIndex((s) => s.id === "gb-open");
+  assert.deepEqual(stepTarget("trent", trent, gbOpen), { type: "chain", from: 4, to: 5 });
+  assert.deepEqual(stepSpotProgress("trent", trent, gbOpen), { index: 1, total: 1 });
+  const passedAtGbOpen = passedNodeIndices("trent", trent, gbOpen);
+  assert.equal(passedAtGbOpen.has(4), true);
+  assert.equal(passedAtGbOpen.has(5), false);
+
+  // Decade 1 Glory be and Fatima prayer share chain space 16 -> 17 on Trent.
+  const d1Gb = trent.findIndex((s) => s.id === "d1-gb");
+  const d1Fatima = trent.findIndex((s) => s.id === "d1-fatima");
+  const d2Of = trent.findIndex((s) => s.id === "d2-of");
+  assert.deepEqual(stepTarget("trent", trent, d1Gb), { type: "chain", from: 16, to: 17 });
+  assert.deepEqual(stepTarget("trent", trent, d1Fatima), { type: "chain", from: 16, to: 17 });
+  assert.deepEqual(stepTarget("trent", trent, d2Of), { type: "node", node: 17 });
+  assert.deepEqual(stepSpotProgress("trent", trent, d1Gb), { index: 1, total: 2 });
+  assert.deepEqual(stepSpotProgress("trent", trent, d1Fatima), { index: 2, total: 2 });
+  assert.deepEqual(stepSpotProgress("trent", trent, d2Of), { index: 1, total: 1 });
+
+  // At d1-gb, node 16 (d1-hm10) is passed while node 17 (d2-of) is still upcoming.
+  const passedAtD1Gb = passedNodeIndices("trent", trent, d1Gb);
+  assert.equal(passedAtD1Gb.has(16), true);
+  assert.equal(passedAtD1Gb.has(17), false);
+
+  // Decade 5 Glory be and Fatima prayer sit on chain 60 -> 6 (Medal), leaving Medal unlit until Hail, holy Queen.
+  const d5Gb = trent.findIndex((s) => s.id === "d5-gb");
+  const d5Fatima = trent.findIndex((s) => s.id === "d5-fatima");
+  const hhq = trent.findIndex((s) => s.id === "hail-holy-queen");
+  assert.deepEqual(stepTarget("trent", trent, d5Gb), { type: "chain", from: 60, to: 6 });
+  assert.deepEqual(stepTarget("trent", trent, d5Fatima), { type: "chain", from: 60, to: 6 });
+  assert.deepEqual(stepTarget("trent", trent, hhq), { type: "node", node: 6 });
+  assert.deepEqual(stepSpotProgress("trent", trent, hhq), { index: 1, total: 3 });
+  const passedAtD5Gb = passedNodeIndices("trent", trent, d5Gb);
+  assert.equal(passedAtD5Gb.has(60), true);
+  assert.equal(passedAtD5Gb.has(6), false);
+
+  // Pre-Trent has only Glory be on chain 16 -> 17 (1 of 1).
+  const preD1Gb = preTrent.findIndex((s) => s.id === "d1-gb");
+  assert.deepEqual(stepTarget("five-decade", preTrent, preD1Gb), { type: "chain", from: 16, to: 17 });
+  assert.deepEqual(stepSpotProgress("five-decade", preTrent, preD1Gb), { index: 1, total: 1 });
+});
+
+test("selectNodeStep flows through every Glory be, Fatima prayer, and closing prayer while allowing direct jumps to any mystery", () => {
+  // 1. Full sequential walkthrough by tapping the physical beads in order:
+  //    every single step must be visited with nothing skipped.
+  for (const kind of ["trent", "five-decade"] as const) {
+    const steps = kind === "trent" ? trentSteps("sorrowful") : fiveDecadeSteps("sorrowful");
+    let step = 0;
+    const visitedIds: string[] = [steps[0]!.id];
+    for (let guard = 0; guard < 120 && step < steps.length - 1; guard++) {
+      const nextTarget = stepTarget(kind, steps, step + 1);
+      // Simulate moving thumb to the next physical bead (for chain steps, tapping the large bead ahead).
+      const tappedNode = nextTarget.type === "node" ? nextTarget.node : nextTarget.to;
+      const next = selectNodeStep(kind, steps, step, tappedNode);
+      assert.equal(
+        next,
+        step + 1,
+        `${kind}: from ${steps[step]!.id} tapping node ${tappedNode} should advance to ${steps[step + 1]!.id}`,
+      );
+      step = next;
+      visitedIds.push(steps[step]!.id);
+    }
+    assert.equal(visitedIds.length, steps.length, `${kind}: visited every step`);
+    assert.ok(visitedIds.includes("gb-open"));
+    assert.ok(visitedIds.includes("d1-gb") && visitedIds.includes("d5-gb"));
+    if (kind === "trent") {
+      assert.ok(visitedIds.includes("d1-fatima") && visitedIds.includes("d5-fatima"));
+      assert.ok(visitedIds.includes("hail-holy-queen") && visitedIds.includes("st-michael"));
+    }
+    assert.equal(visitedIds[visitedIds.length - 1], "sign-close");
+  }
+
+  // Same full walkthrough for Anglican rosary (including returning to the Cross for closing prayers).
+  const ang = anglicanSteps();
+  let aStep = 0;
+  for (let i = 0; i < ang.length - 1; i++) {
+    const nextT = stepTarget("anglican", ang, aStep + 1);
+    assert.equal(nextT.type, "node");
+    aStep = selectNodeStep("anglican", ang, aStep, nextT.node);
+    assert.equal(aStep, i + 1, `anglican step ${i} -> ${i + 1}`);
+  }
+  assert.equal(ang[aStep]!.id, "a-sign-close");
+
+  // 2. Starting directly on any Mystery out of sequence (e.g. breaking up the rosary during the day):
+  const trent = trentSteps("glorious");
+  const expectedMysteryNodes: [number, string][] = [
+    [5, "d1-of"],
+    [17, "d2-of"],
+    [28, "d3-of"],
+    [39, "d4-of"],
+    [50, "d5-of"],
+  ];
+  for (const [node, expectedId] of expectedMysteryNodes) {
+    const landed = selectNodeStep("trent", trent, 0, node);
+    assert.equal(trent[landed]!.id, expectedId, `from start, tapping node ${node} starts ${expectedId}`);
+  }
+
+  // Jumping from mid-Decade 1 straight to Mystery III lands on d3-of, not d2-gb.
+  const d1Hm4 = trent.findIndex((s) => s.id === "d1-hm4");
+  assert.equal(trent[selectNodeStep("trent", trent, d1Hm4, 28)]!.id, "d3-of");
+
+  // From d1-gb on chain 16->17: tapping 16 goes back to d1-hm10, tapping 17 advances to d1-fatima,
+  // and tapping 39 jumps straight to d4-of.
+  const d1Gb = trent.findIndex((s) => s.id === "d1-gb");
+  assert.equal(trent[selectNodeStep("trent", trent, d1Gb, 16)]!.id, "d1-hm10");
+  assert.equal(trent[selectNodeStep("trent", trent, d1Gb, 17)]!.id, "d1-fatima");
+  assert.equal(trent[selectNodeStep("trent", trent, d1Gb, 39)]!.id, "d4-of");
 });
 
 test("rosaryLoopBounds returns a generous safe rectangle strictly clear of every bead and the centerpiece medal", () => {
@@ -303,6 +474,26 @@ test("zoom camera target keeps every active bead in the lower thumb area while o
         screenFracY >= 0.56 && screenFracY <= 0.78,
         `${model} node ${i} (${node.label}) should sit in lower thumb zone (got ${(screenFracY * 100).toFixed(1)}%)`,
       );
+    }
+
+    // Chain-space targets on the five-decade rosary also sit cleanly in the lower thumb zone.
+    if (model === "five-decade") {
+      const trent = trentSteps("joyful");
+      for (const id of ["gb-open", "d1-gb", "d2-fatima", "d5-gb"]) {
+        const idx = trent.findIndex((s) => s.id === id);
+        const curT = stepTarget("trent", trent, idx);
+        const nxtT = stepTarget("trent", trent, idx + 1);
+        const target = rosaryZoomCameraTarget(layout, curT, nxtT, closeup, visH);
+        const clamped = clampRosaryCameraTarget(layout, target.x, target.y);
+        assert.equal(clamped.x, target.x, `${id} x not clipped`);
+        assert.equal(clamped.y, target.y, `${id} y not clipped`);
+        const pos = stepTargetRestPosition(layout, curT);
+        const screenFracY = 0.5 - (pos.y - target.y) / visH;
+        assert.ok(
+          screenFracY >= 0.56 && screenFracY <= 0.78,
+          `chain target ${id} sits in lower thumb zone (got ${(screenFracY * 100).toFixed(1)}%)`,
+        );
+      }
     }
 
     // Extreme manual pan values are pulled back near the rosary bounds.
