@@ -48,13 +48,14 @@ function ShorterOffice() {
   return (
     <Row
       label="Shorter office"
-      hint="Morning and Evening Prayer are shortened only as the 1928 rubrics allow, and nothing is added."
+      hint="A shorter daily form drawn from the 1928 office. Passing to the opening versicles, one psalm, one lesson and canticle at Evening Prayer and ending before the closing prayers are allowed by the 1928 rubrics; omitting the fast-day Confession and one lesson at Morning Prayer are abridgments of this book."
     >
       <Check name="compactOffice">Say the shorter office</Check>
       <Explain>
-        It keeps the Sentence, the Lord’s Prayer, the Venite in the morning, one psalm, both lessons
-        with a canticle (and a second canticle in the evening), the Creed, two suffrages, the Collect of the
-        Day, and the Grace. On a fast-day morning the Confession is kept.
+        It keeps the Sentence, the opening versicles, the Venite in the morning, one psalm, one
+        lesson with a short canticle, the Creed, the Lord’s Prayer, two suffrages, the Collect of
+        the Day with the Collect for Grace or for Aid against Perils, and the Grace. The Reading,
+        the devotional kalendar’s collect, the hymns and the Marian anthem are omitted.
       </Explain>
       {compact ? (
         <>

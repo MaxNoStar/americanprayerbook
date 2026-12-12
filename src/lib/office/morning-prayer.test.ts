@@ -5,7 +5,8 @@ import {
   BENEDICITE,
   END_OFFICE_RUBRIC,
   GENERAL_THANKSGIVING,
-  PASS_TO_LORDS_PRAYER_RUBRIC,
+  OMIT_LESSON_RUBRIC_EP,
+  PASS_TO_VERSICLES_RUBRIC,
   PRAYER_ALL_CONDITIONS,
   PRAYER_PRESIDENT,
   PRAYER_PRESIDENT_GOVERNOR,
@@ -95,12 +96,21 @@ test("the two prayers keep the 1928 bracketed clauses and their notes", () => {
   }
 });
 
-test("the shorter office rests on the 1928 rubrics", () => {
-  assert.match(PASS_TO_LORDS_PRAYER_RUBRIC.mp, /^On any day, save a Day of Fasting or Abstinence/);
-  assert.match(PASS_TO_LORDS_PRAYER_RUBRIC.ep, /^But he may, at his discretion, pass at once/);
-  for (const r of Object.values(PASS_TO_LORDS_PRAYER_RUBRIC)) {
-    assert.match(r, /pass at once from the Sentences to the Lord’s Prayer, first pronouncing,$/);
+test("the shorter office rubrics match the 1928 book", () => {
+  assert.match(PASS_TO_VERSICLES_RUBRIC.mp, /^And Note, that when the Confession and Absolution are omitted,/);
+  assert.match(PASS_TO_VERSICLES_RUBRIC.mp, /or, in the Litany, as there appointed\.$/);
+  assert.match(PASS_TO_VERSICLES_RUBRIC.ep, /^And NOTE, that when the Confession and Absolution are omitted,/);
+  assert.match(PASS_TO_VERSICLES_RUBRIC.ep, /and before the Versicles and Responses which follow\.$/);
+  for (const r of Object.values(PASS_TO_VERSICLES_RUBRIC)) {
+    assert.match(
+      r,
+      /pass to the Versicles, O Lord, open thou our lips, etc\., in which case the Lord’s Prayer shall be said with the other prayers, immediately after The Lord be with you, etc\., and before the Versicles and Responses which follow/,
+    );
   }
+  assert.equal(
+    OMIT_LESSON_RUBRIC_EP,
+    "But, NOTE, That the Minister, at his discretion, may omit one of the Lessons in Evening Prayer, the Lesson read being followed by one of the Evening Canticles.",
+  );
   assert.match(END_OFFICE_RUBRIC.mp, /or with the Grace\.$/);
   assert.match(END_OFFICE_RUBRIC.ep, /^The Minister may here end the Evening Prayer/);
 });

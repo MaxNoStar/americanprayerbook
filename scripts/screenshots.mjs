@@ -46,7 +46,7 @@ async function open(path, { viewport = DESKTOP, dark = false, settings = {}, pho
     hasTouch: phone,
   });
   await context.addInitScript((state) => {
-    localStorage.setItem("daily-office-1928", JSON.stringify({ state, version: 3 }));
+    localStorage.setItem("daily-office-1928", JSON.stringify({ state, version: 4 }));
     localStorage.setItem("daily-office-update-checked", String(Date.now()));
   }, { seenGuide: true, ...settings });
   const page = await context.newPage();
@@ -242,9 +242,14 @@ shot("office-short", async () => {
   await close(page);
 });
 
-shot("office-short-fast", async () => {
-  const page = await open("/office/2026-12-16?o=mp", { settings: { compactOffice: true } });
-  await band(page, "office-short-fast", page.locator("main"), { height: 900, above: 0 });
+shot("office-short-ep", async () => {
+  // Ember Wednesday evening has a five-verse Second Lesson (Matthew 28:16-20), so the
+  // one-lesson rubric, the lesson switcher, the lesson itself and Nunc dimittis fit in one band.
+  const page = await open("/office/2026-12-16?o=ep", { settings: { compactOffice: true } });
+  const main = page.locator("main");
+  await band(page, "office-short-ep", main.locator("p.rubric", { hasText: "may omit one of the Lessons" }).first(), {
+    to: main.locator("p.rubric", { hasText: "Then shall be said the Apostles" }).first(),
+  });
   await close(page);
 });
 

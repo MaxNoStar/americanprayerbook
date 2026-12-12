@@ -109,7 +109,7 @@ analytics; the settings stay in the browser, and nothing is sent anywhere.
 
 | | |
 | --- | --- |
-| **The offices** | Morning and Evening Prayer as the 1928 book orders them, with the Litany, the Penitential Office and a shorter office that the rubrics themselves allow. |
+| **The offices** | Morning and Evening Prayer as the 1928 book orders them, with the Litany, the Penitential Office and a shorter daily form drawn from the 1928 office. |
 | **The lessons** | Three tables: the American lectionary in its revision of 1945, Cranmer's table of 1662, and the revised tables of 1871. |
 | **The psalms** | The thirty-day Psalter in the Coverdale text, or the psalms of the lectionary, with proper psalms on Sundays and holy days. |
 | **The year** | The Church year reckoned for any date, with the red-letter days, the fasts and the Ember Days, and a devotional kalendar of 118 saints' days. |

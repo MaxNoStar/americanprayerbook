@@ -136,11 +136,12 @@ export type Settings = {
    */
   layReader: boolean;
   /**
-   * The shorter office, by the 1928 rubrics that let the Minister pass from the
-   * Sentences to the Lord's Prayer and end the office after the Collects.
+   * The shorter office, passing from the Sentences to the Opening Versicles,
+   * keeping one psalm and one lesson with a short canticle, and ending after
+   * the Collects.
    */
   compactOffice: boolean;
-  /** What the shorter office says between the Collect of the Day and the Grace. */
+  /** What the shorter office says between the Collects and the Grace. */
   compactClose: CompactClose;
   /** Named in the note of the Prayer for all Conditions of Men. */
   intercessions: string[];

@@ -38,7 +38,10 @@ test("first-time guide explains the office, settings, rosary, articles, and priv
   assert.match(all, /Pre-Trent/);
   assert.doesNotMatch(all, /Pachomius/);
   assert.match(all, /Shorter office/);
-  assert.match(all, /fast-day morning the Confession is kept/);
+  assert.match(all, /The shorter office omits it/);
+  assert.match(all, /Confession and Absolution are omitted on all days, including fast-day mornings/);
+  assert.match(all, /abridgments of this book/);
+  assert.doesNotMatch(all, /fast-day morning the Confession is kept/);
   assert.match(all, /Prayer lists/);
   assert.match(all, /in place of the words in brackets/);
   assert.match(all, /Trent/);

@@ -10,6 +10,10 @@ export type OfficeChoices = {
   mpGospelCanticle: "benedictus" | "jubilate";
   epCanticle: "magnificat" | "cantate" | "bonum";
   epGospelCanticle: "nunc" | "deus" | "benedic";
+  compactMpLesson: "first" | "second";
+  compactEpLesson: "first" | "second";
+  compactMpCanticle: "benedictus-es" | "jubilate" | "benedictus";
+  compactEpCanticle: "nunc" | "magnificat" | "bonum";
   president: "ruler" | "governor";
 };
 
@@ -19,6 +23,10 @@ export const FIRST_CHOICES: OfficeChoices = {
   mpGospelCanticle: "benedictus",
   epCanticle: "magnificat",
   epGospelCanticle: "nunc",
+  compactMpLesson: "first",
+  compactEpLesson: "second",
+  compactMpCanticle: "benedictus-es",
+  compactEpCanticle: "nunc",
   president: "ruler",
 };
 

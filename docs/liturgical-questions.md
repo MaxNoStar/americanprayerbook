@@ -812,6 +812,101 @@ unchanged.
 `src/components/articles/ReadingsView.tsx`, pinned by `readings.test.ts`, `settings.test.ts`,
 `settings-store.test.ts`, and `office-document.test.ts` (and mirrored in `macApp/`).
 
+### 25. The shorter office redesigned — *changed*
+
+The 1928 American Book of Common Prayer prints rubrics that allow Morning and Evening Prayer to
+be shortened at four points:
+
+- **One psalm** (*The Use of the Psalter*, p. vii):
+
+  > The Minister shall, on the days for which they are appointed, or on the eves thereof, use
+  > one or more of the Proper Psalms, as set forth in the Table of Proper Psalms. But NOTE,
+  > That on other days, instead of reading from the Psalter as divided for Daily Morning and
+  > Evening Prayer, he may read one or more of the Psalms for the Day, or one or more of the
+  > Psalms from the Selections set forth by this Church. And NOTE further, That in the case of
+  > a Psalm which is divided into sections, the Minister may use a section or sections of such
+  > Psalm.
+
+- **Passing from the Sentences directly to the Opening Versicles, with the Lord's Prayer
+  deferred to the Prayers after the Creed** (Morning Prayer, p. 5; Evening Prayer, p. 21):
+
+  > *Morning Prayer (p. 5):* On any day, save a Day of Fasting or Abstinence, or on any day
+  > when the Litany or Holy Communion is immediately to follow, the Minister may, at his
+  > discretion, pass at once from the Sentences to the Lord’s Prayer, first pronouncing, *The
+  > Lord be with you... Let us pray.* And Note, that when the Confession and Absolution are
+  > omitted, the Minister may, after the Sentences, pass to the Versicles, *O Lord, open thou
+  > our lips*, etc., in which case the Lord’s Prayer shall be said with the other prayers,
+  > immediately after *The Lord be with you*, etc., and before the Versicles and Responses
+  > which follow, or, in the Litany, as there appointed.
+
+  > *Evening Prayer (p. 21):* But he may, at his discretion, pass at once from the Sentences
+  > to the Lord’s Prayer, first pronouncing, *The Lord be with you... Let us pray.* And NOTE,
+  > that when the Confession and Absolution are omitted, the Minister may, after the
+  > Sentences, pass to the Versicles, *O Lord, open thou our lips*, etc., in which case the
+  > Lord’s Prayer shall be said with the other prayers, immediately after *The Lord be with
+  > you*, etc., and before the Versicles and Responses which follow.
+
+- **Omitting one Lesson at Evening Prayer** (Evening Prayer, p. 26):
+
+  > But, NOTE, That the Minister, at his discretion, may omit one of the Lessons in Evening
+  > Prayer, the Lesson read being followed by one of the Evening Canticles.
+
+- **Ending after the Collects** (Morning Prayer, p. 17; Evening Prayer, p. 31):
+
+  > *Morning Prayer (p. 17):* The Minister may here end the Morning Prayer with such general
+  > intercessions taken out of this Book, as he shall think fit, or with the Grace.
+
+  > *Evening Prayer (p. 31):* The Minister may here end the Evening Prayer with such Prayer,
+  > or Prayers, taken out of this Book, as he shall think fit.
+
+**What the shorter office now does.** Both Morning and Evening Prayer pass from the opening
+Sentence directly to the Opening Versicles (`PASS_TO_VERSICLES_RUBRIC`), omitting the
+Exhortation, Confession and Absolution on all days (including fast-day mornings) and deferring
+the Lord's Prayer to the Prayers after the Creed, under the 1928 rubric *"Here, if it hath not
+already been said, shall follow the Lord’s Prayer."* Morning Prayer keeps the *Venite* without
+its seasonal antiphon (or *Christ our Passover* on Easter Day, *O praise the Lord* on
+Thanksgiving Day, and omitted on Ash Wednesday and Good Friday). Both offices read the first
+appointed psalm (a Psalm 119 section counts as one psalm; *Gloria in excelsis* is omitted at
+Evening Prayer), then one Lesson (defaulting to the First Lesson at Morning Prayer and the
+Second Lesson at Evening Prayer, with a choice in the office between First Lesson and Second
+Lesson; Evening Prayer prints `OMIT_LESSON_RUBRIC_EP` above it) followed by one short Canticle:
+*Benedictus es, Domine* (default), *Jubilate Deo* or *Benedictus* at Morning Prayer, and *Nunc
+dimittis* (default), *Magnificat* or *Bonum est* at Evening Prayer. After the Creed come the
+salutation (priest or lay reader), *Let us pray*, the deferred Lord's Prayer, the two Morning
+Prayer suffrages at both offices, the Collect of the Day (including eve and seasonal collects),
+and the office's own fixed collect (**A Collect for Grace** at Morning Prayer and **A Collect
+for Aid against Perils** at Evening Prayer) before `END_OFFICE_RUBRIC` and the Grace. The
+optional Reading after the Creed, the devotional kalendar's collect, the hymns and the Marian
+anthem are all omitted in the shorter office. **Before the Grace** (`compactClose`) now
+defaults to `"grace"` (**Nothing**), migrating older saved settings (store version 3 and
+earlier) to `"grace"` at version 4 while keeping **Reflection** and **Reflection & prayers**
+available in Settings.
+
+**Judgment, said here so it can be overruled.** The earlier shorter office stated that Morning
+and Evening Prayer were shortened "only as the 1928 rubrics allow", even though it omitted the
+fixed collects and shortened the Evening Prayer suffrages. This redesign makes the shorter
+office genuinely brief for daily use and states plainly where it follows the 1928 rubrics and
+where it abridges them:
+
+- *Allowed by the 1928 rubrics:* passing from the Sentences to the Opening Versicles with the
+  Lord's Prayer deferred to the Prayers after the Creed (pp. 5, 21), reading one psalm (p. vii),
+  omitting one Lesson at Evening Prayer with one Evening Canticle (p. 26), and ending the office
+  after the Collects (pp. 17, 31).
+- *Abridgments of this book:* omitting the Confession and Absolution on fast-day mornings
+  (Morning Prayer p. 5 excepts a Day of Fasting or Abstinence), omitting one Lesson and one
+  Canticle at Morning Prayer (the single-lesson rubric is printed only at Evening Prayer, p. 26),
+  omitting **A Collect for Peace** while retaining **A Collect for Grace** at Morning Prayer and
+  **A Collect for Aid against Perils** at Evening Prayer, and saying the two Morning Prayer
+  suffrages in place of the six Evening Prayer suffrages. Omitting the Reading, the devotional
+  kalendar's collect, the hymns and the Marian anthem drops additions of this book rather than
+  parts of the 1928 office.
+
+`src/data/liturgy.ts`, `src/lib/office/blocks.ts`, `src/lib/office/compact-office.ts`,
+`src/lib/office/office-document.ts`, `src/lib/office/settings.ts`, and
+`src/components/settings/OfficeSettings.tsx`, pinned by `compact-office.test.ts`,
+`office-document.test.ts`, `morning-prayer.test.ts`, `settings.test.ts`, and
+`settings-store.test.ts` (and mirrored in `macApp/`).
+
 ## Open
 
 ### A. Ember Days when the anchor date is itself a Wednesday

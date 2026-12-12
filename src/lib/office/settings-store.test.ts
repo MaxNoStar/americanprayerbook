@@ -30,7 +30,7 @@ const CHANGED: Settings = {
   readingTradition: "anglo-catholic",
   layReader: true,
   compactOffice: true,
-  compactClose: "grace",
+  compactClose: "prayers",
   intercessions: ["Anna"],
   thanksgivings: ["the harvest"],
   creed: "nicene",
@@ -59,7 +59,7 @@ test("every preference survives a save and a reload", async () => {
   useOfficeStore.getState().patch(CHANGED);
   useOfficeStore.getState().markGuideSeen();
   const written = saved.get("daily-office-1928")!;
-  assert.deepEqual(stored(), { state: { ...CHANGED, seenGuide: true }, version: 3 });
+  assert.deepEqual(stored(), { state: { ...CHANGED, seenGuide: true }, version: 4 });
 
   useOfficeStore.setState({ ...defaults, seenGuide: false });
   saved.set("daily-office-1928", written);
@@ -79,6 +79,34 @@ test("what an earlier version saved is read for its preferences alone", async ()
     lectionary: "1871",
   });
   assert.deepEqual(Object.keys(stored().state).sort(), [...Object.keys(CHANGED), "seenGuide"].sort());
+});
+
+test("migrating from version 3 resets compactClose to grace while keeping version 4 choices", async () => {
+  saved.set(
+    "daily-office-1928",
+    JSON.stringify({
+      state: { compactOffice: true, compactClose: "prayers", lectionary: "1662", seenGuide: true },
+      version: 3,
+    }),
+  );
+  await useOfficeStore.persist.rehydrate();
+  const migrated = selectSettings(useOfficeStore.getState());
+  assert.equal(migrated.compactOffice, true);
+  assert.equal(migrated.compactClose, "grace");
+  assert.equal(migrated.lectionary, "1662");
+  assert.equal(useOfficeStore.getState().seenGuide, true);
+  assert.equal(stored().version, 4);
+  assert.equal(stored().state.compactClose, "grace");
+
+  // Once on version 4, choosing Reflection or Reflection & prayers survives reload.
+  for (const close of ["reflect", "prayers"] as const) {
+    saved.set(
+      "daily-office-1928",
+      JSON.stringify({ state: { compactOffice: true, compactClose: close, seenGuide: true }, version: 4 }),
+    );
+    await useOfficeStore.persist.rehydrate();
+    assert.equal(selectSettings(useOfficeStore.getState()).compactClose, close);
+  }
 });
 
 test("patching a 1928 preset updates stored rubric settings while keeping in-office and personal ones", () => {

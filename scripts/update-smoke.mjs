@@ -199,7 +199,7 @@ try {
   );
 
   await page.evaluate((key) => {
-    const saved = JSON.parse(localStorage.getItem(key) ?? '{"state":{},"version":3}');
+    const saved = JSON.parse(localStorage.getItem(key) ?? '{"state":{},"version":4}');
     saved.state.officeReading = "both";
     localStorage.setItem(key, JSON.stringify(saved));
   }, STORE);

@@ -1,24 +1,25 @@
-import type { LiturgicalDay, OfficeId, PsalmRef, Settings } from "./types.ts";
+import type { OfficeId, PsalmRef, Settings } from "./types.ts";
 
 /**
  * What a given office says, part by part. The full office is the book as it
- * stands. The shorter office is built only from what the 1928 rubrics allow:
+ * stands. The shorter office is a briefer daily form drawn from the 1928
+ * office:
  *
- * - Morning Prayer: "On any day, save a Day of Fasting or Abstinence … the
- *   Minister may, at his discretion, pass at once from the Sentences to the
- *   Lord's Prayer, first pronouncing, The Lord be with you … Let us pray."
- *   Evening Prayer allows the same on any day.
- * - On a fast-day morning the Confession is kept, introduced by the short
- *   bidding, "Let us humbly confess our sins unto Almighty God."
- * - "The Minister may here end the Morning Prayer with such general
- *   intercessions taken out of this Book, as he shall think fit, or with the
- *   Grace", and Evening Prayer likewise.
+ * - Passing from the Sentences to the Opening Versicles and deferring the
+ *   Lord's Prayer to the Prayers after the Creed (pp. 5, 21), reading one
+ *   psalm (p. vii), omitting one lesson at Evening Prayer with one canticle
+ *   (p. 26), and ending before the closing prayers (pp. 17, 31) follow the
+ *   1928 rubrics.
+ * - Omitting the fast-day morning Confession, omitting one lesson at Morning
+ *   Prayer, omitting the Collect for Peace, and using the two Morning Prayer
+ *   suffrages at Evening Prayer are abridgments of this book.
  *
- * Within that, it keeps one psalm, the Venite without its antiphon, one
- * canticle at Morning Prayer and two at Evening Prayer, the Creed, the two
- * Morning Prayer suffrages at both offices, and the Collect of the Day. It has
- * no hymns, Marian anthem, devotional collect, or Collects for Peace, Grace and
- * Aid.
+ * Within that, it keeps the Sentence, the opening versicles, the Venite in
+ * the morning without its antiphon, one psalm, one lesson (first in the
+ * morning, second in the evening, switchable) with one short canticle, the
+ * Creed, the Lord's Prayer, two suffrages, the Collect of the Day with the
+ * Collect for Grace or for Aid against Perils, and the Grace. It omits the
+ * Reading, the devotional kalendar's collect, the hymns and the Marian anthem.
  */
 export type OfficeParts = {
   compact: boolean;
@@ -26,26 +27,30 @@ export type OfficeParts = {
   penitence: boolean;
   /** The long Exhortation; otherwise "Let us humbly confess our sins". */
   longExhortation: boolean;
-  /** The salutation and "Let us pray", passing at once from the Sentences to the Lord's Prayer. */
-  openingSalutation: boolean;
+  /** Passing from the Sentences directly to the Opening Versicles. */
+  passToVersicles: boolean;
+  /** The Lord's Prayer before the Opening Versicles. */
+  openingLordsPrayer: boolean;
+  /** The deferred Lord's Prayer after the Creed and salutation. */
+  prayersLordsPrayer: boolean;
   /** The seasonal invitatory before the Venite. */
   antiphon: boolean;
   /** How many of the appointed psalms are said; null for all of them. */
   psalmLimit: number | null;
   /** Gloria in excelsis after the psalms at Evening Prayer. */
   gloriaInExcelsis: boolean;
+  /** One lesson and one short canticle, with a choice between First and Second Lesson. */
+  singleLesson: boolean;
   /** A hymn before Benedictus and before Magnificat. */
   hymns: boolean;
-  /** Benedictus or Jubilate after the Second Lesson at Morning Prayer. */
-  mpSecondCanticle: boolean;
-  /** "Here, if it hath not already been said, shall follow the Lord's Prayer." */
-  lordsPrayerRubric: boolean;
+  /** A Reading after the Creed, when turned on in Settings. */
+  reading: boolean;
   /** Whose suffrages follow the salutation after the Creed. */
   suffrages: OfficeId;
   /** The saint of the devotional kalendar: its proper collect, or the common collect. */
   devotion: boolean;
-  /** The Collects for Peace and for Grace, or for Peace and for Aid against Perils. */
-  fixedCollects: boolean;
+  /** All fixed collects (Peace + Grace/Aid), or only the office's own (Grace/Aid). */
+  fixedCollects: "all" | "office";
   marianAnthem: boolean;
   /** The Prayers, the Litany, or the Penitential Office. */
   afterCollects: boolean;
@@ -60,48 +65,46 @@ type PartsSettings = Pick<
   "compactOffice" | "compactClose" | "extraPrayers" | "hymns" | "devotionalKalendar" | "marianAnthems"
 >;
 
-export function officeParts(
-  office: OfficeId,
-  day: Pick<LiturgicalDay, "isFast">,
-  settings: PartsSettings,
-): OfficeParts {
+export function officeParts(office: OfficeId, settings: PartsSettings): OfficeParts {
   if (!settings.compactOffice) {
     return {
       compact: false,
       penitence: true,
       longExhortation: settings.extraPrayers,
-      openingSalutation: false,
+      passToVersicles: false,
+      openingLordsPrayer: true,
+      prayersLordsPrayer: false,
       antiphon: true,
       psalmLimit: null,
       gloriaInExcelsis: true,
+      singleLesson: false,
       hymns: settings.hymns !== false,
-      mpSecondCanticle: true,
-      lordsPrayerRubric: true,
+      reading: true,
       suffrages: office,
       devotion: settings.devotionalKalendar,
-      fixedCollects: true,
+      fixedCollects: "all",
       marianAnthem: settings.marianAnthems,
       afterCollects: true,
       reflection: false,
       closingPrayers: false,
     };
   }
-  // Morning Prayer may not pass over the Confession on a Day of Fasting.
-  const fastMorning = office === "mp" && day.isFast;
   return {
     compact: true,
-    penitence: fastMorning,
+    penitence: false,
     longExhortation: false,
-    openingSalutation: !fastMorning,
+    passToVersicles: true,
+    openingLordsPrayer: false,
+    prayersLordsPrayer: true,
     antiphon: false,
     psalmLimit: 1,
     gloriaInExcelsis: false,
+    singleLesson: true,
     hymns: false,
-    mpSecondCanticle: false,
-    lordsPrayerRubric: false,
+    reading: false,
     suffrages: "mp",
     devotion: false,
-    fixedCollects: false,
+    fixedCollects: "office",
     marianAnthem: false,
     afterCollects: false,
     reflection: settings.compactClose !== "grace",

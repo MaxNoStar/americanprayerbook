@@ -152,15 +152,18 @@ export const EXHORTATION =
 export const SHORT_EXHORTATION = "LET us humbly confess our sins unto Almighty God.";
 
 /**
- * 1928, the leave to pass at once from the Sentences to the Lord's Prayer, in
- * each office's own words. Morning Prayer prints it after the Sentences, and
- * withholds it on a fast day. Evening Prayer gives it on any day, as the second
- * sentence of the rubric before the Sentences.
+ * 1928, the leave to pass from the Sentences directly to the Versicles when
+ * the Confession and Absolution are omitted, deferring the Lord's Prayer to
+ * the Prayers after the Creed. Morning Prayer p. 5; Evening Prayer p. 21.
  */
-export const PASS_TO_LORDS_PRAYER_RUBRIC = {
-  mp: "On any day, save a Day of Fasting or Abstinence, or on any day when the Litany or Holy Communion is immediately to follow, the Minister may, at his discretion, pass at once from the Sentences to the Lord’s Prayer, first pronouncing,",
-  ep: "But he may, at his discretion, pass at once from the Sentences to the Lord’s Prayer, first pronouncing,",
+export const PASS_TO_VERSICLES_RUBRIC = {
+  mp: "And Note, that when the Confession and Absolution are omitted, the Minister may, after the Sentences, pass to the Versicles, O Lord, open thou our lips, etc., in which case the Lord’s Prayer shall be said with the other prayers, immediately after The Lord be with you, etc., and before the Versicles and Responses which follow, or, in the Litany, as there appointed.",
+  ep: "And NOTE, that when the Confession and Absolution are omitted, the Minister may, after the Sentences, pass to the Versicles, O Lord, open thou our lips, etc., in which case the Lord’s Prayer shall be said with the other prayers, immediately after The Lord be with you, etc., and before the Versicles and Responses which follow.",
 } as const;
+
+/** 1928, Evening Prayer, p. 26: the leave to omit one of the Lessons. */
+export const OMIT_LESSON_RUBRIC_EP =
+  "But, NOTE, That the Minister, at his discretion, may omit one of the Lessons in Evening Prayer, the Lesson read being followed by one of the Evening Canticles.";
 
 /** 1928, after the Collects: the leave to end the office here. */
 export const END_OFFICE_RUBRIC = {

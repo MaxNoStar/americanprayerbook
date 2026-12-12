@@ -77,7 +77,7 @@ const SPEC = {
   readingTradition: oneOf("traditional", ["traditional", "anglo-catholic"]),
   layReader: bool(false),
   compactOffice: bool(false),
-  compactClose: oneOf("prayers", ["grace", "reflect", "prayers"]),
+  compactClose: oneOf("grace", ["grace", "reflect", "prayers"]),
   intercessions: list,
   thanksgivings: list,
   creed: oneOf("apostles", ["apostles", "nicene"]),
@@ -166,14 +166,17 @@ export const useOfficeStore = create<Store>()(
     {
       name: "daily-office-1928",
       skipHydration: true,
-      version: 3,
-      // v3 moved navigation into the URL; anything that is not a recognised
+      version: 4,
+      // v3 moved navigation into the URL; v4 changed the shorter office's default
+      // closing from "prayers" to "grace". Anything that is not a recognised
       // preference is dropped rather than carried forward. A `version` newer
       // than this one means the user has been on a later build, so the stored
       // blob is sanitised rather than trusted.
-      migrate: (persisted) => {
+      migrate: (persisted, version) => {
         const old = (persisted ?? {}) as Record<string, unknown>;
-        return { ...sanitizeSettings(old), seenGuide: old.seenGuide === true } as Store;
+        const next = sanitizeSettings(old);
+        if (version < 4) next.compactClose = "grace";
+        return { ...next, seenGuide: old.seenGuide === true } as Store;
       },
       merge: (persisted, current) => {
         const old = (persisted ?? {}) as Record<string, unknown>;

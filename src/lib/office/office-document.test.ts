@@ -262,24 +262,53 @@ test("the long Exhortation may be left for the short", () => {
   assert.deepEqual(said({ extraPrayers: false }), ["  LET us humbly…"]);
 });
 
-test("the shorter office of a feria passes over the Confession", () => {
-  assert.deepEqual(outline(FERIA, "ep", { compactOffice: true, compactClose: "grace", layReader: true }), [
+test("the shorter office at Morning and Evening Prayer passes to the versicles and defers the Lord’s Prayer", () => {
+  assert.deepEqual(outline(FERIA, "mp", { compactOffice: true }), [
+    "title: Daily Morning Prayer",
+    "¶ The Minister shall begin the…",
+    "  Prepare ye the…",
+    "source: Isaiah xl. 3.",
+    "¶ And Note, that when the…",
+    "V: O Lord, open thou our… (3)",
+    "¶ Then shall be said or…",
+    "Canticle: Venite, exultemus Domino, with the Gloria Patri",
+    "Psalms: Psalm 9",
+    "<FIRST second>",
+    "The First Lesson: Isaiah 2:6-19",
+    "<BENEDICTUS-ES jubilate benedictus>",
+    "Canticle: Benedictus es, Domine, with the Gloria Patri",
+    "¶ Then shall be said the…",
+    "<APOSTLES nicene>",
+    "  I BELIEVE in…",
+    "¶ And after that, these Prayers…",
+    "V: The Lord be with you.",
+    "bidding: Let us pray.",
+    "¶ Here, if it hath not…",
+    "  OUR Father, who…",
+    "¶ Then the Minister shall say,",
+    "V: O Lord, show thy mercy… (2)",
+    "#prayers",
+    "The Collect of the Day",
+    "Collect: The First Sunday in Advent",
+    "A Collect for Grace",
+    "  O LORD, our…",
+    "¶ The Minister may here end…",
+    "  THE grace of…",
+    "end: Here endeth the Order of…",
+  ]);
+
+  assert.deepEqual(outline(FERIA, "ep", { compactOffice: true, layReader: true }), [
     "title: Daily Evening Prayer",
     "¶ The Minister shall begin the…",
     "  Watch ye, for…",
     "source: St. Mark xiii. 35, 36.",
-    "¶ But he may, at his…",
-    "V: O Lord, hear our prayer.",
-    "bidding: Let us pray.",
-    "¶ Then the Minister shall kneel,…",
-    "  OUR Father, who…",
+    "¶ And NOTE, that when the…",
     "V: O Lord, open thou our… (3)",
     "Psalms: Psalm 12",
-    "The First Lesson: Isaiah 3:1-3, 8-15",
-    "<MAGNIFICAT cantate bonum>",
-    "Canticle: Magnificat, with the Gloria Patri",
+    "¶ But, NOTE, That the Minister,…",
+    "<first SECOND>",
     "The Second Lesson: Revelation 5",
-    "<NUNC deus benedic>",
+    "<NUNC magnificat bonum>",
     "Canticle: Nunc dimittis, with the Gloria Patri",
     "¶ Then shall be said the…",
     "<APOSTLES nicene>",
@@ -287,40 +316,90 @@ test("the shorter office of a feria passes over the Confession", () => {
     "¶ And after that, these Prayers…",
     "V: O Lord, hear our prayer.",
     "bidding: Let us pray.",
+    "¶ Here, if it hath not…",
+    "  OUR Father, who…",
     "¶ Then the Minister shall say,",
     "V: O Lord, show thy mercy… (2)",
     "#prayers",
     "The Collect of the Day",
     "Collect: The First Sunday in Advent",
+    "A Collect for Aid against…",
+    "  LIGHTEN our darkness,…",
     "¶ The Minister may here end…",
     "  THE grace of…",
     "end: Here endeth the Order of…",
   ]);
 });
 
-test("the shorter office of a fast keeps the Confession in the morning", () => {
+test("the shorter office omits the Confession on fast days too", () => {
   const compact = { compactOffice: true } as const;
-  const morning = outline(ASH_WEDNESDAY, "mp", compact);
-  assert.deepEqual(between(morning, "source", "¶ Then the Minister shall kneel"), [
-    "¶ Then the Minister shall say,",
-    "  LET us humbly…",
-    "¶ A General Confession. To be…",
-    "  ALMIGHTY and most…",
-    "¶ The Declaration of Absolution, or…",
-    "  ALMIGHTY God, the…",
+  for (const date of [ASH_WEDNESDAY, on(2026, 12, 4)]) {
+    for (const id of ["mp", "ep"] as const) {
+      const said = outline(date, id, compact);
+      assert.ok(!said.some((l) => l.includes("General Confession")), `${date.toDateString()} ${id}`);
+      assert.ok(!said.some((l) => l.includes("Declaration of Absolution")), `${date.toDateString()} ${id}`);
+      assert.deepEqual(between(said, "source", "V: O Lord, open"), [
+        id === "mp" ? "¶ And Note, that when the…" : "¶ And NOTE, that when the…",
+      ]);
+      assert.equal(said.filter((l) => l === "  OUR Father, who…").length, 1);
+      assert.deepEqual(between(said, "¶ Here, if it hath not", "¶ Then the Minister shall say"), [
+        "  OUR Father, who…",
+      ]);
+    }
+  }
+  // Ash Wednesday still omits the Venite.
+  assert.deepEqual(between(outline(ASH_WEDNESDAY, "mp", compact), "V: O Lord, open", "Psalms"), [
+    "¶ On Ash Wednesday and Good…",
   ]);
-  assert.ok(!outline(ASH_WEDNESDAY, "ep", compact).some((l) => l.includes("General Confession")));
+});
+
+test("in the shorter office, the lesson and short canticle may be switched", () => {
+  const mpSecond = outline(FERIA, "mp", { compactOffice: true }, { compactMpLesson: "second" });
+  assert.deepEqual(between(mpSecond, "Psalms", "¶ Then shall be said the"), [
+    "<first SECOND>",
+    "The Second Lesson: Mark 1:29-39",
+    "<BENEDICTUS-ES jubilate benedictus>",
+    "Canticle: Benedictus es, Domine, with the Gloria Patri",
+  ]);
+  assert.ok(!mpSecond.some((l) => l.startsWith("The First Lesson:")));
+
+  const mpJubilate = outline(FERIA, "mp", { compactOffice: true }, { compactMpCanticle: "jubilate" });
+  assert.ok(mpJubilate.includes("<benedictus-es JUBILATE benedictus>"));
+  assert.ok(mpJubilate.includes("Canticle: Jubilate Deo, with the Gloria Patri"));
+
+  const mpBenedictus = outline(FERIA, "mp", { compactOffice: true }, { compactMpCanticle: "benedictus" });
+  assert.ok(mpBenedictus.includes("<benedictus-es jubilate BENEDICTUS>"));
+  assert.ok(mpBenedictus.includes("Canticle: Benedictus, with the Gloria Patri"));
+
+  const epFirst = outline(FERIA, "ep", { compactOffice: true }, { compactEpLesson: "first" });
+  assert.deepEqual(between(epFirst, "Psalms", "¶ Then shall be said the"), [
+    "¶ But, NOTE, That the Minister,…",
+    "<FIRST second>",
+    "The First Lesson: Isaiah 3:1-3, 8-15",
+    "<NUNC magnificat bonum>",
+    "Canticle: Nunc dimittis, with the Gloria Patri",
+  ]);
+  assert.ok(!epFirst.some((l) => l.startsWith("The Second Lesson:")));
+
+  const epMagnificat = outline(FERIA, "ep", { compactOffice: true }, { compactEpCanticle: "magnificat" });
+  assert.ok(epMagnificat.includes("<nunc MAGNIFICAT bonum>"));
+  assert.ok(epMagnificat.includes("Canticle: Magnificat, with the Gloria Patri"));
+
+  const epBonum = outline(FERIA, "ep", { compactOffice: true }, { compactEpCanticle: "bonum" });
+  assert.ok(epBonum.includes("<nunc magnificat BONUM>"));
+  assert.ok(epBonum.includes("Canticle: Bonum est confiteri, with the Gloria Patri"));
 });
 
 test("the closes of the shorter office", () => {
-  const close = (compactClose: Settings["compactClose"], intercessions: string[] = []) =>
+  const close = (compactClose?: Settings["compactClose"], intercessions: string[] = []) =>
     between(
-      outline(FERIA, "mp", { compactOffice: true, compactClose, intercessions }),
+      outline(FERIA, "mp", { compactOffice: true, ...(compactClose ? { compactClose } : {}), intercessions }),
       "¶ The Minister may here end",
       "end",
     );
   const reflect = ["#reflection", "A Time for Reflection", "direction: Here may be kept a…"];
 
+  assert.deepEqual(close(), ["  THE grace of…"], "nothing before the Grace is the default");
   assert.deepEqual(close("grace"), ["  THE grace of…"]);
   assert.deepEqual(close("reflect"), [...reflect, "  THE grace of…"]);
   assert.deepEqual(close("prayers", ["Anna", "John"]), [
@@ -555,9 +634,10 @@ test("each choice is followed by what was chosen", () => {
 });
 
 test("on every day of the year, both offices keep their order", () => {
-  const ORDER = [
+  const FULL_ORDER = [
     "title:",
     "source:",
+    "  OUR Father, who…",
     "V: O Lord, open",
     "Psalms:",
     "The First Lesson:",
@@ -566,6 +646,7 @@ test("on every day of the year, both offices keep their order", () => {
     "V: O Lord, show",
     "#prayers",
     "Collect:",
+    "A Collect for Peace",
     "  THE grace",
     "end:",
   ];
@@ -573,13 +654,37 @@ test("on every day of the year, both offices keep their order", () => {
     for (const id of ["mp", "ep"] as const) {
       for (const compactOffice of [false, true]) {
         const said = outline(date, id, { compactOffice });
-        const places = ORDER.map((part) => said.findIndex((l) => l.startsWith(part)));
+        const order = compactOffice
+          ? [
+              "title:",
+              "source:",
+              "V: O Lord, open",
+              "Psalms:",
+              id === "mp" ? "The First Lesson:" : "The Second Lesson:",
+              "<APOSTLES nicene>",
+              "  OUR Father, who…",
+              "V: O Lord, show",
+              "#prayers",
+              "Collect:",
+              id === "mp" ? "A Collect for Grace" : "A Collect for Aid against…",
+              "  THE grace",
+              "end:",
+            ]
+          : FULL_ORDER;
+        const places = order.map((part) => said.findIndex((l) => l.startsWith(part)));
         const where = `${date.toDateString()} ${id}${compactOffice ? " compact" : ""}`;
-        assert.ok(!places.includes(-1), `${where}: no ${ORDER[places.indexOf(-1)]}`);
+        assert.ok(!places.includes(-1), `${where}: no ${order[places.indexOf(-1)]}`);
         assert.deepEqual(places, [...places].sort((a, b) => a - b), where);
         assert.equal(said.at(-1), "end: Here endeth the Order of…", where);
-        for (const part of ["Psalms:", "The First Lesson:", "The Second Lesson:"]) {
-          assert.equal(said.filter((l) => l.startsWith(part)).length, 1, `${where}: ${part}`);
+        assert.equal(said.filter((l) => l.startsWith("Psalms:")).length, 1, `${where}: Psalms:`);
+        if (compactOffice) {
+          assert.equal(said.filter((l) => l.startsWith("The First Lesson:")).length, id === "mp" ? 1 : 0, where);
+          assert.equal(said.filter((l) => l.startsWith("The Second Lesson:")).length, id === "ep" ? 1 : 0, where);
+          assert.ok(!said.includes("A Collect for Peace"), `${where}: no Collect for Peace`);
+        } else {
+          for (const part of ["The First Lesson:", "The Second Lesson:"]) {
+            assert.equal(said.filter((l) => l.startsWith(part)).length, 1, `${where}: ${part}`);
+          }
         }
         assert.ok(!said.some((l) => /undefined|^\s*$/.test(l)), `${where}: an empty line`);
       }
@@ -587,15 +692,20 @@ test("on every day of the year, both offices keep their order", () => {
   }
 });
 
-test("the Reading, when it is asked for, comes after the Creed in the full office and the shorter", () => {
+test("the Reading, when it is asked for, comes after the Creed in the full office and is omitted in the shorter", () => {
   assert.ok(!outline(FERIA, "mp").includes("#reading"), "it is off unless asked for");
-  for (const compactOffice of [false, true]) {
-    const said = outline(on(2026, 11, 29), "mp", { officeReading: "both", compactOffice });
-    const reading = between(said, "  I BELIEVE", "¶ And after that");
-    if (!reading.length) continue; // no Readings yet
+  const full = outline(on(2026, 11, 29), "mp", { officeReading: "both", compactOffice: false });
+  const reading = between(full, "  I BELIEVE", "¶ And after that");
+  if (reading.length) {
     assert.deepEqual(reading.slice(0, 2), ["#reading", "overline: A Reading"]);
     assert.match(reading[2]!, /^Reading: [\w-]+ \(gospel\)$/);
     assert.equal(reading.length, 3);
+  }
+  for (const id of ["mp", "ep"] as const) {
+    assert.ok(
+      !outline(on(2026, 11, 29), id, { officeReading: "both", compactOffice: true }).includes("#reading"),
+      `shorter ${id} omits A Reading`,
+    );
   }
   assert.ok(!outline(on(2026, 11, 29), "ep", { officeReading: "mp" }).includes("#reading"));
 

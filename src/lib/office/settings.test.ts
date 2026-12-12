@@ -85,17 +85,18 @@ test("junk, null and missing input all give the defaults", () => {
   }
 });
 
-test("the shorter office is off unless chosen, and ends with the prayers by default", () => {
+test("the shorter office is off unless chosen, and ends with the Grace by default", () => {
   const d = sanitizeSettings({});
   assert.equal(d.compactOffice, false);
-  assert.equal(d.compactClose, "prayers");
+  assert.equal(d.compactClose, "grace");
   assert.deepEqual(d.intercessions, []);
   assert.deepEqual(d.thanksgivings, []);
   const s = sanitizeSettings({ compactOffice: true, compactClose: "reflect" });
   assert.equal(s.compactOffice, true);
   assert.equal(s.compactClose, "reflect");
+  assert.equal(sanitizeSettings({ compactClose: "prayers" }).compactClose, "prayers");
   assert.equal(sanitizeSettings({ compactOffice: "yes" }).compactOffice, false);
-  assert.equal(sanitizeSettings({ compactClose: "litany" }).compactClose, "prayers");
+  assert.equal(sanitizeSettings({ compactClose: "litany" }).compactClose, "grace");
 });
 
 test("prayer lists keep only real names, trimmed, once each, within bounds", () => {
@@ -127,7 +128,7 @@ test("the 1928 office defaults apply 1928 tables and full office without overrid
     hymns: true,
     layReader: true,
     compactOffice: true,
-    compactClose: "grace",
+    compactClose: "prayers",
     intercessions: ["Anna"],
     thanksgivings: ["the harvest"],
     creed: "nicene",
@@ -164,7 +165,7 @@ test("the 1928 office defaults apply 1928 tables and full office without overrid
     assert.equal(applied.showRubrics, false);
     assert.equal(applied.layReader, true);
     assert.equal(applied.readingTradition, "anglo-catholic");
-    assert.equal(applied.compactClose, "grace");
+    assert.equal(applied.compactClose, "prayers");
     assert.deepEqual(applied.intercessions, ["Anna"]);
     assert.deepEqual(applied.thanksgivings, ["the harvest"]);
     assert.equal(applied.theme, "dark");
