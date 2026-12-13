@@ -129,7 +129,10 @@ The Office tab opens on the office of the present hour, Morning Prayer or
 Evening Prayer, and the arrows turn the day back or forward. Until three in
 the morning it opens on the evening's office, so that Evening Prayer said late
 is not taken for the next morning's. An office that is open is never changed
-while it is being read, even when midnight passes.
+while it is being read, even when midnight passes. The arrow beside the gear
+rolls up the options at the top of the Office, Bible, Rosary and Articles pages
+to leave more room for reading, and each section remembers its own state on this
+device.
 
 Each office is set out whole, with the rubrics in red: the Sentences, the
 exhortation and Confession, the Venite with its seasonal antiphon, the psalms,
@@ -223,9 +226,11 @@ fits, or a title that opens the full prayer when it does not; zooming in by
 pinching or with the button at the bottom glides the prayer to the top and
 follows each bead along the strand. Its color, finish (marble, solid, wood or
 pearl) and metal (silver or brass) may be chosen in Settings, or switched to
-the classic flat layout. The book remembers your place on this device so that
-a rosary may be prayed in parts through the day, and the prayers may be begun
-again at any point or taken up at a chosen mystery.
+the classic flat layout. The arrow beside the gear rolls up the form, mystery
+and jump controls at the top of the page to leave more room for the beads. The
+book remembers your place on this device so that a rosary may be prayed in parts
+through the day, and the prayers may be begun again at any point or taken up at
+a chosen mystery.
 
 <img src="docs/screenshots/rosary-trent.png" width="640" alt="The Rosary of Trent at the first Glorious mystery">
 

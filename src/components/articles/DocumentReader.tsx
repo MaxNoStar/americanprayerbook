@@ -88,7 +88,7 @@ function partNumber(doc: ReadDocument, part: DocumentPart): string {
 function PartLinks({ doc, partId }: { doc: ReadDocument; partId: string }) {
   return (
     <nav
-      className="sticky top-[7.5rem] z-20 -mx-5 px-5 py-2 mb-8 bg-paper/90 backdrop-blur-sm border-b border-rule/60 overflow-x-auto"
+      className="sticky top-[var(--page-header-h,7.5rem)] z-20 -mx-5 px-5 py-2 mb-8 bg-paper/90 backdrop-blur-sm border-b border-rule/60 overflow-x-auto"
       aria-label="Parts"
     >
       <div className="flex gap-1 min-w-min">
@@ -122,7 +122,10 @@ function Part({
   const oneOfMany = doc.parts.length > 1;
 
   return (
-    <section id={`${partId}-${part.n}`} className="mb-12 scroll-mt-40">
+    <section
+      id={`${partId}-${part.n}`}
+      className="mb-12 scroll-mt-[calc(var(--page-header-h,7.5rem)+3.75rem)]"
+    >
       <div className="mb-4">
         {oneOfMany ? (
           <>

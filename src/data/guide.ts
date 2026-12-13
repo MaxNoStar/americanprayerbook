@@ -79,6 +79,7 @@ export const GUIDE_SECTIONS: GuideSection[] = [
     body: [
       "Once the book has been opened, its prayers, psalter, kalendar and hymnal are kept on this device. The Bible, the Homilies, the Confessions and the Readings are kept as they are read, and may all be saved at once under Offline in Settings, after which the whole book may be prayed without an internet connection.",
       "Nothing is collected here. There is no account, no advertising and no analytics, and the settings are kept in this browser alone. GitHub, which hosts the site, logs visitors’ IP addresses for security, as its privacy statement explains.",
+      "On the Office, Bible, Rosary and Articles pages, the arrow beside the gear rolls up the options at the top of the page to leave more room on screen, and brings them back again when chosen a second time. Each section remembers its own state on this device.",
       "The book may be kept on the Home Screen, where it opens as an app of its own, with the parchment cross for its icon.",
       "On an iPhone or iPad, open the page in Safari itself rather than inside another app, tap the Share button (the square with an arrow pointing up), and choose Add to Home Screen. Leave Open as Web App turned on, and tap Add. If an older icon is already there, delete it first and add the book again, so that the cross appears.",
       "On Android, open the page in Chrome, open its menu, and choose Add to Home screen or Install app.",

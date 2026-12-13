@@ -310,7 +310,7 @@
 }
 
 .office-prose section[id] {
-  scroll-margin-top: 8.5rem;
+  scroll-margin-top: calc(var(--page-header-h, 8.5rem) + 0.75rem);
 }
 
 .paper-bg {

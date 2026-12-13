@@ -1,7 +1,7 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ChevronDown, ChevronLeft, ChevronRight, RotateCcw, ZoomIn, ZoomOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { PageHeader } from "@/components/ui/page-header";
+import { PageHeader, RollupButton } from "@/components/ui/page-header";
 import { Segmented, type SegmentedOption } from "@/components/ui/segmented";
 import { SettingsButton } from "@/components/settings/SettingsButton";
 import { RosaryMobileOverlay, type LoopRect } from "./RosaryMobileOverlay";
@@ -21,6 +21,7 @@ import { useOfficeStore } from "@/lib/office/settings";
 import { useFontSizeClass } from "@/lib/office/use-font-size";
 import type { RosaryKind, RosarySet } from "@/lib/office/types";
 import { overlayOpen } from "@/lib/ui-store";
+import { useHeaderRollup } from "@/lib/use-header-rollup";
 import { cn } from "@/lib/utils";
 
 const RosaryCanvas = lazy(() => import("./RosaryCanvas"));
@@ -64,6 +65,7 @@ export function RosaryView({
 
   const [jumpOpen, setJumpOpen] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
+  const [rolledUp, toggleRollup] = useHeaderRollup("rosary");
   const [step, setStep] = useState(() => loadSavedRosaryStep(kind, set, steps.length));
   const [webglFailed, setWebglFailed] = useState(false);
   const [loopRect, setLoopRect] = useState<LoopRect | null>(null);
@@ -198,6 +200,11 @@ export function RosaryView({
     setMobileZoomed(next);
   }, []);
 
+  const handleToggleRollup = useCallback(() => {
+    if (!rolledUp) setJumpOpen(false);
+    toggleRollup();
+  }, [rolledUp, toggleRollup]);
+
   const handleFallback = useCallback(() => {
     setWebglFailed(true);
   }, []);
@@ -205,7 +212,13 @@ export function RosaryView({
   return (
     <div className="rosary-page text-ink">
       <PageHeader
-        kicker={kind === "anglican" ? "Thirty-three beads" : "Five decades"}
+        kicker={
+          kind === "anglican"
+            ? "Thirty-three beads"
+            : rolledUp
+              ? `Five decades · ${set[0]!.toUpperCase()}${set.slice(1)}`
+              : "Five decades"
+        }
         title={
           kind === "anglican"
             ? "The Anglican Rosary"
@@ -214,8 +227,10 @@ export function RosaryView({
               : "The Pre-Trent Rosary"
         }
         sticky={false}
+        rolledUp={rolledUp}
+        controlsId="rosary-controls"
         actions={
-          <>
+          <div className="flex shrink-0 items-center">
             <Button
               variant="ghost"
               size="icon"
@@ -226,8 +241,13 @@ export function RosaryView({
             >
               <RotateCcw className="size-5" />
             </Button>
+            <RollupButton
+              rolledUp={rolledUp}
+              onToggle={handleToggleRollup}
+              controlsId="rosary-controls"
+            />
             <SettingsButton />
-          </>
+          </div>
         }
       >
         <div className="mx-auto max-w-3xl px-4 pb-2 md:pb-3">

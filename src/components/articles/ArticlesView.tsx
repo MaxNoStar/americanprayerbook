@@ -4,11 +4,12 @@ import { HomiliesView } from "@/components/articles/HomiliesView";
 import { ConfessionsView } from "@/components/articles/ConfessionsView";
 import { ReadingsView } from "@/components/articles/ReadingsView";
 import { SettingsButton } from "@/components/settings/SettingsButton";
-import { PageHeader } from "@/components/ui/page-header";
+import { PageHeader, RollupButton } from "@/components/ui/page-header";
 import { ARTICLES, ARTICLES_PREFACE } from "@/data/articles";
 import { roman } from "@/lib/office/homilies";
 import { useFontSizeClass } from "@/lib/office/use-font-size";
 import type { ArticlesPane } from "@/lib/office/types";
+import { useHeaderRollup } from "@/lib/use-header-rollup";
 import { cn } from "@/lib/utils";
 
 const noop = () => {};
@@ -38,6 +39,7 @@ export function ArticlesView({
   onOpenReading?: (id: string | null) => void;
 }) {
   const [active, setActive] = useState<number | null>(null);
+  const [rolledUp, toggleRollup] = useHeaderRollup("articles");
 
   const fs = useFontSizeClass();
   const onHomilies = pane === "homilies";
@@ -53,7 +55,22 @@ export function ArticlesView({
 
   return (
     <div className="min-h-dvh">
-      <PageHeader kicker="1928 Book of Common Prayer" title={heading} actions={<SettingsButton />}>
+      <PageHeader
+        kicker="1928 Book of Common Prayer"
+        title={heading}
+        rolledUp={rolledUp}
+        controlsId="articles-controls"
+        actions={
+          <div className="flex shrink-0 items-center">
+            <RollupButton
+              rolledUp={rolledUp}
+              onToggle={toggleRollup}
+              controlsId="articles-controls"
+            />
+            <SettingsButton />
+          </div>
+        }
+      >
         <div className="mx-auto max-w-3xl px-4 pb-3 grid grid-cols-4 gap-2">
           <PaneLink id="articles" to="/articles" active={pane === "articles"} />
           <PaneLink id="homilies" to="/homilies" active={onHomilies} />
@@ -99,7 +116,11 @@ export function ArticlesView({
           <p className="rubric text-center mb-10">{ARTICLES_PREFACE}</p>
 
           {ARTICLES.map((article) => (
-            <article key={article.n} id={`article-${article.n}`} className="mb-12 scroll-mt-36">
+            <article
+              key={article.n}
+              id={`article-${article.n}`}
+              className="mb-12 scroll-mt-[calc(var(--page-header-h,9rem)+0.75rem)]"
+            >
               <p className="font-ui text-xs tracking-[0.14em] uppercase text-rubric mb-1">
                 Article {roman(article.n)}
               </p>

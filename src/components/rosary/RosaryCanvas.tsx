@@ -1184,12 +1184,16 @@ export default function RosaryCanvas({
     };
     mobileQuery.addEventListener("change", onMobileChange);
 
+    let resizeDirty = false;
     const resizeObserver = new ResizeObserver((entries) => {
       const entry = entries[0];
       if (!entry) return;
-      viewWidth = Math.max(1, Math.round(entry.contentRect.width));
-      viewHeight = Math.max(1, Math.round(entry.contentRect.height));
-      fitCamera();
+      const nextW = Math.max(1, Math.round(entry.contentRect.width));
+      const nextH = Math.max(1, Math.round(entry.contentRect.height));
+      if (nextW === viewWidth && nextH === viewHeight) return;
+      viewWidth = nextW;
+      viewHeight = nextH;
+      resizeDirty = true;
     });
     resizeObserver.observe(container);
 
@@ -1735,6 +1739,11 @@ export default function RosaryCanvas({
 
       if (s.materialDirty) {
         syncMaterials();
+      }
+
+      if (resizeDirty) {
+        resizeDirty = false;
+        fitCamera();
       }
 
       if (!lastLoopRect && s.onLoopRect) {

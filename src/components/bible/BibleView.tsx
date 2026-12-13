@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { SettingsButton } from "@/components/settings/SettingsButton";
 import { RsvpLaunch } from "@/components/rsvp/RsvpLaunch";
 import { Notice } from "@/components/ui/notice";
-import { PageHeader } from "@/components/ui/page-header";
+import { PageHeader, RollupButton } from "@/components/ui/page-header";
 import { Segmented, type SegmentedOption } from "@/components/ui/segmented";
 import { VerseList } from "@/components/ui/verse-list";
 import { DailyLessonToolbar, DailyLessonsView } from "@/components/bible/DailyLessonsView";
@@ -22,6 +22,7 @@ import { useOfficeStore } from "@/lib/office/settings";
 import { useFontSizeClass } from "@/lib/office/use-font-size";
 import type { BiblePane, Translation } from "@/lib/office/types";
 import { overlayOpen, useUiStore } from "@/lib/ui-store";
+import { useHeaderRollup } from "@/lib/use-header-rollup";
 import { useLoaded } from "@/lib/use-loaded";
 import { cn } from "@/lib/utils";
 
@@ -58,7 +59,7 @@ export function BibleView({
   onPlaceChange: (bookId: string, chapter: number) => void;
   onPaneChange: (pane: BiblePane) => void;
 }) {
-  const [controlsOpen, setControlsOpen] = useState(true);
+  const [rolledUp, toggleRollup] = useHeaderRollup("bible");
   const [books, setBooks] = useState<BibleBookMeta[] | null>(null);
   const openRsvp = useUiStore((s) => s.openRsvp);
 
@@ -135,39 +136,29 @@ export function BibleView({
   return (
     <div className="min-h-dvh">
       <PageHeader
-        kicker="Holy Scripture"
-        title={TRANSLATION_LABEL[translation]}
-        titleClassName={controlsOpen ? undefined : "max-sm:hidden"}
+        kicker={rolledUp ? `Holy Scripture · ${translation.toUpperCase()}` : "Holy Scripture"}
+        title={
+          rolledUp
+            ? pane === "lessons"
+              ? longDate(lessonsDate)
+              : `${place.book.name} ${place.chapter}`
+            : TRANSLATION_LABEL[translation]
+        }
+        titleClassName={rolledUp ? "truncate" : undefined}
+        rolledUp={rolledUp}
+        controlsId="bible-controls"
         actions={
-          <>
+          <div className="flex shrink-0 items-center">
+            <RollupButton
+              rolledUp={rolledUp}
+              onToggle={toggleRollup}
+              controlsId="bible-controls"
+            />
             <SettingsButton />
-            <button
-              type="button"
-              className="sm:hidden shrink-0 min-h-11 px-2 font-ui text-xs uppercase tracking-wide text-muted"
-              aria-expanded={controlsOpen}
-              aria-controls="bible-controls"
-              onClick={() => setControlsOpen((open) => !open)}
-            >
-              {controlsOpen ? "Hide" : "Show"}
-            </button>
-          </>
+          </div>
         }
       >
-        {!controlsOpen ? (
-          <p className="sm:hidden mx-auto max-w-3xl px-4 pb-3 text-center font-ui text-sm text-ink truncate">
-            {pane === "lessons"
-              ? `${longDate(lessonsDate)} · ${translation.toUpperCase()}`
-              : `${place.book.name} ${place.chapter} · ${translation.toUpperCase()}`}
-          </p>
-        ) : null}
-
-        <div
-          id="bible-controls"
-          className={cn(
-            "mx-auto max-w-3xl px-4 pb-3 flex flex-col gap-2",
-            !controlsOpen && "max-sm:hidden",
-          )}
-        >
+        <div className="mx-auto max-w-3xl px-4 pb-3 flex flex-col gap-2">
           <Segmented look="bar" value={pane} options={PANES} onChange={onPaneChange} />
           <Segmented
             look="bar"
