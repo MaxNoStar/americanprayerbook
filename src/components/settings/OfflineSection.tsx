@@ -24,8 +24,8 @@ export function OfflineSection({ offline }: { offline: ReturnType<typeof useOffl
 
       {!supported || !registered ? (
         <p className="text-xs text-muted leading-relaxed">
-          Saving for offline use is not available here. It needs a browser that supports service
-          workers, on a page served over https or from localhost.
+          Offline saving isn’t available here. It requires a browser with service workers over HTTPS
+          or localhost.
         </p>
       ) : (
         <>
@@ -62,10 +62,10 @@ export function OfflineSection({ offline }: { offline: ReturnType<typeof useOffl
           ) : null}
 
           <p className="mt-3 text-xs text-muted leading-relaxed">
-            The prayers, psalter, kalendar and hymnal are already on this device. The Bible texts, the
-            Homilies, the Confessions and the Readings come to about 13 MB more, and are saved only
-            when asked for.
-            {usage !== null ? ` The book now takes ${mb(usage)} on this device.` : ""}
+            The offices, psalter, kalendar, and hymnal are already saved on this device. The Bible,
+            Homilies, Confessions, and Readings take about 13 MB more and download only when you
+            ask.
+            {usage !== null ? ` The app currently uses ${mb(usage)} on this device.` : ""}
             {persisted ? " This device has been asked to keep it." : ""}
           </p>
 

@@ -15,19 +15,23 @@
 
 </div>
 
-A book of common prayer for the browser. It opens on the office of the present
-hour, with the lessons, psalms and collect of the day already in their places,
-and keeps everything it needs on the device, so that it may be prayed without
-an internet connection.
+I made this app for all Anglicans, from Reformed to Anglo-Catholic, so you can
+pray Morning and Evening Prayer from the 1928 American Book of Common Prayer the
+way you actually pray. That's why it offers such a wide range of options: you
+can stick closely to the 1928 rubrics, or bring in Reformation confessions and
+Reformed readings on one side, or saints' days, hymns, Marian anthems,
+Anglo-Catholic readings, and the Rosary on the other.
 
-Alongside the two offices it carries the Holy Bible with the Apocrypha, the
-thirty-day Psalter in the Coverdale text, three tables of lessons, a devotional
-kalendar, *The Hymnal, 1916*, a rosary in three forms, the Articles of
-Religion, both Books of Homilies, six confessions of the Reformation, and
-readings from the Fathers, the Reformers and the English divines.
+It opens straight to the office for the time of day, with the lessons, psalms,
+and collects already in place. Alongside the offices, it carries the full Bible
+with the Apocrypha, the 30-day Coverdale Psalter, three lectionaries, a
+devotional kalendar, *The Hymnal, 1916*, three forms of the Rosary, the Articles
+of Religion, both Books of Homilies, six Reformation confessions, and 212
+Readings from the Fathers, the Reformers, and the English divines.
 
-It is a static site. There is no server, no account, no database and no
-analytics; the settings stay in the browser, and nothing is sent anywhere.
+Everything runs as a static site right on your device. There's no server, no
+account, no database, and no analytics; your settings stay in your browser, and
+once saved the whole library works offline.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/office-dark.png">
@@ -125,47 +129,35 @@ analytics; the settings stay in the browser, and nothing is sent anywhere.
 
 ### Morning and Evening Prayer
 
-The Office tab opens on the office of the present hour, Morning Prayer or
-Evening Prayer, and the arrows turn the day back or forward. Until three in
-the morning it opens on the evening's office, so that Evening Prayer said late
-is not taken for the next morning's. An office that is open is never changed
-while it is being read, even when midnight passes. The arrow beside the gear
-rolls up the options at the top of the Office, Bible, Rosary and Articles pages
-to leave more room for reading, and each section remembers its own state on this
-device.
+The Office tab opens straight to Morning or Evening Prayer for the time of day,
+and the arrows let you step back to an office you missed or look ahead to
+another day. Until three in the morning it stays on Evening Prayer so late-night
+prayers aren't mistaken for the next morning, and an open office never jumps
+away while you're praying, even past midnight. Tap the arrow beside the gear on
+the Office, Bible, Rosary, or Articles pages to roll up the top controls for more
+reading room; each page remembers its state on your device.
 
-Each office is set out whole, with the rubrics in red: the Sentences, the
-exhortation and Confession, the Venite with its seasonal antiphon, the psalms,
-the two lessons, the canticles, the Creed, the suffrages and the collects. Where
-the book offers a choice, the choice is made in the office itself: Te Deum or
-Benedicite, the Apostles' or the Nicene Creed, the Prayers or the Litany after
-the third collect. On a saint's day the collect, lessons and psalms of the feast
-are read, and a hymn from 1916 may stand before Benedictus and Magnificat.
-Where a saint of the devotional kalendar has a collect of its own from an older
-book, it is said: on an ordinary weekday in the place of the Collect of the
-Day, and on a Sunday after the Sunday's collect, except on a day of the Blessed
-Virgin, whose collect is said first. In Advent, Lent and the octaves, the
-collect of the week and the seasonal collect both follow a leading saint's
-collect or a weekday red-letter feast. When a red-letter feast falls on an
-Ember Day, the Ember collect follows the feast's collect in place of the
-week's, followed by any seasonal collect.
+Each office is laid out in full with the rubrics in red, and wherever the 1928
+book offers a choice (Te Deum or Benedicite, the Apostles' or Nicene Creed, the
+Prayers or the Litany), you make that choice right in the office itself. On
+Sundays, feasts, Ember Days, and saints' days, the right collects, lessons,
+psalms, and optional hymns from 1916 fall into place automatically.
 
 <img src="docs/screenshots/canticle-choice.png" width="640" alt="The choice of canticle after the first lesson">
 
-Names and intentions may be kept in two prayer lists, which are said in the
-Prayer for all Conditions of Men and the General Thanksgiving. A lay reader's
-form, a Marian anthem for the season, and the shorter office are each a single
-setting away.
+You can keep personal names and intentions in two private prayer lists that
+appear inside the Prayer for all Conditions of Men and the General Thanksgiving.
+Lay reader form, seasonal Marian anthems, and a briefer shorter office are each
+a single setting away.
 
 Wiki: [The Daily Office](https://github.com/MaxNoStar/americanprayerbook/wiki/The-Daily-Office) · [The Litany and Other Prayers](https://github.com/MaxNoStar/americanprayerbook/wiki/The-Litany-and-Other-Prayers) · [Prayer Lists](https://github.com/MaxNoStar/americanprayerbook/wiki/Prayer-Lists) · [The Shorter Office](https://github.com/MaxNoStar/americanprayerbook/wiki/The-Shorter-Office)
 
 ### Lessons, psalms and propers
 
-The lessons may be read from the American lectionary, which follows the
-Christian year in its revision of 1945, or from the 1662 and 1871 tables, which
-follow the civil year. The psalms are appointed by the thirty-day cycle or by
-the lectionary, and given in the Coverdale Psalter or in the chosen Bible.
-Sundays and red-letter days take their propers from the 1928 book or from 1662.
+Pair the 1945 American lectionary (following the Church year) or the 1662 and
+1871 tables (following the civil calendar) with either the 30-day Psalter or the
+lectionary psalms, read in the 1928 Coverdale Psalter or your chosen Bible.
+Sundays and red-letter days can use either the 1928 or 1662 propers.
 
 <img src="docs/screenshots/office-psalms.png" width="640" alt="The psalms appointed for the morning, in the Coverdale text">
 
@@ -173,14 +165,12 @@ Wiki: [Lessons, Psalms and Propers](https://github.com/MaxNoStar/americanprayerb
 
 ### The kalendar and the Church year
 
-The date beneath the title opens the kalendar for the month, where any day may
-be chosen. The book reckons the year from Easter: Advent, Septuagesima, Lent,
-the Sundays after Trinity and the Sundays before Advent, with the fasts, the
-Ember Days and the eves of the great feasts. The devotional kalendar adds 118
-days of saints of the East and the West, of the old English kalendar, and of
-the martyrs of the English Reformation; it never displaces a red-letter feast.
-A saint for whom an older book has left a collect has that collect; the others
-have the common collect for a saint's day, with the saint's name set into it.
+Tap the date beneath the title to open the monthly kalendar and jump to any day.
+The app reckons the full Church year from Easter (including Advent, Lent, Ember
+Days, fasts, and eves of great feasts). Turning on the optional devotional
+kalendar adds 118 saints from East and West, the old English black-letter days,
+and the martyrs and leaders of the English Reformation, with their collects,
+without ever displacing a red-letter feast.
 
 <img src="docs/screenshots/office-header-ember.png" width="640" alt="The heading of Morning Prayer on an Ember Day">
 
@@ -190,47 +180,34 @@ Wiki: [The Kalendar and the Church Year](https://github.com/MaxNoStar/americanpr
 
 ### The Bible
 
-The Bible tab opens on the four lessons appointed for the day, from whichever
-table has been chosen. Any book and chapter may also be opened and read
-straight through. The King James Version and the World English Bible both
-include the Apocrypha, and the one chosen here is used in the office as well.
+The Bible tab opens to today's four appointed lessons from whichever lectionary
+you've chosen, or lets you browse any book and chapter straight through. Both
+the King James Version and the World English Bible include the Apocrypha, and
+your choice here applies to the office as well.
 
 Wiki: [The Bible](https://github.com/MaxNoStar/americanprayerbook/wiki/The-Bible)
 
 ### The Hymnal
 
-*The Hymnal, 1916*, in full: 563 hymns in 80 sections, with a search by first
-line or by name. The hymns appointed for the day's two offices stand at the
-top. A red-letter day has hymns of its own, a weekday has hymns for the morning
-and the evening, and the evening's hymn is never the one read that morning.
-When a saint's own collect is said first, the hymn is chosen for the saint: a
-martyr, a pastor, a teacher, a missionary, a virgin, a monk, a confessor, the
-Blessed Virgin or the archangels.
+*The Hymnal, 1916* in full: 563 hymns in 80 sections, searchable by first line
+or title, with today's morning and evening hymns pinned at the top and matched
+to the feast, saint, or liturgical season.
 
 Wiki: [The Hymnal](https://github.com/MaxNoStar/americanprayerbook/wiki/The-Hymnal)
 
 ### The Rosary
 
-Three forms, each prayed bead by bead. The Anglican rosary has thirty-three
-beads, with the Trisagion on the cruciforms and the Jesus Prayer on the weeks.
-The Pre-Trent rosary has the older Hail Mary, which ends at the Holy Name. The
-Rosary of Trent has the full Hail Mary, the Fatima prayer and Hail, holy Queen.
-The beads are shown in three dimensions by default, with separate models for
-the Anglican rosary and the five-decade rosary; any bead may be tapped to move
-there or dragged on screen, and tapping the lit bead moves on to the next.
-Moving from the tenth Hail Mary of a decade to the next large bead passes
-through the Glory be and the Fatima prayer on the chain between them, while
-choosing any Our Father bead directly begins at that mystery. On a phone, the
-beads fill the screen with the prayer set in the middle of the ring when it
-fits, or a title that opens the full prayer when it does not; zooming in by
-pinching or with the button at the bottom glides the prayer to the top and
-follows each bead along the strand. Its color, finish (marble, solid, wood or
-pearl) and metal (silver or brass) may be chosen in Settings, or switched to
-the classic flat layout. The arrow beside the gear rolls up the form, mystery
-and jump controls at the top of the page to leave more room for the beads. The
-book remembers your place on this device so that a rosary may be prayed in parts
-through the day, and the prayers may be begun again at any point or taken up at
-a chosen mystery.
+Pray three forms bead by bead: the 33-bead Anglican rosary (Trisagion on the
+cruciforms, Jesus Prayer on the weeks), the Pre-Trent rosary with the older Hail
+Mary ending at the Holy Name, and the Rosary of Trent with the full Hail Mary,
+Fatima prayer, Hail, holy Queen, and prayer to Saint Michael.
+
+By default the beads render in interactive 3D (with dedicated models for the
+Anglican and five-decade rosaries): tap or drag your way through each decade,
+zoom in on a phone to follow along bead by bead, or jump straight to any
+mystery. Your place is saved on your device so you can pray in parts through the
+day, and Settings lets you customize the bead color, finish, and metal, or
+switch to the classic flat layout.
 
 <img src="docs/screenshots/rosary-trent.png" width="640" alt="The Rosary of Trent at the first Glorious mystery">
 
@@ -238,18 +215,15 @@ Wiki: [The Rosary](https://github.com/MaxNoStar/americanprayerbook/wiki/The-Rosa
 
 ### Articles, Homilies, Confessions and Readings
 
-The Articles tab holds the Thirty-nine Articles as printed in 1928, the
-two Books of Homilies in the English of 1687, and the Augsburg Confession, the
-Scots Confession, the Heidelberg Catechism, the Canons of Dort, and the
-Westminster Confession of Faith and Shorter Catechism.
+The Articles tab gathers the Thirty-nine Articles (1928), both Books of Homilies
+in the 1687 English text, and six historic Reformation confessions (Augsburg,
+Scots, Heidelberg, Dort, and the Westminster Confession and Shorter Catechism).
 
-It also holds the Readings: 212 passages from Augustine, Chrysostom, Leo,
-Luther, Calvin, Latimer, Andrewes, Keble, Newman, Pusey, Wesley and others.
-When the Reading is turned on it follows the Creed: on Sundays and holy days a
-homily on the Gospel of the day, chosen in Settings under **Reading tradition**
-(**Traditional** or **Anglo-Catholic**), and on other days a commentary on one
-of the psalms appointed, where Anglo-Catholic replaces Calvin's psalm
-commentaries with the Fathers and High Church divines while sharing the rest.
+It also holds 212 Readings from Augustine, Chrysostom, Leo, Luther, Calvin,
+Latimer, Andrewes, Keble, Newman, Pusey, Wesley, and others. Turn **A Reading**
+on in Settings to place a Gospel homily (on Sundays and holy days) or a psalm
+commentary (on weekdays) after the Creed, choosing between **Traditional** and
+**Anglo-Catholic** under **Reading tradition**.
 
 <img src="docs/screenshots/office-reading.png" width="640" alt="A Reading after the Creed at Morning Prayer">
 
@@ -257,12 +231,10 @@ Wiki: [Articles, Homilies and Confessions](https://github.com/MaxNoStar/american
 
 ### One word at a time
 
-Every lesson, psalm, Bible chapter, part of a homily and Reading has an RSVP
-button, which opens a reader that shows the passage one word at a time, with
-the eye held on a single letter. A tap plays or pauses it; the bar may be
-dragged, and there are buttons to step a verse at a time. The pace runs from
-200 to 500 words a minute, in parchment, night or lamplight colors. A psalm is
-read without its Gloria Patri.
+Every lesson, psalm, Bible chapter, homily part, and Reading includes an RSVP
+button to read one word at a time at 200 to 500 words a minute, in parchment,
+night, or lamplight colors. Tap to play or pause, drag the progress bar, or step
+a verse at a time.
 
 <p align="center">
   <img src="docs/screenshots/rsvp-night.png" width="420" alt="The reader in the night colors">
@@ -273,17 +245,14 @@ Wiki: [One Word at a Time](https://github.com/MaxNoStar/americanprayerbook/wiki/
 
 ### Settings and appearance
 
-The settings are opened from the button at the top right of the office. At the
-top, under **1928 office defaults**, two buttons (**Lectionary psalter** and
-**30-day psalter**) set the 1928 tables and the full office and turn off the
-optional additions, leaving the Bible, the Creed, the Litany, the exhortation,
-the rubrics, the lay reader and the prayer lists as they were. Below them, the
-settings choose the Bible, the table of lessons, the psalm cycle and text, the
-propers, the devotional kalendar, the Reading and its tradition; whether the rubrics, the long
-exhortation, the Marian anthem and the hymns are shown; the lay reader's form;
-the size of the type; a light, dark or automatic theme; the RSVP reader; and
-the Rosary display, bead color, bead finish and metal. They are kept in this
-browser alone.
+Open Settings from the gear button at the top right. Because this app is made
+for Anglicans across the whole spectrum, from Reformed to Anglo-Catholic, every
+optional addition can be turned on or off to match how you pray. At the top,
+**1928 office defaults** offers two buttons (**Lectionary psalter** and **30-day
+psalter**) that reset your lessons, psalms, and propers to the full 1928 book
+and turn off optional extras while leaving your Bible, Creed, Litany,
+exhortation, rubrics, lay reader setting, and prayer lists untouched. Everything
+stays in your browser alone.
 
 <img src="docs/screenshots/settings-office.png" width="640" alt="The Office text settings">
 
@@ -291,11 +260,11 @@ Wiki: [Settings](https://github.com/MaxNoStar/americanprayerbook/wiki/Settings)
 
 ### Offline and updates
 
-Once the book has been opened, its prayers, psalter, kalendar and hymnal are
-kept on the device. The Bible, the Homilies, the Confessions and the Readings
-are kept as they are read, or all at once with **Save everything for offline**,
-about 13 MB more. Once a day the book looks for a new version, and asks before
-loading it; the settings and the saved texts are kept.
+Once you open the app, the offices, psalter, kalendar, and hymnal stay saved on
+your device. The Bible, Homilies, Confessions, and Readings save as you read
+them, or you can download the whole library at once with **Save everything for
+offline** (about 13 MB more). Updates are checked once a day and ask before
+reloading, keeping your settings and saved texts intact.
 
 <img src="docs/screenshots/settings-offline.png" width="640" alt="The Offline section of the settings">
 
@@ -336,10 +305,10 @@ Wiki: [Getting Started](https://github.com/MaxNoStar/americanprayerbook/wiki/Get
 
 ## Privacy
 
-Nothing is collected. There is no account, no advertising, no analytics and no
-cookie; the settings and the prayer lists are kept in the browser's own storage
-and never leave it. The site makes no requests to anyone but its own host.
-GitHub Pages, which hosts it, logs visitors' IP addresses for security, as the
+Nothing is collected. There's no account, no advertising, no analytics, and no
+cookies; your settings and prayer lists stay in your browser and never leave
+your device. The site makes no requests to any external host. GitHub Pages,
+which hosts it, logs visitors' IP addresses for security, as the
 [GitHub General Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)
 explains.
 
@@ -454,9 +423,10 @@ Wiki: [The Texts and Their Sources](https://github.com/MaxNoStar/americanprayerb
 
 ## About this book
 
-This is an independent book of devotion, not an official publication of any
-church or denomination. It is offered freely and as is, without warranty of
-any kind.
+I built this app so Anglicans across the whole tradition, from Reformed to
+Anglo-Catholic, could share one reliable companion to the 1928 Prayer Book. This
+is an independent book of devotion, not an official publication of any church or
+denomination. It is offered freely and as is, without warranty of any kind.
 
 ## Credits and license
 

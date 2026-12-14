@@ -8,16 +8,15 @@ export function Notices() {
   return (
     <>
       <p className="mt-6 text-xs text-muted leading-relaxed">
-        This is the Daily Office according to the Book of Common Prayer of 1928. The psalms may be
-        read from the Prayer Book Psalter, or from the King James Version or the World English Bible,
-        both in the public domain and both with the Apocrypha. It is an independent book of devotion,
-        not an official publication of any church or denomination. It is offered freely and as is,
-        without warranty of any kind.
+        I made this app for all Anglicans, from Reformed to Anglo-Catholic, as a companion to the
+        1928 Book of Common Prayer. It is an independent book of devotion, not an official
+        publication of any church or denomination. It is offered freely and as is, without warranty
+        of any kind.
       </p>
       <p className="mt-3 text-xs text-muted leading-relaxed">
-        Preferences are kept in this browser alone. Nothing is collected here: there is no account, no
-        advertising and no analytics. GitHub, which hosts the site, logs visitors’ IP addresses
-        for security, as its{" "}
+        Your preferences stay in this browser alone. Nothing is collected here: there’s no account,
+        no advertising, and no analytics. GitHub Pages, which hosts the site, logs visitors’ IP
+        addresses for security, as its{" "}
         <a
           href={GITHUB_PRIVACY}
           target="_blank"
@@ -29,8 +28,8 @@ export function Notices() {
         explains.
       </p>
       <p className="mt-3 text-xs text-muted leading-relaxed">
-        The book is set in EB Garamond and Source Sans 3, under the SIL Open Font License. The code
-        is under the MIT License, and the texts are in the public domain.{" "}
+        Set in EB Garamond and Source Sans 3 under the SIL Open Font License. The code is
+        MIT-licensed and all texts are in the public domain.{" "}
         <a
           href={asset("third-party-licenses.txt")}
           target="_blank"

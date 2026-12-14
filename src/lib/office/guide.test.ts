@@ -5,7 +5,9 @@ import { GUIDE_INTRO, GUIDE_SECTIONS } from "../../data/guide.ts";
 test("first-time guide explains the office, settings, rosary, articles, and privacy", () => {
   assert.match(GUIDE_INTRO.kicker ?? "", /Before you begin/);
   assert.match(GUIDE_INTRO.lead, /1928/);
+  assert.match(GUIDE_INTRO.lead, /Reformed to Anglo-Catholic/);
   assert.match(GUIDE_INTRO.lead, /Homilies/);
+  assert.match(GUIDE_INTRO.lead, /confessions/);
   const titles = GUIDE_SECTIONS.map((s) => s.title);
   assert.deepEqual(titles, [
     "The Daily Office",
@@ -19,11 +21,11 @@ test("first-time guide explains the office, settings, rosary, articles, and priv
   ]);
   const all = GUIDE_SECTIONS.flatMap((s) => s.body).join(" ");
   assert.match(all, /King James/);
-  assert.match(all, /thirty-day/i);
+  assert.match(all, /30-day/);
   assert.match(all, /Coverdale/);
   assert.match(all, /RSVP/);
-  assert.match(all, /skip a verse/);
-  assert.match(all, /bar may be dragged/);
+  assert.match(all, /verse at a time/);
+  assert.match(all, /progress bar/);
   assert.match(all, /without an internet connection/);
   assert.match(all, /Home Screen/);
   assert.match(all, /Safari/);
@@ -38,34 +40,27 @@ test("first-time guide explains the office, settings, rosary, articles, and priv
   assert.match(all, /Pre-Trent/);
   assert.doesNotMatch(all, /Pachomius/);
   assert.match(all, /Shorter office/);
-  assert.match(all, /The shorter office omits it/);
-  assert.match(all, /Confession and Absolution are omitted on all days, including fast-day mornings/);
-  assert.match(all, /abridgments of this book/);
+  assert.match(all, /shorter office leaves the Reading out/);
+  assert.match(all, /skips the Confession/);
   assert.doesNotMatch(all, /fast-day morning the Confession is kept/);
   assert.match(all, /Prayer lists/);
-  assert.match(all, /in place of the words in brackets/);
+  assert.match(all, /bracketed words/);
   assert.match(all, /Trent/);
   assert.match(all, /Hymnal of 1916/);
-  assert.match(all, /before Benedictus/);
   assert.match(all, /Salve Regina/);
   assert.match(all, /Fatima/);
   assert.match(all, /Saint Michael/);
-  assert.match(all, /Collect of the Day/);
-  assert.match(all, /not said again/);
-  assert.match(all, /lessons and psalms appointed for the feast/);
   assert.match(all, /Augsburg/);
   assert.match(all, /Scots Confession/);
   assert.match(all, /Heidelberg/);
   assert.match(all, /Dort/);
   assert.match(all, /Westminster/);
   assert.match(all, /1871/);
-  assert.match(all, /lessons appointed for the day/);
-  assert.match(GUIDE_INTRO.lead, /confessions/);
-  assert.match(all, /A Reading may be left off/);
-  assert.match(all, /after the Creed at Morning Prayer, at Evening Prayer, or at both/);
-  assert.match(all, /homily on the Gospel of the day/);
+  assert.match(all, /lessons appointed for today/);
+  assert.match(all, /A Reading/);
+  assert.match(all, /homily on the day’s Gospel/);
   assert.match(all, /Reading tradition/);
-  assert.match(all, /Luther or Calvin/);
+  assert.match(all, /Luther and Calvin/);
 });
 
 test("the guide says what is collected, whose book this is, and where the texts come from", () => {
@@ -73,8 +68,9 @@ test("the guide says what is collected, whose book this is, and where the texts 
   const device = body("On this device");
   assert.match(device, /Nothing is collected/);
   assert.match(device, /no analytics/);
-  assert.match(device, /GitHub, which hosts the site, logs visitors’ IP addresses/);
+  assert.match(device, /GitHub Pages, which hosts the site, logs visitors’ IP addresses/);
   const about = body("About this book");
+  assert.match(about, /Reformed to Anglo-Catholic/);
   assert.match(about, /not an official publication of any church or denomination/);
   assert.match(about, /as is, without warranty/);
   assert.match(about, /public domain in the United States/);

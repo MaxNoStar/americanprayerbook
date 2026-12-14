@@ -9,7 +9,7 @@ export function AppearanceSettings() {
     <>
       <Row
         label="Appearance"
-        hint="Auto follows the device, which suits an office often said before dawn and after dark."
+        hint="Auto matches your device’s light or dark setting, handy when you pray before dawn or after dark."
       >
         <Choice
           name="theme"
@@ -22,7 +22,7 @@ export function AppearanceSettings() {
       </Row>
       <Row
         label="RSVP reading"
-        hint="A Bible chapter, a daily lesson or a part of a homily is shown one word at a time. The pace is given in words a minute."
+        hint="Shows any Bible chapter, lesson, psalm, homily, or Reading one word at a time at your chosen pace."
       >
         <Segmented
           look="panel"

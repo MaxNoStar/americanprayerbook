@@ -58,13 +58,13 @@ const GROUPS = [
   {
     kicker: "On the Gospel",
     title: "Sundays and Holy Days",
-    blurb: "A homily on the Gospel of the day, read at Morning Prayer.",
+    blurb: "A homily on the day’s Gospel, read at Morning Prayer.",
     gospel: true,
   },
   {
     kicker: "On the Psalms",
     title: "The Psalter",
-    blurb: "A commentary on one of the Psalms appointed, read on the other days.",
+    blurb: "A commentary on one of the day’s appointed psalms, read on weekdays.",
     gospel: false,
   },
 ] as const;
@@ -114,8 +114,8 @@ export function ReadingsView({
         From the Fathers, the Reformers and the English divines
       </p>
       <p className="rubric text-center mb-6">
-        These are read after the Creed when A Reading is turned on in Settings. Each is taken from a
-        translation or an edition published before 1931.
+        Read after the Creed whenever A Reading is turned on in Settings. Every passage comes from a
+        public-domain edition or translation published before 1931.
       </p>
       <div className="mb-10 flex justify-center">
         <Segmented

@@ -635,10 +635,10 @@ function IntroNote({
   return (
     <p className={cn("font-ui text-xs text-muted leading-snug text-center", className)}>
       {kind === "anglican"
-        ? "The beads are the Cross, an invitatory bead, four cruciforms and four weeks of seven. The Trisagion is said on the cruciforms, and the Jesus Prayer on the weeks."
+        ? "Thirty-three beads: the Cross, an invitatory bead, four cruciforms for the Trisagion, and four weeks of seven for the Jesus Prayer."
         : kind === "trent"
-          ? "The Hail Mary is the full form fixed by the time of Trent. The Glorious mysteries close with the Assumption and the Coronation, and the Luminous mysteries may also be said. The Fatima prayer follows each Glory be. Hail, holy Queen follows the decades."
-          : "In the Pre-Trent rosary the Hail Mary ends at the Holy Name, and the last Glorious mysteries are the Communion of Saints and the coming of the new heaven and the new earth."}
+          ? "Five decades with the full Tridentine Hail Mary, the Fatima prayer after each Glory be, Hail, holy Queen, and the Assumption and Coronation in the Glorious mysteries."
+          : "Five decades with the older Hail Mary ending at the Holy Name, and the Communion of Saints and the New Heaven and New Earth closing the Glorious mysteries."}
     </p>
   );
 }

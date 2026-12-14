@@ -26,7 +26,7 @@ export type HomilyMeta = {
 };
 
 export const HOMILIES_PREFACE =
-  "The Homilies were appointed to be read in churches, and the Thirty-fifth Article commends them. The American Prayer Book receives their doctrine, though it does not require them to be read in public worship.";
+  "The two Books of Homilies are commended in Article XXXV. While the American Prayer Book doesn’t require them to be read in public worship, it receives their doctrine as a sound and godly guide.";
 
 export const HOMILY_BOOKS = [
   {

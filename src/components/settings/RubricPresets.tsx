@@ -22,7 +22,7 @@ export function RubricPresets() {
   return (
     <Row
       label="1928 office defaults"
-      hint="Sets the American lessons, the Coverdale Psalter, the 1928 propers with proper psalms and the full office, and turns off the devotional kalendar, the hymns, the Marian anthems and the Reading. The Bible, the Creed, the Litany, the exhortation, the rubrics, the lay reader and the prayer lists are left as they were."
+      hint="Sets your lessons, psalms, and propers to the full 1928 Prayer Book and turns off optional extras (the devotional kalendar, hymns, Marian anthems, and the Reading). Your Bible, Creed, Litany, exhortation, rubrics, lay reader setting, and prayer lists stay as you left them."
     >
       <div className="grid grid-cols-2 gap-2">
         {PRESETS.map(({ psalter, label }) => {

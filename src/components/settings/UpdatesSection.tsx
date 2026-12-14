@@ -21,7 +21,7 @@ export function UpdatesSection({ offline }: { offline: ReturnType<typeof useOffl
 
       {!supported || !registered ? (
         <p className="text-xs text-muted leading-relaxed">
-          In this browser the newest version is loaded whenever the page is reloaded.
+          In this browser, reloading the page automatically loads the latest version.
         </p>
       ) : (
         <>
@@ -77,8 +77,8 @@ export function UpdatesSection({ offline }: { offline: ReturnType<typeof useOffl
           )}
 
           <p className="mt-2 text-xs text-muted leading-relaxed">
-            An update keeps the settings, the prayer lists and everything saved for offline use. Any
-            text that has been corrected is fetched again.
+            Updating keeps your settings, prayer lists, and saved offline texts, and refreshes only
+            files that changed.
           </p>
         </>
       )}

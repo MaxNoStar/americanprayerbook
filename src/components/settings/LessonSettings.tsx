@@ -6,7 +6,7 @@ import { Check, Choice, Row } from "./controls";
 export function LessonSettings() {
   return (
     <>
-      <Row label="Bible" hint="Both translations are in the public domain, and both include the Apocrypha.">
+      <Row label="Bible" hint="Both translations are in the public domain and include the Apocrypha.">
         <Choice
           name="translation"
           options={[
@@ -17,7 +17,7 @@ export function LessonSettings() {
       </Row>
       <Row
         label="Daily lessons"
-        hint="The American lectionary follows the Christian year, in the revision of 1945 carried in 1928 Prayer Books printed from that year on. Cranmer’s original table of 1662 follows the civil year, as do the revised tables of 1871 printed in later 1662 books."
+        hint="Choose the American (1945) lectionary following the Church year, or the 1662 and 1871 tables following the civil calendar."
       >
         <Choice
           name="lectionary"
@@ -30,7 +30,7 @@ export function LessonSettings() {
       </Row>
       <Row
         label="Psalm cycle"
-        hint="The psalms may be appointed by the thirty-day cycle, or by the same American lectionary tables that appoint the lessons."
+        hint="Read through the Psalter on the traditional 30-day cycle, or follow the psalms appointed by the American lectionary."
       >
         <Choice
           name="psalter"
@@ -42,7 +42,7 @@ export function LessonSettings() {
       </Row>
       <Row
         label="Psalm text"
-        hint="The psalms may be read in the Coverdale Psalter printed in the 1928 Prayer Book, or in the Bible chosen above."
+        hint="Read the psalms in the 1928 Coverdale Psalter or in the Bible translation you chose above."
       >
         <Choice
           name="psalmText"
@@ -54,7 +54,7 @@ export function LessonSettings() {
       </Row>
       <Row
         label="Sundays & holy days"
-        hint="The proper lessons and psalms for red-letter days may be taken from either book."
+        hint="Choose whether red-letter days take their proper lessons and psalms from the 1928 or 1662 Prayer Book."
       >
         <Choice
           name="propers"
@@ -80,11 +80,9 @@ function DevotionalKalendar() {
       <p className="font-ui text-[0.65rem] uppercase tracking-[0.16em] text-rubric">Optional</p>
       <p className="mt-1 font-display text-2xl leading-tight text-ink">Devotional kalendar</p>
       <p className="mt-2 text-sm leading-snug text-ink-soft">
-        The saints of the East and the West and the old English black-letter days are remembered,
-        with Cranmer, Luther, Calvin and the English martyrs. Where an older book has left a collect
-        for the saint, it is said, on an ordinary weekday in the place of the Collect of the Day;
-        otherwise the common collect is said after the Collect of the Day, naming everyone the day
-        remembers. A red-letter day keeps its own collect, and the saint’s follows it.
+        Remembers saints from across East and West, the old English black-letter days, and the
+        martyrs and leaders of the English Reformation. Each day gets a collect for the saint
+        without ever displacing a red-letter feast.
       </p>
       <div className="mt-3">
         <Segmented
@@ -109,9 +107,8 @@ function OfficeReadingCard() {
       <p className="font-ui text-[0.65rem] uppercase tracking-[0.16em] text-rubric">Optional</p>
       <p className="mt-1 font-display text-2xl leading-tight text-ink">A Reading</p>
       <p className="mt-2 text-sm leading-snug text-ink-soft">
-        A passage from the Fathers, the Reformers or the English divines is read after the Creed, as in
-        the Office of Readings. On Sundays and holy days it is a homily on the Gospel of the day, read
-        at Morning Prayer, and on other days a commentary on one of the psalms appointed.
+        Adds a short passage from the Church Fathers, the Reformers, or the English divines after
+        the Creed: a Gospel homily on Sundays and holy days, and a psalm commentary on weekdays.
       </p>
       <div className="mt-3">
         <Segmented
@@ -141,11 +138,10 @@ function OfficeReadingCard() {
             />
           </div>
           <p className="mt-2 text-xs leading-snug text-muted">
-            Traditional keeps the Fathers with the Reformers and the classic High Church divines on
-            Sundays and holy days, and keeps Calvin among the weekday psalm commentaries.
-            Anglo-Catholic keeps the Fathers with the Caroline and Oxford divines on Sundays and
-            holy days, and replaces Calvin’s weekday psalm commentaries with the Fathers and High
-            Church divines while sharing the rest.
+            Traditional blends the Fathers with the Reformers and classic High Church divines
+            (including Calvin on weekdays). Anglo-Catholic pairs the Fathers with Caroline and
+            Oxford divines and uses Fathers and High Church commentators in place of Calvin on
+            weekdays.
           </p>
         </div>
       ) : null}

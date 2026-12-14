@@ -28,4 +28,4 @@ export type ConfessionMeta = {
 };
 
 export const CONFESSIONS_PREFACE =
-  "These are other confessions of the Reformation, in historic English, to be read beside the Articles of Religion. The Augsburg Confession is taken from the Triglotta of 1921, and the rest follow the received texts of the sixteenth and seventeenth centuries.";
+  "Six historic Reformation confessions in public-domain English, kept here to read alongside the Articles of Religion.";

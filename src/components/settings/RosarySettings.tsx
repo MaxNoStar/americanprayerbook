@@ -41,7 +41,7 @@ export function RosarySettings() {
   return (
     <Row
       label="Rosary"
-      hint="The Rosary may be prayed with three-dimensional beads that move and may be handled on screen, or in the classic flat layout. Bead color, finish and metal apply to the three-dimensional beads."
+      hint="Pray with interactive 3D beads on screen or switch to the classic flat layout. Color, finish, and metal apply to the 3D beads."
     >
       <Choice
         name="rosaryView"
