@@ -132,13 +132,18 @@ export function CollapsibleControls({
         }
       }}
       className={cn(
-        "grid transition-[grid-template-rows,opacity] duration-200 ease-out",
+        "grid grid-cols-1 transition-[grid-template-rows,opacity] duration-200 ease-out",
         rolledUp
           ? "grid-rows-[0fr] opacity-0 pointer-events-none"
           : "grid-rows-[1fr] opacity-100",
       )}
     >
-      <div className={cn("min-h-0", overflowVisible ? "overflow-visible" : "overflow-hidden")}>
+      <div
+        className={cn(
+          "min-h-0 min-w-0",
+          overflowVisible ? "overflow-visible" : "overflow-hidden",
+        )}
+      >
         {children}
       </div>
     </div>
