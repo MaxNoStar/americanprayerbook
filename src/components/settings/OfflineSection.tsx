@@ -1,5 +1,6 @@
 import { Check, CloudDownload, HardDrive } from "lucide-react";
 import type { useOffline } from "@/lib/office/use-offline";
+import { Section } from "./controls";
 
 function mb(bytes: number | null): string {
   if (bytes === null) return "";
@@ -19,77 +20,80 @@ export function OfflineSection({ offline }: { offline: ReturnType<typeof useOffl
   const pct = total > 0 ? Math.round((cached / total) * 100) : 0;
 
   return (
-    <section className="mt-8 border-t border-rule/60 pt-5">
-      <p className="kicker mb-3">Offline</p>
-
-      {!supported || !registered ? (
-        <p className="text-xs text-muted leading-relaxed">
-          Offline saving isn’t available here. It requires a browser with service workers over HTTPS
-          or localhost.
-        </p>
-      ) : (
-        <>
-          <p className="flex items-center gap-2 font-ui text-sm text-ink">
-            {ready ? (
-              <>
-                <Check className="size-4 text-rubric" aria-hidden />
-                Ready to pray offline
-              </>
-            ) : downloading ? (
-              <>
-                <CloudDownload className="size-4 animate-pulse text-rubric" aria-hidden />
-                Saving… {pct}%
-              </>
-            ) : (
-              <>
-                <HardDrive className="size-4 text-muted" aria-hidden />
-                The office is saved; scripture is not
-              </>
-            )}
+    <Section title="Offline">
+      <div className="mt-2">
+        {!supported || !registered ? (
+          <p className="text-xs text-muted leading-relaxed">
+            Offline saving isn’t available here. It requires a browser with service workers over
+            HTTPS or localhost.
           </p>
+        ) : (
+          <>
+            <p className="flex items-center gap-2 font-ui text-sm text-ink">
+              {ready ? (
+                <>
+                  <Check className="size-4 text-rubric" aria-hidden />
+                  Ready to pray offline
+                </>
+              ) : downloading ? (
+                <>
+                  <CloudDownload className="size-4 animate-pulse text-rubric" aria-hidden />
+                  Saving… {pct}%
+                </>
+              ) : (
+                <>
+                  <HardDrive className="size-4 text-muted" aria-hidden />
+                  The office is saved; scripture is not
+                </>
+              )}
+            </p>
 
-          {downloading || (total > 0 && !ready) ? (
-            <div
-              className="mt-2 h-1 w-full overflow-hidden rounded-full bg-paper-deep"
-              role="progressbar"
-              aria-valuenow={pct}
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-label="Saving for offline use"
-            >
-              <div className="h-full bg-rubric transition-[width]" style={{ width: `${pct}%` }} />
-            </div>
-          ) : null}
+            {downloading || (total > 0 && !ready) ? (
+              <div
+                className="mt-2 h-1 w-full overflow-hidden rounded-full bg-paper-deep"
+                role="progressbar"
+                aria-valuenow={pct}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-label="Saving for offline use"
+              >
+                <div
+                  className="h-full bg-rubric transition-[width]"
+                  style={{ width: `${pct}%` }}
+                />
+              </div>
+            ) : null}
 
-          <p className="mt-3 text-xs text-muted leading-relaxed">
-            The offices, psalter, kalendar, and hymnal are already saved on this device. The Bible,
-            Homilies, Confessions, and Readings take about 13 MB more and download only when you
-            ask.
-            {usage !== null ? ` The app currently uses ${mb(usage)} on this device.` : ""}
-            {persisted ? " This device has been asked to keep it." : ""}
-          </p>
+            <p className="mt-3 text-xs text-muted leading-relaxed">
+              The offices, psalter, kalendar, and hymnal are already saved on this device. The
+              Bible, Homilies, Confessions, and Readings take about 13 MB more and download only
+              when you ask.
+              {usage !== null ? ` The app currently uses ${mb(usage)} on this device.` : ""}
+              {persisted ? " This device has been asked to keep it." : ""}
+            </p>
 
-          <div className="mt-3 flex gap-2">
-            <button
-              type="button"
-              onClick={download}
-              disabled={downloading || ready}
-              className="min-h-11 flex-1 rounded-[var(--radius-md)] bg-paper-deep px-3 font-ui text-sm text-ink disabled:opacity-50"
-            >
-              {ready ? "Everything is saved" : "Save everything for offline"}
-            </button>
-            {cached > 0 ? (
+            <div className="mt-3 flex gap-2">
               <button
                 type="button"
-                onClick={clear}
-                className="min-h-11 rounded-[var(--radius-md)] px-3 font-ui text-sm text-muted"
+                onClick={download}
+                disabled={downloading || ready}
+                className="min-h-11 flex-1 rounded-[var(--radius-md)] bg-paper-deep px-3 font-ui text-sm text-ink disabled:opacity-50"
               >
-                Clear
+                {ready ? "Everything is saved" : "Save everything for offline"}
               </button>
-            ) : null}
-          </div>
-        </>
-      )}
-    </section>
+              {cached > 0 ? (
+                <button
+                  type="button"
+                  onClick={clear}
+                  className="min-h-11 rounded-[var(--radius-md)] px-3 font-ui text-sm text-muted"
+                >
+                  Clear
+                </button>
+              ) : null}
+            </div>
+          </>
+        )}
+      </div>
+    </Section>
   );
 }

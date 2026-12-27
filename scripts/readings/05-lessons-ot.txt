@@ -273,7 +273,26 @@ tradition: traditional
 scripture: Genesis 13
 source: ryle-holiness
 start: This is a most important point.
-end: of this. Yet "he lingered."
+end: and not be aware of this. Yet “he lingered.”
+fix: —a, child => —a child
+fix: “new creature ” 2—So => “new creature”?—So
+fix: narrow. way which leads unto. life? => narrow way which leads unto life?
+fix: wicked himself, Now => wicked himself. Now
+fix: sight of sin, This => sight of sin. This
+fix: transgressors, ‘and was => transgressors, and was
+fix: (Rom. ix. 2,3,) => (Rom. ix. 2, 3.)
+fix: Another evidence is; that => Another evidence is, that
+fix: This is. especially => This is especially
+fix: But it. was => But it was
+fix: mark of he reality of his grace. $ => mark of the reality of his grace.
+fix: stamped as'an heir => stamped as an heir
+fix: infirmity, arid yet be a true Christian nevertheless, We => infirmity, and yet be a true Christian nevertheless. We
+fix: II Let us => II. Let us
+fix: the teat, already => the text, already
+fix: —tThe more => —The more
+fix: waxen great. before => waxen great before
+fix: down on. all => down on all
+fix: knew that God. was => knew that God was
 title: Lot, a Beacon to Believers
 locator: Chapter 9, Lot—a Beacon
 
@@ -342,8 +361,17 @@ uses: lesson:gen:19
 tradition: traditional
 scripture: Genesis 19
 source: ryle-holiness
-start: When Abraham first received the promises,
-end: man will ever be saved.
+start: When Abram first received the promises,
+end: Without that no man will ever be saved.
+fix: she was there, When her husband => she was there. When her husband
+fix: her company, put not from => her company, but not from
+fix: heart was in the world, In this state => heart was in the world. In this state
+fix: meant to teach, => meant to teach.
+fix: save no one’s soul, You => save no one’s soul. You
+fix: Itis alla mistake. => It is all a mistake.
+fix: that it: is not => that it is not
+fix: place of Christ, Let us => place of Christ. Let us
+fix: heart and life, If they => heart and life. If they
 title: Remember Lot’s Wife
 locator: Chapter 10, A Woman to Be Remembered
 
@@ -479,6 +507,22 @@ scripture: Exodus 2
 source: ryle-holiness
 start: Set down beside all this, that
 end: beyond what was absolutely needed.
+fix: “mighty in words and in deeds; ” => “mighty in words and in deeds;”
+fix: choose as he did, None => choose as he did. None
+fix: against his will He went => against his will. He went
+fix: own accord, => own accord.
+fix: did in our text, => did in our text.
+fix: TI. And now => III. And now
+fix: answer in'the text, I know => answer in the text. I know
+fix: word is “ FATTE.” => word is “FAITH.”
+fix: mainspring of- his wonderful conduct.. Faith => mainspring of his wonderful conduct. Faith
+fix: will and purpose, God revealed => will and purpose. God revealed
+fix: was to be horn of => was to be born of
+fix: time for -fulfilling => time for fulfilling
+fix: deliverance of Israel ¶ ` was out of => deliverance of Israel was out of
+fix: it would be doré. f => it would be done.
+fix: God was all wise, Reason => God was all-wise. Reason
+fix: useful ‘influence, and destroying all’ chance => useful influence, and destroying all chance
 title: Moses, an Example of Living Faith
 locator: Chapter 8, Moses—an Example
 
@@ -1911,10 +1955,13 @@ uses: lesson:ezr:3
 tradition: anglo-catholic
 scripture: Ezra 3
 source: jerome-letters
-start: Laeta, the daughter-in-law of Paula, having
-end: obtain for himself Christian baptism?
+start: 9. To make a long story short, leaving on her left the mausoleum of Helena
+end: "My soul shall live unto Him and my seed shall serve Him."
+fix: "the Son of the right hand)." => "the Son of the right hand".)
+fix: the...God of Jacob." => the mighty God of Jacob."
+fix: The Hebrew word Zo as have learned => The Hebrew word Zo as I have learned
 title: Pilgrimage of Faith Through the Holy Land of Scripture
-locator: Letter 108, To Eustochium
+locator: Letter 108, To Eustochium, §§9–10
 
 # --- Nehemiah ---
 
@@ -2507,10 +2554,10 @@ id: jerome-ot-ecc-1
 uses: lesson:ecc:1
 scripture: Ecclesiastes 1
 source: jerome-letters
-start: You urge me to revise the
-end: or more of the Gospels.
+start: 18. But I have gone beyond the office of a consoler,
+end: let us never cease to speak of him.
 title: The Preacher Calls Us from Passing Things to God
-locator: Preface to the Commentary on Ecclesiastes
+locator: Letter 60, To Heliodorus, §§18–19
 
 id: henry-ot-ecc-1
 uses: lesson:ecc:1 lesson:ecc
@@ -2702,10 +2749,10 @@ id: jerome-ot-isa-6
 uses: lesson:isa:6
 scripture: Isaiah 6
 source: jerome-letters
-start: Perhaps the most famous of all
-end: the world at your feet.
-title: The Vision of the Lord High and Lifted Up
-locator: Letter 18, To Damasus
+start: Isaiah laments, saying, "Woe is me! for I am undone,
+end: The Apostles are humbled that they may be exalted.
+title: The Live Coal That Cleanses Unclean Lips
+locator: Against the Pelagians, Book 3, §§14–16
 
 id: calvin-ot-isa-6
 uses: lesson:isa:6 lesson:isa
@@ -3527,10 +3574,17 @@ scripture: Lamentations 3
 source: calvin-ot
 file: calcom21.txt
 work: Commentary on Lamentations
-start: * chmr:1 * mh:1 * ':123456
-end: tvrh:1 * tmv:1 * ttym:1
+start: In the last lecture the Prophet said that the mercies of God are renewed daily.
+end: so that they seek nothing else but to have him propitious to them.
+omit: 24. Pertie inca ... ideo sperabo in eo.
+fix: no charge. => no change.
+fix: It now follows, -- ¶ Lamentations 3:24 =>
+fix: that lie did not => that he did not
+fix: of this lie had => of this he had
+fix: so that lie may => so that he may
+fix: when lie intimates => when he intimates
 title: Great Is Thy Faithfulness Amid Affliction
-locator: On Lamentations 3
+locator: On Lamentations 3:23–24
 
 id: cyril-ot-lam-4
 uses: lesson:lam:4 lesson:lam
@@ -4290,19 +4344,65 @@ id: hooker-ot-hab-1
 uses: lesson:hab:1 lesson:hab
 scripture: Habakkuk 1
 source: hooker
-start: For better manifestation of the prophet's
-end: we are now to declare.
+start: OR better* manifestation of the prophet’s meaning
+end: how Christ is made the righteousness of men, we are now to declare.
+omit: * [E. stands ... Tee
+omit: 4 be apparently ... + Note om. D.
+fix: OR better* manifestation => For better manifestation
+fix: inferred; ‘therefore? perverse judg-“ment proceedeth.” => inferred; “therefore perverse judgment proceedeth.”
+fix: Corinthians*’, the blessed Apostle speaketh thus”: “Do ye 1 [From a passage in Hooker’s answer to Travers’s Supplication, § 5, we know that this sermon was preached in the first yearof Hooker’s mastership of the Temple. For he says, “I am able to prove that my-“self have now for a full yeer to-“gether borne the continuance of “such dealings,” &c. And it appears from Strype’s Collections, inserted in Walton’s Life of Hooker, that the sermon was preached the 28th March, and that Travers’s notes of exception to it were “set “down and shewed” March 30, 1585: but a MS. in the Harleian Collection, quoted above, vol. i. 59, gives March 1, 1585, as the date of the sermon; erroneously, since the sermon was preached on a => Corinthians, the blessed Apostle speaketh thus: “Do ye
+fix: “Do ye ¶ SERM. II, I. ¶ —— ++4-— > ¶ —¢o—— “not judge them that are within? but God judgeth them “that are without.” => “Do ye not judge them that are within? but God judgeth them that are without.”
+fix: cannot® otherwise => cannot otherwise
+fix: apostolical® judgment is this!, “Separate them from among‘ “you:” => apostolical judgment is this, “Separate them from among you:”
+fix: from “among! them: => from among them:
+fix: nor ever® was, => nor ever was,
+fix: St. Augustine?, for the honour’s: sake => St. Augustine, for the honour’s sake
+fix: question of* his mother; => question of his mother;
+fix: we must! answer with Eusebius Emissenus*, who speaketh of her, and to her to™ this effect: “ Thou didst by special “ prerogative nine months together entertain within the closet “of thy flesh the hope of all the ends of the earth, the honour ¶ “of the world, the common joy of men. => we must answer with Eusebius Emissenus, who speaketh of her, and to her to this effect: “Thou didst by special prerogative nine months together entertain within the closet of thy flesh the hope of all the ends of the earth, the honour of the world, the common joy of men. He, from whom all
+fix: He, from whom all ¶ Distinction of justifying and sanctifying Righteousness. 485 “things had their beginning, hath™ had his own® beginning “from thee; of thy body he took the blood which was to be “shed for the life of the world; of thee he took that which “even for thee he paid. ‘A peccati enim veteris nexu, per se “non est tnmunis nec ipsa genitrix Redemptoris': The “mother of the Redeemer herself, otherwise than by redemp-“tion, is not loosed from the band?” of that ancient sin4*.” => He, from whom all things had their beginning, hath had his own beginning from thee; of thy body he took the blood which was to be shed for the life of the world; of thee he took that which even for thee he paid. ‘A peccati enim veteris nexu, per se non est immunis nec ipsa genitrix Redemptoris’: The mother of the Redeemer herself, otherwise than by redemption, is not loosed from the band of that ancient sin.”
+fix: all™ were dead, dead in sin*; => all were dead, dead in sin;
+fix: a Christiant man, => a Christian man,
+fix: wisdom, justice, “sanctification, and redemption®:” => wisdom, justice, sanctification, and redemption:”
+fix: offered himself" a sacrifice => offered himself a sacrifice
+fix: given us of* his Spirit; => given us of his Spirit;
+fix: liberty which is glorious*. => liberty which is glorious.
 title: The Wicked Compasseth About the Righteous
-locator: Sections 1–5
+locator: Sections 1–2
 
 id: hooker-ot-hab-2
 uses: lesson:hab:2
 scripture: Habakkuk 2
 source: hooker
-start: We have already showed that there
-end: but only in Christ Jesus.
+start: 21. *We have already shewed,
+end: no comfort then, but only in Christ Jesus”.
+omit: x both om. E. ... SERM. II, at,
+omit: 1 Jesus Christ E. ... This confession
+fix: 21. *We have already shewed, that there are’ two kinds => 21. We have already shewed, that there are two kinds
+fix: charity °, and => charity, and
+fix: thing he? believed => thing he believed
+fix: adoption which® we => adoption which we
+fix: in that’ very moment => in that very moment
+fix: effects thereof’ are => effects thereof are
+fix: the works*, the => the works, the
+fix: in Scriptures* so => in Scriptures so
+fix: habitual justice, ¶ —+o—— which is ingrafted, the external justice of Christ Jesus! which => habitual justice, which is ingrafted, the external justice of Christ Jesus which
+fix: they go Yet sith => they go together. Yet sith
+fix: except he have™ faith, and no man hath faith, unless" he have® received the Spirit of Adoption ®, forasmuch as these® do necessarily infer justification, but™ justification => except he have faith, and no man hath faith, unless he have received the Spirit of Adoption, forasmuch as these do necessarily infer justification, but justification
+fix: in order the last® of all these, => in order the last of all these,
+fix: in order and int time. Which thing" being => in order and in time. Which thing being
+fix: good without faith *: => good without faith:
+fix: hold, We¥Y are justified by faith alone, and yet hold truly that without good? works => hold, We are justified by faith alone, and yet hold truly that without good works
+fix: ancient Fathers® use => ancient Fathers use
+fix: “We teach that “ good works commanded of God are necessarily to be done, “and that by the free kindness of God they merit their “certain rewards’.” Others® therefore, => “We teach that good works commanded of God are necessarily to be done, and that by the free kindness of God they merit their certain rewards.” Others therefore,
+fix: our fathers’, and ought‘, forasmuch => our fathers’, and ought, forasmuch
+fix: to think that ¶ together. ¶ drawn up by Brentius, (Sleidan, I. 22. p. 277. ed. Argent. 1559.) and had been approved by the Saxon protest snistl: rather the damage of the worse® construction => to think that rather the damage of the worse construction
+fix: construction that can‘ be => construction that can be
+fix: bar of that" Judge, whose brightness causeth the eyes of angels! themselves to dazzle, all those * idle imaginations => bar of that Judge, whose brightness causeth the eyes of angels themselves to dazzle, all those idle imaginations
+fix: to name merits then, is! to lay => to name merits then, is to lay
+fix: trust and™ confidence; => trust and confidence;
+fix: only in Christ Jesus”. => only in Christ Jesus.
 title: The Just Shall Live by His Faith
-locator: Sections 6–12
+locator: Section 21
 
 id: nazianzen-ot-hab-2
 uses: lesson:hab:2

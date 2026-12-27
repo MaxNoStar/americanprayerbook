@@ -151,29 +151,6 @@ export const EXHORTATION =
 
 export const SHORT_EXHORTATION = "LET us humbly confess our sins unto Almighty God.";
 
-/**
- * 1928, the leave to pass from the Sentences directly to the Versicles when
- * the Confession and Absolution are omitted, deferring the Lord's Prayer to
- * the Prayers after the Creed. Morning Prayer p. 5; Evening Prayer p. 21.
- */
-export const PASS_TO_VERSICLES_RUBRIC = {
-  mp: "And Note, that when the Confession and Absolution are omitted, the Minister may, after the Sentences, pass to the Versicles, O Lord, open thou our lips, etc., in which case the Lord’s Prayer shall be said with the other prayers, immediately after The Lord be with you, etc., and before the Versicles and Responses which follow, or, in the Litany, as there appointed.",
-  ep: "And NOTE, that when the Confession and Absolution are omitted, the Minister may, after the Sentences, pass to the Versicles, O Lord, open thou our lips, etc., in which case the Lord’s Prayer shall be said with the other prayers, immediately after The Lord be with you, etc., and before the Versicles and Responses which follow.",
-} as const;
-
-/** 1928, Evening Prayer, p. 26: the leave to omit one of the Lessons. */
-export const OMIT_LESSON_RUBRIC_EP =
-  "But, NOTE, That the Minister, at his discretion, may omit one of the Lessons in Evening Prayer, the Lesson read being followed by one of the Evening Canticles.";
-
-/** 1928, after the Collects: the leave to end the office here. */
-export const END_OFFICE_RUBRIC = {
-  mp: "The Minister may here end the Morning Prayer with such general intercessions taken out of this Book, as he shall think fit, or with the Grace.",
-  ep: "The Minister may here end the Evening Prayer with such Prayer, or Prayers, taken out of this Book, as he shall think fit.",
-} as const;
-
-/** The shorter office's pause before the Grace. A direction, not a prayer. */
-export const REFLECTION = "Here may be kept a time of silence for reflection.";
-
 export const CONFESSION =
   "ALMIGHTY and most merciful Father; We have erred, and strayed from thy ways like lost sheep. We have followed too much the devices and desires of our own hearts. We have offended against thy holy laws. We have left undone those things which we ought to have done; And we have done those things which we ought not to have done; And there is no health in us. But thou, O Lord, have mercy upon us, miserable offenders. Spare thou those, O God, who confess their faults. Restore thou those who are penitent; According to thy promises declared unto mankind in Christ Jesus our Lord. And grant, O most merciful Father, for his sake; That we may hereafter live a godly, righteous, and sober life, To the glory of thy holy Name. Amen.";
 

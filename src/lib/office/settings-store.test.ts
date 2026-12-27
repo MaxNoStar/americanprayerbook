@@ -39,8 +39,6 @@ const CHANGED: Settings = {
   officeReading: "both",
   readingTradition: "anglo-catholic",
   layReader: true,
-  compactOffice: true,
-  compactClose: "prayers",
   intercessions: ["Anna"],
   thanksgivings: ["the harvest"],
   creed: "nicene",
@@ -91,31 +89,30 @@ test("what an earlier version saved is read for its preferences alone", async ()
   assert.deepEqual(Object.keys(stored().state).sort(), [...Object.keys(CHANGED), "seenGuide"].sort());
 });
 
-test("migrating from version 3 resets compactClose to grace while keeping version 4 choices", async () => {
-  saved.set(
-    "daily-office-1928",
-    JSON.stringify({
-      state: { compactOffice: true, compactClose: "prayers", lectionary: "1662", seenGuide: true },
-      version: 3,
-    }),
-  );
-  await useOfficeStore.persist.rehydrate();
-  const migrated = selectSettings(useOfficeStore.getState());
-  assert.equal(migrated.compactOffice, true);
-  assert.equal(migrated.compactClose, "grace");
-  assert.equal(migrated.lectionary, "1662");
-  assert.equal(useOfficeStore.getState().seenGuide, true);
-  assert.equal(stored().version, 4);
-  assert.equal(stored().state.compactClose, "grace");
-
-  // Once on version 4, choosing Reflection or Reflection & prayers survives reload.
-  for (const close of ["reflect", "prayers"] as const) {
+test("legacy v3 and v4 blobs with removed shorter-office keys rehydrate cleanly", async () => {
+  for (const version of [3, 4]) {
+    useOfficeStore.setState({ ...sanitizeSettings({}), seenGuide: false });
     saved.set(
       "daily-office-1928",
-      JSON.stringify({ state: { compactOffice: true, compactClose: close, seenGuide: true }, version: 4 }),
+      JSON.stringify({
+        state: { compactOffice: true, compactClose: "prayers", lectionary: "1662", seenGuide: true },
+        version,
+      }),
     );
     await useOfficeStore.persist.rehydrate();
-    assert.equal(selectSettings(useOfficeStore.getState()).compactClose, close);
+    const state = useOfficeStore.getState();
+    const settings = selectSettings(state);
+    assert.equal(settings.lectionary, "1662", `v${version}: lectionary`);
+    assert.equal(state.seenGuide, true, `v${version}: seenGuide`);
+    assert.equal("compactOffice" in state, false, `v${version}: no compactOffice in state`);
+    assert.equal("compactClose" in state, false, `v${version}: no compactClose in state`);
+    assert.equal("compactOffice" in settings, false, `v${version}: no compactOffice in settings`);
+    assert.equal("compactClose" in settings, false, `v${version}: no compactClose in settings`);
+    if (version === 3) {
+      assert.equal(stored().version, 4);
+      assert.equal("compactOffice" in stored().state, false);
+      assert.equal("compactClose" in stored().state, false);
+    }
   }
 });
 

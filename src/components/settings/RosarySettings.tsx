@@ -1,8 +1,38 @@
-import { ROSARY_COLORS, ROSARY_COLOR_IDS, type RosaryColorSpec } from "@/lib/office/rosary-beads";
-import type { RosaryFinishId } from "@/lib/office/types";
+import type { SegmentedOption } from "@/components/ui/segmented";
+import {
+  ROSARY_COLORS,
+  ROSARY_COLOR_IDS,
+  ROSARY_METALS,
+  type RosaryColorSpec,
+} from "@/lib/office/rosary-beads";
+import type { RosaryFinishId, RosaryMetalId, RosaryViewId } from "@/lib/office/types";
 import { useSetting } from "@/lib/office/use-setting";
 import { cn } from "@/lib/utils";
-import { Choice, Row } from "./controls";
+import { Choice, Disclosure, Row, Section } from "./controls";
+
+const ROSARY_VIEWS: readonly SegmentedOption<RosaryViewId>[] = [
+  { id: "beads", label: "3D beads" },
+  { id: "classic", label: "Classic" },
+];
+
+const ROSARY_FINISHES: readonly SegmentedOption<RosaryFinishId>[] = [
+  { id: "marble", label: "Marble" },
+  { id: "solid", label: "Solid" },
+  { id: "wood", label: "Wood" },
+  { id: "pearl", label: "Pearl" },
+];
+
+const ROSARY_METAL_OPTIONS: readonly SegmentedOption<RosaryMetalId>[] = [
+  { id: "silver", label: "Silver" },
+  { id: "brass", label: "Brass" },
+];
+
+const FINISH_LABELS: Record<RosaryFinishId, string> = {
+  marble: "Marble",
+  solid: "Solid",
+  wood: "Wood",
+  pearl: "Pearl",
+};
 
 function swatchStyle(spec: RosaryColorSpec, finish: RosaryFinishId): string {
   switch (finish) {
@@ -37,84 +67,92 @@ export function RosarySettings() {
   const [view] = useSetting("rosaryView");
   const [color, setColor] = useSetting("rosaryColor");
   const [finish] = useSetting("rosaryFinish");
+  const [metal] = useSetting("rosaryMetal");
+
+  const activeSpec = ROSARY_COLORS[color];
+  const beadSummary = `${activeSpec.label} · ${FINISH_LABELS[finish]} · ${ROSARY_METALS[metal].label}`;
 
   return (
-    <Row
-      label="Rosary"
-      hint="Pray with interactive 3D beads on screen or switch to the classic flat layout. Color, finish, and metal apply to the 3D beads."
-    >
-      <Choice
-        name="rosaryView"
-        options={[
-          { id: "beads", label: "3D beads" },
-          { id: "classic", label: "Classic" },
-        ]}
-      />
+    <Section title="Rosary">
+      <Row
+        label="Layout"
+        hint="Pray with interactive 3D beads on screen or switch to the classic flat layout."
+      >
+        <Choice name="rosaryView" ariaLabel="Rosary layout" options={ROSARY_VIEWS} />
+      </Row>
 
       {view === "beads" ? (
-        <div className="mt-2 flex flex-col gap-3">
-          <div>
-            <p className="font-ui text-xs text-muted mb-2">
-              Bead color: <span className="text-ink">{ROSARY_COLORS[color].label}</span>
-            </p>
-            <div className="grid grid-cols-4 gap-2" role="group" aria-label="Bead color">
-              {ROSARY_COLOR_IDS.map((id) => {
-                const spec = ROSARY_COLORS[id];
-                const selected = color === id;
-                return (
-                  <button
-                    key={id}
-                    type="button"
-                    aria-pressed={selected}
-                    aria-label={spec.label}
-                    onClick={() => setColor(id)}
-                    className={cn(
-                      "flex flex-col items-center justify-center gap-1.5 min-h-11 rounded-[var(--radius-md)] py-2 px-1 transition-colors duration-150",
-                      selected ? "bg-paper-deep text-ink" : "text-muted hover:bg-paper-deep/60",
-                    )}
-                  >
-                    <span
-                      aria-hidden
+        <Disclosure
+          label="Customize 3D beads"
+          summary={beadSummary}
+          leading={
+            <span
+              aria-hidden
+              className="block size-5 rounded-full ring-1 ring-ink/15"
+              style={{ background: swatchStyle(activeSpec, finish) }}
+            />
+          }
+        >
+          <div className="flex flex-col gap-3 pt-1">
+            <div>
+              <p className="mb-2 font-ui text-xs text-muted">
+                Bead color: <span className="text-ink">{activeSpec.label}</span>
+              </p>
+              <div className="grid grid-cols-4 gap-2" role="group" aria-label="Bead color">
+                {ROSARY_COLOR_IDS.map((id) => {
+                  const spec = ROSARY_COLORS[id];
+                  const selected = color === id;
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      aria-pressed={selected}
+                      aria-label={spec.label}
+                      onClick={() => setColor(id)}
                       className={cn(
-                        "size-7 rounded-full transition-transform duration-150",
+                        "flex min-h-11 flex-col items-center justify-center gap-1.5 rounded-[var(--radius-md)] px-1 py-2 transition-colors duration-150",
                         selected
-                          ? "ring-2 ring-rubric ring-offset-2 ring-offset-paper-deep scale-105"
-                          : "ring-1 ring-ink/15",
+                          ? "bg-paper text-ink shadow-[var(--shadow-border)]"
+                          : "text-muted hover:bg-paper/60",
                       )}
-                      style={{ background: swatchStyle(spec, finish) }}
-                    />
-                    <span className="font-ui text-[0.72rem] leading-none">{spec.label}</span>
-                  </button>
-                );
-              })}
+                    >
+                      <span
+                        aria-hidden
+                        className={cn(
+                          "size-7 rounded-full transition-transform duration-150",
+                          selected
+                            ? "scale-105 ring-2 ring-rubric ring-offset-2 ring-offset-paper"
+                            : "ring-1 ring-ink/15",
+                        )}
+                        style={{ background: swatchStyle(spec, finish) }}
+                      />
+                      <span className="font-ui text-[0.72rem] leading-none">{spec.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div>
+              <p className="mb-1.5 font-ui text-xs text-muted">Bead finish</p>
+              <Choice
+                name="rosaryFinish"
+                ariaLabel="Bead finish"
+                options={ROSARY_FINISHES}
+              />
+            </div>
+
+            <div>
+              <p className="mb-1.5 font-ui text-xs text-muted">Cross and chain</p>
+              <Choice
+                name="rosaryMetal"
+                ariaLabel="Cross and chain"
+                options={ROSARY_METAL_OPTIONS}
+              />
             </div>
           </div>
-
-          <div>
-            <p className="font-ui text-xs text-muted mb-1.5">Bead finish</p>
-            <Choice
-              name="rosaryFinish"
-              options={[
-                { id: "marble", label: "Marble" },
-                { id: "solid", label: "Solid" },
-                { id: "wood", label: "Wood" },
-                { id: "pearl", label: "Pearl" },
-              ]}
-            />
-          </div>
-
-          <div>
-            <p className="font-ui text-xs text-muted mb-1.5">Cross and chain</p>
-            <Choice
-              name="rosaryMetal"
-              options={[
-                { id: "silver", label: "Silver" },
-                { id: "brass", label: "Brass" },
-              ]}
-            />
-          </div>
-        </div>
+        </Disclosure>
       ) : null}
-    </Row>
+    </Section>
   );
 }

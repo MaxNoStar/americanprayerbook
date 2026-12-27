@@ -1,7 +1,6 @@
 /**
  * Authentic historic 1662 Book of Common Prayer (Sealed Book) texts for
- * Morning and Evening Prayer, plus the public-domain 1789/1928 American BCP
- * Prayer for Congress for the US civil-prayers option.
+ * Morning and Evening Prayer.
  *
  * Half-verse pointing on Venite, Easter Anthems, Canticles, and Quicunque Vult
  * uses ` * ` to match the Coverdale Psalter and 1928 canticles across the app.
@@ -139,7 +138,10 @@ export const RUBRICS_1662 = {
   anthem: "In Quires and Places where they sing, here followeth the Anthem.",
   afterCollectsMp:
     "Then these five Prayers following are to be read here, except when the Litany is read; and then only the two last are to be read, as they are there placed.",
+  afterCollectsMpUs:
+    "Then these Prayers following are to be read here, except when the Litany is read; and then only the two last are to be read, as they are there placed.",
   afterCollectsEp: "Then these five Prayers following are to be read here.",
+  afterCollectsEpUs: "Then these Prayers following are to be read here.",
   emberWeeks:
     "In the Ember Weeks, to be said every day, for those that are to be admitted into Holy Orders.",
   ashWednesdayCommination:
@@ -462,10 +464,6 @@ export const PRAYER_KING_1662 =
 /** 1662 Sealed Book: A Prayer for the Royal Family (Restoration names). */
 export const PRAYER_ROYAL_FAMILY_1662 =
   "ALMIGHTY God, the fountain of all goodness, we humbly beseech thee to bless our gracious Queen Catherine, Mary the Queen-Mother, James Duke of York, and all the Royal Family: Endue them with thy Holy Spirit; enrich them with thy heavenly grace; prosper them with all happiness; and bring them to thine everlasting kingdom; through Jesus Christ our Lord. Amen.";
-
-/** 1789/1928 American BCP: A Prayer for Congress (public domain). */
-export const PRAYER_CONGRESS =
-  "MOST gracious God, we humbly beseech thee, as for the people of these United States in general, so especially for their Senate and Representatives in Congress assembled; that thou wouldest be pleased to direct and prosper all their consultations, to the advancement of thy glory, the good of thy Church, the safety, honour, and welfare of thy people; that all things may be so ordered and settled by their endeavours, upon the best and surest foundations, that peace and happiness, truth and justice, religion and piety, may be established among us for all generations. These and all other necessaries, for them, for us, and thy whole Church, we humbly beg in the Name and mediation of Jesus Christ, our most blessed Lord and Saviour. Amen.";
 
 export const PRAYER_CLERGY_1662 =
   "ALMIGHTY and everlasting God, who alone workest great marvels; Send down upon our Bishops, and Curates, and all Congregations committed to their charge, the healthful Spirit of thy grace; and that they may truly please thee, pour upon them the continual dew of thy blessing. Grant this, O Lord, for the honour of our Advocate and Mediator, Jesus Christ. Amen.";

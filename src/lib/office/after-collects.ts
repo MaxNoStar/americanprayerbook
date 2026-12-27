@@ -3,7 +3,6 @@ import * as Lit1662 from "../../data/litany-1662.ts";
 import * as L from "../../data/liturgy.ts";
 import * as L1662 from "../../data/liturgy-1662.ts";
 import { prayer, type Block, type OfficeChoices, type PrintRubric } from "./blocks.ts";
-import { namesPhrase } from "./compact-office.ts";
 import type { OfficeId, Settings, StatePrayersId } from "./types.ts";
 
 type AfterCollectsSettings = Pick<
@@ -21,6 +20,20 @@ const bidding: Block = { kind: "bidding", text: L.LET_US_PRAY };
 const apart = (text: string): Block => ({ kind: "said", text, space: "apart" });
 
 /**
+ * A prayer list as it is said within the brackets: "Anna, John, and the harvest".
+ * Each entry loses the stop it may have been typed with, since the prayer runs on
+ * after it. Entries that hold a comma of their own are parted by semicolons.
+ */
+export function namesPhrase(names: string[]): string {
+  const said = names.map((name) => name.replace(/[\s.,;:!?]+$/, "")).filter(Boolean);
+  if (said.length < 2) return said[0] ?? "";
+  const mark = said.some((name) => /[,;]/.test(name)) ? ";" : ",";
+  const last = said[said.length - 1];
+  if (said.length === 2 && mark === ",") return `${said[0]} and ${last}`;
+  return `${said.slice(0, -1).join(`${mark} `)}${mark} and ${last}`;
+}
+
+/**
  * A 1928 prayer with its bracketed clause and asterisked note. When the reader
  * has named people or things in Settings, that list is said within the brackets
  * in place of the printed words, and the note, which says when those words may
@@ -36,7 +49,7 @@ function bracketed(title: string, text: L.BracketedPrayer, list: string[], showR
 }
 
 /** The Prayer for all Conditions of Men and the General Thanksgiving. */
-export function conditionsAndThanksgiving(
+function conditionsAndThanksgiving(
   settings: Pick<Settings, "intercessions" | "thanksgivings" | "showRubrics">,
 ): Block[] {
   const { intercessions, thanksgivings, showRubrics } = settings;
@@ -171,10 +184,7 @@ function prayers1662(
           prayer("A Prayer for the King’s Majesty", L1662.PRAYER_KING_1662),
           prayer("A Prayer for the Royal Family", L1662.PRAYER_ROYAL_FAMILY_1662),
         ]
-      : [
-          presidentPrayer(office, president),
-          prayer("A Prayer for Congress", L1662.PRAYER_CONGRESS),
-        ];
+      : [presidentPrayer(office, president)];
   return [
     ...stateBlocks,
     prayer("A Prayer for the Clergy and People", L1662.PRAYER_CLERGY_1662),
@@ -215,7 +225,11 @@ function afterCollects1662(
     return {
       kind: "section",
       blocks: [
-        ...rubric(L1662.RUBRICS_1662.afterCollectsEp),
+        ...rubric(
+          statePrayers === "royal"
+            ? L1662.RUBRICS_1662.afterCollectsEp
+            : L1662.RUBRICS_1662.afterCollectsEpUs,
+        ),
         ...prayers1662(office, settings, president, rubric, statePrayers, isEmberDay),
       ],
     };
@@ -225,7 +239,11 @@ function afterCollects1662(
   const said: "prayers" | "litany" =
     settings.afterCollects === "litany" || settings.afterCollects === "both" ? "litany" : "prayers";
   const blocks: Block[] = [
-    ...rubric(L1662.RUBRICS_1662.afterCollectsMp),
+    ...rubric(
+      statePrayers === "royal"
+        ? L1662.RUBRICS_1662.afterCollectsMp
+        : L1662.RUBRICS_1662.afterCollectsMpUs,
+    ),
     {
       kind: "choice",
       name: "afterCollects",

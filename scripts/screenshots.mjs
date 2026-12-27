@@ -236,23 +236,6 @@ shot("office-litany", async () => {
   await close(page);
 });
 
-shot("office-short", async () => {
-  const page = await open("/office/2026-12-14?o=mp", { settings: { compactOffice: true } });
-  await band(page, "office-short", page.locator("main"), { height: 900, above: 0 });
-  await close(page);
-});
-
-shot("office-short-ep", async () => {
-  // Ember Wednesday evening has a five-verse Second Lesson (Matthew 28:16-20), so the
-  // one-lesson rubric, the lesson switcher, the lesson itself and Nunc dimittis fit in one band.
-  const page = await open("/office/2026-12-16?o=ep", { settings: { compactOffice: true } });
-  const main = page.locator("main");
-  await band(page, "office-short-ep", main.locator("p.rubric", { hasText: "may omit one of the Lessons" }).first(), {
-    to: main.locator("p.rubric", { hasText: "Then shall be said the Apostles" }).first(),
-  });
-  await close(page);
-});
-
 shot("office-easter", async () => {
   const page = await open("/office/2027-03-28?o=mp");
   await view(page, "office-easter");
@@ -380,7 +363,7 @@ shot(["settings", "settings-dark"], async () => {
   }
 });
 
-shot(["settings-lessons", "settings-optional", "settings-office", "settings-prayer-lists", "settings-appearance",
+shot(["settings-office", "settings-lessons", "settings-optional", "settings-prayer-lists", "settings-appearance",
   "settings-offline", "settings-updates"], async () => {
   // A window tall enough that the whole panel shows without scrolling it.
   const page = await open(ADVENT, {
@@ -391,22 +374,20 @@ shot(["settings-lessons", "settings-optional", "settings-office", "settings-pray
   const sheet = page.getByRole("dialog");
   await sheet.waitFor();
   await settle(page);
-  const row = (label) => sheet.locator("p.font-medium", { hasText: new RegExp(`^${label}$`) }).first();
   const kicker = (label) => sheet.locator("p.kicker", { hasText: new RegExp(`^${label}$`) }).first();
-  const optional = sheet.locator("p", { hasText: /^Optional$/ }).first();
-  const strip = async (name, from, to, { above = 18, end = 18 } = {}) => {
+  const strip = async (name, from, to, { above = 14, end = 28 } = {}) => {
     const box = await sheet.boundingBox();
     const top = (await from.boundingBox()).y - above;
     const bottom = (await to.boundingBox()).y - end;
     await page.screenshot({ path: file(name), clip: { x: box.x, y: top, width: box.width, height: bottom - top } });
   };
-  await strip("settings-lessons", row("Bible"), optional, { above: 14, end: 44 });
-  await strip("settings-optional", optional, row("Office text"), { above: 32 });
-  await strip("settings-office", row("Office text"), row("Prayer lists"));
-  await strip("settings-prayer-lists", row("Prayer lists"), row("Appearance"));
-  await strip("settings-appearance", row("Appearance"), sheet.locator("p.mt-6.text-xs").first());
+  await strip("settings-office", kicker("Prayer Book"), kicker("Scripture & tables"), { above: 8 });
+  await strip("settings-lessons", kicker("Scripture & tables"), kicker("Optional additions"));
+  await strip("settings-optional", kicker("Optional additions"), kicker("Prayer lists"));
+  await strip("settings-prayer-lists", kicker("Prayer lists"), kicker("Display & reading"));
+  await strip("settings-appearance", kicker("Display & reading"), kicker("Offline"));
   await strip("settings-offline", kicker("Offline"), kicker("Updates"));
-  await strip("settings-updates", kicker("Updates"), sheet.getByRole("link", { name: "Open the first-time guide" }));
+  await strip("settings-updates", kicker("Updates"), kicker("About"));
   await close(page);
 });
 

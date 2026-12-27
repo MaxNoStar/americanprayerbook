@@ -1,13 +1,22 @@
+import { Link } from "@tanstack/react-router";
 import { asset } from "@/lib/base-path";
+import { Section } from "./controls";
 
 const GITHUB_PRIVACY =
   "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement";
 
-/** What this book is, what becomes of your preferences, and the licenses. */
-export function Notices() {
+/** The first-time guide link, what this book is, what becomes of your preferences, and the licenses. */
+export function Notices({ onNavigate }: { onNavigate?: () => void }) {
   return (
-    <>
-      <p className="mt-6 text-xs text-muted leading-relaxed">
+    <Section title="About">
+      <Link
+        to="/guide"
+        onClick={onNavigate}
+        className="mt-2 flex min-h-11 w-full items-center justify-center rounded-[var(--radius-md)] bg-paper-deep px-3 font-ui text-sm text-ink transition-colors duration-150 hover:bg-paper-deep/80"
+      >
+        Open the first-time guide
+      </Link>
+      <p className="mt-4 text-xs text-muted leading-relaxed">
         I made this app for all Anglicans, from Reformed to Anglo-Catholic, as a companion to the
         1928 and 1662 Books of Common Prayer. It is an independent book of devotion, not an official
         publication of any church or denomination. It is offered freely and as is, without warranty
@@ -40,6 +49,6 @@ export function Notices() {
         </a>{" "}
         are given in full.
       </p>
-    </>
+    </Section>
   );
 }

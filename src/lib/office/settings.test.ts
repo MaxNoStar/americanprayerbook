@@ -1,11 +1,13 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
+  isCustomTables,
   LIST_MAX_ITEMS,
   LIST_MAX_LENGTH,
   matchesRubric1662,
   matchesRubric1928,
   prayerBookPatch,
+  restoreTablesPatch,
   rubric1662Preset,
   rubric1928Preset,
   sanitizeList,
@@ -93,21 +95,16 @@ test("junk, null and missing input all give the defaults", () => {
     assert.equal(s.rosaryColor, "blue");
     assert.equal(s.rosaryFinish, "marble");
     assert.equal(s.rosaryMetal, "silver");
+    assert.deepEqual(s.intercessions, []);
+    assert.deepEqual(s.thanksgivings, []);
   }
 });
 
-test("the shorter office is off unless chosen, and ends with the Grace by default", () => {
-  const d = sanitizeSettings({});
-  assert.equal(d.compactOffice, false);
-  assert.equal(d.compactClose, "grace");
-  assert.deepEqual(d.intercessions, []);
-  assert.deepEqual(d.thanksgivings, []);
-  const s = sanitizeSettings({ compactOffice: true, compactClose: "reflect" });
-  assert.equal(s.compactOffice, true);
-  assert.equal(s.compactClose, "reflect");
-  assert.equal(sanitizeSettings({ compactClose: "prayers" }).compactClose, "prayers");
-  assert.equal(sanitizeSettings({ compactOffice: "yes" }).compactOffice, false);
-  assert.equal(sanitizeSettings({ compactClose: "litany" }).compactClose, "grace");
+test("removed shorter-office keys are dropped by sanitizeSettings", () => {
+  const s = sanitizeSettings({ compactOffice: true, compactClose: "prayers", lectionary: "1662" });
+  assert.equal("compactOffice" in s, false);
+  assert.equal("compactClose" in s, false);
+  assert.equal(s.lectionary, "1662");
 });
 
 test("prayer lists keep only real names, trimmed, once each, within bounds", () => {
@@ -140,8 +137,6 @@ test("the 1928 office defaults apply 1928 tables and full office without overrid
     marianAnthems: true,
     hymns: true,
     layReader: true,
-    compactOffice: true,
-    compactClose: "prayers",
     intercessions: ["Anna"],
     thanksgivings: ["the harvest"],
     creed: "nicene",
@@ -170,7 +165,6 @@ test("the 1928 office defaults apply 1928 tables and full office without overrid
     assert.equal(applied.officeReading, "off");
     assert.equal(applied.marianAnthems, false);
     assert.equal(applied.hymns, false);
-    assert.equal(applied.compactOffice, false);
     // Choices permitted by the 1928 rubrics and personal/display choices are preserved.
     assert.equal(applied.translation, "web");
     assert.equal(applied.statePrayers, "royal");
@@ -180,7 +174,6 @@ test("the 1928 office defaults apply 1928 tables and full office without overrid
     assert.equal(applied.showRubrics, false);
     assert.equal(applied.layReader, true);
     assert.equal(applied.readingTradition, "anglo-catholic");
-    assert.equal(applied.compactClose, "prayers");
     assert.deepEqual(applied.intercessions, ["Anna"]);
     assert.deepEqual(applied.thanksgivings, ["the harvest"]);
     assert.equal(applied.theme, "dark");
@@ -195,11 +188,10 @@ test("the 1928 office defaults apply 1928 tables and full office without overrid
     assert.equal(matchesRubric1928({ ...applied, creed: "apostles" }, psalter), true);
     assert.equal(matchesRubric1928({ ...applied, afterCollects: "both" }, psalter), true);
     assert.equal(matchesRubric1928({ ...applied, statePrayers: "us" }, psalter), true);
-    // Changing any table, full-office, or optional-addition setting moves off the preset.
+    // Changing any table or optional-addition setting moves off the preset.
     assert.equal(matchesRubric1928({ ...applied, prayerBook: "1662" }, psalter), false);
     assert.equal(matchesRubric1928({ ...applied, hymns: true }, psalter), false);
     assert.equal(matchesRubric1928({ ...applied, devotionalKalendar: true }, psalter), false);
-    assert.equal(matchesRubric1928({ ...applied, compactOffice: true }, psalter), false);
     assert.equal(matchesRubric1928({ ...applied, lectionary: "1662" }, psalter), false);
   }
   // App defaults include devotional kalendar and hymns, so they do not match either strict preset.
@@ -226,8 +218,6 @@ test("the 1662 office defaults apply 1662 tables and full office without overrid
     marianAnthems: true,
     hymns: true,
     layReader: true,
-    compactOffice: true,
-    compactClose: "prayers",
     intercessions: ["Anna"],
     thanksgivings: ["the harvest"],
     creed: "nicene",
@@ -258,7 +248,6 @@ test("the 1662 office defaults apply 1662 tables and full office without overrid
     assert.equal(applied.officeReading, "off");
     assert.equal(applied.marianAnthems, false);
     assert.equal(applied.hymns, false);
-    assert.equal(applied.compactOffice, false);
     // State prayers, in-office choices, and personal/display choices are preserved.
     assert.equal(applied.translation, "web");
     assert.equal(applied.statePrayers, "royal");
@@ -268,7 +257,6 @@ test("the 1662 office defaults apply 1662 tables and full office without overrid
     assert.equal(applied.showRubrics, false);
     assert.equal(applied.layReader, true);
     assert.equal(applied.readingTradition, "anglo-catholic");
-    assert.equal(applied.compactClose, "prayers");
     assert.deepEqual(applied.intercessions, ["Anna"]);
     assert.deepEqual(applied.thanksgivings, ["the harvest"]);
     assert.equal(applied.theme, "dark");
@@ -283,7 +271,7 @@ test("the 1662 office defaults apply 1662 tables and full office without overrid
     assert.equal(matchesRubric1662({ ...applied, statePrayers: "us" }, lectionary), true);
     assert.equal(matchesRubric1662({ ...applied, creed: "apostles" }, lectionary), true);
     assert.equal(matchesRubric1662({ ...applied, afterCollects: "both" }, lectionary), true);
-    // Changing any table, full-office, or optional-addition setting moves off the preset.
+    // Changing any table or optional-addition setting moves off the preset.
     assert.equal(matchesRubric1662({ ...applied, prayerBook: "1928" }, lectionary), false);
     assert.equal(matchesRubric1662({ ...applied, lectionary: "1928" }, lectionary), false);
     assert.equal(matchesRubric1662({ ...applied, psalter: "1928" }, lectionary), false);
@@ -294,7 +282,6 @@ test("the 1662 office defaults apply 1662 tables and full office without overrid
     assert.equal(matchesRubric1662({ ...applied, devotionalKalendar: true }, lectionary), false);
     assert.equal(matchesRubric1662({ ...applied, officeReading: "mp" }, lectionary), false);
     assert.equal(matchesRubric1662({ ...applied, marianAnthems: true }, lectionary), false);
-    assert.equal(matchesRubric1662({ ...applied, compactOffice: true }, lectionary), false);
   }
   const defaults = sanitizeSettings({});
   assert.equal(matchesRubric1662(defaults, "1662"), false);
@@ -333,8 +320,6 @@ test("switching Prayer Books pairs the matching tables without wiping personal c
     marianAnthems: true,
     hymns: true,
     layReader: true,
-    compactOffice: true,
-    compactClose: "reflect",
     intercessions: ["Anna"],
     thanksgivings: ["the harvest"],
     creed: "nicene",
@@ -382,4 +367,126 @@ test("switching Prayer Books pairs the matching tables without wiping personal c
   assert.equal(switched1928.translation, "web");
   assert.equal(switched1928.layReader, true);
   assert.equal(switched1928.showRubrics, false);
+});
+
+test("isCustomTables and restoreTablesPatch detect and restore custom tables for 1928 and 1662", () => {
+  // 1928 standard configurations
+  const s1928 = sanitizeSettings({});
+  assert.equal(isCustomTables(s1928), false);
+  assert.equal(isCustomTables({ ...s1928, psalter: "1928", useProperPsalms: true }), false);
+  // Lectionary psalter already includes proper psalms, so useProperPsalms: false is not custom.
+  assert.equal(isCustomTables({ ...s1928, psalter: "1928", useProperPsalms: false }), false);
+  // Psalm text and optional additions do not count as custom tables.
+  assert.equal(
+    isCustomTables({
+      ...s1928,
+      psalmText: "bible",
+      devotionalKalendar: true,
+      hymns: true,
+      marianAnthems: true,
+      officeReading: "both",
+    }),
+    false,
+  );
+
+  // 1928 custom table combinations
+  assert.equal(isCustomTables({ ...s1928, psalter: "30day", useProperPsalms: false }), true);
+  assert.equal(isCustomTables({ ...s1928, lectionary: "1662" }), true);
+  assert.equal(isCustomTables({ ...s1928, lectionary: "1871" }), true);
+  assert.equal(isCustomTables({ ...s1928, propers: "1662" }), true);
+
+  // Restoring 1928 tables preserves psalter and optional additions.
+  const custom1928 = sanitizeSettings({
+    prayerBook: "1928",
+    lectionary: "1662",
+    psalter: "1928",
+    propers: "1662",
+    useProperPsalms: false,
+    devotionalKalendar: true,
+    hymns: true,
+    marianAnthems: true,
+    officeReading: "both",
+    psalmText: "bible",
+  });
+  const patch1928 = restoreTablesPatch(custom1928);
+  assert.deepEqual(patch1928, { lectionary: "1928", propers: "1928", useProperPsalms: true });
+  const restored1928 = { ...custom1928, ...patch1928 };
+  assert.equal(isCustomTables(restored1928), false);
+  assert.equal(restored1928.psalter, "1928");
+  assert.equal(restored1928.devotionalKalendar, true);
+  assert.equal(restored1928.hymns, true);
+  assert.equal(restored1928.marianAnthems, true);
+  assert.equal(restored1928.officeReading, "both");
+  assert.equal(restored1928.psalmText, "bible");
+
+  // 1662 standard configurations (both 1662 and 1871 lessons are standard)
+  const s1662 = sanitizeSettings({ ...prayerBookPatch("1662") });
+  assert.equal(isCustomTables(s1662), false);
+  assert.equal(isCustomTables({ ...s1662, lectionary: "1871" }), false);
+  assert.equal(
+    isCustomTables({
+      ...s1662,
+      psalmText: "bible",
+      devotionalKalendar: true,
+      hymns: true,
+      marianAnthems: true,
+      officeReading: "both",
+    }),
+    false,
+  );
+
+  // 1662 custom table combinations
+  assert.equal(isCustomTables({ ...s1662, lectionary: "1928" }), true);
+  assert.equal(isCustomTables({ ...s1662, psalter: "1928" }), true);
+  assert.equal(isCustomTables({ ...s1662, propers: "1928" }), true);
+  assert.equal(isCustomTables({ ...s1662, useProperPsalms: false }), true);
+
+  // Restoring 1662 tables preserves 1871 lessons when active and leaves optional additions untouched.
+  const custom1662Keep1871 = sanitizeSettings({
+    prayerBook: "1662",
+    lectionary: "1871",
+    psalter: "1928",
+    propers: "1928",
+    useProperPsalms: false,
+    devotionalKalendar: true,
+    hymns: true,
+    marianAnthems: true,
+    officeReading: "both",
+  });
+  const patch1662Keep1871 = restoreTablesPatch(custom1662Keep1871);
+  assert.deepEqual(patch1662Keep1871, {
+    lectionary: "1871",
+    psalter: "30day",
+    propers: "1662",
+    useProperPsalms: true,
+  });
+  const restored1662Keep1871 = { ...custom1662Keep1871, ...patch1662Keep1871 };
+  assert.equal(isCustomTables(restored1662Keep1871), false);
+  assert.equal(restored1662Keep1871.lectionary, "1871");
+  assert.equal(restored1662Keep1871.devotionalKalendar, true);
+  assert.equal(restored1662Keep1871.hymns, true);
+  assert.equal(restored1662Keep1871.marianAnthems, true);
+  assert.equal(restored1662Keep1871.officeReading, "both");
+
+  // Restoring 1662 tables when American lectionary was chosen resets lessons to 1662.
+  const custom1662From1928 = sanitizeSettings({
+    prayerBook: "1662",
+    lectionary: "1928",
+    psalter: "1928",
+    propers: "1928",
+    useProperPsalms: false,
+    hymns: true,
+    officeReading: "ep",
+  });
+  const patch1662From1928 = restoreTablesPatch(custom1662From1928);
+  assert.deepEqual(patch1662From1928, {
+    lectionary: "1662",
+    psalter: "30day",
+    propers: "1662",
+    useProperPsalms: true,
+  });
+  const restored1662From1928 = { ...custom1662From1928, ...patch1662From1928 };
+  assert.equal(isCustomTables(restored1662From1928), false);
+  assert.equal(restored1662From1928.hymns, true);
+  assert.equal(restored1662From1928.officeReading, "ep");
 });

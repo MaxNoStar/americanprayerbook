@@ -299,11 +299,13 @@ SOURCES: dict[str, dict] = {
         sourceUrl="https://ccel.org/ccel/latimer/sermons",
     ),
     "hooker": dict(
-        kind="ccel", files=["just.txt"], numbers=True,
+        kind="djvu", files=["worksofthatlearn03hookuoft_djvu.txt"], numbers=True,
         author="Richard Hooker", authorNote="Priest and theologian, 1554–1600",
         work="A Learned Discourse of Justification",
-        translator="", edition="The Works of Richard Hooker, ed. John Keble (Oxford, 1888)", year=1888,
-        sourceUrl="https://ccel.org/ccel/hooker/just",
+        translator="",
+        edition="The Works of That Learned and Judicious Divine Mr. Richard Hooker, arranged by John Keble, 7th ed., vol. 3 (Oxford: Clarendon Press, 1888)",
+        year=1888,
+        sourceUrl="https://archive.org/details/worksofthatlearn03hookuoft",
     ),
     "taylor": dict(
         kind="ccel", files=["holy_living.txt"], numbers=True,
@@ -313,11 +315,13 @@ SOURCES: dict[str, dict] = {
         sourceUrl="https://ccel.org/ccel/taylor/holy_living",
     ),
     "ryle-holiness": dict(
-        kind="ccel", files=["holiness.txt"], numbers=True,
+        kind="djvu", files=["HolinessJ.C.Ryle1887_djvu.txt"], numbers=True,
         author="J. C. Ryle", authorNote="Bishop of Liverpool, 1816–1900",
         work="Holiness: Its Nature, Hindrances, Difficulties, and Roots",
-        translator="", edition="Holiness, 4th ed. (London, 1889)", year=1889,
-        sourceUrl="https://ccel.org/ccel/ryle/holiness",
+        translator="",
+        edition="Holiness: Its Nature, Hindrances, Difficulties, and Roots, 3rd enlarged ed. (London: William Hunt and Company, 1887)",
+        year=1887,
+        sourceUrl="https://archive.org/details/HolinessJ.C.Ryle1887",
     ),
     # --- Internet Archive DJVU (Patristic, Lutheran, Classic Anglican, Tractarian, Apocrypha) ---
     "hubert": dict(
@@ -1000,6 +1004,10 @@ def word_count(r: dict) -> int:
     return sum(len(p.split()) for part in r["parts"] for p in part["paragraphs"])
 
 
+THML_INDEX_RE = re.compile(r"\*\s+[A-Za-z'‘’]+:\d+")
+SUBJECT_INDEX_RE = re.compile(r"\b[A-Za-z]+,\s*\d+(?:,\s*\d+)*;")
+
+
 def validate_reading(r: dict, *, strict_length: bool = True) -> None:
     rid = r["id"]
     if r["tradition"] not in VALID_TRADITION_SCOPES:
@@ -1021,6 +1029,11 @@ def validate_reading(r: dict, *, strict_length: bool = True) -> None:
             raise SystemExit(f"{rid}: John Calvin is forbidden in anglo-catholic (tradition={r['tradition']!r})")
     if not r.get("parts") or any(not pt.get("paragraphs") for pt in r["parts"]):
         raise SystemExit(f"{rid}: empty paragraphs")
+    full_text = "\n\n".join(p for pt in r["parts"] for p in pt["paragraphs"])
+    if m := THML_INDEX_RE.search(full_text):
+        raise SystemExit(f"{rid}: contains CCEL ThML index syntax ({m.group(0)!r})")
+    if m := SUBJECT_INDEX_RE.search(full_text):
+        raise SystemExit(f"{rid}: contains back-of-book subject index syntax ({m.group(0)!r})")
     n = word_count(r)
     if strict_length and not (400 <= n <= 1300):
         raise SystemExit(f"{rid}: {n} words outside required 400..1300 range")
@@ -1221,7 +1234,9 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     p.add_argument("--selections", type=Path, default=DEFAULT_SELECTIONS,
                    help="Selections file or directory of *.txt files (default: scripts/readings/)")
     p.add_argument("--merge", action="store_true",
-                   help="Write only readings from --selections into public/readings/ and rebuild manifest/schedule from all JSONs on disk")
+                   help="Write only readings from --selections (or --ids) into public/readings/ and rebuild manifest/schedule from all JSONs on disk")
+    p.add_argument("--ids", metavar="ID1,ID2,...",
+                   help="Limit --merge, --list, or --proof to comma-separated reading IDs")
     p.add_argument("--remove", metavar="ID1,ID2,...",
                    help="Remove comma-separated reading IDs from public/readings/ and rebuild manifest/schedule")
     p.add_argument("--rebuild-index", action="store_true",
@@ -1277,6 +1292,13 @@ def main(argv: list[str] | None = None) -> None:
         return
 
     selections = read_selections(args.selections)
+    if args.ids:
+        wanted = [x.strip() for x in args.ids.split(",") if x.strip()]
+        by_id = {s["id"]: s for s in selections}
+        missing = [rid for rid in wanted if rid not in by_id]
+        if missing:
+            raise SystemExit(f"--ids: unknown reading ids: {', '.join(missing)}")
+        selections = [by_id[rid] for rid in wanted]
 
     if args.only:
         sel = next((s for s in selections if s["id"] == args.only), None)

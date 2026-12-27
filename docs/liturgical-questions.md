@@ -728,7 +728,6 @@ keeps the thirty-day monthly course, which the rubrics still allow.
 | Psalm text (`psalmText`) | `"bcp1928"` (1928 Prayer Book) | The Coverdale Psalter as printed in 1928, rather than the chosen Bible translation. |
 | Sundays & holy days (`propers`) | `"1928"` | The 1928 proper lessons for Sundays, red-letter Holy Days, and their eves, rather than 1662. |
 | Proper psalms (`useProperPsalms`) | `true` | Directed by the 1945 table on the named greater days and their eves (item 17), and provided for the thirty-day course in the 1928 Table of Proper Psalms (item 4). |
-| Shorter office (`compactOffice`) | `false` | Restores the full order of Morning and Evening Prayer. Although the 1928 rubrics allow shortening the office, these buttons set the full printed office. |
 | Devotional kalendar (`devotionalKalendar`) | `false` | The 117-day devotional kalendar is this app's own addition (item 21); the 1928 book appoints only the red-letter Holy Days. |
 | Hymns (`hymns`) | `false` | The 1928 Morning and Evening Prayer rubrics do not appoint an office hymn before *Benedictus* or *Magnificat*. |
 | Marian anthems (`marianAnthems`) | `false` | The seasonal Marian anthems after the third collect are this app's own addition (item 16), not printed in 1928. |
@@ -749,19 +748,18 @@ keeps the thirty-day monthly course, which the rubrics still allow.
   to it; see item 18), and the reader's intercessions and thanksgivings (`intercessions`,
   `thanksgivings`, which fill the bracketed spaces printed in the 1928 prayers).
 - **Display, reading, rosary, and device settings:** showing or hiding rubrics (`showRubrics`), the
-  shorter-office closing (`compactClose`, which takes effect only if the shorter office is
-  turned back on), the reading tradition (`readingTradition`, which takes effect only if A
-  Reading is turned back on), appearance (`theme`), text size (`fontSize`), RSVP speed and
-  colors (`rsvpWpm`, `rsvpTheme`), the Rosary display and bead appearance (`rosaryView`,
-  `rosaryColor`, `rosaryFinish`, `rosaryMetal`), and on the Mac the morning and evening reminders.
+  reading tradition (`readingTradition`, which takes effect only if A Reading is turned back on),
+  appearance (`theme`), text size (`fontSize`), RSVP speed and colors (`rsvpWpm`, `rsvpTheme`),
+  the Rosary display and bead appearance (`rosaryView`, `rosaryColor`, `rosaryFinish`,
+  `rosaryMetal`), and on the Mac the morning and evening reminders.
 
 These buttons change only the preferences in Settings; the calendar and collect rules recorded
 in items 13 to 17 and item 22 apply as resolved above.
 
 `src/lib/office/settings.ts` (`rubric1928Preset`, `matchesRubric1928`) and
-`src/components/settings/RubricPresets.tsx`, pinned by `settings.test.ts` and
-`settings-store.test.ts` (and mirrored in `macApp/` `Preferences.swift` and
-`SettingsView.swift`).
+`src/components/settings/PrayerBookSection.tsx` (previously `RubricPresets.tsx`), pinned by
+`settings.test.ts` and `settings-store.test.ts` (and mirrored in `macApp/` `Preferences.swift`
+and `SettingsView.swift`). *(The shorter office formerly reset here was removed; see item 29.)*
 
 ### 24. Reading traditions for the Reading after the Creed — *added*
 
@@ -815,7 +813,7 @@ unchanged.
 *(See item 28 for the expansion to Morning & Evening feast pairs, feast eves, weekday Scripture
 lesson commentaries, expanded psalter coverage, and zero-repeat annual scheduling.)*
 
-### 25. The shorter office redesigned — *changed*
+### 25. The shorter office redesigned — *removed; see item 29*
 
 The 1928 American Book of Common Prayer prints rubrics that allow Morning and Evening Prayer to
 be shortened at four points:
@@ -954,7 +952,8 @@ reviewed or revised deliberately:
   *Deus misereatur* (automatically excluded on the 12th when Psalm 67 is read in the ordinary
   course). After the Creed follow the Salutation, the Lesser Litany, the second Lord's Prayer
   without doxology, all six Suffrages at both offices, the three Collects, the Anthem rubric,
-  the Five Prayers or (at Morning Prayer only) the 1662 Litany, *2 Cor. xiii.* (The Grace),
+  the closing prayers (the historic Five Prayers in Royal mode, or the US civil-authority prayers
+  in US Civil mode) or (at Morning Prayer only) the 1662 Litany, *2 Cor. xiii.* (The Grace),
   and the 1662 ending line.
 - **The Creed of Saint Athanasius (*Quicunque Vult*).** Appointed at Morning Prayer on its
   thirteen feasts—nine fixed feasts (Christmas Day, Epiphany, St. Matthias, St. John Baptist,
@@ -987,13 +986,21 @@ reviewed or revised deliberately:
   Evening Prayer takes the morrow's Collect only for Sundays and the sixteen feasts that have
   a Vigil or Eve (not St. Michael, and not the Epiphany).
 - **State prayers (US Civil vs. Historic 1662 Royal).** Controlled by `settings.statePrayers`,
-  defaulting to `"us"` (public-domain 1789/1928 American BCP prayers for the President,
-  Congress, and Christian Rulers & Magistrates, with *"O Lord, save the State."*). Choosing
-  **Royal (1662)** restores the authentic 1662 Sealed Book Restoration prayers (King CHARLES,
-  Queen Catherine, Mary the Queen-Mother, James Duke of York, and the Lords of the Council,
-  with *"O Lord, save the King."*). The historic 1662 Restoration names are used verbatim rather
-  than substituting a modern sovereign, keeping the text strictly public-domain and true to
-  the 1662 book.
+  defaulting to `"us"` (public-domain 1789/1928 American BCP prayers for the President and all in
+  Civil Authority—plus Christian Rulers & Magistrates in the Litany—with *"O Lord, save the
+  State."*). Following both the 1662 Sealed Book (where *A Prayer for the High Court of
+  Parliament* sits only in *Prayers and Thanksgivings* *"to be read during their Session"*) and
+  the 1789/1928 American BCP (where *A Prayer for Congress* sits only in *Prayers and
+  Thanksgivings* *"To be used during their session"*), session-only legislative prayers are
+  omitted from fixed Morning and Evening Prayer. Because US Civil mode replaces the two Royal
+  prayers (King and Royal Family) with the single prayer for the President and all in Civil
+  Authority, the rubric before the closing prayers omits the numeral (*"Then these Prayers
+  following are to be read here..."*), while choosing **Royal (1662)** restores the authentic
+  1662 Sealed Book Restoration prayers (King CHARLES, Queen Catherine, Mary the Queen-Mother,
+  James Duke of York, and the Lords of the Council, with *"O Lord, save the King."*) and the
+  verbatim *"Then these five Prayers following..."* rubric. The historic 1662 Restoration names
+  are used verbatim rather than substituting a modern sovereign, keeping the text strictly
+  public-domain and true to the 1662 book.
 - **Ember Week prayers and Ash Wednesday Commination.** Because the 1662 book provides no
   Ember or Rogation Collect of the Day, Ember Days keep the week's Sunday Collect and add both
   Ember Week prayers from *Prayers and Thanksgivings upon several occasions* in the closing
@@ -1015,19 +1022,21 @@ reviewed or revised deliberately:
   `epiphany-6`, `Isaiah 65` / `66`), kept 1871 Fixed Holy Day lessons intact when `lectionary:
   "1871"` is paired with `propers: "1662"` (while still applying 1662 Proper Psalms and Sunday
   or movable propers), and suppressed 1928 Eve lesson/psalm overlays under `propers: "1662"`.
-- **Shorter office scope.** The Shorter Office and the short Exhortation remain 1928-only:
-  1662 mode always says the full office while leaving saved 1928 preferences untouched.
-  Optional additions (devotional kalendar, 1916 Hymnal, Marian anthems, A Reading after the
-  Creed, lay reader adaptation, and personal prayer lists) remain available and are turned off
-  by the **1662 office defaults** buttons (`1662 lessons` / `1871 lessons`).
+- **Short Exhortation scope.** The brief invitation before the Confession (`extraPrayers:
+  false`) remains 1928-only: 1662 mode always says the full Exhortation while leaving saved
+  1928 preferences untouched. Optional additions (devotional kalendar, 1916 Hymnal, Marian
+  anthems, A Reading after the Creed, lay reader adaptation, and personal prayer lists) remain
+  available, and the strict rubrics action (**Use strict 1662 rubrics**) restores the 1662
+  tables and Coverdale Psalter and turns off optional additions. *(The shorter office formerly
+  kept 1928-only was later removed altogether; see item 29.)*
 
 `src/data/liturgy-1662.ts`, `src/data/litany-1662.ts`, `src/data/collects-1662.ts`,
 `src/data/collects.ts`, `src/data/propers-1662.ts`, `src/lib/office/calendar.ts`,
 `src/lib/office/lectionary.ts`, `src/lib/office/proper-saint.ts`,
-`src/lib/office/compact-office.ts`, `src/lib/office/after-collects.ts`,
-`src/lib/office/office-1662.ts`, `src/lib/office/office-document.ts`,
-`src/lib/office/settings.ts`, and `src/components/settings/RubricPresets.tsx`, pinned by
-`office-1662.test.ts`, `settings.test.ts`, `settings-store.test.ts`, and
+`src/lib/office/after-collects.ts`, `src/lib/office/office-1662.ts`,
+`src/lib/office/office-document.ts`, `src/lib/office/settings.ts`, and
+`src/components/settings/PrayerBookSection.tsx`, pinned by `office-1662.test.ts`,
+`after-collects.test.ts`, `settings.test.ts`, `settings-store.test.ts`, and
 `resolve-office.test.ts`.
 
 ### 28. Optional Office Readings — Feast Morning & Evening Pairs, Eves, Scripture Lessons & Annual Zero-Repeat Scheduling — *changed*
@@ -1106,6 +1115,35 @@ and 1871).
 `src/components/office/OfficeReading.tsx`, `src/components/articles/ReadingsView.tsx`,
 `src/components/settings/LessonSettings.tsx`, and `src/data/guide.ts`, pinned by
 `readings.test.ts`, `office-document.test.ts`, `office-1662.test.ts`, and `guide.test.ts`.
+
+### 29. The shorter office removed — *removed*
+
+The shorter-office mode (`compactOffice` and `compactClose`, introduced earlier and redesigned
+in item 25) has been removed. Both the 1928 American and 1662 Classic offices now always render
+the full order of Morning and Evening Prayer.
+
+- **What was removed.** Deleted `src/lib/office/compact-office.ts` (relocating `namesPhrase()`
+  into `src/lib/office/after-collects.ts`), `compactOffice` and `compactClose` from `Settings`
+  and `SPEC` (keeping `useOfficeStore` at `version: 4`, where `sanitizeSettings()` drops both
+  unknown keys cleanly on rehydration for returning v1–v4 users without error), the four
+  `compact*` ephemeral choices and unused `direction` block variant from `blocks.ts`, the four
+  shorter-office constants (`PASS_TO_VERSICLES_RUBRIC`, `OMIT_LESSON_RUBRIC_EP`,
+  `END_OFFICE_RUBRIC`, `REFLECTION`) from `src/data/liturgy.ts`, and the Settings UI control.
+- **What remains in the full 1928 office.** The optional brief invitation before the Confession
+  (`SHORT_EXHORTATION`, controlled by `extraPrayers` in 1928 mode) and all 11 canticles remain
+  intact. Items 23, 25, and 27 retain their historical reasoning and cross-reference this
+  removal.
+- **Companion `macApp/` parity.** The external macOS companion app (referenced in items 23 and
+  25) should mirror this removal by dropping `compactOffice`, `compactClose`, `OfficeParts`,
+  and their `UserDefaults` keys, along with removing `PRAYER_CONGRESS` from 1662 US Civil
+  Morning and Evening Prayer (item 27).
+
+`src/data/liturgy.ts`, `src/lib/office/types.ts`, `src/lib/office/blocks.ts`,
+`src/lib/office/settings.ts`, `src/lib/office/after-collects.ts`,
+`src/lib/office/office-document.ts`, `src/lib/office/office-1662.ts`,
+`src/components/office/OfficeBlocks.tsx`, and `src/data/guide.ts`, pinned by
+`settings.test.ts`, `settings-store.test.ts`, `office-document.test.ts`, `office-1662.test.ts`,
+`after-collects.test.ts`, and `guide.test.ts`.
 
 ## Open
 

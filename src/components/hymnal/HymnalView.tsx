@@ -5,6 +5,7 @@ import { devotionalOn } from "@/data/sanctorale";
 import { liturgicalDay } from "@/lib/office/calendar";
 import { useOfficeStore } from "@/lib/office/settings";
 import { useFontSizeClass } from "@/lib/office/use-font-size";
+import { useSetting } from "@/lib/office/use-setting";
 import { HymnText } from "./HymnText";
 
 export function HymnalView({
@@ -18,10 +19,11 @@ export function HymnalView({
 }) {
   const hymnsOn = useOfficeStore((s) => s.hymns);
   const devotional = useOfficeStore((s) => s.devotionalKalendar);
+  const [prayerBook] = useSetting("prayerBook");
   const [query, setQuery] = useState("");
   const [section, setSection] = useState(HYMNAL_SECTIONS[0] ?? "Morning");
 
-  const day = liturgicalDay(date);
+  const day = liturgicalDay(date, prayerBook);
   const devotion = devotional ? devotionalOn(date.getMonth() + 1, date.getDate()) : null;
   const morning = hymnsOn ? hymnFor(date, "mp", day, devotion) : null;
   const evening = hymnsOn ? hymnFor(date, "ep", day, devotion) : null;

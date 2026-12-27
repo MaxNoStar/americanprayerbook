@@ -440,10 +440,10 @@ locator: On St Matthew 28
 id: chrysostom-nt-mat-28
 uses: lesson:mat:28 lesson:mat
 tradition: anglo-catholic
-scripture: St Matthew 28:11-14
+scripture: St Matthew 28:11-20
 source: chrysostom-matthew
-start: Children, the Three, humble confession of,18,92;
-end: unsoundness, 523; arms of, 524.
+start: For indeed even this establishes the resurrection,
+end: it is terrible as to the condemned.
 title: Lo, I am with you alway, even unto the end of the world
 locator: Homily 90
 
@@ -1129,8 +1129,28 @@ uses: lesson:luk:14 lesson:luk
 tradition: traditional
 scripture: St Luke 14:28
 source: ryle-holiness
-start: These are solemn and painful truths.
-end: time to "count the cost."
+start: These are solemn and painful truths,
+end: at the same time to “count the cost.”
+omit: is made essential to believing ... well-doing” is the
+omit: great proof that faith is true. ... in Christ’s service.
+fix: painful truths, But they => painful truths. But they
+fix: “ Count the cost.” … I am bold => “Count the cost.” ¶ I am bold
+fix: taught than it is, Impatient => taught than it is. Impatient
+fix: power of religions impressions, => power of religious impressions,
+fix: It does not seom to me => It does not seem to me
+fix: ‘Therefore, when => Therefore, when
+fix: with Jess hope => with less hope
+fix: ‘The most satisfactory => The most satisfactory
+fix: ‘There are two passages => There are two passages
+fix: follow Him, No: He => follow Him. No: He
+fix: (Luke xiv. 25, ete.) => (Luke xiv. 25, etc.)
+fix: urging on man ¶ “ the possibility => urging on men the possibility
+fix: in this matter? ` Let him => in this matter? Let him
+fix: (Luke xiv. 25—27. I must => (Luke xiv. 25–27.) I must
+fix: Tam bold to say => I am bold to say
+fix: conviction is not conver-, sion, => conviction is not conversion,
+fix: ashamed to use’ the => ashamed to use the
+fix: come +o Christ; => come to Christ;
 title: Counting the cost of discipleship
 locator: Chapter 5, The Cost
 
@@ -1495,6 +1515,23 @@ scripture: St John 7:37
 source: ryle-holiness
 start: But who is there among the
 end: rest, relief, comfort, and hope.
+fix: lost sheep,. —there => lost sheep,—there
+fix: remembrance-of my sins => remembrance of my sins
+fix: ‘You are the man => You are the man
+fix: first stone: laid => first stone laid
+fix: called into-being => called into being
+fix: It is. not => It is not
+fix: knowledge ofall mysteries, but they cannot make men feel sin, To => knowledge of all mysteries, but they cannot make men feel sin. To
+fix: A BC in => A B C in
+fix: make him feel more, ¿ => make him feel more.
+fix: IL I pass from the ease supposed to the remedy proposed, “If => II. I pass from the case supposed to the remedy proposed. “If
+fix: too much admired, There => too much admired. There
+fix: never solve-—‘How => never solve—“How
+fix: believeth on Mz shall => believeth on Me shall
+fix: “TI am the Light of the world: he that followeth Mz shall not walk in darkness, but shall have the light: of life.” => “I am the Light of the world: he that followeth Me shall not walk in darkness, but shall have the light of life.”
+fix: by Mz if => by Me if
+fix: “T am the Way, => “I am the Way,
+fix: (John vi. 85; viii. 12; x. 9; xiv. 6; Matt. xi. 28; John vi, 37.) => (John vi. 35; viii. 12; x. 9; xiv. 6; Matt. xi. 28; John vi. 37.)
 title: If any man thirst, let him come unto Me, and drink
 locator: Chapter 17, Thirst Relieved
 
@@ -1698,8 +1735,8 @@ id: chrysostom-nt-jhn-21
 uses: lesson:jhn:21
 scripture: St John 21:15
 source: chrysostom-john
-start: Most prominent in this latter class
-end: written by the same author.
+start: There are indeed many other things which are able to give us boldness towards God,
+end: that to suffer for Christ, is glory and honor to the sufferer.
 title: Simon, son of Jonas, lovest thou Me?
 locator: Homily 88
 
@@ -2113,10 +2150,10 @@ locator: On Acts 28
 id: chrysostom-nt-act-28
 uses: lesson:act:28
 tradition: anglo-catholic
-scripture: Acts 28:17-20
+scripture: Acts 28:17-31
 source: chrysostom-acts-romans
-start: A far higher qualification for interpreting
-end: ii. 16, and viii. 26.
+start: He wished to exculpate both himself and others;
+end: and he remained teaching there for two years.
 title: Preaching the kingdom of God with all confidence
 locator: Homily 55 on Acts
 
@@ -2901,7 +2938,22 @@ tradition: traditional
 scripture: Ephesians 3:8
 source: ryle-holiness
 start: Once more I say, Pray for
-end: briefly at some of them.
+end: Let us glance briefly at some of them.
+fix: Tt; is easy => It is easy
+fix: earthen vessels, We => earthen vessels. We
+fix: in these ¶ ` trying, => in these trying,
+fix: harm-Jess as doves.” => harmless as doves.”
+fix: who said,j in another => who said, in another
+fix: preach “ Christ? is no => preach “Christ” is no
+fix: and the like, He => and the like. He
+fix: bond, or free-—Jesus => bond, or free—Jesus
+fix: key-note of his sermons, Varying => key-note of his sermons. Varying
+fix: “ the wnsearchable riches => “the unsearchable riches
+fix: valdé => valde
+fix: by his words, St. Paul => by his words. St. Paul
+fix: amplifies his subject, He calls => amplifies his subject. He calls
+fix: as-much as they were 1800 years ago. => as much as they were 1800 years ago.
+fix: repents-and believes, Let us => repents and believes. Let us
 title: The unsearchable riches of Christ
 locator: Chapter 18, Unsearchable Riches
 
@@ -3081,8 +3133,20 @@ uses: lesson:col:3 lesson:col
 tradition: traditional
 scripture: Colossians 3:11
 source: ryle-holiness
-start: Christ's sacrifice and death for sinners,
+start: Christ’s sacrifice and -death for sinners,
 end: these things David represented Christ.
+fix: Christ’s sacrifice and -death => Christ’s sacrifice and death
+fix: (1 Peter iii. 18) => (1 Peter iii. 18.)
+fix: (Heb, xi, 4) => (Heb. xi. 4.)
+fix: (© It was => (c) It was
+fix: was glad- (Jobn viii, 56.) => was glad. (John viii. 56.)
+fix: by similitudes, It was. in this => by similitudes. It was in this
+fix: “unto Christ” (Gal. => “unto Christ.” (Gal.
+fix: John iii. 14) => John iii. 14.)
+fix: (k) It was Christ of whom all the Judges => (h) It was Christ of whom all the Judges
+fix: distant future, All were meant to remind the tribes of that far higher Deliverer who was yet to.come, => distant future. All were meant to remind the tribes of that far higher Deliverer who was yet to come.
+fix: @ It was Christ of whom David => (i) It was Christ of whom David
+fix: conqueror jin all => conqueror,—in all
 title: Christ is all, and in all
 locator: Chapter 20, Christ Is All
 
@@ -3248,8 +3312,19 @@ uses: lesson:1ti:6 lesson:1ti
 tradition: traditional
 scripture: 1 Timothy 6:12
 source: ryle-holiness
-start: Would anyone fight the fight of
-end: exploits. Surely this is good!
+start: Would any one fight the fight of
+end: Surely this is good!
+fix: if you have any, It is => if you have any. It is
+fix: II. The last thing I have to say 1s this: True Christianity is @ good fight, “Good” is æ curious word to apply to any warfare, All => III. The last thing I have to say is this: True Christianity is a good fight. “Good” is a curious word to apply to any warfare. All
+fix: Tt entails => It entails
+fix: hurries -into ‘eternity => hurries into eternity
+fix: widows and orphans, It spreads => widows and orphans. It spreads
+fix: fight of the soul.: => fight of the soul.
+fix: to the Warfare of => to the warfare of
+fix: Commander of all ¶ - believers => Commander of all believers
+fix: never fails’ to => never fails to
+fix: His‘eye => His eye
+fix: even to the least, The => even to the least. The
 title: Fight the good fight of faith
 locator: Chapter 4, The Fight
 
@@ -3295,8 +3370,31 @@ uses: lesson:2ti:4 lesson:2ti
 tradition: traditional
 scripture: 2 Timothy 4:6-8
 source: ryle-holiness
-start: IN the words of Scripture which
-end: forward to, and nothing more."
+start: In the words of Scripture which
+end: to look forward to, and nothing more.”
+fix: we see -the Apostle => we see the Apostle
+fix: Tt will do => It will do
+fix: already being ‘poured => already being poured
+fix: gone through, Every => gone through. Every
+fix: put to sea, All => put to sea. All
+fix: and F shall => and I shall
+fix: has no terrors, Yet => has no terrors. Yet
+fix: the ‘narrow => the narrow
+fix: “T see it all, => “I see it all,
+fix: backward to. his => backward to his
+fix: marked out forme. => marked out for me.
+fix: and steep. - I have => and steep. I have
+fix: “I have kept the faith..—There => “I have kept the faith.”—There
+fix: which was. committed => which was committed
+fix: world, can. leave => world, can leave
+fix: dying hour, There => dying hour. There
+fix: *Pilgrim’s Progress” => “Pilgrim’s Progress”
+fix: river of death, “The => river of death. “The
+fix: overflowed its: banks => overflowed its banks
+fix: lifetime had! spoken => lifetime had spoken
+fix: so helped’ him => so helped him
+fix: in that passage, => in that passage.
+fix: His appearing. ”— => His appearing.”—
 title: I have fought a good fight, I have kept the faith
 locator: Chapter 7, Assurance
 
@@ -3506,8 +3604,21 @@ uses: lesson:heb:12 lesson:heb
 tradition: traditional
 scripture: Hebrews 12:14
 source: ryle-holiness
-start: I. First, then, let me try
-end: He were in my place?"
+start: First then, let me try
+end: if He were in my place?”
+fix: many things~—Herod => many things—Herod
+fix: and ‘outward => and outward
+fix: outline at the best. (a) Holiness => outline at the best. ¶ (a) Holiness
+fix: Tt is the habit => It is the habit
+fix: He loves—-and => He loves—and
+fix: (Rom. vii, 22) => (Rom. vii. 22)
+fix: (Rom. vii. 29.) => (Rom. viii. 29.)
+fix: in’ order => in order
+fix: might haye had => might have had
+fix: stand ir His way => stand in His way
+fix: as He walked yi (1 John ii 6); => as He walked” (1 John ii. 6);
+fix: ye sbould follow => ye should follow
+fix: time would-be saved, => time would be saved,
 title: Holiness, without which no man shall see the Lord
 locator: Chapter 3, Holiness
 
@@ -3526,9 +3637,11 @@ id: chrysostom-nt-heb-13
 uses: lesson:heb:13 lesson:heb
 scripture: Hebrews 13:17
 source: chrysostom-hebrews
-start: Jews, the, blindness of,32; cast off
-end: by the acts of Christ,225.
-title: Jesus Christ the same yesterday, and today, and for ever
+start: Anarchy is an evil, and the occasion of many calamities,
+end: always showing rightmindedness.
+fix: [2.] Paul => Paul
+fix: [3.] Oh! => Oh!
+title: They watch for your souls, as they that must give account
 locator: Homily 34
 
 id: taylor-nt-jas-1
@@ -3595,10 +3708,34 @@ id: hooker-nt-jas-2
 uses: lesson:jas:2 lesson:jas
 scripture: James 2:1
 source: hooker
-start: As for us that have handled
-end: it to your everlasting comfort!
+start: 39. As for us that have handled
+end: turn it to your everlasting comfort.
+omit: © great om. E. ... “suspicione hzreseos quenquam
+fix: giveth!, “ Stand thou fast in thy sure understand-“ing, in the way and knowledge of the Lord, and have but “one manner of word, and follow the word of peace and “ righteousness.” => giveth, “Stand thou fast in thy sure understanding, in the way and knowledge of the Lord, and have but one manner of word, and follow the word of peace and righteousness.”
+fix: is a great® grief => is a great grief
+fix: “Shall a wise man speak “words of the wind?,” => “Shall a wise man speak words of the wind?”
+fix: neither do‘ so => neither do so
+fix: others may ® pardon => others may pardon
+fix: no man, which’ speaketh => no man, which speaketh
+fix: I hope ® are sound, => I hope are sound,
+fix: whose hands if: I have, => whose hands if I have,
+fix: in truthj, considering => in truth, considering
+fix: search* of truth, => search of truth,
+fix: Apostle?, “They have not injured me “at all.” => Apostle, “They have not injured me at all.”
+fix: I do wish}, them => I do wish, them
+fix: wherein | could not be more sparing in™ speech => wherein I could not be more sparing in speech
+fix: St. Jerome‘, “to be patient … “in the crime of heresy.” => St. Jerome, “to be patient in the crime of heresy.”
+fix: we should ser. m1. be always, though the crime of heresy were intended; but 4 silent ina thing of so great consequence, I could not, beloved, cn I durst not be; especially the love, which I bear to the truth in® Christ Jesus, => we should be always, though the crime of heresy were intended; but silent in a thing of so great consequence, I could not, beloved, I durst not be; especially the love, which I bear to the truth in Christ Jesus,
+fix: In which case®, as I deem? such => In which case, as I deem such
+fix: in this case4, as much => in this case, as much
+fix: my heart is siree. => my heart is free.
+fix: St. James!, “ My brethren, have not the faith “of our glorious Lord Jesus Christ’, in respect of persons.” => St. James, “My brethren, have not the faith of our glorious Lord Jesus Christ, in respect of persons.”
+fix: any man® scandalous => any man scandalous
+fix: the different* judgment" of men. => the different judgment of men.
+fix: mind, and* Barnabas => mind, and Barnabas
+fix: and ye¥ may => and ye may
 title: Have not the faith of our Lord Jesus Christ with respect of persons
-locator: Section 40
+locator: Sections 39–40
 
 id: henry-nt-jas-3
 uses: lesson:jas:3 lesson:jas
@@ -3881,8 +4018,28 @@ uses: lesson:2pe:3 lesson:2pe
 tradition: traditional
 scripture: 2 Peter 3:18
 source: ryle-holiness
-start: II. The second point I propose
+start: The second point I proposed
 end: look within for increased holiness.
+omit: * “The right manner ... —T. Watson, 1660
+fix: growth im grace => growth in grace
+fix: “I am vile,"—and with Abraham, I am “dust and ashes,’—and with Jacob, “I am not worthy of the least of all Thy mercies,’—and with David, “I am a -worm,” => “I am vile,”—and with Abraham, I am “dust and ashes,”—and with Jacob, “I am not worthy of the least of all Thy mercies,”—and with David, “I am a worm,”
+fix: (Job xl, 4; Qen. xviii. 27; xxxii. 10; Ps. xxii. 6; Isa. vi 5; Luke v.8.) => (Job xl. 4; Gen. xviii. 27; xxxii. 10; Ps. xxii. 6; Isa. vi. 5; Luke v. 8.)
+fix: what St, Paul => what St. Paul
+fix: “I am not already perfect"—“I am not meet to be called an Apostle,’ —“I am. less than the least of all saints,’—‘I am chief of sinners.” (Phil. iii. 12; 1 Cor. xv. 9; Ephes, iii. 8; 1 Tim. i. 15.) => “I am not already perfect,”—“I am not meet to be called an Apostle,”—“I am less than the least of all saints,”—“I am chief of sinners.” (Phil. iii. 12; 1 Cor. xv. 9; Ephes. iii. 8; 1 Tim. i. 15.)
+fix: -The brighter => The brighter
+fix: own heart, When first ‘converted, => own heart. When first converted,
+fix: increased humility.* => increased humility.
+fix: increased fuith => increased faith
+fix: and gave … him hope. => and gave him hope.
+fix: never dreamed, His love => never dreamed. His love
+fix: ‘and Friend, => and Friend,
+fix: unspeakable manner, In short, => unspeakable manner. In short,
+fix: once not- known => once not known
+fix: his actions, He is => his actions. He is
+fix: as to irust in Him => as to trust in Him
+fix: God’s will, In heaven => God’s will. In heaven
+fix: from all sin, Would => from all sin. Would
+fix: Then let. him => Then let him
 title: Grow in grace and in the knowledge of our Lord
 locator: Chapter 6, Growth
 

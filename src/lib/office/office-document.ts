@@ -2,9 +2,8 @@ import { hymnFor } from "../../data/hymnal.ts";
 import * as L from "../../data/liturgy.ts";
 import { MARIAN_ANTHEM_OMITTED, marianAnthem } from "../../data/marian.ts";
 import { devotionalOn, type KalendarDay } from "../../data/sanctorale.ts";
-import { afterCollects, conditionsAndThanksgiving } from "./after-collects.ts";
+import { afterCollects } from "./after-collects.ts";
 import { prayer, rubricPrinter, type Block, type OfficeChoices, type PrintRubric } from "./blocks.ts";
-import { officeParts, officePsalms, type OfficeParts } from "./compact-office.ts";
 import { resolveOffice } from "./lectionary.ts";
 import { blocks1662, isAthanasianCreedDay, isBenedictusExcluded } from "./office-1662.ts";
 import { collectsAt } from "./proper-saint.ts";
@@ -36,7 +35,6 @@ type Context = {
   choices: OfficeChoices;
   resolved: ResolvedOffice;
   day: LiturgicalDay;
-  parts: OfficeParts;
   /** The saint in the devotional kalendar, if it is kept. */
   devotion: KalendarDay | null;
   rubric: PrintRubric;
@@ -58,7 +56,6 @@ export function officeDocument(
     choices,
     resolved,
     day,
-    parts: officeParts(office, settings),
     devotion,
     rubric: rubricPrinter(settings.showRubrics),
   };
@@ -104,39 +101,29 @@ function salutation({ settings }: Context): Block {
 }
 
 /** From the Sentences to the versicles after the Lord's Prayer. */
-function opening(context: Context): Block[] {
-  const { office, settings, day, parts, rubric } = context;
+function opening({ office, settings, day, rubric }: Context): Block[] {
   const sentences = L.sentencesFor(office, sentenceOccasion(day));
   const sentence = sentences[L.rotateIndex(`${day.date}:${office}`, sentences.length)] ?? sentences[0]!;
 
-  const blocks: Block[] = [
+  return [
     { kind: "title", text: office === "mp" ? "Daily Morning Prayer" : "Daily Evening Prayer" },
     ...rubric(L.RUBRICS.sentences[office]),
     { kind: "said", text: sentence.text },
     { kind: "source", text: sentence.ref },
+    ...rubric(L.RUBRICS.ministerShallSay),
+    { kind: "said", text: settings.extraPrayers ? L.EXHORTATION : L.SHORT_EXHORTATION },
+    ...rubric(L.RUBRICS.confession),
+    { kind: "said", text: L.CONFESSION },
+    ...rubric(settings.layReader ? L.LAY_COLLECT_RUBRIC : L.RUBRICS.absolution),
+    { kind: "said", text: settings.layReader ? L.LAY_COLLECT : L.ABSOLUTION, asSet: true },
+    ...rubric(L.RUBRICS.lordsPrayer[office]),
+    { kind: "said", text: L.LORDS_PRAYER },
+    { kind: "dialogue", rows: L.OPENING_VERSICLES },
   ];
-  if (parts.penitence) {
-    blocks.push(
-      ...rubric(L.RUBRICS.ministerShallSay),
-      { kind: "said", text: parts.longExhortation ? L.EXHORTATION : L.SHORT_EXHORTATION },
-      ...rubric(L.RUBRICS.confession),
-      { kind: "said", text: L.CONFESSION },
-      ...rubric(settings.layReader ? L.LAY_COLLECT_RUBRIC : L.RUBRICS.absolution),
-      { kind: "said", text: settings.layReader ? L.LAY_COLLECT : L.ABSOLUTION, asSet: true },
-    );
-  }
-  if (parts.passToVersicles) {
-    blocks.push(...rubric(L.PASS_TO_VERSICLES_RUBRIC[office]));
-  }
-  if (parts.openingLordsPrayer) {
-    blocks.push(...rubric(L.RUBRICS.lordsPrayer[office]), { kind: "said", text: L.LORDS_PRAYER });
-  }
-  blocks.push({ kind: "dialogue", rows: L.OPENING_VERSICLES });
-  return blocks;
 }
 
 /** At Morning Prayer: the Venite, or what is said in its place. */
-function invitatory({ day, parts, rubric }: Context): Block[] {
+function invitatory({ day, rubric }: Context): Block[] {
   if (mayOmitVenite(day)) return rubric(L.RUBRICS.veniteOmitted);
   if (day.collectId === "thanksgiving") {
     return [
@@ -150,7 +137,7 @@ function invitatory({ day, parts, rubric }: Context): Block[] {
       { kind: "canticle", title: "Christ our Passover", lines: L.PASCHA_NOSTRUM, gloria: true },
     ];
   }
-  const antiphon = parts.antiphon ? veniteAntiphon(day) : null;
+  const antiphon = veniteAntiphon(day);
   return [
     ...(antiphon
       ? [...rubric(antiphon.occasion), { kind: "antiphon", text: antiphon.text } satisfies Block]
@@ -162,16 +149,16 @@ function invitatory({ day, parts, rubric }: Context): Block[] {
   ];
 }
 
-function psalms({ office, settings, resolved, parts, rubric }: Context): Block[] {
+function psalms({ office, settings, resolved, rubric }: Context): Block[] {
   const blocks: Block[] = [
     {
       kind: "psalms",
-      psalms: officePsalms(resolved.psalms, parts),
+      psalms: resolved.psalms,
       translation: settings.translation,
       psalmText: settings.psalmText,
     },
   ];
-  if (office === "ep" && parts.gloriaInExcelsis) {
+  if (office === "ep") {
     blocks.push(...rubric(L.RUBRICS.gloriaInExcelsis), {
       kind: "canticle",
       title: "Gloria in excelsis",
@@ -182,10 +169,7 @@ function psalms({ office, settings, resolved, parts, rubric }: Context): Block[]
   return blocks;
 }
 
-type CanticleChoice = Exclude<
-  keyof OfficeChoices,
-  "president" | "compactMpLesson" | "compactEpLesson" | "creed1662"
->;
+type CanticleChoice = Exclude<keyof OfficeChoices, "president" | "creed1662">;
 
 /** The Canticles that may be said at one place, and the one chosen. */
 const CANTICLE_CHOICES: { [N in CanticleChoice]: OfficeChoices[N][] } = {
@@ -193,8 +177,6 @@ const CANTICLE_CHOICES: { [N in CanticleChoice]: OfficeChoices[N][] } = {
   mpGospelCanticle: ["benedictus", "jubilate"],
   epCanticle: ["magnificat", "cantate", "bonum"],
   epGospelCanticle: ["nunc", "deus", "benedic"],
-  compactMpCanticle: ["benedictus-es", "jubilate", "benedictus"],
-  compactEpCanticle: ["nunc", "magnificat", "bonum"],
 };
 
 function canticle(name: CanticleChoice, choices: OfficeChoices): Block[] {
@@ -210,15 +192,15 @@ function canticle(name: CanticleChoice, choices: OfficeChoices): Block[] {
   ];
 }
 
-function hymn({ date, office, settings, day, parts, devotion }: Context): Block[] {
-  const appointed = parts.hymns ? hymnFor(date, office, day, devotion) : null;
+function hymn({ date, office, settings, day, devotion }: Context): Block[] {
+  const appointed = settings.hymns ? hymnFor(date, office, day, devotion) : null;
   if (!appointed) return [];
   return [{ kind: "hymn", hymn: appointed, rubric: settings.showRubrics ? L.HYMN_RUBRIC[office] : null }];
 }
 
 /** The Lessons, and the Canticles after them. */
 function lessons(context: Context): Block[] {
-  const { office, settings, choices, resolved, parts, rubric } = context;
+  const { office, settings, choices, resolved } = context;
   const { translation } = settings;
   const first: Block = {
     kind: "lesson",
@@ -234,24 +216,6 @@ function lessons(context: Context): Block[] {
     reference: resolved.second,
     translation,
   };
-  if (parts.singleLesson) {
-    const name = office === "mp" ? "compactMpLesson" : "compactEpLesson";
-    const chosen = choices[name];
-    return [
-      ...(office === "ep" ? rubric(L.OMIT_LESSON_RUBRIC_EP) : []),
-      {
-        kind: "choice",
-        name,
-        value: chosen,
-        options: [
-          { id: "first", label: "First Lesson" },
-          { id: "second", label: "Second Lesson" },
-        ],
-      },
-      chosen === "first" ? first : second,
-      ...canticle(office === "mp" ? "compactMpCanticle" : "compactEpCanticle", choices),
-    ];
-  }
   if (office === "ep") {
     return [
       first,
@@ -294,10 +258,9 @@ function creed({ settings, rubric }: Context): Block[] {
 /**
  * A Reading from the Fathers, the Reformers or the English divines, if the
  * reader has asked for one: where the Communion office has its sermon, and the
- * 1662 book appointed its Homilies to be read. The shorter office omits it.
+ * 1662 book appointed its Homilies to be read.
  */
-function reading({ date, office, settings, parts }: Context): Block[] {
-  if (!parts.reading) return [];
+function reading({ date, office, settings }: Context): Block[] {
   const choice = officeReading(office, date, settings);
   if (!choice) return [];
   return [
@@ -314,20 +277,19 @@ function reading({ date, office, settings, parts }: Context): Block[] {
 
 /** The salutation and the suffrages. */
 function prayers(context: Context): Block[] {
-  const { parts, rubric } = context;
+  const { office, rubric } = context;
   return [
     ...rubric(L.RUBRICS.prayers),
     salutation(context),
     letUsPray,
     ...rubric(L.RUBRICS.lordsPrayerAgain),
-    ...(parts.prayersLordsPrayer ? [{ kind: "said" as const, text: L.LORDS_PRAYER }] : []),
     ...rubric(L.RUBRICS.ministerShallSay),
-    { kind: "dialogue", rows: parts.suffrages === "mp" ? L.SUFFRAGES_MP : L.SUFFRAGES_EP },
+    { kind: "dialogue", rows: office === "mp" ? L.SUFFRAGES_MP : L.SUFFRAGES_EP },
   ];
 }
 
-function collects({ date, office, parts, devotion, rubric }: Context): Block[] {
-  const appointed = collectsAt(date, office, parts.devotion ? devotion : null);
+function collects({ date, office, devotion, rubric }: Context): Block[] {
+  const appointed = collectsAt(date, office, devotion);
   const blocks: Block[] = [
     {
       kind: "section",
@@ -353,22 +315,14 @@ function collects({ date, office, parts, devotion, rubric }: Context): Block[] {
       ],
     });
   }
-  if (parts.fixedCollects === "all") {
-    blocks.push(
-      ...(office === "mp"
-        ? [prayer("A Collect for Peace", L.COLLECT_PEACE_MP), prayer("A Collect for Grace", L.COLLECT_GRACE)]
-        : [
-            prayer("A Collect for Peace", L.COLLECT_PEACE_EP),
-            prayer("A Collect for Aid against Perils", L.COLLECT_AID),
-          ]),
-    );
-  } else {
-    blocks.push(
-      office === "mp"
-        ? prayer("A Collect for Grace", L.COLLECT_GRACE)
-        : prayer("A Collect for Aid against Perils", L.COLLECT_AID),
-    );
-  }
+  blocks.push(
+    ...(office === "mp"
+      ? [prayer("A Collect for Peace", L.COLLECT_PEACE_MP), prayer("A Collect for Grace", L.COLLECT_GRACE)]
+      : [
+          prayer("A Collect for Peace", L.COLLECT_PEACE_EP),
+          prayer("A Collect for Aid against Perils", L.COLLECT_AID),
+        ]),
+  );
   return blocks;
 }
 
@@ -393,23 +347,11 @@ function anthem({ date, office, rubric }: Context): Block[] {
 
 /** All that follows the Collects, to the Grace. */
 function close(context: Context): Block[] {
-  const { office, settings, choices, parts, rubric } = context;
+  const { office, settings, choices, rubric } = context;
   return [
-    ...(parts.marianAnthem ? anthem(context) : []),
-    ...(parts.afterCollects ? [afterCollects(office, settings, choices.president, rubric)] : []),
-    ...(parts.compact ? rubric(L.END_OFFICE_RUBRIC[office]) : []),
-    ...(parts.reflection ? [reflection] : []),
-    ...(parts.closingPrayers ? conditionsAndThanksgiving(settings) : []),
+    ...(settings.marianAnthems ? anthem(context) : []),
+    afterCollects(office, settings, choices.president, rubric),
     { kind: "said", text: L.GRACE, space: "wide" },
     { kind: "end", text: L.OFFICE_ENDS[office] },
   ];
 }
-
-const reflection: Block = {
-  kind: "section",
-  id: "reflection",
-  blocks: [
-    { kind: "heading", text: "A Time for Reflection" },
-    { kind: "direction", text: L.REFLECTION },
-  ],
-};

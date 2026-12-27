@@ -88,8 +88,6 @@ export type ThemeId = "auto" | "light" | "dark";
 
 export type ArticlesPane = "articles" | "homilies" | "confessions" | "readings";
 export type BiblePane = "lessons" | "browse";
-/** Nothing; a time for reflection; or reflection, All Conditions and the General Thanksgiving. */
-export type CompactClose = "grace" | "reflect" | "prayers";
 /** Which offices have a Reading after the Creed. */
 export type OfficeReadingId = "off" | "mp" | "ep" | "both";
 /** Which tradition of commentaries is read after the Creed on Sundays and holy days. */
@@ -141,14 +139,6 @@ export type Settings = {
    * "O Lord, hear our prayer" in place of "The Lord be with you".
    */
   layReader: boolean;
-  /**
-   * The shorter office, passing from the Sentences to the Opening Versicles,
-   * keeping one psalm and one lesson with a short canticle, and ending after
-   * the Collects.
-   */
-  compactOffice: boolean;
-  /** What the shorter office says between the Collects and the Grace. */
-  compactClose: CompactClose;
   /** Named in the note of the Prayer for all Conditions of Men. */
   intercessions: string[];
   /** Named in the note of the General Thanksgiving. */

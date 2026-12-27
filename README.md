@@ -27,7 +27,7 @@ It opens straight to the office for the time of day, with the lessons, psalms,
 and collects already in place. Alongside the offices, it carries the full Bible
 with the Apocrypha, the 30-day Coverdale Psalter, three lectionaries, a
 devotional kalendar, *The Hymnal, 1916*, three forms of the Rosary, the Articles
-of Religion, both Books of Homilies, six Reformation confessions, and 212
+of Religion, both Books of Homilies, six Reformation confessions, and 1,376
 Readings from the Fathers, the Reformers, and the English divines.
 
 Everything runs as a static site right on your device. There's no server, no
@@ -114,14 +114,14 @@ once saved the whole library works offline.
 
 | | |
 | --- | --- |
-| **The offices** | Morning and Evening Prayer from either the 1928 American or classic 1662 Book of Common Prayer (including the Athanasian Creed on its thirteen feasts and a choice of US civil or historic 1662 Royal prayers), with the Litany, the Penitential Office, and a shorter daily form drawn from the 1928 office. |
+| **The offices** | Morning and Evening Prayer from either the 1928 American or classic 1662 Book of Common Prayer (including the Athanasian Creed on its thirteen feasts and a choice of US civil or historic 1662 Royal prayers), with the Litany and the Penitential Office. |
 | **The lessons** | Three tables: the American lectionary in its revision of 1945, Cranmer's table of 1662, and the revised tables of 1871. |
 | **The psalms** | The thirty-day Psalter in the Coverdale text, or the psalms of the lectionary, with proper psalms on Sundays and holy days. |
 | **The year** | The Church year reckoned for any date, with the red-letter days, the fasts and the Ember Days, and a devotional kalendar of 118 saints' days. |
 | **The Bible** | The King James Version and the World English Bible, both with the Apocrypha, by the day's lessons or straight through. |
 | **The Hymnal** | *The Hymnal, 1916*: 563 hymns in 80 sections, with a hymn before Benedictus and Magnificat. |
 | **The Rosary** | Three forms (Anglican, Pre-Trent and Trent) with the Joyful, Sorrowful, Glorious and Luminous mysteries, prayed with interactive three-dimensional beads or the classic flat layout. |
-| **The library** | The Thirty-nine Articles, the 33 Homilies, six confessions of the Reformation, and 212 Readings for the office. |
+| **The library** | The Thirty-nine Articles, the 33 Homilies, six confessions of the Reformation, and 1,376 Readings for the office. |
 | **The reader** | Any passage shown one word at a time, in parchment, night or lamplight colors. |
 | **Offline** | Every text may be saved on the device and prayed with no connection at all. |
 | **Private** | No account, no analytics and no cookie. The settings and prayer lists stay in the browser. |
@@ -148,17 +148,16 @@ You can switch between the **1928 American** and **1662 Classic** offices in
 Settings. The 1662 office follows the classic order with its own sentences,
 canticles, collects, suffrages, and Litany, appoints the **Athanasian Creed**
 (*Quicunque Vult*) at Morning Prayer on its thirteen feasts, and lets you choose
-between **US civil** prayers (the President and Congress) and the historic
+between **US civil** prayers (the President and all in civil authority) and the historic
 **1662 Royal** prayers (King Charles and the Royal Family).
 
 <img src="docs/screenshots/canticle-choice.png" width="640" alt="The choice of canticle after the first lesson">
 
 You can keep personal names and intentions in two private prayer lists that
 appear inside the Prayer for all Conditions of Men and the General Thanksgiving.
-Lay reader form, seasonal Marian anthems, and a briefer shorter office are each
-a single setting away.
+Lay reader form and seasonal Marian anthems are each a single setting away.
 
-Wiki: [The Daily Office](https://github.com/MaxNoStar/americanprayerbook/wiki/The-Daily-Office) · [The Litany and Other Prayers](https://github.com/MaxNoStar/americanprayerbook/wiki/The-Litany-and-Other-Prayers) · [Prayer Lists](https://github.com/MaxNoStar/americanprayerbook/wiki/Prayer-Lists) · [The Shorter Office](https://github.com/MaxNoStar/americanprayerbook/wiki/The-Shorter-Office)
+Wiki: [The Daily Office](https://github.com/MaxNoStar/americanprayerbook/wiki/The-Daily-Office) · [The Litany and Other Prayers](https://github.com/MaxNoStar/americanprayerbook/wiki/The-Litany-and-Other-Prayers) · [Prayer Lists](https://github.com/MaxNoStar/americanprayerbook/wiki/Prayer-Lists)
 
 ### Lessons, psalms and propers
 
@@ -227,10 +226,11 @@ The Articles tab gathers the Thirty-nine Articles (1928), both Books of Homilies
 in the 1687 English text, and six historic Reformation confessions (Augsburg,
 Scots, Heidelberg, Dort, and the Westminster Confession and Shorter Catechism).
 
-It also holds 212 Readings from Augustine, Chrysostom, Leo, Luther, Calvin,
+It also holds 1,376 Readings from Augustine, Chrysostom, Leo, Luther, Calvin,
 Latimer, Andrewes, Keble, Newman, Pusey, Wesley, and others. Turn **A Reading**
-on in Settings to place a Gospel homily (on Sundays and holy days) or a psalm
-commentary (on weekdays) after the Creed, choosing between **Traditional** and
+on in Settings to place a homily for the feast or eve (on Sundays, holy days,
+and feast eves) or a commentary on one of the day's lessons or psalms (on
+weekdays) after the Creed, choosing between **Traditional** and
 **Anglo-Catholic** under **Reading tradition**.
 
 <img src="docs/screenshots/office-reading.png" width="640" alt="A Reading after the Creed at Morning Prayer">
@@ -256,16 +256,16 @@ Wiki: [One Word at a Time](https://github.com/MaxNoStar/americanprayerbook/wiki/
 Open Settings from the gear button at the top right. Because this app is made
 for Anglicans across the whole spectrum, from Reformed to Anglo-Catholic, every
 optional addition can be turned on or off to match how you pray. At the top,
-**Prayer Book** switches between **1928 American** and **1662 Classic** (with a
-**State prayers** choice between **US Civil** and **Royal (1662)** in 1662
-mode), and **office defaults** offers two buttons (**Lectionary psalter** and
-**30-day psalter** for 1928; **1662 lessons** and **1871 lessons** for 1662)
-that reset your tables to that Prayer Book's full office and turn off optional
-extras while leaving your Bible, Creed, Litany, state prayers, exhortation,
-rubrics, lay reader setting, and prayer lists untouched. Everything stays in
-your browser alone.
+**Prayer Book** switches between **1928 American** and **1662 Classic** (with
+the **Psalm cycle** choice in 1928 mode, and **Table of lessons** plus **State
+prayers** between **US Civil** and **Royal (1662)** in 1662 mode), alongside a
+strict rubrics button (**Use strict 1928 rubrics** / **Use strict 1662
+rubrics**) that sets your Prayer Book's standard tables and the Coverdale
+Psalter and turns off optional additions while leaving your Bible, Creed,
+Litany, state prayers, exhortation, rubrics, lay reader setting, and prayer
+lists untouched. Everything stays in your browser alone.
 
-<img src="docs/screenshots/settings-office.png" width="640" alt="The Office text settings">
+<img src="docs/screenshots/settings-office.png" width="640" alt="The Prayer Book settings">
 
 Wiki: [Settings](https://github.com/MaxNoStar/americanprayerbook/wiki/Settings)
 
@@ -420,7 +420,7 @@ All of the content is in the public domain in the United States.
 | The Augsburg Confession | *Triglot Concordia*, St. Louis, 1921 |
 | The Heidelberg Catechism | English from Philip Schaff, *The Creeds of Christendom*, vol. III (1877) |
 | Scots, Dort, Westminster | Historic English of 1560, 1619 and 1647 |
-| The Readings | Editions published between 1825 and 1909, from the Christian Classics Ethereal Library and the Internet Archive |
+| The Readings | Plain text extracted from pre-1931 US public-domain editions (1687–1909) via the Christian Classics Ethereal Library and the Internet Archive (never CCEL ThML markup, introductions, or modern editorial notes) |
 
 `scripts/` holds the pipeline that produced `public/homilies/`,
 `public/confessions/`, `public/readings/`, `public/bible/` and the lectionary

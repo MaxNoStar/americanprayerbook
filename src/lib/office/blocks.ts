@@ -10,10 +10,6 @@ export type OfficeChoices = {
   mpGospelCanticle: "benedictus" | "jubilate";
   epCanticle: "magnificat" | "cantate" | "bonum";
   epGospelCanticle: "nunc" | "deus" | "benedic";
-  compactMpLesson: "first" | "second";
-  compactEpLesson: "first" | "second";
-  compactMpCanticle: "benedictus-es" | "jubilate" | "benedictus";
-  compactEpCanticle: "nunc" | "magnificat" | "bonum";
   president: "ruler" | "governor";
   creed1662: "athanasian" | "apostles";
 };
@@ -24,10 +20,6 @@ export const FIRST_CHOICES: OfficeChoices = {
   mpGospelCanticle: "benedictus",
   epCanticle: "magnificat",
   epGospelCanticle: "nunc",
-  compactMpLesson: "first",
-  compactEpLesson: "second",
-  compactMpCanticle: "benedictus-es",
-  compactEpCanticle: "nunc",
   president: "ruler",
   creed1662: "athanasian",
 };
@@ -54,8 +46,6 @@ export type Block =
   | { kind: "subtitle"; text: string }
   /** A direction, with its paragraph mark. */
   | { kind: "rubric"; text: string }
-  /** A direction that is all its section holds, so it shows with the rubrics hidden. */
-  | { kind: "direction"; text: string }
   /** The note to which a prayer's asterisk points. */
   | { kind: "note"; text: string }
   /** Where a Sentence is found. */

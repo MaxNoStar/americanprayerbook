@@ -273,9 +273,56 @@ uses: ep:trinity-7
 scripture: Romans 6:19-23
 source: hooker
 start: Now concerning the righteousness of sanctification,
-end: meritorious and worthy to be rewarded?
+end: meritorious, and* worthy to be rewarded?
+omit: n or om. E. ... 5 Rom. yi. 22;
+omit: b we E. ... part. iii.]
+fix: unlesst we work => unless we work
+fix: distin-suish it as" a thing in nature different from ‘the righteousness => distinguish it as a thing in nature different from the righteousness
+fix: St. Paul’, “To him “that worketh not, but believeth, faith is counted for right-“eousness.” => St. Paul, “To him that worketh not, but believeth, faith is counted for righteousness.”
+fix: St. John’, “Qui facit justitiam, “justus est:—He => St. John, “Qui facit justitiam, justus est:—He
+fix: St. Paul? doth => St. Paul doth
+fix: St. James* by => St. James by
+fix: writeth®, “ Being freed from sin, and made ser-“vants to¥ God, ye* have your fruit in holiness, and the end “ everlasting life,” => writeth, “Being freed from sin, and made servants to God, ye have your fruit in holiness, and the end everlasting life.”
+fix: made ser-“vants unto God;” => made servants unto God;”
+fix: sanctification, By the one => sanctification. By the one
+fix: possessing ¥ of => possessing of
+fix: Habakkuk* doth => Habakkuk doth
+fix: for that® they had their measure of fruit’ in => for that they had their measure of fruit in
+fix: According to whose example ¶ — +o-——— of charitable judgment, => According to whose example of charitable judgment,
+fix: what men” are => what men are
+fix: do profess * themselves => do profess themselves
+fix: not holy @ whom => not holy whom
+fix: bound so® to => bound so to
+fix: have af measure => have a measure
+fix: name of sazzts; so the prophet the name of zigh~eous. => name of saints; so the prophet the name of righteous.
+fix: endeavour to’ be => endeavour to be
+fix: Reatus impit est pium nomen, saith Salvianus!; “Godly “names => Reatus impii est pium nomen, saith Salvianus; “Godly names
+fix: indeed * our fruit => indeed our fruit
+fix: abound therein‘, => abound therein,
+fix: hath everj found => hath ever found
+fix: “we are* not guilty of any thing “at all in our own! consciences,” => “we are not guilty of any thing at all in our own consciences,”
+fix: not guilty in™ the presence => not guilty in the presence
+fix: sees further” into our hearts than. we ourselves are able to see°? => sees further into our hearts than we ourselves are able to see?
+fix: our mouths P to => our mouths to
+fix: If we did 4 not commit => If we did not commit
+fix: either in ¶ Mm deeds, words, or thoughts’, => either in deeds, words, or thoughts,
+fix: in thet which is done, respecteth specially * the mind => in that which is done, respecteth specially the mind
+fix: which wet do to please men, or" to satisfy => which we do to please men, or to satisfy
+fix: any by-respect™, => any by-respect,
+fix: of that* God, => of that God,
+fix: tender mercy’ do => tender mercy do
+fix: as if God “in saying, => as if God in saying,
+fix: every man? judge => every man judge
+fix: for their sakes that° city => for their sakes that city
+fix: if God* should => if God should
+fix: fall of your® father Adam, => fall of your father Adam,
+fix: done any‘ one action, which hath past from him® pure, => done any one action, which hath past from him pure,
+fix: one man’s one? only action, => one man’s one only action,
+fix: would be found' among => would be found among
+fix: things we doj have => things we do have
+fix: meritorious, and* worthy => meritorious, and worthy
 title: Our fruit in holiness, and the end everlasting life
-locator: A Learned Discourse of Justification
+locator: Sections 6–7
 
 id: chrysostom-ep-trinity-8
 uses: ep:trinity-8

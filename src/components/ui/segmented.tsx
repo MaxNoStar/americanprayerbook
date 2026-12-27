@@ -6,7 +6,7 @@ const LOOKS = {
   /** In the Settings panel. */
   panel: {
     box: "flex rounded-[var(--radius-md)] bg-paper-deep p-1 gap-1",
-    button: "flex-1 min-h-10 px-2 text-sm rounded-[var(--radius-sm)] transition-colors duration-150",
+    button: "flex-1 min-h-11 px-2 text-sm rounded-[var(--radius-sm)] transition-colors duration-150",
   },
   /** Across a page header. */
   bar: {
@@ -42,15 +42,19 @@ export function Segmented<T extends string>({
   options,
   onChange,
   look,
+  ariaLabel,
 }: {
-  value: T;
+  value: T | null;
   options: readonly SegmentedOption<T>[];
   onChange: (value: T) => void;
   look: keyof typeof LOOKS;
+  ariaLabel?: string;
 }) {
   const { box, button } = LOOKS[look];
   return (
     <div
+      role="group"
+      aria-label={ariaLabel}
       className={box}
       style={
         look === "pill"
@@ -58,19 +62,23 @@ export function Segmented<T extends string>({
           : undefined
       }
     >
-      {options.map((o) => (
-        <button
-          key={o.id}
-          type="button"
-          onClick={() => onChange(o.id)}
-          className={cn(
-            button,
-            value === o.id ? "bg-paper text-ink shadow-[var(--shadow-border)]" : "text-muted",
-          )}
-        >
-          {o.label}
-        </button>
-      ))}
+      {options.map((o) => {
+        const active = value === o.id;
+        return (
+          <button
+            key={o.id}
+            type="button"
+            aria-pressed={active}
+            onClick={() => onChange(o.id)}
+            className={cn(
+              button,
+              active ? "bg-paper text-ink shadow-[var(--shadow-border)]" : "text-muted",
+            )}
+          >
+            {o.label}
+          </button>
+        );
+      })}
     </div>
   );
 }

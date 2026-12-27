@@ -78,8 +78,6 @@ const SPEC = {
   officeReading: oneOf("off", ["off", "mp", "ep", "both"]),
   readingTradition: oneOf("traditional", ["traditional", "anglo-catholic"]),
   layReader: bool(false),
-  compactOffice: bool(false),
-  compactClose: oneOf("grace", ["grace", "reflect", "prayers"]),
   intercessions: list,
   thanksgivings: list,
   creed: oneOf("apostles", ["apostles", "nicene"]),
@@ -105,10 +103,10 @@ export function sanitizeSettings(raw: unknown): Settings {
 }
 
 /**
- * Morning and Evening Prayer with the 1928 tables and full office, and all
- * optional additions turned off. Leaves 1928-permitted choices (Creed, Litany,
- * exhortation), display settings (rubrics, appearance, text size, RSVP), Bible
- * translation, lay-reader setting, and prayer lists untouched.
+ * Morning and Evening Prayer with the 1928 tables and all optional additions
+ * turned off. Leaves 1928-permitted choices (Creed, Litany, exhortation),
+ * display settings (rubrics, appearance, text size, RSVP), Bible translation,
+ * lay-reader setting, and prayer lists untouched.
  */
 const RUBRIC_1928_BASE = {
   prayerBook: "1928",
@@ -120,7 +118,6 @@ const RUBRIC_1928_BASE = {
   officeReading: "off",
   marianAnthems: false,
   hymns: false,
-  compactOffice: false,
 } as const satisfies Partial<Settings>;
 
 export type Rubric1928Patch = typeof RUBRIC_1928_BASE & { psalter: PsalterId };
@@ -138,9 +135,9 @@ export function matchesRubric1928(settings: Settings, psalter: PsalterId): boole
 
 /**
  * Morning and Evening Prayer with the 1662 office, 30-day Coverdale Psalter,
- * 1662 propers, and full office, with all optional additions turned off. Leaves
- * state prayers, in-office choices, display settings, Bible translation,
- * lay-reader setting, and prayer lists untouched.
+ * and 1662 propers, with all optional additions turned off. Leaves state
+ * prayers, in-office choices, display settings, Bible translation, lay-reader
+ * setting, and prayer lists untouched.
  */
 const RUBRIC_1662_BASE = {
   prayerBook: "1662",
@@ -152,7 +149,6 @@ const RUBRIC_1662_BASE = {
   officeReading: "off",
   marianAnthems: false,
   hymns: false,
-  compactOffice: false,
 } as const satisfies Partial<Settings>;
 
 export type Rubric1662Lectionary = "1662" | "1871";
@@ -185,6 +181,46 @@ export function prayerBookPatch(book: PrayerBookId): Partial<Settings> {
   }
   return {
     prayerBook: "1928",
+    lectionary: "1928",
+    propers: "1928",
+    useProperPsalms: true,
+  };
+}
+
+/**
+ * Whether the active lectionary, psalter, or propers depart from the chosen
+ * Prayer Book’s own tables.
+ */
+export function isCustomTables(settings: Settings): boolean {
+  if (settings.prayerBook === "1662") {
+    return (
+      settings.lectionary === "1928" ||
+      settings.psalter !== "30day" ||
+      settings.propers !== "1662" ||
+      !settings.useProperPsalms
+    );
+  }
+  return (
+    settings.lectionary !== "1928" ||
+    settings.propers !== "1928" ||
+    (settings.psalter === "30day" && !settings.useProperPsalms)
+  );
+}
+
+/**
+ * Settings patch restoring the chosen Prayer Book’s own tables without
+ * altering unrelated preferences.
+ */
+export function restoreTablesPatch(settings: Settings): Partial<Settings> {
+  if (settings.prayerBook === "1662") {
+    return {
+      lectionary: settings.lectionary === "1871" ? "1871" : "1662",
+      psalter: "30day",
+      propers: "1662",
+      useProperPsalms: true,
+    };
+  }
+  return {
     lectionary: "1928",
     propers: "1928",
     useProperPsalms: true,
@@ -225,15 +261,13 @@ export const useOfficeStore = create<Store>()(
       name: "daily-office-1928",
       skipHydration: true,
       version: 4,
-      // v3 moved navigation into the URL; v4 changed the shorter office's default
-      // closing from "prayers" to "grace". Anything that is not a recognised
-      // preference is dropped rather than carried forward. A `version` newer
-      // than this one means the user has been on a later build, so the stored
-      // blob is sanitised rather than trusted.
-      migrate: (persisted, version) => {
+      // v3 moved navigation into the URL; v4 predated the removal of the shorter
+      // office. `sanitizeSettings(old)` reads only recognised keys in `SPEC`, so
+      // removed keys such as `compactOffice` and `compactClose` (or stale values
+      // from a newer build) are dropped seamlessly on both `migrate` and `merge`.
+      migrate: (persisted) => {
         const old = (persisted ?? {}) as Record<string, unknown>;
         const next = sanitizeSettings(old);
-        if (version < 4) next.compactClose = "grace";
         return { ...next, seenGuide: old.seenGuide === true } as Store;
       },
       merge: (persisted, current) => {

@@ -5,7 +5,6 @@ import { MARIAN_ANTHEM_OMITTED, marianAnthem } from "../../data/marian.ts";
 import type { KalendarDay } from "../../data/sanctorale.ts";
 import { afterCollects } from "./after-collects.ts";
 import { prayer, type Block, type OfficeChoices, type PrintRubric } from "./blocks.ts";
-import type { OfficeParts } from "./compact-office.ts";
 import { collectsAt } from "./proper-saint.ts";
 import { officeReading } from "./readings.ts";
 import { parseLesson } from "./scripture.ts";
@@ -19,7 +18,6 @@ export type Office1662Context = {
   choices: OfficeChoices;
   resolved: ResolvedOffice;
   day: LiturgicalDay;
-  parts: OfficeParts;
   devotion: KalendarDay | null;
   rubric: PrintRubric;
 };
@@ -162,8 +160,8 @@ function canticleChoice1662<Id extends L1662.Canticle1662Id>(
   ];
 }
 
-function hymn1662({ date, office, settings, day, parts, devotion }: Office1662Context): Block[] {
-  const appointed = parts.hymns ? hymnFor(date, office, day, devotion) : null;
+function hymn1662({ date, office, settings, day, devotion }: Office1662Context): Block[] {
+  const appointed = settings.hymns ? hymnFor(date, office, day, devotion) : null;
   if (!appointed) return [];
   return [{ kind: "hymn", hymn: appointed, rubric: settings.showRubrics ? L.HYMN_RUBRIC[office] : null }];
 }
@@ -272,8 +270,7 @@ function creed1662({ office, choices, day, rubric }: Office1662Context): Block[]
   ];
 }
 
-function reading1662({ date, office, settings, parts }: Office1662Context): Block[] {
-  if (!parts.reading) return [];
+function reading1662({ date, office, settings }: Office1662Context): Block[] {
   const choice = officeReading(office, date, settings);
   if (!choice) return [];
   return [
@@ -301,8 +298,8 @@ function prayers1662({ settings, rubric }: Office1662Context): Block[] {
   ];
 }
 
-function collects1662({ date, office, parts, devotion, rubric }: Office1662Context): Block[] {
-  const appointed = collectsAt(date, office, parts.devotion ? devotion : null, "1662");
+function collects1662({ date, office, devotion, rubric }: Office1662Context): Block[] {
+  const appointed = collectsAt(date, office, devotion, "1662");
   const blocks: Block[] = [
     ...rubric(office === "mp" ? L1662.RUBRICS_1662.collectsMp : L1662.RUBRICS_1662.collectsEp),
     {
@@ -362,9 +359,9 @@ function anthem1662({ date, office, rubric }: Office1662Context): Block[] {
 }
 
 function close1662(context: Office1662Context): Block[] {
-  const { office, settings, choices, day, parts, rubric } = context;
+  const { office, settings, choices, day, rubric } = context;
   return [
-    ...(parts.marianAnthem ? anthem1662(context) : []),
+    ...(settings.marianAnthems ? anthem1662(context) : []),
     afterCollects(office, settings, choices.president, rubric, {
       isEmberDay: day.isEmberDay,
       isAshWednesday: day.collectId === "ash-wednesday",

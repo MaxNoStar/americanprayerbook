@@ -9,7 +9,6 @@ import { PROPERS_1662 } from "../../data/propers-1662.ts";
 import { afterCollects } from "./after-collects.ts";
 import { FIRST_CHOICES, rubricPrinter, type Block, type OfficeChoices } from "./blocks.ts";
 import { eveOf, HOLY_DAYS_1662, liturgicalDay, officeCollects } from "./calendar.ts";
-import { officeParts } from "./compact-office.ts";
 import { resolveOffice } from "./lectionary.ts";
 import { isAthanasianCreedDay, isBenedictusExcluded } from "./office-1662.ts";
 import { officeDocument } from "./office-document.ts";
@@ -146,13 +145,11 @@ test("1662 Morning Prayer on a feria emits the full historic 1662 order", () => 
     "The Third Collect, for Grace",
     "  O LORD, our…",
     "¶ In Quires and Places where…",
-    "¶ Then these five Prayers following…",
+    "¶ Then these Prayers following are…",
     "<PRAYERS litany>",
     "A Prayer for The President…",
     "<RULER governor>",
     "  O LORD, our…",
-    "A Prayer for Congress",
-    "  MOST gracious God,…",
     "A Prayer for the Clergy…",
     "  ALMIGHTY and everlasting…",
     "A Collect or Prayer for…",
@@ -215,40 +212,14 @@ test("1662 Evening Prayer omits Venite, Gloria in excelsis, and Litany/Penitenti
   assert.ok(lines.includes("<NUNC deus>"));
   assert.ok(lines.includes("The Second Collect at Evening…"));
   assert.ok(lines.includes("The Third Collect, for Aid…"));
-  assert.ok(lines.includes("A Prayer for Congress"));
   assert.ok(lines.includes("2 Cor. xiii."));
 });
 
-test("1662 always uses the full office layout regardless of compactOffice or extraPrayers", () => {
-  const overrides = sanitizeSettings({
-    prayerBook: "1662",
-    compactOffice: true,
-    compactClose: "prayers",
-    extraPrayers: false,
-    hymns: false,
-    devotionalKalendar: false,
-    marianAnthems: false,
-  });
+test("1662 always says the full exhortation regardless of extraPrayers", () => {
   for (const office of ["mp", "ep"] as const) {
-    const p = officeParts(office, overrides);
-    assert.equal(p.compact, false);
-    assert.equal(p.penitence, true);
-    assert.equal(p.longExhortation, true);
-    assert.equal(p.passToVersicles, false);
-    assert.equal(p.openingLordsPrayer, true);
-    assert.equal(p.prayersLordsPrayer, true);
-    assert.equal(p.antiphon, false);
-    assert.equal(p.psalmLimit, null);
-    assert.equal(p.gloriaInExcelsis, false);
-    assert.equal(p.singleLesson, false);
-    assert.equal(p.afterCollects, true);
-    assert.equal(p.reflection, false);
-    assert.equal(p.closingPrayers, false);
-
-    const lines = outline1662(FERIA, office, { compactOffice: true, extraPrayers: false });
+    const lines = outline1662(FERIA, office, { extraPrayers: false });
     assert.ok(lines.includes("  DEARLY beloved brethren,…"));
     assert.ok(lines.includes("  ALMIGHTY and most…"));
-    assert.ok(!lines.includes("#reflection"));
   }
 });
 
@@ -377,14 +348,28 @@ test("all 13 Athanasian Creed days are appointed at 1662 Morning Prayer only, ne
   }
 });
 
-test("US vs Royal state prayers switch suffrages, Five Prayers, and 1662 Litany", () => {
+test("US vs Royal state prayers switch suffrages, closing prayers, and 1662 Litany", () => {
   // US civil prayers (default)
   const usMp = flatten(doc1662(FERIA, "mp", { statePrayers: "us" }).blocks);
-  assert.ok(
-    usMp.some((b) => b.kind === "dialogue" && b.rows.some((r) => r.min === "O Lord, save the State.")),
-  );
-  assert.ok(usMp.some((b) => b.kind === "heading" && b.text === "A Prayer for Congress"));
-  assert.ok(!usMp.some((b) => b.kind === "heading" && b.text.includes("King")));
+  const usEp = flatten(doc1662(FERIA, "ep", { statePrayers: "us" }).blocks);
+  for (const blocks of [usMp, usEp]) {
+    assert.ok(
+      blocks.some((b) => b.kind === "dialogue" && b.rows.some((r) => r.min === "O Lord, save the State.")),
+    );
+    assert.ok(
+      blocks.some(
+        (b) =>
+          b.kind === "heading" &&
+          b.text === "A Prayer for The President of the United States, and all in Civil Authority",
+      ),
+    );
+    assert.ok(!blocks.some((b) => b.kind === "heading" && b.text === "A Prayer for Congress"));
+    assert.ok(!blocks.some((b) => b.kind === "heading" && b.text.includes("King")));
+    assert.ok(blocks.some((b) => b.kind === "rubric" && b.text.startsWith("Then these Prayers following")));
+    assert.ok(!blocks.some((b) => b.kind === "rubric" && b.text.startsWith("Then these five Prayers following")));
+  }
+  assert.ok(usMp.some((b) => b.kind === "rubric" && b.text === L1662.RUBRICS_1662.afterCollectsMpUs));
+  assert.ok(usEp.some((b) => b.kind === "rubric" && b.text === L1662.RUBRICS_1662.afterCollectsEpUs));
 
   const usLitany = flatten(doc1662(FERIA, "mp", { statePrayers: "us", afterCollects: "litany" }).blocks);
   const usPetitions = usLitany
@@ -399,15 +384,23 @@ test("US vs Royal state prayers switch suffrages, Five Prayers, and 1662 Litany"
 
   // Historic 1662 Restoration Royal prayers
   const royalMp = flatten(doc1662(FERIA, "mp", { statePrayers: "royal" }).blocks);
-  assert.ok(
-    royalMp.some((b) => b.kind === "dialogue" && b.rows.some((r) => r.min === "O Lord, save the King.")),
-  );
-  assert.ok(royalMp.some((b) => b.kind === "heading" && b.text === "A Prayer for the King’s Majesty"));
-  assert.ok(royalMp.some((b) => b.kind === "heading" && b.text === "A Prayer for the Royal Family"));
-  assert.ok(royalMp.some((b) => b.kind === "said" && b.text.includes("King CHARLES")));
-  assert.ok(royalMp.some((b) => b.kind === "said" && b.text.includes("Queen Catherine")));
-  assert.ok(!royalMp.some((b) => b.kind === "heading" && b.text === "A Prayer for Congress"));
-  assert.ok(!royalMp.some((b) => b.kind === "choice" && b.name === "president"));
+  const royalEp = flatten(doc1662(FERIA, "ep", { statePrayers: "royal" }).blocks);
+  for (const blocks of [royalMp, royalEp]) {
+    assert.ok(
+      blocks.some((b) => b.kind === "dialogue" && b.rows.some((r) => r.min === "O Lord, save the King.")),
+    );
+    assert.ok(blocks.some((b) => b.kind === "heading" && b.text === "A Prayer for the King’s Majesty"));
+    assert.ok(blocks.some((b) => b.kind === "heading" && b.text === "A Prayer for the Royal Family"));
+    assert.ok(blocks.some((b) => b.kind === "said" && b.text.includes("King CHARLES")));
+    assert.ok(blocks.some((b) => b.kind === "said" && b.text.includes("Queen Catherine")));
+    assert.ok(!blocks.some((b) => b.kind === "heading" && b.text === "A Prayer for Congress"));
+    assert.ok(!blocks.some((b) => b.kind === "choice" && b.name === "president"));
+    assert.ok(
+      blocks.some((b) => b.kind === "rubric" && b.text.startsWith("Then these five Prayers following")),
+    );
+  }
+  assert.ok(royalMp.some((b) => b.kind === "rubric" && b.text === L1662.RUBRICS_1662.afterCollectsMp));
+  assert.ok(royalEp.some((b) => b.kind === "rubric" && b.text === L1662.RUBRICS_1662.afterCollectsEp));
 
   const royalLitany = flatten(
     doc1662(FERIA, "mp", { statePrayers: "royal", afterCollects: "litany" }).blocks,

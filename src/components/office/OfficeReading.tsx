@@ -80,17 +80,7 @@ function ReadingText({
           </p>
         )),
       )}
-      <p className="mt-4 font-ui text-xs leading-snug text-muted">
-        {readingCredit(reading)} Text from {host(reading.sourceUrl)}.
-      </p>
+      <p className="mt-4 font-ui text-xs leading-snug text-muted">{readingCredit(reading)}</p>
     </>
   );
-}
-
-function host(url: string): string {
-  try {
-    return new URL(url).host.replace(/^www\./, "");
-  } catch {
-    return url;
-  }
 }

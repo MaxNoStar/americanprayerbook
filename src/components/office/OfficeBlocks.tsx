@@ -72,8 +72,6 @@ function OfficeBlock({ block, onChoose }: { block: Block; onChoose: Choose }) {
       return <p className="mb-4 text-center font-display text-sm tracking-wide text-ink-soft">{block.text}</p>;
     case "rubric":
       return <Rubric>{block.text}</Rubric>;
-    case "direction":
-      return <p className="text-center italic text-ink-soft">{block.text}</p>;
     case "note":
       return <p className="rubric mt-3">*{block.text}</p>;
     case "source":

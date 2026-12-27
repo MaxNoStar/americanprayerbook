@@ -2509,7 +2509,7 @@
   "author": "Richard Hooker",
   "authorNote": "Priest and theologian, 1554–1600",
   "work": "A Learned Discourse of Justification",
-  "locator": "A Learned Discourse of Justification",
+  "locator": "Sections 6–7",
   "title": "Our fruit in holiness, and the end everlasting life",
   "scripture": "Romans 6:19-23",
   "uses": [
@@ -2517,7 +2517,7 @@
   ],
   "tradition": "both",
   "year": 1888,
-  "words": 1037
+  "words": 1035
  },
  {
   "id": "chrysostom-ep-trinity-8",
@@ -8207,8 +8207,8 @@
    "lesson:gen:13"
   ],
   "tradition": "traditional",
-  "year": 1889,
-  "words": 769
+  "year": 1887,
+  "words": 781
  },
  {
   "id": "newman-ot-gen-13",
@@ -8298,7 +8298,7 @@
    "lesson:gen:19"
   ],
   "tradition": "traditional",
-  "year": 1889,
+  "year": 1887,
   "words": 753
  },
  {
@@ -8481,8 +8481,8 @@
    "lesson:exo:2"
   ],
   "tradition": "traditional",
-  "year": 1889,
-  "words": 602
+  "year": 1887,
+  "words": 601
  },
  {
   "id": "ambrose-ot-exo-3",
@@ -10438,7 +10438,7 @@
   "author": "Saint Jerome",
   "authorNote": "Priest and Doctor, c. 347–420",
   "work": "Letters and Select Works",
-  "locator": "Letter 108, To Eustochium",
+  "locator": "Letter 108, To Eustochium, §§9–10",
   "title": "Pilgrimage of Faith Through the Holy Land of Scripture",
   "scripture": "Ezra 3",
   "uses": [
@@ -10446,7 +10446,7 @@
   ],
   "tradition": "anglo-catholic",
   "year": 1893,
-  "words": 732
+  "words": 1185
  },
  {
   "id": "ambrose-ot-neh-1",
@@ -11268,7 +11268,7 @@
   "author": "Saint Jerome",
   "authorNote": "Priest and Doctor, c. 347–420",
   "work": "Letters and Select Works",
-  "locator": "Preface to the Commentary on Ecclesiastes",
+  "locator": "Letter 60, To Heliodorus, §§18–19",
   "title": "The Preacher Calls Us from Passing Things to God",
   "scripture": "Ecclesiastes 1",
   "uses": [
@@ -11276,7 +11276,7 @@
   ],
   "tradition": "both",
   "year": 1893,
-  "words": 647
+  "words": 533
  },
  {
   "id": "henry-ot-ecc-1",
@@ -11547,15 +11547,15 @@
   "author": "Saint Jerome",
   "authorNote": "Priest and Doctor, c. 347–420",
   "work": "Letters and Select Works",
-  "locator": "Letter 18, To Damasus",
-  "title": "The Vision of the Lord High and Lifted Up",
+  "locator": "Against the Pelagians, Book 3, §§14–16",
+  "title": "The Live Coal That Cleanses Unclean Lips",
   "scripture": "Isaiah 6",
   "uses": [
    "lesson:isa:6"
   ],
   "tradition": "both",
   "year": 1893,
-  "words": 714
+  "words": 916
  },
  {
   "id": "calvin-ot-isa-6",
@@ -12651,7 +12651,7 @@
   "author": "John Calvin",
   "authorNote": "Reformer of Geneva, 1509–1564",
   "work": "Commentary on Lamentations",
-  "locator": "On Lamentations 3",
+  "locator": "On Lamentations 3:23–24",
   "title": "Great Is Thy Faithfulness Amid Affliction",
   "scripture": "Lamentations 3",
   "uses": [
@@ -12660,7 +12660,7 @@
   ],
   "tradition": "traditional",
   "year": 1855,
-  "words": 622
+  "words": 791
  },
  {
   "id": "cyril-ot-lam-4",
@@ -13632,7 +13632,7 @@
   "author": "Richard Hooker",
   "authorNote": "Priest and theologian, 1554–1600",
   "work": "A Learned Discourse of Justification",
-  "locator": "Sections 1–5",
+  "locator": "Sections 1–2",
   "title": "The Wicked Compasseth About the Righteous",
   "scripture": "Habakkuk 1",
   "uses": [
@@ -13641,14 +13641,14 @@
   ],
   "tradition": "both",
   "year": 1888,
-  "words": 581
+  "words": 554
  },
  {
   "id": "hooker-ot-hab-2",
   "author": "Richard Hooker",
   "authorNote": "Priest and theologian, 1554–1600",
   "work": "A Learned Discourse of Justification",
-  "locator": "Sections 6–12",
+  "locator": "Section 21",
   "title": "The Just Shall Live by His Faith",
   "scripture": "Habakkuk 2",
   "uses": [
@@ -13656,7 +13656,7 @@
   ],
   "tradition": "both",
   "year": 1888,
-  "words": 819
+  "words": 791
  },
  {
   "id": "nazianzen-ot-hab-2",
@@ -15197,14 +15197,14 @@
   "work": "Homilies on the Gospel of St Matthew",
   "locator": "Homily 90",
   "title": "Lo, I am with you alway, even unto the end of the world",
-  "scripture": "St Matthew 28:11-14",
+  "scripture": "St Matthew 28:11-20",
   "uses": [
    "lesson:mat:28",
    "lesson:mat"
   ],
   "tradition": "anglo-catholic",
   "year": 1888,
-  "words": 789
+  "words": 716
  },
  {
   "id": "wesley-nt-mrk-1",
@@ -16116,8 +16116,8 @@
    "lesson:luk"
   ],
   "tradition": "traditional",
-  "year": 1889,
-  "words": 739
+  "year": 1887,
+  "words": 1055
  },
  {
   "id": "newman-nt-luk-14",
@@ -16628,8 +16628,8 @@
    "lesson:jhn"
   ],
   "tradition": "traditional",
-  "year": 1889,
-  "words": 750
+  "year": 1887,
+  "words": 749
  },
  {
   "id": "augustine-nt-jhn-7",
@@ -16953,7 +16953,7 @@
   ],
   "tradition": "both",
   "year": 1890,
-  "words": 723
+  "words": 906
  },
  {
   "id": "chrysostom-nt-act-1",
@@ -17596,13 +17596,13 @@
   "work": "Homilies on the Acts of the Apostles and the Epistle to the Romans",
   "locator": "Homily 55 on Acts",
   "title": "Preaching the kingdom of God with all confidence",
-  "scripture": "Acts 28:17-20",
+  "scripture": "Acts 28:17-31",
   "uses": [
    "lesson:act:28"
   ],
   "tradition": "anglo-catholic",
   "year": 1889,
-  "words": 769
+  "words": 739
  },
  {
   "id": "chrysostom-nt-rom-1",
@@ -18851,8 +18851,8 @@
    "lesson:eph"
   ],
   "tradition": "traditional",
-  "year": 1889,
-  "words": 739
+  "year": 1887,
+  "words": 740
  },
  {
   "id": "chrysostom-nt-eph-3-a",
@@ -19139,7 +19139,7 @@
    "lesson:col"
   ],
   "tradition": "traditional",
-  "year": 1889,
+  "year": 1887,
   "words": 733
  },
  {
@@ -19424,8 +19424,8 @@
    "lesson:1ti"
   ],
   "tradition": "traditional",
-  "year": 1889,
-  "words": 738
+  "year": 1887,
+  "words": 582
  },
  {
   "id": "chrysostom-nt-1ti-6",
@@ -19504,8 +19504,8 @@
    "lesson:2ti"
   ],
   "tradition": "traditional",
-  "year": 1889,
-  "words": 737
+  "year": 1887,
+  "words": 736
  },
  {
   "id": "chrysostom-nt-2ti-4",
@@ -19850,8 +19850,8 @@
    "lesson:heb"
   ],
   "tradition": "traditional",
-  "year": 1889,
-  "words": 742
+  "year": 1887,
+  "words": 743
  },
  {
   "id": "newman-nt-heb-12",
@@ -19875,7 +19875,7 @@
   "authorNote": "Archbishop of Constantinople, c. 347–407",
   "work": "Homilies on the Epistle to the Hebrews",
   "locator": "Homily 34",
-  "title": "Jesus Christ the same yesterday, and today, and for ever",
+  "title": "They watch for your souls, as they that must give account",
   "scripture": "Hebrews 13:17",
   "uses": [
    "lesson:heb:13",
@@ -19883,7 +19883,7 @@
   ],
   "tradition": "both",
   "year": 1890,
-  "words": 771
+  "words": 1172
  },
  {
   "id": "taylor-nt-jas-1",
@@ -19970,7 +19970,7 @@
   "author": "Richard Hooker",
   "authorNote": "Priest and theologian, 1554–1600",
   "work": "A Learned Discourse of Justification",
-  "locator": "Section 40",
+  "locator": "Sections 39–40",
   "title": "Have not the faith of our Lord Jesus Christ with respect of persons",
   "scripture": "James 2:1",
   "uses": [
@@ -19979,7 +19979,7 @@
   ],
   "tradition": "both",
   "year": 1888,
-  "words": 673
+  "words": 640
  },
  {
   "id": "henry-nt-jas-3",
@@ -20344,7 +20344,7 @@
    "lesson:2pe"
   ],
   "tradition": "traditional",
-  "year": 1889,
+  "year": 1887,
   "words": 728
  },
  {
