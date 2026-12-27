@@ -2,7 +2,7 @@ import { getCollect, saintMemorialCollect } from "../../data/collects.ts";
 import { properCollectOn, THEME_HYMNS, type ProperCollect } from "../../data/proper-collects.ts";
 import type { KalendarDay } from "../../data/sanctorale.ts";
 import { liturgicalDay, officeCollects } from "./calendar.ts";
-import type { LiturgicalDay, OfficeId } from "./types";
+import type { LiturgicalDay, OfficeId, PrayerBookId } from "./types";
 
 /** A collect as it is said: its id, its title, and its words. */
 export type SaidCollect = { id: string; title: string; text: string };
@@ -52,17 +52,21 @@ const OWN_WEEKDAY_COLLECTS = new Set([
 export function properLeads(day: LiturgicalDay, proper: ProperCollect | null): boolean {
   if (!proper || day.holyDay) return false;
   if (day.isSunday) return proper.theme === "marian";
+  const isPrivilegedWeekFeast =
+    day.season === "holy-week" ||
+    ((day.weekKey === "easter" || day.weekKey === "whitsun") && (day.weekday === 1 || day.weekday === 2));
   return (
     !day.isProperDay &&
     !day.isEmberDay &&
     !day.isRogationDay &&
     day.collects[0] !== "independence" &&
-    !OWN_WEEKDAY_COLLECTS.has(day.collectId)
+    !OWN_WEEKDAY_COLLECTS.has(day.collectId) &&
+    !isPrivilegedWeekFeast
   );
 }
 
-function said(id: string): SaidCollect {
-  return { id, ...getCollect(id) };
+function said(id: string, prayerBook: PrayerBookId): SaidCollect {
+  return { id, ...getCollect(id, prayerBook) };
 }
 
 /**
@@ -77,9 +81,15 @@ function said(id: string): SaidCollect {
  * Collects are then said, the proper follows them. On a shared day whose collect
  * names one saint, the common collect names the others after it.
  */
-export function collectsAt(date: Date, office: OfficeId, devotion: KalendarDay | null): OfficeCollects {
-  const appointed = officeCollects(date, office);
-  const plain = { collects: appointed.collects.map(said), eve: appointed.eve };
+export function collectsAt(
+  date: Date,
+  office: OfficeId,
+  devotion: KalendarDay | null,
+  prayerBook: PrayerBookId = "1928",
+): OfficeCollects {
+  const appointed = officeCollects(date, office, prayerBook);
+  const toSaid = (id: string) => said(id, prayerBook);
+  const plain = { collects: appointed.collects.map(toSaid), eve: appointed.eve };
   if (!devotion) return { ...plain, saint: null };
 
   const proper = properCollectOn(devotion.month, devotion.day);
@@ -90,7 +100,7 @@ export function collectsAt(date: Date, office: OfficeId, devotion: KalendarDay |
     };
   }
 
-  const day = liturgicalDay(date);
+  const day = liturgicalDay(date, prayerBook);
   const leads = !appointed.eve && properLeads(day, proper);
   const others = proper.others ? [saintMemorialCollect(proper.others.memorial, proper.others.plural)] : [];
   if (!leads) {
@@ -106,7 +116,7 @@ export function collectsAt(date: Date, office: OfficeId, devotion: KalendarDay |
         )
       : [];
   return {
-    collects: [first, ...after.map(said)],
+    collects: [first, ...after.map(toSaid)],
     eve: null,
     saint: { devotion, proper, leads, section: others },
   };

@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import type { PsalterId, Settings } from "./types";
+import type { PrayerBookId, PsalterId, Settings } from "./types";
 
 /** The most names a prayer list keeps, and the longest any one may be. */
 export const LIST_MAX_ITEMS = 50;
@@ -62,6 +62,7 @@ const list: Field<string[]> = field([], sanitizeList);
  * tables, and an invalid `fontSize` produced a broken class string.
  */
 const SPEC = {
+  prayerBook: oneOf("1928", ["1928", "1662"]),
   translation: oneOf("kjv", ["kjv", "web"]),
   lectionary: oneOf("1928", ["1662", "1871", "1928"]),
   psalter: oneOf("30day", ["30day", "1928"]),
@@ -71,6 +72,7 @@ const SPEC = {
   devotionalKalendar: bool(true),
   showRubrics: bool(true),
   extraPrayers: bool(true),
+  statePrayers: oneOf("us", ["us", "royal"]),
   marianAnthems: bool(false),
   hymns: bool(true),
   officeReading: oneOf("off", ["off", "mp", "ep", "both"]),
@@ -109,6 +111,7 @@ export function sanitizeSettings(raw: unknown): Settings {
  * translation, lay-reader setting, and prayer lists untouched.
  */
 const RUBRIC_1928_BASE = {
+  prayerBook: "1928",
   lectionary: "1928",
   psalmText: "bcp1928",
   propers: "1928",
@@ -131,6 +134,61 @@ export function rubric1928Preset(psalter: PsalterId): Rubric1928Patch {
 export function matchesRubric1928(settings: Settings, psalter: PsalterId): boolean {
   const preset = rubric1928Preset(psalter);
   return (Object.keys(preset) as (keyof Rubric1928Patch)[]).every((k) => settings[k] === preset[k]);
+}
+
+/**
+ * Morning and Evening Prayer with the 1662 office, 30-day Coverdale Psalter,
+ * 1662 propers, and full office, with all optional additions turned off. Leaves
+ * state prayers, in-office choices, display settings, Bible translation,
+ * lay-reader setting, and prayer lists untouched.
+ */
+const RUBRIC_1662_BASE = {
+  prayerBook: "1662",
+  psalter: "30day",
+  psalmText: "bcp1928",
+  propers: "1662",
+  useProperPsalms: true,
+  devotionalKalendar: false,
+  officeReading: "off",
+  marianAnthems: false,
+  hymns: false,
+  compactOffice: false,
+} as const satisfies Partial<Settings>;
+
+export type Rubric1662Lectionary = "1662" | "1871";
+export type Rubric1662Patch = typeof RUBRIC_1662_BASE & { lectionary: Rubric1662Lectionary };
+
+/** The settings patch for strict 1662 rubrics with the chosen lectionary. */
+export function rubric1662Preset(lectionary: Rubric1662Lectionary): Rubric1662Patch {
+  return { ...RUBRIC_1662_BASE, lectionary };
+}
+
+/** Whether `settings` currently matches the 1662 rubric preset for `lectionary`. */
+export function matchesRubric1662(settings: Settings, lectionary: Rubric1662Lectionary): boolean {
+  const preset = rubric1662Preset(lectionary);
+  return (Object.keys(preset) as (keyof Rubric1662Patch)[]).every((k) => settings[k] === preset[k]);
+}
+
+/**
+ * Switch between the 1928 and 1662 Books of Common Prayer, pairing the rite with
+ * its matching tables without clearing personal or optional choices.
+ */
+export function prayerBookPatch(book: PrayerBookId): Partial<Settings> {
+  if (book === "1662") {
+    return {
+      prayerBook: "1662",
+      lectionary: "1662",
+      psalter: "30day",
+      propers: "1662",
+      useProperPsalms: true,
+    };
+  }
+  return {
+    prayerBook: "1928",
+    lectionary: "1928",
+    propers: "1928",
+    useProperPsalms: true,
+  };
 }
 
 /**

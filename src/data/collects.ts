@@ -1,3 +1,6 @@
+import { COLLECTS_1662 } from "./collects-1662.ts";
+import type { PrayerBookId } from "../lib/office/types";
+
 export type Collect = { title: string; text: string };
 
 const A = (title: string, text: string): Collect => ({ title, text });
@@ -133,7 +136,10 @@ export const COLLECTS: Record<string, Collect> = {
   ),
 };
 
-export function getCollect(id: string): Collect {
+export function getCollect(id: string, prayerBook: PrayerBookId = "1928"): Collect {
+  if (prayerBook === "1662") {
+    return COLLECTS_1662[id] ?? COLLECTS[id] ?? COLLECTS_1662["trinity-1"] ?? COLLECTS["trinity-1"]!;
+  }
   return COLLECTS[id] ?? COLLECTS["trinity-1"]!;
 }
 

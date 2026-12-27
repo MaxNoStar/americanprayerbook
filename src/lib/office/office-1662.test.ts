@@ -1,0 +1,750 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { COLLECTS_1662 } from "../../data/collects-1662.ts";
+import { getCollect } from "../../data/collects.ts";
+import lect1871 from "../../data/lectionary-1871.json" with { type: "json" };
+import * as Lit1662 from "../../data/litany-1662.ts";
+import * as L1662 from "../../data/liturgy-1662.ts";
+import { PROPERS_1662 } from "../../data/propers-1662.ts";
+import { afterCollects } from "./after-collects.ts";
+import { FIRST_CHOICES, rubricPrinter, type Block, type OfficeChoices } from "./blocks.ts";
+import { eveOf, HOLY_DAYS_1662, liturgicalDay, officeCollects } from "./calendar.ts";
+import { officeParts } from "./compact-office.ts";
+import { resolveOffice } from "./lectionary.ts";
+import { isAthanasianCreedDay, isBenedictusExcluded } from "./office-1662.ts";
+import { officeDocument } from "./office-document.ts";
+import { formatPsalmRef } from "./scripture.ts";
+import { rubric1662Preset, sanitizeSettings } from "./settings.ts";
+import type { DayOffice, OfficeId, Settings } from "./types.ts";
+
+const on = (y: number, m: number, d: number) => new Date(y, m - 1, d);
+const DAILY_1871 = lect1871 as Record<string, DayOffice>;
+
+function flatten(blocks: readonly Block[]): Block[] {
+  const out: Block[] = [];
+  for (const b of blocks) {
+    out.push(b);
+    if (b.kind === "section") out.push(...flatten(b.blocks));
+  }
+  return out;
+}
+
+const words = (text: string, n: number) => {
+  const all = text.split(/\s+/);
+  return all.length > n ? `${all.slice(0, n).join(" ")}…` : text;
+};
+
+const count = (rows: readonly unknown[]) => (rows.length > 1 ? ` (${rows.length})` : "");
+
+function line(block: Block): string[] {
+  switch (block.kind) {
+    case "section":
+      return [...(block.id ? [`#${block.id}`] : []), ...block.blocks.flatMap(line)];
+    case "rubric":
+      return [`¶ ${words(block.text, 5)}`];
+    case "said":
+      return [`  ${words(block.text, 3)}`];
+    case "dialogue":
+      return [`V: ${words(block.rows[0]!.min, 5)}${count(block.rows)}`];
+    case "petitions":
+      return [`V: ${words(block.rows[0]!.v, 5)}${count(block.rows)}`];
+    case "turns":
+    case "verses":
+      return [`  ${words(block.lines[0]!, 3)}${count(block.lines)}`];
+    case "canticle":
+      return [`Canticle: ${block.title}${block.gloria ? ", with the Gloria Patri" : ""}`];
+    case "collects":
+      return block.collects.map((c) => `Collect: ${c.title}`);
+    case "bracketed":
+      return [`  ${words(block.prayer.before, 3)} [${block.names || "*"}]`];
+    case "hymn":
+      return [`Hymn ${block.hymn.n}${block.rubric ? `: ${block.rubric}` : ""}`];
+    case "choice":
+      return [`<${block.options.map((o) => (o.id === block.value ? o.id.toUpperCase() : o.id)).join(" ")}>`];
+    case "psalms":
+      return [`Psalms: ${block.psalms.map(formatPsalmRef).join("; ")}`];
+    case "lesson":
+      return [`${block.heading}: ${block.reference}`];
+    case "reading":
+      return [`Reading: ${block.id} (${block.why})`];
+    default:
+      return [`${block.kind === "heading" ? "" : `${block.kind}: `}${words(block.text, 5)}`];
+  }
+}
+
+function doc1662(
+  date: Date,
+  id: OfficeId,
+  settings: Partial<Settings> = {},
+  choices: Partial<OfficeChoices> = {},
+) {
+  return officeDocument(
+    date,
+    id,
+    { ...sanitizeSettings({}), ...rubric1662Preset("1662"), ...settings },
+    { ...FIRST_CHOICES, ...choices },
+  );
+}
+
+const outline1662 = (...args: Parameters<typeof doc1662>) => doc1662(...args).blocks.flatMap(line);
+
+// Wednesday 2 December 2026: feria in Advent I, Day 2 of the 30-day psalter.
+const FERIA = on(2026, 12, 2);
+const ASH_WEDNESDAY = on(2027, 2, 10);
+const GOOD_FRIDAY = on(2027, 3, 26);
+const EASTER = on(2027, 3, 28);
+
+test("1662 Morning Prayer on a feria emits the full historic 1662 order", () => {
+  const doc = doc1662(FERIA, "mp");
+  const flat = flatten(doc.blocks);
+
+  assert.deepEqual(doc.blocks.flatMap(line), [
+    "title: The Order for Morning Prayer",
+    "¶ At the beginning of Morning…",
+    "  When the wicked…",
+    "source: Ezek. xviii. 27.",
+    "¶ Then shall the Minister say,",
+    "  DEARLY beloved brethren,…",
+    "¶ A general Confession to be…",
+    "  ALMIGHTY and most…",
+    "¶ The Absolution, or Remission of…",
+    "  ALMIGHTY God, the…",
+    "¶ The people shall answer here,…",
+    "¶ Then the Minister shall kneel,…",
+    "  OUR Father, which…",
+    "¶ Then likewise he shall say,",
+    "V: O Lord, open thou our… (2)",
+    "¶ Here all standing up, the…",
+    "V: Glory be to the Father,… (2)",
+    "¶ Then shall be said or…",
+    "Canticle: Venite, exultemus Domino, with the Gloria Patri",
+    "¶ Then shall follow the Psalms…",
+    "Psalms: Psalm 9; Psalm 10; Psalm 11",
+    "¶ Then shall be read distinctly…",
+    "The First Lesson: Isaiah 16",
+    "<TE-DEUM benedicite>",
+    "Canticle: Te Deum laudamus",
+    "The Second Lesson: Acts 3",
+    "<BENEDICTUS jubilate>",
+    "Canticle: Benedictus, with the Gloria Patri",
+    "¶ Then shall be sung or…",
+    "  I BELIEVE in…",
+    "¶ And after that, these Prayers…",
+    "V: The Lord be with you.",
+    "bidding: Let us pray.",
+    "  Lord, have mercy… (3)",
+    "¶ Then the Minister, Clerks, and…",
+    "  OUR Father, which…",
+    "¶ Then the Priest standing up…",
+    "V: O Lord, shew thy mercy… (6)",
+    "¶ Then shall follow three Collects;…",
+    "#prayers",
+    "The Collect of the Day",
+    "Collect: The First Sunday in Advent",
+    "The Second Collect, for Peace",
+    "  O GOD, who…",
+    "The Third Collect, for Grace",
+    "  O LORD, our…",
+    "¶ In Quires and Places where…",
+    "¶ Then these five Prayers following…",
+    "<PRAYERS litany>",
+    "A Prayer for The President…",
+    "<RULER governor>",
+    "  O LORD, our…",
+    "A Prayer for Congress",
+    "  MOST gracious God,…",
+    "A Prayer for the Clergy…",
+    "  ALMIGHTY and everlasting…",
+    "A Collect or Prayer for…",
+    "  O GOD, the… [*]",
+    "note: This to be said when…",
+    "A General Thanksgiving",
+    "  ALMIGHTY God, Father… [*]",
+    "note: This to be said when…",
+    "A Prayer of St. Chrysostom",
+    "  ALMIGHTY God, who…",
+    "2 Cor. xiii.",
+    "  THE grace of…",
+    "end: Here endeth the Order of…",
+  ]);
+
+  // First Lord's Prayer has the doxology; second (after the Lesser Litany) does not.
+  const lordsPrayers = flat.filter(
+    (b): b is Extract<Block, { kind: "said" }> => b.kind === "said" && b.text.startsWith("OUR Father, which"),
+  );
+  assert.equal(lordsPrayers.length, 2);
+  assert.match(lordsPrayers[0]!.text, /For thine is the kingdom/);
+  assert.doesNotMatch(lordsPrayers[1]!.text, /For thine is the kingdom/);
+
+  // 1662 authentic wording spot checks.
+  const saidTexts = flat
+    .filter((b): b is Extract<Block, { kind: "said" }> => b.kind === "said")
+    .map((b) => b.text)
+    .join("\n");
+  assert.match(saidTexts, /dissemble nor cloke/);
+  assert.match(saidTexts, /Christ Jesu our Lord/);
+  assert.match(saidTexts, /holy Catholick Church/);
+  assert.equal(
+    flat.some((b) => b.kind === "dialogue" && b.rows.some((r) => r.min === "O God, make speed to save us.")),
+    true,
+  );
+  // Venite has all 11 verses of Coverdale Psalm 95.
+  const venite = flat.find(
+    (b): b is Extract<Block, { kind: "canticle" }> => b.kind === "canticle" && b.title === "Venite, exultemus Domino",
+  );
+  assert.equal(venite?.lines.length, 11);
+  assert.equal(venite?.gloria, true);
+  // No Nicene Creed choice in 1662.
+  assert.ok(!flat.some((b) => b.kind === "choice" && b.name === "creed"));
+});
+
+test("1662 Evening Prayer omits Venite, Gloria in excelsis, and Litany/Penitential choice", () => {
+  const doc = doc1662(FERIA, "ep");
+  const flat = flatten(doc.blocks);
+  const lines = doc.blocks.flatMap(line);
+
+  assert.equal(lines[0], "title: The Order for Evening Prayer");
+  assert.equal(lines.at(-1), "end: Here endeth the Order of…");
+  assert.ok(!flat.some((b) => b.kind === "canticle" && b.title === "Venite, exultemus Domino"));
+  assert.ok(!flat.some((b) => b.kind === "canticle" && b.title === "Gloria in excelsis"));
+  assert.ok(!flat.some((b) => b.kind === "choice" && b.name === "afterCollects"));
+  assert.ok(!flat.some((b) => b.kind === "choice" && b.name === "creed"));
+  assert.ok(!flat.some((b) => b.kind === "choice" && b.name === "creed1662"));
+  assert.ok(!flat.some((b) => b.kind === "choice" && b.name === "president"));
+  assert.ok(lines.includes("<MAGNIFICAT cantate>"));
+  assert.ok(lines.includes("<NUNC deus>"));
+  assert.ok(lines.includes("The Second Collect at Evening…"));
+  assert.ok(lines.includes("The Third Collect, for Aid…"));
+  assert.ok(lines.includes("A Prayer for Congress"));
+  assert.ok(lines.includes("2 Cor. xiii."));
+});
+
+test("1662 always uses the full office layout regardless of compactOffice or extraPrayers", () => {
+  const overrides = sanitizeSettings({
+    prayerBook: "1662",
+    compactOffice: true,
+    compactClose: "prayers",
+    extraPrayers: false,
+    hymns: false,
+    devotionalKalendar: false,
+    marianAnthems: false,
+  });
+  for (const office of ["mp", "ep"] as const) {
+    const p = officeParts(office, overrides);
+    assert.equal(p.compact, false);
+    assert.equal(p.penitence, true);
+    assert.equal(p.longExhortation, true);
+    assert.equal(p.passToVersicles, false);
+    assert.equal(p.openingLordsPrayer, true);
+    assert.equal(p.prayersLordsPrayer, true);
+    assert.equal(p.antiphon, false);
+    assert.equal(p.psalmLimit, null);
+    assert.equal(p.gloriaInExcelsis, false);
+    assert.equal(p.singleLesson, false);
+    assert.equal(p.afterCollects, true);
+    assert.equal(p.reflection, false);
+    assert.equal(p.closingPrayers, false);
+
+    const lines = outline1662(FERIA, office, { compactOffice: true, extraPrayers: false });
+    assert.ok(lines.includes("  DEARLY beloved brethren,…"));
+    assert.ok(lines.includes("  ALMIGHTY and most…"));
+    assert.ok(!lines.includes("#reflection"));
+  }
+});
+
+test("1662 lay reader replaces Absolution (omitting post-Absolution Amen rubric) and Salutation", () => {
+  const flat = flatten(doc1662(FERIA, "mp", { layReader: true }).blocks);
+  assert.ok(flat.some((b) => b.kind === "said" && b.text.startsWith("GRANT, we beseech thee, merciful Lord")));
+  assert.ok(!flat.some((b) => b.kind === "rubric" && b.text === L1662.RUBRICS_1662.postAbsolutionAmen));
+  assert.ok(
+    flat.some(
+      (b) => b.kind === "dialogue" && b.rows.some((r) => r.min === "O Lord, hear our prayer."),
+    ),
+  );
+  assert.ok(!flat.some((b) => b.kind === "dialogue" && b.rows.some((r) => r.min === "The Lord be with you.")));
+});
+
+test("hiding rubrics in 1662 removes rubrics, notes, and hymn rubrics, and nothing else", () => {
+  for (const date of [FERIA, on(2026, 12, 19), on(2026, 12, 25), ASH_WEDNESDAY, EASTER]) {
+    for (const id of ["mp", "ep"] as const) {
+      for (const after of ["prayers", "litany"] as const) {
+        const shown = outline1662(date, id, { marianAnthems: true, hymns: true, afterCollects: after });
+        const hidden = outline1662(date, id, {
+          marianAnthems: true,
+          hymns: true,
+          afterCollects: after,
+          showRubrics: false,
+        });
+        assert.deepEqual(
+          hidden,
+          shown.filter((l) => !/^(¶|note:) /.test(l)).map((l) => l.replace(/^(Hymn \w+): .*/, "$1")),
+          `${date.toDateString()} ${id} ${after}`,
+        );
+      }
+    }
+  }
+});
+
+test("1662 Benedicite ends with Ananias, Azarias, and Misael and keeps Gloria Patri", () => {
+  const flat = flatten(doc1662(FERIA, "mp", {}, { mpCanticle: "benedicite" }).blocks);
+  const benedicite = flat.find(
+    (b): b is Extract<Block, { kind: "canticle" }> => b.kind === "canticle" && b.title === "Benedicite, omnia opera",
+  );
+  assert.ok(benedicite);
+  assert.equal(benedicite.lines.length, 32);
+  assert.equal(benedicite.gloria, true);
+  assert.match(benedicite.lines.at(-1)!, /O Ananias, Azarias, and Misael/);
+});
+
+test("all 13 Athanasian Creed days are appointed at 1662 Morning Prayer only, never at Evening Prayer or weekdays", () => {
+  // In civil year 2026, none of the 9 fixed Athanasian feasts collide with a Sunday,
+  // Ash Wednesday, or Holy Week, so all 13 feasts are kept.
+  const expected2026 = [
+    "2026-01-06", // Epiphany
+    "2026-02-24", // St. Matthias
+    "2026-04-05", // Easter Day
+    "2026-05-14", // Ascension Day
+    "2026-05-24", // Whitsunday
+    "2026-05-31", // Trinity Sunday
+    "2026-06-24", // St. John Baptist
+    "2026-07-25", // St. James
+    "2026-08-24", // St. Bartholomew
+    "2026-09-21", // St. Matthew
+    "2026-10-28", // SS. Simon and Jude
+    "2026-11-30", // St. Andrew
+    "2026-12-25", // Christmas Day
+  ];
+  const found2026: string[] = [];
+  for (let d = on(2026, 1, 1); d < on(2027, 1, 1); d.setDate(d.getDate() + 1)) {
+    const day = liturgicalDay(d, "1662");
+    if (isAthanasianCreedDay(day)) found2026.push(day.date);
+  }
+  assert.deepEqual(found2026, expected2026);
+
+  // Every appointed day renders Quicunque Vult (42 verses) at MP by default, allows switching to Apostles',
+  // and NEVER renders Quicunque Vult at EP.
+  for (const iso of expected2026) {
+    const [y, m, d] = iso.split("-").map(Number);
+    const date = on(y!, m!, d!);
+    const mpFlat = flatten(doc1662(date, "mp").blocks);
+    assert.ok(mpFlat.some((b) => b.kind === "rubric" && b.text === L1662.RUBRICS_1662.athanasianCreed), iso);
+    assert.ok(
+      mpFlat.some((b) => b.kind === "choice" && b.name === "creed1662" && b.value === "athanasian"),
+      iso,
+    );
+    assert.ok(mpFlat.some((b) => b.kind === "heading" && b.text === "The Creed of Saint Athanasius"), iso);
+    assert.ok(mpFlat.some((b) => b.kind === "subtitle" && b.text === "Quicunque Vult"), iso);
+    const verses = mpFlat.find((b): b is Extract<Block, { kind: "verses" }> => b.kind === "verses");
+    assert.equal(verses?.lines.length, 42, iso);
+
+    // Switching the ephemeral choice to "apostles" renders the 1662 Apostles' Creed.
+    const mpApostles = flatten(doc1662(date, "mp", {}, { creed1662: "apostles" }).blocks);
+    assert.ok(
+      mpApostles.some((b) => b.kind === "said" && b.text === L1662.APOSTLES_CREED_1662),
+      `${iso} switched to apostles`,
+    );
+    assert.ok(!mpApostles.some((b) => b.kind === "verses"), `${iso} no verses when apostles selected`);
+
+    // Evening Prayer NEVER says the Athanasian Creed.
+    const epFlat = flatten(doc1662(date, "ep").blocks);
+    assert.ok(!epFlat.some((b) => b.kind === "choice" && b.name === "creed1662"), `${iso} ep`);
+    assert.ok(!epFlat.some((b) => b.kind === "verses"), `${iso} ep verses`);
+    assert.ok(epFlat.some((b) => b.kind === "said" && b.text === L1662.APOSTLES_CREED_1662), `${iso} ep`);
+  }
+
+  // Negative checks: weekdays in Easter, Ascension, Whitsun, Trinity, Christmas, and Epiphany weeks,
+  // plus non-appointed red-letter feasts (Purification, Annunciation, All Saints).
+  const nonAthanasian = [
+    on(2027, 3, 29), // Easter Monday
+    on(2027, 3, 30), // Easter Tuesday
+    on(2027, 3, 31), // Easter Wednesday
+    on(2027, 5, 7), // Friday after Ascension
+    on(2027, 5, 8), // Saturday after Ascension
+    on(2027, 5, 17), // Whit Monday
+    on(2027, 5, 18), // Whit Tuesday
+    on(2027, 5, 24), // Monday after Trinity
+    on(2026, 12, 26), // St. Stephen (Christmas octave)
+    on(2026, 12, 29), // Christmas weekday
+    on(2027, 1, 7), // Epiphany weekday
+    on(2027, 2, 2), // Purification
+    on(2026, 3, 25), // Annunciation
+    on(2027, 11, 1), // All Saints
+  ];
+  for (const date of nonAthanasian) {
+    assert.equal(isAthanasianCreedDay(liturgicalDay(date, "1662")), false, date.toDateString());
+    const flat = flatten(doc1662(date, "mp").blocks);
+    assert.ok(!flat.some((b) => b.kind === "choice" && b.name === "creed1662"), date.toDateString());
+  }
+});
+
+test("US vs Royal state prayers switch suffrages, Five Prayers, and 1662 Litany", () => {
+  // US civil prayers (default)
+  const usMp = flatten(doc1662(FERIA, "mp", { statePrayers: "us" }).blocks);
+  assert.ok(
+    usMp.some((b) => b.kind === "dialogue" && b.rows.some((r) => r.min === "O Lord, save the State.")),
+  );
+  assert.ok(usMp.some((b) => b.kind === "heading" && b.text === "A Prayer for Congress"));
+  assert.ok(!usMp.some((b) => b.kind === "heading" && b.text.includes("King")));
+
+  const usLitany = flatten(doc1662(FERIA, "mp", { statePrayers: "us", afterCollects: "litany" }).blocks);
+  const usPetitions = usLitany
+    .filter((b): b is Extract<Block, { kind: "petitions" }> => b.kind === "petitions")
+    .flatMap((b) => b.rows.map((r) => r.v))
+    .join("\n");
+  assert.equal(Lit1662.litanyIntercessions1662("us").length, 17);
+  assert.match(usPetitions, /The President of the United States/);
+  assert.match(usPetitions, /Christian Rulers and Magistrates/);
+  assert.doesNotMatch(usPetitions, /King CHARLES/);
+  assert.ok(usLitany.some((b) => b.kind === "heading" && b.text === "A Prayer of St. Chrysostom"));
+
+  // Historic 1662 Restoration Royal prayers
+  const royalMp = flatten(doc1662(FERIA, "mp", { statePrayers: "royal" }).blocks);
+  assert.ok(
+    royalMp.some((b) => b.kind === "dialogue" && b.rows.some((r) => r.min === "O Lord, save the King.")),
+  );
+  assert.ok(royalMp.some((b) => b.kind === "heading" && b.text === "A Prayer for the King’s Majesty"));
+  assert.ok(royalMp.some((b) => b.kind === "heading" && b.text === "A Prayer for the Royal Family"));
+  assert.ok(royalMp.some((b) => b.kind === "said" && b.text.includes("King CHARLES")));
+  assert.ok(royalMp.some((b) => b.kind === "said" && b.text.includes("Queen Catherine")));
+  assert.ok(!royalMp.some((b) => b.kind === "heading" && b.text === "A Prayer for Congress"));
+  assert.ok(!royalMp.some((b) => b.kind === "choice" && b.name === "president"));
+
+  const royalLitany = flatten(
+    doc1662(FERIA, "mp", { statePrayers: "royal", afterCollects: "litany" }).blocks,
+  );
+  const royalPetitions = royalLitany
+    .filter((b): b is Extract<Block, { kind: "petitions" }> => b.kind === "petitions")
+    .flatMap((b) => b.rows.map((r) => r.v))
+    .join("\n");
+  assert.equal(Lit1662.litanyIntercessions1662("royal").length, 21);
+  assert.match(royalPetitions, /CHARLES our most gracious King and Governour/);
+  assert.match(royalPetitions, /Queen Catherine, Mary the Queen-Mother, James Duke of York/);
+  assert.match(royalPetitions, /Lords of the Council/);
+  assert.doesNotMatch(royalPetitions, /President/);
+
+  // Prayer lists populate 1662 bracketed prayers and suppress asterisked notes.
+  const listed = flatten(
+    doc1662(FERIA, "mp", { intercessions: ["Anna", "John"], thanksgivings: ["the harvest"] }).blocks,
+  );
+  const bracketed = listed.filter(
+    (b): b is Extract<Block, { kind: "bracketed" }> => b.kind === "bracketed",
+  );
+  assert.deepEqual(
+    bracketed.map((b) => b.names),
+    ["Anna and John", "the harvest"],
+  );
+  assert.ok(!listed.some((b) => b.kind === "note"));
+});
+
+test("Day 19 Venite & Cantate, Day 12 Deus, Easter Anthems, and Ash Wednesday / Good Friday Venite", () => {
+  // Easter Day: Easter Anthems (8 vv., with Gloria Patri) replace Venite.
+  for (const easterDate of [EASTER, on(2076, 4, 19)]) {
+    const flat = flatten(doc1662(easterDate, "mp").blocks);
+    const anthem = flat.find(
+      (b): b is Extract<Block, { kind: "canticle" }> => b.kind === "canticle" && b.title === "Easter Anthems",
+    );
+    assert.ok(anthem, easterDate.toDateString());
+    assert.equal(anthem.lines.length, 8);
+    assert.equal(anthem.gloria, true);
+    assert.match(anthem.lines[1]!, /^Not with the old leaven/);
+    assert.ok(!flat.some((b) => b.kind === "canticle" && b.title === "Venite, exultemus Domino"));
+  }
+
+  // Ordinary 19th with 30-day psalter: Venite omitted at MP, Cantate excluded at EP.
+  const day19Mp = flatten(doc1662(on(2026, 12, 19), "mp").blocks);
+  assert.ok(day19Mp.some((b) => b.kind === "rubric" && b.text === L1662.RUBRICS_1662.venite19th));
+  assert.ok(!day19Mp.some((b) => b.kind === "canticle" && b.title === "Venite, exultemus Domino"));
+
+  const day19Ep = flatten(doc1662(on(2026, 12, 19), "ep", {}, { epCanticle: "cantate" }).blocks);
+  assert.ok(day19Ep.some((b) => b.kind === "rubric" && b.text === L1662.RUBRICS_1662.cantateExcluded));
+  assert.ok(!day19Ep.some((b) => b.kind === "choice" && b.name === "epCanticle"));
+  assert.ok(day19Ep.some((b) => b.kind === "canticle" && b.title === "Magnificat"));
+
+  // With 1928 psalter on the 19th, Venite and Cantate are not omitted by the 30-day rule.
+  const day19LectPs = flatten(doc1662(on(2026, 12, 19), "mp", { psalter: "1928" }).blocks);
+  assert.ok(day19LectPs.some((b) => b.kind === "canticle" && b.title === "Venite, exultemus Domino"));
+
+  // Whitsunday on May 19, 2024: Proper Psalms replace 95/98, so Venite & Cantate are kept when useProperPsalms is on,
+  // and omitted when useProperPsalms is off.
+  const whit19Proper = flatten(doc1662(on(2024, 5, 19), "mp", { useProperPsalms: true }).blocks);
+  assert.ok(whit19Proper.some((b) => b.kind === "canticle" && b.title === "Venite, exultemus Domino"));
+  const whit19Plain = flatten(doc1662(on(2024, 5, 19), "mp", { useProperPsalms: false }).blocks);
+  assert.ok(!whit19Plain.some((b) => b.kind === "canticle" && b.title === "Venite, exultemus Domino"));
+
+  // Ordinary 12th with 30-day psalter: Deus misereatur excluded at EP.
+  const day12Ep = flatten(doc1662(on(2026, 12, 12), "ep", {}, { epGospelCanticle: "deus" }).blocks);
+  assert.ok(day12Ep.some((b) => b.kind === "rubric" && b.text === L1662.RUBRICS_1662.deusExcluded));
+  assert.ok(!day12Ep.some((b) => b.kind === "choice" && b.name === "epGospelCanticle"));
+  assert.ok(day12Ep.some((b) => b.kind === "canticle" && b.title === "Nunc dimittis"));
+
+  // Ash Wednesday and Good Friday keep the Venite in 1662 (unlike 1928), and Ash Wed MP notes Commination.
+  for (const date of [ASH_WEDNESDAY, GOOD_FRIDAY]) {
+    const flat = flatten(doc1662(date, "mp").blocks);
+    assert.ok(
+      flat.some((b) => b.kind === "canticle" && b.title === "Venite, exultemus Domino"),
+      date.toDateString(),
+    );
+  }
+  for (const after of ["prayers", "litany"] as const) {
+    const ashMp = flatten(doc1662(ASH_WEDNESDAY, "mp", { afterCollects: after }).blocks);
+    assert.ok(
+      ashMp.some((b) => b.kind === "rubric" && b.text === L1662.RUBRICS_1662.ashWednesdayCommination),
+      `Ash Wed MP (${after})`,
+    );
+  }
+  const ashEp = flatten(doc1662(ASH_WEDNESDAY, "ep").blocks);
+  assert.ok(!ashEp.some((b) => b.kind === "rubric" && b.text === L1662.RUBRICS_1662.ashWednesdayCommination));
+
+  // No Venite antiphons and no Thanksgiving canticle in 1662.
+  for (const date of [on(2026, 12, 25), on(2026, 11, 26), on(2027, 5, 16)]) {
+    const flat = flatten(doc1662(date, "mp").blocks);
+    assert.ok(!flat.some((b) => b.kind === "antiphon"), date.toDateString());
+    assert.ok(
+      flat.some((b) => b.kind === "canticle" && b.title === "Venite, exultemus Domino"),
+      date.toDateString(),
+    );
+  }
+});
+
+test("Benedictus is excluded on St. John Baptist’s Day and whenever Luke 1:68–79 is the Second Lesson", () => {
+  const feriaDay = liturgicalDay(FERIA, "1662");
+  assert.equal(isBenedictusExcluded(feriaDay, "Luke 1"), true);
+  assert.equal(isBenedictusExcluded(feriaDay, "Luke 1:39-80"), true);
+  assert.equal(isBenedictusExcluded(feriaDay, "Luke 1:46-80"), true);
+  assert.equal(isBenedictusExcluded(feriaDay, "Luke 1:67-80"), true);
+  assert.equal(isBenedictusExcluded(feriaDay, "Luke 1:68-79"), true);
+  assert.equal(isBenedictusExcluded(feriaDay, "Luke 1:1-38"), false);
+  assert.equal(isBenedictusExcluded(feriaDay, "Luke 1:57-66"), false);
+  assert.equal(isBenedictusExcluded(feriaDay, "Luke 2:1-14"), false);
+  assert.equal(isBenedictusExcluded(feriaDay, "Matthew 3"), false);
+
+  // St. John Baptist's Day (Wed 24 June 2026): excluded even though MP2 is Matthew 3.
+  const baptist = flatten(doc1662(on(2026, 6, 24), "mp").blocks);
+  assert.ok(baptist.some((b) => b.kind === "rubric" && b.text === L1662.RUBRICS_1662.benedictusExcluded));
+  assert.ok(!baptist.some((b) => b.kind === "choice" && b.name === "mpGospelCanticle"));
+  assert.ok(baptist.some((b) => b.kind === "canticle" && b.title === "Jubilate Deo"));
+
+  // 1662 lectionary: Feb 18 (Luke 1:39-80), Jun 17 (Luke 1), Oct 15 (Luke 1:39-80) exclude Benedictus.
+  for (const date of [on(2026, 2, 18), on(2026, 6, 17), on(2026, 10, 15)]) {
+    const flat = flatten(doc1662(date, "mp").blocks);
+    assert.ok(
+      flat.some((b) => b.kind === "rubric" && b.text === L1662.RUBRICS_1662.benedictusExcluded),
+      date.toDateString(),
+    );
+    assert.ok(!flat.some((b) => b.kind === "choice" && b.name === "mpGospelCanticle"), date.toDateString());
+    assert.ok(flat.some((b) => b.kind === "canticle" && b.title === "Jubilate Deo"), date.toDateString());
+  }
+
+  // 1662 lectionary: Feb 17 & Oct 14 (Luke 1:1-38) do NOT exclude Benedictus.
+  for (const date of [on(2026, 2, 17), on(2026, 10, 14)]) {
+    const flat = flatten(doc1662(date, "mp").blocks);
+    assert.ok(flat.some((b) => b.kind === "choice" && b.name === "mpGospelCanticle"), date.toDateString());
+  }
+
+  // 1871 lectionary: Mar 25 (Luke 1:46-80 on Annunciation) excludes Benedictus.
+  const mar25 = flatten(doc1662(on(2026, 3, 25), "mp", { lectionary: "1871" }).blocks);
+  assert.ok(mar25.some((b) => b.kind === "rubric" && b.text === L1662.RUBRICS_1662.benedictusExcluded));
+});
+
+test("1662 collects, repetition rules, Ember Week prayers, 16-vigil eves & fasts, and concurrence", () => {
+  // 84 authentic 1662 collects, 24 fixed red-letter feasts (no Transfiguration).
+  assert.equal(Object.keys(COLLECTS_1662).length, 84);
+  assert.equal(HOLY_DAYS_1662.length, 24);
+  assert.ok(!HOLY_DAYS_1662.some((h) => h.id === "transfiguration"));
+  assert.equal(getCollect("next-before-advent", "1662").title, "The Twenty-fifth Sunday after Trinity");
+  assert.match(getCollect("advent-4", "1662").text, /through the satisfaction of thy Son/);
+  assert.match(getCollect("good-friday-3", "1662").text, /Jews, Turks, Infidels, and Hereticks/);
+
+  // Christmas repeat ends Dec 31 (NOT Jan 1); Circumcision serves Jan 2–5 including 2nd Sunday after Christmas.
+  assert.deepEqual(liturgicalDay(on(2026, 12, 26), "1662").collects, ["stephen", "christmas"]);
+  assert.deepEqual(liturgicalDay(on(2027, 1, 1), "1662").collects, ["circumcision"]);
+  assert.deepEqual(liturgicalDay(on(2028, 1, 2), "1662").collects, ["circumcision"]);
+  assert.equal(liturgicalDay(on(2028, 1, 2), "1662").weekKey, "christmas-2");
+
+  // Ash Wednesday repeats through Easter Even (including Holy Week), and Holy Mon–Thu use palm-sunday.
+  assert.deepEqual(liturgicalDay(on(2027, 3, 22), "1662").collects, ["palm-sunday", "ash-wednesday"]);
+  assert.deepEqual(liturgicalDay(on(2027, 3, 26), "1662").collects, [
+    "good-friday",
+    "good-friday-2",
+    "good-friday-3",
+    "ash-wednesday",
+  ]);
+  assert.deepEqual(liturgicalDay(on(2027, 3, 27), "1662").collects, ["easter-even", "ash-wednesday"]);
+
+  // Easter Mon/Tue use easter; Whit Mon/Tue use whitsunday; no Epiphany/All Saints octave repeats.
+  assert.deepEqual(liturgicalDay(on(2027, 3, 29), "1662").collects, ["easter"]);
+  assert.deepEqual(liturgicalDay(on(2027, 5, 17), "1662").collects, ["whitsunday"]);
+  assert.deepEqual(liturgicalDay(on(2027, 1, 11), "1662").collects, ["epiphany-1"]);
+  assert.deepEqual(liturgicalDay(on(2027, 11, 3), "1662").collects, ["trinity-23"]);
+
+  // No Transfiguration, Independence Day, or Thanksgiving Day in 1662.
+  assert.equal(liturgicalDay(on(2026, 8, 6), "1662").holyDay, null);
+  assert.equal(liturgicalDay(on(2026, 7, 4), "1662").sundayName, "The Fourth Sunday after Trinity");
+  assert.equal(liturgicalDay(on(2026, 11, 26), "1662").collectId, "next-before-advent");
+
+  // Concurrence without transfer: St. Andrew on Advent I (2025-11-30) and Annunciation on Maundy Thu (2027-03-25) yield.
+  assert.equal(liturgicalDay(on(2025, 11, 30), "1662").holyDay, null);
+  assert.equal(liturgicalDay(on(2025, 12, 1), "1662").holyDay, null);
+  assert.equal(liturgicalDay(on(2027, 3, 25), "1662").holyDay, null);
+  assert.equal(liturgicalDay(on(2027, 4, 5), "1662").holyDay, null);
+
+  // Ember Days in 1662 keep Sunday's collect and emit both Ember Week prayers in afterCollects.
+  const emberWed = on(2027, 2, 17);
+  assert.equal(liturgicalDay(emberWed, "1662").isEmberDay, true);
+  assert.deepEqual(liturgicalDay(emberWed, "1662").collects, ["lent-1", "ash-wednesday"]);
+  for (const office of ["mp", "ep"] as const) {
+    const flat = flatten(doc1662(emberWed, office).blocks);
+    assert.ok(flat.some((b) => b.kind === "rubric" && b.text === L1662.RUBRICS_1662.emberWeeks), office);
+    assert.ok(flat.some((b) => b.kind === "heading" && b.text === "In the Ember Weeks"), office);
+    assert.ok(flat.some((b) => b.kind === "heading" && b.text === "Or this"), office);
+  }
+  assert.ok(!flatten(doc1662(FERIA, "mp").blocks).some((b) => b.kind === "heading" && b.text === "In the Ember Weeks"));
+
+  // 1662 Vigils & Fasts: Christmas Day alone exempt among Fridays; Rogation fasts; Monday feast shifts vigil to Saturday.
+  assert.equal(liturgicalDay(on(2026, 12, 25), "1662").isFast, false, "Christmas Friday does not fast");
+  assert.equal(liturgicalDay(on(2027, 1, 1), "1662").isFast, true, "Circumcision Friday fasts in 1662");
+  assert.equal(liturgicalDay(on(2027, 5, 3), "1662").isFast, true, "Rogation Monday fasts in 1662");
+  assert.equal(liturgicalDay(on(2026, 12, 24), "1662").isFast, true, "Christmas Eve vigil fasts");
+  assert.equal(liturgicalDay(on(2027, 10, 30), "1662").isFast, true, "Monday All Saints shifts vigil to Saturday");
+  assert.equal(liturgicalDay(on(2027, 10, 31), "1662").isFast, false, "Sunday never fasts");
+
+  // 1662 Eve collects: Sundays and the 16 vigil feasts only (NOT St. Michael, NOT Epiphany).
+  assert.equal(eveOf(on(2026, 12, 24), "1662")?.holyDay?.id, "christmas");
+  assert.equal(eveOf(on(2026, 10, 27), "1662")?.holyDay?.id, "simon-jude");
+  assert.equal(eveOf(on(2027, 10, 31), "1662")?.holyDay?.id, "all-saints");
+  assert.equal(eveOf(on(2026, 9, 28), "1662"), null, "St. Michael has no vigil in 1662");
+  assert.equal(eveOf(on(2027, 1, 5), "1662"), null, "Epiphany has no vigil in 1662");
+  assert.deepEqual(officeCollects(on(2026, 12, 24), "ep", "1662").collects, ["christmas"]);
+});
+
+test("propers-1662 and 1871 table fixes resolve accurately", () => {
+  assert.equal(PROPERS_1662["all-saints"]!.mp.second, "Hebrews 11:33-12:6");
+  assert.equal(DAILY_1871["01-01"]!.mp.first, "Genesis 17:9-27");
+  assert.equal(DAILY_1871["12-21"]!.mp.second, "John 20:19-24");
+
+  const s1662 = { ...sanitizeSettings({}), ...rubric1662Preset("1662") };
+  // 25th Sunday after Trinity (2026-11-22), 26th (2035-11-18), 27th (2035-11-25), 2nd after Christmas (2028-01-02).
+  assert.equal(resolveOffice(on(2026, 11, 22), "mp", s1662).first, "Proverbs 15");
+  assert.equal(resolveOffice(on(2026, 11, 22), "ep", s1662).first, "Proverbs 16");
+  assert.equal(resolveOffice(on(2035, 11, 18), "mp", s1662).first, "Proverbs 17");
+  assert.equal(resolveOffice(on(2035, 11, 18), "ep", s1662).first, "Proverbs 19");
+  assert.equal(resolveOffice(on(2035, 11, 25), "mp", s1662).first, "Isaiah 65");
+  assert.equal(resolveOffice(on(2035, 11, 25), "ep", s1662).first, "Isaiah 66");
+  assert.equal(resolveOffice(on(2028, 1, 2), "mp", s1662).first, "Isaiah 41");
+  assert.equal(resolveOffice(on(2028, 1, 2), "ep", s1662).first, "Isaiah 43");
+
+  // 1871 preset keeps 1871 Fixed Holy Day lessons on their dates while using 1662 Proper Psalms.
+  const s1871 = { ...sanitizeSettings({}), ...rubric1662Preset("1871") };
+  const xmas1871 = resolveOffice(on(2026, 12, 25), "mp", s1871);
+  assert.equal(xmas1871.first, "Isaiah 9:1-8");
+  assert.equal(xmas1871.second, "Luke 2:1-15");
+  assert.deepEqual(
+    xmas1871.psalms.map((p) => p.psalm),
+    [19, 45, 85],
+  );
+});
+
+test("1928-only choices coerce cleanly in 1662 without mutating stored settings", () => {
+  // Canticles: benedictus-es -> te-deum, bonum -> magnificat, benedic -> nunc.
+  const mpCoerced = flatten(doc1662(FERIA, "mp", {}, { mpCanticle: "benedictus-es" }).blocks);
+  assert.ok(mpCoerced.some((b) => b.kind === "choice" && b.name === "mpCanticle" && b.value === "te-deum"));
+  assert.ok(mpCoerced.some((b) => b.kind === "canticle" && b.title === "Te Deum laudamus"));
+
+  const epCoerced = flatten(
+    doc1662(FERIA, "ep", {}, { epCanticle: "bonum", epGospelCanticle: "benedic" }).blocks,
+  );
+  assert.ok(epCoerced.some((b) => b.kind === "choice" && b.name === "epCanticle" && b.value === "magnificat"));
+  assert.ok(epCoerced.some((b) => b.kind === "choice" && b.name === "epGospelCanticle" && b.value === "nunc"));
+
+  // afterCollects: "penitential" -> "prayers", "both" -> "litany" without mutating settings.
+  const penSettings = { ...sanitizeSettings({}), ...rubric1662Preset("1662"), afterCollects: "penitential" as const };
+  const penBlock = afterCollects("mp", penSettings, "ruler", rubricPrinter(true));
+  const penFlat = flatten([penBlock]);
+  assert.equal(penSettings.afterCollects, "penitential");
+  assert.ok(penFlat.some((b) => b.kind === "choice" && b.name === "afterCollects" && b.value === "prayers"));
+  assert.ok(!penFlat.some((b) => b.kind === "section" && b.id === "penitential"));
+
+  const bothSettings = { ...sanitizeSettings({}), ...rubric1662Preset("1662"), afterCollects: "both" as const };
+  const bothBlock = afterCollects("mp", bothSettings, "ruler", rubricPrinter(true));
+  const bothFlat = flatten([bothBlock]);
+  assert.equal(bothSettings.afterCollects, "both");
+  assert.ok(bothFlat.some((b) => b.kind === "choice" && b.name === "afterCollects" && b.value === "litany"));
+  assert.ok(bothFlat.some((b) => b.kind === "section" && b.id === "litany"));
+  assert.ok(!bothFlat.some((b) => b.kind === "section" && b.id === "penitential"));
+
+  // Nicene Creed setting is ignored in 1662.
+  const niceneIgnored = flatten(doc1662(FERIA, "mp", { creed: "nicene" }).blocks);
+  assert.ok(niceneIgnored.some((b) => b.kind === "said" && b.text === L1662.APOSTLES_CREED_1662));
+  assert.ok(!niceneIgnored.some((b) => b.kind === "said" && b.text.includes("one substance")));
+});
+
+test("full-year 1662 sweep preserves order, valid collects, lessons, and psalms", () => {
+  for (const lectionary of ["1662", "1871"] as const) {
+    const preset = rubric1662Preset(lectionary);
+    for (let date = on(2026, 11, 29); date < on(2027, 11, 28); date.setDate(date.getDate() + 1)) {
+      for (const id of ["mp", "ep"] as const) {
+        const doc = doc1662(date, id, preset);
+        const lines = doc.blocks.flatMap(line);
+        const flat = flatten(doc.blocks);
+        const where = `${date.toDateString()} ${id} (${lectionary})`;
+
+        const order = [
+          `title: ${L1662.OFFICE_TITLES_1662[id]}`,
+          "source:",
+          "V: O Lord, open thou our… (2)",
+          "V: Glory be to the Father,… (2)",
+          "Psalms:",
+          "The First Lesson:",
+          "The Second Lesson:",
+          "V: The Lord be with you.",
+          "  Lord, have mercy… (3)",
+          "V: O Lord, shew thy mercy… (6)",
+          "#prayers",
+          "Collect:",
+          id === "mp" ? "The Second Collect, for Peace" : "The Second Collect at Evening…",
+          "A Prayer of St. Chrysostom",
+          "2 Cor. xiii.",
+          "end: Here endeth the Order of…",
+        ];
+        const places = order.map((part) => lines.findIndex((l) => l.startsWith(part)));
+        assert.ok(!places.includes(-1), `${where}: missing ${order[places.indexOf(-1)]}`);
+        assert.deepEqual(places, [...places].sort((a, b) => a - b), where);
+        assert.ok(!lines.some((l) => /undefined|^\s*$/.test(l)), `${where}: empty/undefined line`);
+
+        // Every collect emitted is an authentic 1662 collect.
+        const collectsBlock = flat.find(
+          (b): b is Extract<Block, { kind: "collects" }> => b.kind === "collects",
+        );
+        assert.ok(collectsBlock && collectsBlock.collects.length >= 1, where);
+        for (const c of collectsBlock.collects) {
+          assert.ok(COLLECTS_1662[c.id], `${where}: non-1662 collect ${c.id}`);
+        }
+      }
+    }
+  }
+});
+
+test("1928 defaults and officeDocument output remain unchanged (regression guard)", () => {
+  const defaults = sanitizeSettings({});
+  assert.equal(defaults.prayerBook, "1928");
+  assert.equal(defaults.statePrayers, "us");
+
+  const mp = officeDocument(FERIA, "mp", defaults, FIRST_CHOICES);
+  const ep = officeDocument(FERIA, "ep", defaults, FIRST_CHOICES);
+  const mpFlat = flatten(mp.blocks);
+  const epFlat = flatten(ep.blocks);
+
+  const mpFirst = mpFlat[0];
+  const epFirst = epFlat[0];
+  const mpLast = mpFlat.at(-1);
+  const epLast = epFlat.at(-1);
+  assert.equal(mpFirst?.kind === "title" ? mpFirst.text : "", "Daily Morning Prayer");
+  assert.equal(epFirst?.kind === "title" ? epFirst.text : "", "Daily Evening Prayer");
+  assert.ok(mpFlat.some((b) => b.kind === "choice" && b.name === "creed"));
+  assert.ok(
+    mpFlat.some((b) => b.kind === "choice" && b.name === "afterCollects" && b.options.length === 4),
+  );
+  assert.ok(epFlat.some((b) => b.kind === "canticle" && b.title === "Gloria in excelsis"));
+  assert.equal(mpLast?.kind === "end" ? mpLast.text : "", "Here endeth the Order of Morning Prayer.");
+  assert.equal(epLast?.kind === "end" ? epLast.text : "", "Here endeth the Order of Evening Prayer.");
+});

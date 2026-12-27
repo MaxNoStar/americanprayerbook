@@ -1,3 +1,5 @@
+export type PrayerBookId = "1928" | "1662";
+export type StatePrayersId = "us" | "royal";
 export type Translation = "kjv" | "web";
 export type LectionaryId = "1662" | "1871" | "1928";
 export type PsalterId = "30day" | "1928";
@@ -112,6 +114,8 @@ export type RosaryFinishId = "marble" | "solid" | "wood" | "pearl";
 export type RosaryMetalId = "silver" | "brass";
 
 export type Settings = {
+  /** Which Book of Common Prayer orders the Daily Office. */
+  prayerBook: PrayerBookId;
   translation: Translation;
   lectionary: LectionaryId;
   psalter: PsalterId;
@@ -122,6 +126,8 @@ export type Settings = {
   devotionalKalendar: boolean;
   showRubrics: boolean;
   extraPrayers: boolean;
+  /** State prayers in the 1662 office: for the President, or for the Sovereign and Royal Family. */
+  statePrayers: StatePrayersId;
   /** The seasonal anthem of the Blessed Virgin, after the third collect. */
   marianAnthems: boolean;
   /** A hymn from the 1916 Hymnal, before Benedictus and before Magnificat. */

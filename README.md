@@ -4,7 +4,7 @@
 
 # The Daily Office
 
-**Morning and Evening Prayer from the 1928 American Book of Common Prayer**
+**Morning and Evening Prayer from the 1928 American and 1662 Books of Common Prayer**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-8f2d3a)](LICENSE)
 [![Version](https://img.shields.io/github/package-json/v/MaxNoStar/americanprayerbook?color=6e6458)](package.json)
@@ -16,11 +16,12 @@
 </div>
 
 I made this app for all Anglicans, from Reformed to Anglo-Catholic, so you can
-pray Morning and Evening Prayer from the 1928 American Book of Common Prayer the
-way you actually pray. That's why it offers such a wide range of options: you
-can stick closely to the 1928 rubrics, or bring in Reformation confessions and
-Reformed readings on one side, or saints' days, hymns, Marian anthems,
-Anglo-Catholic readings, and the Rosary on the other.
+pray Morning and Evening Prayer from either the 1928 American or the classic
+1662 Book of Common Prayer the way you actually pray. That's why it offers such
+a wide range of options: you can stick closely to the 1928 or 1662 rubrics, or
+bring in Reformation confessions and Reformed readings on one side, or saints'
+days, hymns, Marian anthems, Anglo-Catholic readings, and the Rosary on the
+other.
 
 It opens straight to the office for the time of day, with the lessons, psalms,
 and collects already in place. Alongside the offices, it carries the full Bible
@@ -113,7 +114,7 @@ once saved the whole library works offline.
 
 | | |
 | --- | --- |
-| **The offices** | Morning and Evening Prayer as the 1928 book orders them, with the Litany, the Penitential Office and a shorter daily form drawn from the 1928 office. |
+| **The offices** | Morning and Evening Prayer from either the 1928 American or classic 1662 Book of Common Prayer (including the Athanasian Creed on its thirteen feasts and a choice of US civil or historic 1662 Royal prayers), with the Litany, the Penitential Office, and a shorter daily form drawn from the 1928 office. |
 | **The lessons** | Three tables: the American lectionary in its revision of 1945, Cranmer's table of 1662, and the revised tables of 1871. |
 | **The psalms** | The thirty-day Psalter in the Coverdale text, or the psalms of the lectionary, with proper psalms on Sundays and holy days. |
 | **The year** | The Church year reckoned for any date, with the red-letter days, the fasts and the Ember Days, and a devotional kalendar of 118 saints' days. |
@@ -137,11 +138,18 @@ away while you're praying, even past midnight. Tap the arrow beside the gear on
 the Office, Bible, Rosary, or Articles pages to roll up the top controls for more
 reading room; each page remembers its state on your device.
 
-Each office is laid out in full with the rubrics in red, and wherever the 1928
-book offers a choice (Te Deum or Benedicite, the Apostles' or Nicene Creed, the
-Prayers or the Litany), you make that choice right in the office itself. On
-Sundays, feasts, Ember Days, and saints' days, the right collects, lessons,
-psalms, and optional hymns from 1916 fall into place automatically.
+Each office is laid out in full with the rubrics in red, and wherever the
+Prayer Book offers a choice (Te Deum or Benedicite, the Apostles' or Nicene
+Creed, the Prayers or the Litany), you make that choice right in the office
+itself. On Sundays, feasts, Ember Days, and saints' days, the right collects,
+lessons, psalms, and optional hymns from 1916 fall into place automatically.
+
+You can switch between the **1928 American** and **1662 Classic** offices in
+Settings. The 1662 office follows the classic order with its own sentences,
+canticles, collects, suffrages, and Litany, appoints the **Athanasian Creed**
+(*Quicunque Vult*) at Morning Prayer on its thirteen feasts, and lets you choose
+between **US civil** prayers (the President and Congress) and the historic
+**1662 Royal** prayers (King Charles and the Royal Family).
 
 <img src="docs/screenshots/canticle-choice.png" width="640" alt="The choice of canticle after the first lesson">
 
@@ -248,11 +256,14 @@ Wiki: [One Word at a Time](https://github.com/MaxNoStar/americanprayerbook/wiki/
 Open Settings from the gear button at the top right. Because this app is made
 for Anglicans across the whole spectrum, from Reformed to Anglo-Catholic, every
 optional addition can be turned on or off to match how you pray. At the top,
-**1928 office defaults** offers two buttons (**Lectionary psalter** and **30-day
-psalter**) that reset your lessons, psalms, and propers to the full 1928 book
-and turn off optional extras while leaving your Bible, Creed, Litany,
-exhortation, rubrics, lay reader setting, and prayer lists untouched. Everything
-stays in your browser alone.
+**Prayer Book** switches between **1928 American** and **1662 Classic** (with a
+**State prayers** choice between **US Civil** and **Royal (1662)** in 1662
+mode), and **office defaults** offers two buttons (**Lectionary psalter** and
+**30-day psalter** for 1928; **1662 lessons** and **1871 lessons** for 1662)
+that reset your tables to that Prayer Book's full office and turn off optional
+extras while leaving your Bible, Creed, Litany, state prayers, exhortation,
+rubrics, lay reader setting, and prayer lists untouched. Everything stays in
+your browser alone.
 
 <img src="docs/screenshots/settings-office.png" width="640" alt="The Office text settings">
 
@@ -398,7 +409,7 @@ All of the content is in the public domain in the United States.
 
 | Text | Source |
 | --- | --- |
-| The Book of Common Prayer, 1928 | Public domain (United States) |
+| The Book of Common Prayer, 1928 and 1662 | Public domain (United States) |
 | The tables of lessons | The American lectionary in its 1945 revision, and the tables of 1662 and 1871 |
 | The Psalter | Coverdale, as printed in the 1928 Prayer Book |
 | King James Version | Public domain |
@@ -424,9 +435,10 @@ Wiki: [The Texts and Their Sources](https://github.com/MaxNoStar/americanprayerb
 ## About this book
 
 I built this app so Anglicans across the whole tradition, from Reformed to
-Anglo-Catholic, could share one reliable companion to the 1928 Prayer Book. This
-is an independent book of devotion, not an official publication of any church or
-denomination. It is offered freely and as is, without warranty of any kind.
+Anglo-Catholic, could share one reliable companion to the 1928 and 1662 Books
+of Common Prayer. This is an independent book of devotion, not an official
+publication of any church or denomination. It is offered freely and as is,
+without warranty of any kind.
 
 ## Credits and license
 

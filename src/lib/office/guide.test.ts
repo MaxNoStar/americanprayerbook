@@ -5,6 +5,7 @@ import { GUIDE_INTRO, GUIDE_SECTIONS } from "../../data/guide.ts";
 test("first-time guide explains the office, settings, rosary, articles, and privacy", () => {
   assert.match(GUIDE_INTRO.kicker ?? "", /Before you begin/);
   assert.match(GUIDE_INTRO.lead, /1928/);
+  assert.match(GUIDE_INTRO.lead, /1662/);
   assert.match(GUIDE_INTRO.lead, /Reformed to Anglo-Catholic/);
   assert.match(GUIDE_INTRO.lead, /Homilies/);
   assert.match(GUIDE_INTRO.lead, /confessions/);
@@ -61,6 +62,13 @@ test("first-time guide explains the office, settings, rosary, articles, and priv
   assert.match(all, /homily on the day’s Gospel/);
   assert.match(all, /Reading tradition/);
   assert.match(all, /Luther and Calvin/);
+  assert.match(all, /1662 Book of Common Prayer/);
+  assert.match(all, /Athanasian Creed/);
+  assert.match(all, /Quicunque Vult/);
+  assert.match(all, /thirteen feasts/);
+  assert.match(all, /State prayers/);
+  assert.match(all, /US civil/);
+  assert.match(all, /Royal prayers/);
 });
 
 test("the guide says what is collected, whose book this is, and where the texts come from", () => {
@@ -70,6 +78,7 @@ test("the guide says what is collected, whose book this is, and where the texts 
   assert.match(device, /no analytics/);
   assert.match(device, /GitHub Pages, which hosts the site, logs visitors’ IP addresses/);
   const about = body("About this book");
+  assert.match(about, /1928 and 1662 Books of Common Prayer/);
   assert.match(about, /Reformed to Anglo-Catholic/);
   assert.match(about, /not an official publication of any church or denomination/);
   assert.match(about, /as is, without warranty/);

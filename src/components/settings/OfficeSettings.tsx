@@ -1,15 +1,26 @@
 import { useSetting } from "@/lib/office/use-setting";
+import { cn } from "@/lib/utils";
 import { Check, Choice, Explain, Row } from "./controls";
 import { ListEditor } from "./ListEditor";
 
 /** What the office says, and how much of it. */
 export function OfficeSettings() {
+  const [prayerBook] = useSetting("prayerBook");
+  const is1662 = prayerBook === "1662";
+
   return (
     <>
-      <ShorterOffice />
+      <ShorterOffice is1662={is1662} />
       <Row label="Office text">
         <Check name="showRubrics">Show rubrics</Check>
-        <Check name="extraPrayers">Full exhortation before the Confession</Check>
+        <Check name="extraPrayers" className={is1662 ? "opacity-60" : undefined}>
+          Full exhortation before the Confession
+        </Check>
+        {is1662 ? (
+          <Explain>
+            Applies to the 1928 office only; the 1662 Prayer Book always says the full exhortation.
+          </Explain>
+        ) : null}
         <Check name="marianAnthems">Marian anthem after the third collect</Check>
         <Explain>
           Adds the seasonal Marian anthem (Alma Redemptoris Mater, Ave Regina caelorum, Regina
@@ -39,35 +50,41 @@ export function OfficeSettings() {
   );
 }
 
-function ShorterOffice() {
+function ShorterOffice({ is1662 }: { is1662: boolean }) {
   const [compact] = useSetting("compactOffice");
   return (
     <Row
       label="Shorter office"
-      hint="A briefer daily form built from the 1928 office, combining allowances from the 1928 rubrics with a few abridgments of our own."
+      hint={
+        is1662
+          ? "Applies to the 1928 office only; the 1662 Prayer Book always says the full office. Your choice here stays saved for when you switch back to 1928."
+          : "A briefer daily form built from the 1928 office, combining allowances from the 1928 rubrics with a few abridgments of our own."
+      }
     >
-      <Check name="compactOffice">Say the shorter office</Check>
-      <Explain>
-        Keeps the Sentence, opening versicles, Venite in the morning, one psalm, one lesson and
-        short canticle, the Creed, the Lord’s Prayer, two suffrages, two collects, and the Grace.
-        Skips the Confession and optional extras.
-      </Explain>
-      {compact ? (
-        <>
-          <p className="pl-7 text-xs text-muted">Before the Grace</p>
-          <Choice
-            name="compactClose"
-            options={[
-              { id: "grace", label: "Nothing" },
-              { id: "reflect", label: "Reflection" },
-              { id: "prayers", label: "Reflection & prayers" },
-            ]}
-          />
-          <Explain>
-            Adds the Prayer for all Conditions of Men and the General Thanksgiving.
-          </Explain>
-        </>
-      ) : null}
+      <div className={cn("flex flex-col gap-2", is1662 && "opacity-60")}>
+        <Check name="compactOffice">Say the shorter office</Check>
+        <Explain>
+          Keeps the Sentence, opening versicles, Venite in the morning, one psalm, one lesson and
+          short canticle, the Creed, the Lord’s Prayer, two suffrages, two collects, and the Grace.
+          Skips the Confession and optional extras.
+        </Explain>
+        {compact ? (
+          <>
+            <p className="pl-7 text-xs text-muted">Before the Grace</p>
+            <Choice
+              name="compactClose"
+              options={[
+                { id: "grace", label: "Nothing" },
+                { id: "reflect", label: "Reflection" },
+                { id: "prayers", label: "Reflection & prayers" },
+              ]}
+            />
+            <Explain>
+              Adds the Prayer for all Conditions of Men and the General Thanksgiving.
+            </Explain>
+          </>
+        ) : null}
+      </div>
     </Row>
   );
 }

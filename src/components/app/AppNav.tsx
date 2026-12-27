@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { BookOpen, BookText, CircleDot, Lamp, Music, ScrollText } from "lucide-react";
+import { useOfficeStore } from "@/lib/office/settings";
 import { useUiStore } from "@/lib/ui-store";
 
 const NAV = [
@@ -18,6 +19,7 @@ const NAV = [
  */
 export function AppNav() {
   const rsvpOpen = useUiStore((s) => s.rsvpTarget !== null);
+  const prayerBook = useOfficeStore((s) => s.prayerBook);
   if (rsvpOpen) return null;
 
   return (
@@ -29,7 +31,7 @@ export function AppNav() {
       <div className="mx-auto grid max-w-3xl grid-cols-6 md:mx-0 md:max-w-none md:grid-cols-1 md:gap-1 md:p-3 md:pt-6">
         <p className="hidden md:mb-4 md:block md:px-3">
           <span className="kicker block">The Daily Office</span>
-          <span className="font-display text-lg text-ink">1928</span>
+          <span className="font-display text-lg text-ink">{prayerBook}</span>
         </p>
         {NAV.map(({ to, label, icon: Icon }) => (
           <Link

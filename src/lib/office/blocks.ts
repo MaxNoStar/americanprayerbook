@@ -15,6 +15,7 @@ export type OfficeChoices = {
   compactMpCanticle: "benedictus-es" | "jubilate" | "benedictus";
   compactEpCanticle: "nunc" | "magnificat" | "bonum";
   president: "ruler" | "governor";
+  creed1662: "athanasian" | "apostles";
 };
 
 /** The choices before any is made: what the book prints first. */
@@ -28,6 +29,7 @@ export const FIRST_CHOICES: OfficeChoices = {
   compactMpCanticle: "benedictus-es",
   compactEpCanticle: "nunc",
   president: "ruler",
+  creed1662: "athanasian",
 };
 
 /** Two of the choices in the office are settings, and are kept with them. */

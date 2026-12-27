@@ -4,14 +4,16 @@ import { Button } from "@/components/ui/button";
 import { SideSheet, SideSheetHeader } from "@/components/ui/side-sheet";
 import { devotionalOn } from "@/data/sanctorale";
 import { liturgicalDay } from "@/lib/office/calendar";
+import { useOfficeStore } from "@/lib/office/settings";
+import type { PrayerBookId } from "@/lib/office/types";
 import { cn } from "@/lib/utils";
 
 const WEEK = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const SELECTED = "kalendar-selected";
 
-/** The Holy Day kept on this date, which the Tables of Precedence may have moved here. */
-function holyOn(date: Date) {
-  return liturgicalDay(date).holyDay;
+/** The Holy Day kept on this date under the active Prayer Book. */
+function holyOn(date: Date, prayerBook: PrayerBookId) {
+  return liturgicalDay(date, prayerBook).holyDay;
 }
 
 export function KalendarSheet({
@@ -43,6 +45,7 @@ export function KalendarSheet({
 
 /** One month, opening at the month of `date`. Mounted afresh each time the sheet opens. */
 function Month({ date, onPick }: { date: Date; onPick: (next: Date) => void }) {
+  const prayerBook = useOfficeStore((s) => s.prayerBook);
   const [view, setView] = useState(() => new Date(date.getFullYear(), date.getMonth(), 1));
   const year = view.getFullYear();
   const month = view.getMonth();
@@ -82,7 +85,7 @@ function Month({ date, onPick }: { date: Date; onPick: (next: Date) => void }) {
       <div className="flex-1 overflow-y-auto">
         {Array.from({ length: dim }, (_, i) => i + 1).map((day) => {
           const cell = new Date(year, month, day);
-          const holy = holyOn(cell);
+          const holy = holyOn(cell, prayerBook);
           const devotion = devotionalOn(month + 1, day);
           const selected =
             date.getFullYear() === year && date.getMonth() === month && date.getDate() === day;

@@ -62,10 +62,39 @@ export type OfficeParts = {
 
 type PartsSettings = Pick<
   Settings,
-  "compactOffice" | "compactClose" | "extraPrayers" | "hymns" | "devotionalKalendar" | "marianAnthems"
+  | "prayerBook"
+  | "compactOffice"
+  | "compactClose"
+  | "extraPrayers"
+  | "hymns"
+  | "devotionalKalendar"
+  | "marianAnthems"
 >;
 
 export function officeParts(office: OfficeId, settings: PartsSettings): OfficeParts {
+  if (settings.prayerBook === "1662") {
+    return {
+      compact: false,
+      penitence: true,
+      longExhortation: true,
+      passToVersicles: false,
+      openingLordsPrayer: true,
+      prayersLordsPrayer: true,
+      antiphon: false,
+      psalmLimit: null,
+      gloriaInExcelsis: false,
+      singleLesson: false,
+      hymns: settings.hymns !== false,
+      reading: true,
+      suffrages: office,
+      devotion: settings.devotionalKalendar,
+      fixedCollects: "all",
+      marianAnthem: settings.marianAnthems,
+      afterCollects: true,
+      reflection: false,
+      closingPrayers: false,
+    };
+  }
   if (!settings.compactOffice) {
     return {
       compact: false,

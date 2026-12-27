@@ -907,6 +907,126 @@ where it abridges them:
 `office-document.test.ts`, `morning-prayer.test.ts`, `settings.test.ts`, and
 `settings-store.test.ts` (and mirrored in `macApp/`).
 
+### 26. Two 1871 holy-day lessons settled from the Act of 1871 — *fixed*
+
+Previously Open Item B. Checked against the Schedule to the Prayer Book (Tables of Lessons)
+Act 1871 (`34 & 35 Vict. c. 37`), which settles all three rows:
+
+- **The Circumcision, 1 January, Morning First Lesson:** `Genesis 17:9-27` (was `Genesis
+  17:19-27` in the online transcription).
+- **St. Thomas, 21 December, Morning Second Lesson:** `John 20:19-24` (was `John 19:1-24`).
+- **29 February:** `Matthew 7` (Morning Second Lesson) and `Romans 12` (Evening Second Lesson)
+  are statutory in the Schedule to `34 & 35 Vict. c. 37` and are kept as printed.
+
+`src/data/lectionary-1871.json`, pinned by `src/data/lectionary-1871.test.ts` and
+`src/lib/office/office-1662.test.ts`.
+
+### 27. The 1662 Book of Common Prayer Daily Office — *added*
+
+The app now offers **1662 Classic** alongside **1928 American** under **Prayer Book** in
+Settings (`settings.prayerBook`, defaulting to `"1928"` so existing users see no change).
+All 1662 office texts, rubrics, collects, and Litany petitions are drawn from the historic
+1662 Book of Common Prayer (the Sealed Book, checked against `churchofengland.org` and
+`justus.anglican.org`), paired with the public-domain 1789/1928 American BCP civil prayers
+where selected.
+
+Key liturgical rules and judgments for the 1662 Daily Office, recorded here so each can be
+reviewed or revised deliberately:
+
+- **Order of Morning and Evening Prayer.** Both offices open with one of the eleven shared
+  penitential Sentences, the full Exhortation (never shortened), the General Confession, the
+  Absolution followed by the post-Absolution *Amen* rubric (or the lay reader's Collect for
+  pardon without that rubric), the Lord's Prayer with doxology, and the two-part Preces
+  (kneeling *O Lord, open thou our lips* and *O God, make speed to save us*, then standing
+  *Gloria Patri* and *Praise ye the Lord*). Morning Prayer says the full eleven-verse
+  *Venite* (no seasonal antiphons; kept on Ash Wednesday and Good Friday; replaced by the
+  eight-verse *Easter Anthems* on Easter Day; omitted on the 19th day of the month when
+  Psalm 95 is read in the 30-day ordinary course, though still said when Proper Psalms replace
+  the ordinary course on that date). Evening Prayer omits *Gloria in excelsis* after the
+  Psalms. The Canticles follow 1662 exactly: *Te Deum* (no *Gloria Patri*) or *Benedicite*
+  (ending *"O Ananias, Azarias, and Misael"*, with *Gloria Patri*); *Benedictus* or *Jubilate
+  Deo* (with *Benedictus* automatically excluded on St. John Baptist's Day and whenever Luke
+  1:68–79 is appointed in the Second Lesson); *Magnificat* or *Cantate Domino* (automatically
+  excluded on the 19th when Psalm 98 is read in the ordinary course); and *Nunc dimittis* or
+  *Deus misereatur* (automatically excluded on the 12th when Psalm 67 is read in the ordinary
+  course). After the Creed follow the Salutation, the Lesser Litany, the second Lord's Prayer
+  without doxology, all six Suffrages at both offices, the three Collects, the Anthem rubric,
+  the Five Prayers or (at Morning Prayer only) the 1662 Litany, *2 Cor. xiii.* (The Grace),
+  and the 1662 ending line.
+- **The Creed of Saint Athanasius (*Quicunque Vult*).** Appointed at Morning Prayer on its
+  thirteen feasts—nine fixed feasts (Christmas Day, Epiphany, St. Matthias, St. John Baptist,
+  St. James, St. Bartholomew, St. Matthew, SS. Simon and Jude, and St. Andrew) plus Easter
+  Day, Ascension Day, Whitsunday, and Trinity Sunday—with all 42 pointed verses followed by
+  *Gloria Patri*. Defaults to the Athanasian Creed on those mornings with an inline toggle to
+  the Apostles' Creed (`choices.creed1662`); never appointed at Evening Prayer or on the
+  weekdays following Easter, Ascension, Whitsunday, Trinity, Christmas, or Epiphany. The
+  Nicene Creed is not offered in the 1662 Daily Office.
+- **Collects, concurrence without transfer, and 24 fixed Red-Letter days.** Eighty-four
+  authentic 1662 Collects live in `src/data/collects-1662.ts` (including *"The Twenty-fifth
+  Sunday after Trinity"* for *Stir-up*, and historic 1662 wording throughout). The
+  Transfiguration (a Black-Letter day in 1662), Independence Day, and Thanksgiving Day are
+  omitted. Because the 1662 book has no Table of Transference, fixed feasts remain on their
+  calendar dates: Christmas through the Epiphany (Dec 25–Jan 6) are kept even on a Sunday,
+  while the remaining eighteen fixed Holy Days yield without transfer when concurring with any
+  Sunday, Ash Wednesday, Holy Week through Easter Tuesday, Ascension Day, or Monday and
+  Tuesday in Whitsun Week. The Collect of the Circumcision serves January 2–5 (including the
+  Second Sunday after Christmas, whose proper lessons *Isaiah 41* / *43* are still kept).
+  Monday through Thursday before Easter use Palm Sunday's Collect; Easter Monday and Tuesday
+  use Easter Day's; Whitsun Monday and Tuesday use Whitsunday's. Repeating seasonal collects
+  follow the 1662 rubrics strictly: Advent I until Christmas Eve, Christmas Day December 26–31
+  only (not Circumcision), and Ash Wednesday throughout Lent through Easter Even—with no
+  Epiphany, Ascension, All Saints, Easter Week, or Whitsun Week octave repeats.
+- **Table of Vigils, Fasts, and Days of Abstinence, and Eve Collects.** In 1662 mode, `isFast`
+  marks the Forty Days of Lent (excluding Sundays), the twelve Ember Days, the three Rogation
+  Days (fasts in 1662, unlike 1928), the sixteen Evens or Vigils (shifting a Monday feast's
+  vigil to Saturday rather than Sunday, per the 1662 rubric), and all Fridays of the year
+  except Christmas Day alone (so Fridays between December 26 and January 6 fast in 1662).
+  Evening Prayer takes the morrow's Collect only for Sundays and the sixteen feasts that have
+  a Vigil or Eve (not St. Michael, and not the Epiphany).
+- **State prayers (US Civil vs. Historic 1662 Royal).** Controlled by `settings.statePrayers`,
+  defaulting to `"us"` (public-domain 1789/1928 American BCP prayers for the President,
+  Congress, and Christian Rulers & Magistrates, with *"O Lord, save the State."*). Choosing
+  **Royal (1662)** restores the authentic 1662 Sealed Book Restoration prayers (King CHARLES,
+  Queen Catherine, Mary the Queen-Mother, James Duke of York, and the Lords of the Council,
+  with *"O Lord, save the King."*). The historic 1662 Restoration names are used verbatim rather
+  than substituting a modern sovereign, keeping the text strictly public-domain and true to
+  the 1662 book.
+- **Ember Week prayers and Ash Wednesday Commination.** Because the 1662 book provides no
+  Ember or Rogation Collect of the Day, Ember Days keep the week's Sunday Collect and add both
+  Ember Week prayers from *Prayers and Thanksgivings upon several occasions* in the closing
+  prayers. On Ash Wednesday Morning Prayer (whether with the Prayers or the Litany), the
+  office displays the Commination rubric note; the 1928 Penitential Office is omitted in 1662,
+  and stored 1928 `afterCollects` values (`"penitential"` → `"prayers"`, `"both"` → `"litany"`)
+  and 1928-only canticle selections (`"benedictus-es"`, `"bonum"`, `"benedic"`) coerce cleanly
+  without mutating saved 1928 preferences.
+- **Coverdale Psalter sharing note.** To avoid duplicating 150 psalms in the offline bundle,
+  1662 mode shares the bundled Coverdale Psalter (`public/bible/bcp1928/psa.json`). One
+  known textual difference is recorded here openly: the American 1928 Psalter omits the three
+  Septuagint/Vulgate verses of **Psalm 14:5–7** (*"Their throat is an open sepulchre..."*)
+  that stand in the 1662 Coverdale Psalter, alongside minor American spellings (`show` for
+  `shew`, `peoples` for `people`).
+- **1662 Propers and 1871 pairing fixes.** Corrected All Saints 1662 MP Second Lesson to
+  `Hebrews 11:33-12:6`, added 1662 proper lessons for the Twenty-fifth (`Proverbs 15` / `16`)
+  and Twenty-sixth (`Proverbs 17` / `19`) Sundays after Trinity (indexing Trinity Sundays by
+  actual Sunday number after Trinity, with the rare Twenty-seventh Sunday—such as 2035—using
+  `epiphany-6`, `Isaiah 65` / `66`), kept 1871 Fixed Holy Day lessons intact when `lectionary:
+  "1871"` is paired with `propers: "1662"` (while still applying 1662 Proper Psalms and Sunday
+  or movable propers), and suppressed 1928 Eve lesson/psalm overlays under `propers: "1662"`.
+- **Shorter office scope.** The Shorter Office and the short Exhortation remain 1928-only:
+  1662 mode always says the full office while leaving saved 1928 preferences untouched.
+  Optional additions (devotional kalendar, 1916 Hymnal, Marian anthems, A Reading after the
+  Creed, lay reader adaptation, and personal prayer lists) remain available and are turned off
+  by the **1662 office defaults** buttons (`1662 lessons` / `1871 lessons`).
+
+`src/data/liturgy-1662.ts`, `src/data/litany-1662.ts`, `src/data/collects-1662.ts`,
+`src/data/collects.ts`, `src/data/propers-1662.ts`, `src/lib/office/calendar.ts`,
+`src/lib/office/lectionary.ts`, `src/lib/office/proper-saint.ts`,
+`src/lib/office/compact-office.ts`, `src/lib/office/after-collects.ts`,
+`src/lib/office/office-1662.ts`, `src/lib/office/office-document.ts`,
+`src/lib/office/settings.ts`, and `src/components/settings/RubricPresets.tsx`, pinned by
+`office-1662.test.ts`, `settings.test.ts`, `settings-store.test.ts`, and
+`resolve-office.test.ts`.
+
 ## Open
 
 ### A. Ember Days when the anchor date is itself a Wednesday
@@ -925,18 +1045,3 @@ Day and after St. Lucy, so a 14th or 13th that is itself a Wednesday puts them a
 
 **What would settle it:** a printed 1928 BCP, an almanac, or an *ordo* for 2022
 or 2023 showing the September or December Ember Days.
-
-### B. Two 1871 holy-day lessons that read oddly, and the row for 29 February
-
-A holy day's lesson stands outside the courses, so the pattern in item 12 cannot
-check it. These read as slips and are left as the page has them:
-
-- **St. Thomas, 21 December, Morning:** John 19:1-24, the Passion, where the story of
-  Thomas is at John 20. Probably John 20:19-24.
-- **The Circumcision, 1 January, Morning:** Genesis 17:19-27, where the covenant of
-  circumcision begins at verse 9. Probably Genesis 17:9-27.
-- **29 February:** Matthew 7 and Romans 12 stand outside both courses.
-
-*What would settle it:* the Schedule to the Act itself,
-[34 & 35 Vict. c. 37](https://www.legislation.gov.uk/ukpga/Vict/34-35/37/schedule), or
-any Prayer Book printed between 1872 and 1922.

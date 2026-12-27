@@ -54,7 +54,10 @@ test("a Holy Day's own Lessons and Psalms take the place of the table's", () => 
       eve: null,
     });
     const of1662 = resolved(christmas, "mp", { lectionary, propers: "1662" });
-    assert.deepEqual([of1662.first, of1662.second], ["Isaiah 9:1-7", "Luke 2:1-14"]);
+    assert.deepEqual(
+      [of1662.first, of1662.second],
+      lectionary === "1871" ? ["Isaiah 9:1-8", "Luke 2:1-15"] : ["Isaiah 9:1-7", "Luke 2:1-14"],
+    );
     assert.deepEqual(of1662.psalms, ["19", "45", "85"]);
   }
 });

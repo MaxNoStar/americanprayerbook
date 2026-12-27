@@ -6,10 +6,13 @@ import { afterCollects, conditionsAndThanksgiving } from "./after-collects.ts";
 import { prayer, rubricPrinter, type Block, type OfficeChoices, type PrintRubric } from "./blocks.ts";
 import { officeParts, officePsalms, type OfficeParts } from "./compact-office.ts";
 import { resolveOffice } from "./lectionary.ts";
+import { blocks1662, isAthanasianCreedDay, isBenedictusExcluded } from "./office-1662.ts";
 import { collectsAt } from "./proper-saint.ts";
 import { officeReading } from "./readings.ts";
 import { isEasterDay, mayOmitVenite, sentenceOccasion, veniteAntiphon } from "./seasonal.ts";
 import type { LiturgicalDay, OfficeId, ResolvedOffice, Settings } from "./types";
+
+export { isAthanasianCreedDay, isBenedictusExcluded };
 
 /**
  * The office as it is said on a day: what comes, and in what order, under these
@@ -66,17 +69,20 @@ export function officeDocument(
       saint: devotion?.name ?? null,
       observance: observance(day),
     },
-    blocks: [
-      ...opening(context),
-      ...(office === "mp" ? invitatory(context) : []),
-      ...psalms(context),
-      ...lessons(context),
-      ...creed(context),
-      ...reading(context),
-      ...prayers(context),
-      ...collects(context),
-      ...close(context),
-    ],
+    blocks:
+      settings.prayerBook === "1662"
+        ? blocks1662(context)
+        : [
+            ...opening(context),
+            ...(office === "mp" ? invitatory(context) : []),
+            ...psalms(context),
+            ...lessons(context),
+            ...creed(context),
+            ...reading(context),
+            ...prayers(context),
+            ...collects(context),
+            ...close(context),
+          ],
   };
 }
 
@@ -176,7 +182,10 @@ function psalms({ office, settings, resolved, parts, rubric }: Context): Block[]
   return blocks;
 }
 
-type CanticleChoice = Exclude<keyof OfficeChoices, "president" | "compactMpLesson" | "compactEpLesson">;
+type CanticleChoice = Exclude<
+  keyof OfficeChoices,
+  "president" | "compactMpLesson" | "compactEpLesson" | "creed1662"
+>;
 
 /** The Canticles that may be said at one place, and the one chosen. */
 const CANTICLE_CHOICES: { [N in CanticleChoice]: OfficeChoices[N][] } = {

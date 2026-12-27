@@ -9,7 +9,7 @@ export function Notices() {
     <>
       <p className="mt-6 text-xs text-muted leading-relaxed">
         I made this app for all Anglicans, from Reformed to Anglo-Catholic, as a companion to the
-        1928 Book of Common Prayer. It is an independent book of devotion, not an official
+        1928 and 1662 Books of Common Prayer. It is an independent book of devotion, not an official
         publication of any church or denomination. It is offered freely and as is, without warranty
         of any kind.
       </p>

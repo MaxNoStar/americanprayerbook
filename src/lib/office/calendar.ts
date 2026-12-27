@@ -1,5 +1,5 @@
 import { addDays, isoDate, startOfDay } from "../utils.ts";
-import type { LiturgicalDay, Season } from "./types";
+import type { LiturgicalDay, OfficeId, PrayerBookId, Season } from "./types";
 
 const WEEKDAY = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"] as const;
 
@@ -77,12 +77,92 @@ export const HOLY_DAYS: HolyDayDef[] = [
   { id: "innocents", name: "The Holy Innocents", month: 12, day: 28, rank: "major", collectId: "innocents", color: "red", memorial: "the Holy Innocents" },
 ];
 
+/** The 24 fixed Red-Letter Holy Days of the 1662 BCP (Transfiguration is Black-Letter). */
+export const HOLY_DAYS_1662: HolyDayDef[] = HOLY_DAYS.filter((h) => h.id !== "transfiguration");
+
+/** Fixed Holy Days in Christmastide/Epiphany that keep their dates even on a Sunday in 1662. */
+const FIXED_KEEP_1662 = new Set([
+  "christmas",
+  "stephen",
+  "john",
+  "innocents",
+  "circumcision",
+  "epiphany",
+]);
+
+/** The 16 Holy Days with a Vigil or Eve in the 1662 Table of Vigils. */
+const VIGIL_FEASTS_1662 = new Set([
+  "christmas",
+  "purification",
+  "annunciation",
+  "easter",
+  "ascension",
+  "whitsunday",
+  "matthias",
+  "baptist",
+  "peter",
+  "james",
+  "bartholomew",
+  "matthew",
+  "simon-jude",
+  "andrew",
+  "thomas",
+  "all-saints",
+]);
+
+/** The 13 fixed feasts in the 1662 Table of Vigils (the other 3 are Easter, Ascension, Pentecost). */
+const FIXED_VIGIL_DATES_1662: readonly (readonly [month: number, day: number])[] = [
+  [2, 2], // Purification
+  [2, 24], // St. Matthias
+  [3, 25], // Annunciation
+  [6, 24], // St. John Baptist
+  [6, 29], // St. Peter
+  [7, 25], // St. James
+  [8, 24], // St. Bartholomew
+  [9, 21], // St. Matthew
+  [10, 28], // SS. Simon and Jude
+  [11, 1], // All Saints
+  [11, 30], // St. Andrew
+  [12, 21], // St. Thomas
+  [12, 25], // Christmas Day
+];
+
+const fixedVigils1662Cache = new Map<number, Set<number>>();
+
 function sameDay(a: Date, b: Date): boolean {
   return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
 }
 
 function dayNumber(d: Date): number {
   return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+}
+
+function fixedVigils1662(year: number): Set<number> {
+  const hit = fixedVigils1662Cache.get(year);
+  if (hit) return hit;
+  const days = new Set<number>();
+  for (const [month, day] of FIXED_VIGIL_DATES_1662) {
+    const feast = new Date(year, month - 1, day);
+    // "If any of these Feast-days fall upon a Monday, then the Vigil or Fast-day
+    // shall be kept upon the Saturday, and not upon the Sunday next before it."
+    const vigil = addDays(feast, feast.getDay() === 1 ? -2 : -1);
+    days.add(dayNumber(vigil));
+  }
+  fixedVigils1662Cache.set(year, days);
+  return days;
+}
+
+/** Whether `date` is one of the 16 Evens or Vigils in the 1662 Table of Vigils. */
+function isVigil1662(date: Date, easterForSeason: Date, ascension: Date, pentecost: Date): boolean {
+  if (date.getDay() === 0) return false;
+  if (
+    sameDay(date, addDays(easterForSeason, -1)) ||
+    sameDay(date, addDays(ascension, -1)) ||
+    sameDay(date, addDays(pentecost, -1))
+  ) {
+    return true;
+  }
+  return fixedVigils1662(date.getFullYear()).has(dayNumber(date));
 }
 
 /** Days from Easter Day of the same year: Septuagesima is -63, Trinity Sunday 56. */
@@ -204,7 +284,8 @@ function sundayAfterTrinity(n: number, total: number): [name: string, collectId:
   return [name, n === total - 1 ? "epiphany-6" : "epiphany-5"];
 }
 
-export function liturgicalDay(input: Date): LiturgicalDay {
+export function liturgicalDay(input: Date, prayerBook: PrayerBookId = "1928"): LiturgicalDay {
+  const is1662 = prayerBook === "1662";
   const date = startOfDay(input);
   const year = date.getFullYear();
   const adventThis = adventSunday(year);
@@ -230,8 +311,29 @@ export function liturgicalDay(input: Date): LiturgicalDay {
   const weekdayKey = WEEKDAY[weekday];
   const isSunday = weekday === 0;
 
-  const holy = observedHolyDays(year).get(dayNumber(date)) ?? null;
-  const transferred = holy !== null && !(holy.month === date.getMonth() + 1 && holy.day === date.getDate());
+  let holy: HolyDayDef | null;
+  let transferred = false;
+  if (is1662) {
+    // 1662 has no Table I transference: fixed feasts stay on their own calendar dates.
+    // Christmas through Epiphany keep their dates; other fixed Holy Days yield when
+    // concurring with any Sunday or principal movable day.
+    const onDate =
+      HOLY_DAYS_1662.find((h) => h.month === date.getMonth() + 1 && h.day === date.getDate()) ??
+      null;
+    const dFromEasterSeason = dayNumber(date) - dayNumber(easterForSeason);
+    const yieldsIn1662 =
+      isSunday ||
+      dFromEasterSeason === -46 || // Ash Wednesday
+      (dFromEasterSeason >= -6 && dFromEasterSeason <= 2) || // Holy Week Mon–Easter Tue
+      dFromEasterSeason === 39 || // Ascension Day
+      dFromEasterSeason === 50 || // Monday in Whitsun Week
+      dFromEasterSeason === 51; // Tuesday in Whitsun Week
+    holy = onDate && (FIXED_KEEP_1662.has(onDate.id) || !yieldsIn1662) ? onDate : null;
+  } else {
+    holy = observedHolyDays(year).get(dayNumber(date)) ?? null;
+    transferred =
+      holy !== null && !(holy.month === date.getMonth() + 1 && holy.day === date.getDate());
+  }
 
   let season: Season = "trinity";
   let weekKey = "trinity-1";
@@ -261,11 +363,16 @@ export function liturgicalDay(input: Date): LiturgicalDay {
     } else if (date >= secondSunday) {
       weekKey = "christmas-2";
       sundayName = "The Second Sunday after Christmas";
-      collectId = "christmas-2";
+      collectId = is1662 ? "circumcision" : "christmas-2";
     } else {
       weekKey = "christmas-1";
       sundayName = "The First Sunday after Christmas";
       collectId = "christmas-1";
+    }
+    // 1662 rubric after Circumcision: "The same Collect, Epistle, and Gospel shall serve
+    // for every day after unto the Epiphany" (weekdays Jan 2–5 and 2nd Sunday after Christmas).
+    if (is1662 && date.getMonth() === 0 && date.getDate() >= 2 && date.getDate() <= 5) {
+      collectId = "circumcision";
     }
   } else if (date >= epiphany && date < septuagesima) {
     season = "epiphany";
@@ -327,20 +434,20 @@ export function liturgicalDay(input: Date): LiturgicalDay {
     sundayName = "The Sunday next before Easter (Palm Sunday)";
     collectId = "palm-sunday";
     if (weekday === 1) {
-      collectId = "holy-monday";
+      collectId = is1662 ? "palm-sunday" : "holy-monday";
       sundayName = "Monday before Easter";
     } else if (weekday === 2) {
-      collectId = "holy-tuesday";
+      collectId = is1662 ? "palm-sunday" : "holy-tuesday";
       sundayName = "Tuesday before Easter";
     } else if (weekday === 3) {
-      collectId = "holy-wednesday";
+      collectId = is1662 ? "palm-sunday" : "holy-wednesday";
       sundayName = "Wednesday before Easter";
     } else if (weekday === 5) {
       collectId = "good-friday";
       color = "black";
       sundayName = "Good Friday";
     } else if (weekday === 4) {
-      collectId = "maundy-thursday";
+      collectId = is1662 ? "palm-sunday" : "maundy-thursday";
       sundayName = "Maundy Thursday";
     } else if (weekday === 6) {
       collectId = "easter-even";
@@ -354,13 +461,14 @@ export function liturgicalDay(input: Date): LiturgicalDay {
       weekKey = "easter";
       sundayName = "Easter Day";
       collectId = "easter";
-      // The Table of Feasts names these two, and the Prayer Book gives each a Collect.
+      // The Table of Feasts names these two, and the 1928 Prayer Book gives each a Collect;
+      // 1662 repeats Easter Day's Collect.
       if (weekday === 1) {
         sundayName = "Monday in Easter Week";
-        collectId = "easter-monday";
+        collectId = is1662 ? "easter" : "easter-monday";
       } else if (weekday === 2) {
         sundayName = "Tuesday in Easter Week";
-        collectId = "easter-tuesday";
+        collectId = is1662 ? "easter" : "easter-tuesday";
       }
     } else {
       const n = Math.min(5, w);
@@ -386,10 +494,10 @@ export function liturgicalDay(input: Date): LiturgicalDay {
     collectId = "whitsunday";
     if (weekday === 1) {
       sundayName = "Monday in Whitsun Week";
-      collectId = "whit-monday";
+      collectId = is1662 ? "whitsunday" : "whit-monday";
     } else if (weekday === 2) {
       sundayName = "Tuesday in Whitsun Week";
-      collectId = "whit-tuesday";
+      collectId = is1662 ? "whitsunday" : "whit-tuesday";
     }
   } else {
     season = "trinity";
@@ -439,38 +547,38 @@ export function liturgicalDay(input: Date): LiturgicalDay {
   }
 
   const thanks = thanksgivingThursday(year);
-  const isThanksgiving = sameDay(date, thanks);
+  const isThanksgiving = !is1662 && sameDay(date, thanks);
 
   // The Tables of Precedence have already moved a Holy Day off any day that outranks it,
   // so whatever is kept today is the day itself, a Sunday not in the first table included.
   const observeHoly = holy !== null && !isThanksgiving;
-  const independenceDay = date.getMonth() === 6 && date.getDate() === 4;
+  const independenceDay = !is1662 && date.getMonth() === 6 && date.getDate() === 4;
 
-  // The 1928 Table of Fasts (BCP p. l). Ash Wednesday and Good Friday are the
-  // two Fasts proper. Then the other days of fasting: "The Forty Days of Lent"
-  // — which do not count the six Sundays, and which run through Holy Week to
-  // Easter Even — the Ember Days, and "All the Fridays in the Year, except
-  // Christmas Day, and The Epiphany, or any Friday which may intervene between
-  // these Feasts."
-  //
-  // Two things the previous reading got wrong: Advent carries no fast of its
-  // own in the American book (its Fridays are fasts only under the general
-  // Friday rule), and the one exception to that Friday rule is Christmastide,
-  // not Eastertide — a Friday between Christmas and the Epiphany is not a
-  // fast, but every Friday after Easter is.
+  // The 1928 Table of Fasts (BCP p. l) vs the 1662 Table of Vigils, Fasts, and Days of
+  // Abstinence. Both include the Forty Days of Lent (excluding the six Sundays) and the
+  // twelve Ember Days. 1662 additionally marks the three Rogation Days and the sixteen
+  // Evens or Vigils as fasts, and exempts only Christmas Day (not Dec 26–Jan 6) from the
+  // general Friday fast.
   const firstSundayInLent = addDays(ash, 4);
   const isEmberDay = emberDays(firstSundayInLent, pentecost, year).some((d) => sameDay(date, d));
-  // The three Rogation Days are Days of Solemn Supplication, not fasts.
+  // The three Rogation Days are Days of Solemn Supplication (not fasts in 1928; fasts in 1662).
   const isRogationDay = [3, 2, 1].some((n) => sameDay(date, addDays(ascension, -n)));
   const inChristmastide =
     (date.getMonth() === 11 && date.getDate() >= 25) || (date.getMonth() === 0 && date.getDate() <= 6);
 
-  const isFast =
-    sameDay(date, ash) ||
-    collectId === "good-friday" ||
-    ((season === "lent" || season === "holy-week") && !isSunday) ||
-    isEmberDay ||
-    (weekday === 5 && !inChristmastide);
+  const isFast = is1662
+    ? sameDay(date, ash) ||
+      collectId === "good-friday" ||
+      ((season === "lent" || season === "holy-week") && !isSunday) ||
+      isEmberDay ||
+      isRogationDay ||
+      isVigil1662(date, easterForSeason, ascension, pentecost) ||
+      (weekday === 5 && !(date.getMonth() === 11 && date.getDate() === 25))
+    : sameDay(date, ash) ||
+      collectId === "good-friday" ||
+      ((season === "lent" || season === "holy-week") && !isSunday) ||
+      isEmberDay ||
+      (weekday === 5 && !inChristmastide);
 
   const isProperDay =
     isSunday ||
@@ -490,20 +598,29 @@ export function liturgicalDay(input: Date): LiturgicalDay {
   // kept apart as well, for a saint's proper collect that takes the place of the
   // Collect of the day and is followed by them all.
   const seasonalCollects: string[] = [];
-  // "to be repeated every day, after the other Collects in Advent, until Christmas Day"
-  if (season === "advent") seasonalCollects.push("advent-1");
-  // "to be said daily throughout the Octave"
-  if (md >= 1226 || md === 101) seasonalCollects.push("christmas");
-  if (md >= 107 && md <= 113) seasonalCollects.push("epiphany");
-  if (md >= 1102 && md <= 1108) seasonalCollects.push("all-saints");
-  if (after(date, ascension) && dayNumber(date) <= dayNumber(ascension) + 7) seasonalCollects.push("ascension");
-  // "every day in Lent, after the Collect appointed for the day, until Palm Sunday"
-  if (after(date, ash) && date < palm) seasonalCollects.push("ash-wednesday");
-  // "every day, after the Collect appointed for the day, until Good Friday"
-  if (after(date, palm) && date < goodFriday) seasonalCollects.push("palm-sunday");
-  // "daily throughout Easter Week", "daily throughout Whitsun Week"
-  if (after(date, easterForSeason) && date < addDays(easterForSeason, 7)) seasonalCollects.push("easter");
-  if (after(date, pentecost) && date < trinity) seasonalCollects.push("whitsunday");
+  if (is1662) {
+    // Advent I: "to be repeated every day, with the other Collects in Advent, until Christmas-Eve."
+    if (season === "advent") seasonalCollects.push("advent-1");
+    // Christmas Day (rubric under St. Stephen): "continually unto New-year's Eve" (Dec 26–31 only).
+    if (md >= 1226 && md <= 1231) seasonalCollects.push("christmas");
+    // Ash Wednesday: "every day in Lent after the Collect appointed for the Day" (through Easter Even).
+    if (after(date, ash) && date < easterForSeason) seasonalCollects.push("ash-wednesday");
+  } else {
+    // "to be repeated every day, after the other Collects in Advent, until Christmas Day"
+    if (season === "advent") seasonalCollects.push("advent-1");
+    // "to be said daily throughout the Octave"
+    if (md >= 1226 || md === 101) seasonalCollects.push("christmas");
+    if (md >= 107 && md <= 113) seasonalCollects.push("epiphany");
+    if (md >= 1102 && md <= 1108) seasonalCollects.push("all-saints");
+    if (after(date, ascension) && dayNumber(date) <= dayNumber(ascension) + 7) seasonalCollects.push("ascension");
+    // "every day in Lent, after the Collect appointed for the day, until Palm Sunday"
+    if (after(date, ash) && date < palm) seasonalCollects.push("ash-wednesday");
+    // "every day, after the Collect appointed for the day, until Good Friday"
+    if (after(date, palm) && date < goodFriday) seasonalCollects.push("palm-sunday");
+    // "daily throughout Easter Week", "daily throughout Whitsun Week"
+    if (after(date, easterForSeason) && date < addDays(easterForSeason, 7)) seasonalCollects.push("easter");
+    if (after(date, pentecost) && date < trinity) seasonalCollects.push("whitsunday");
+  }
 
   const afterAshBeforeLent1 = after(date, ash) && date < lent1;
   const afterAscensionBeforeSunday = after(date, ascension) && date < sundayAfterAscension;
@@ -512,19 +629,24 @@ export function liturgicalDay(input: Date): LiturgicalDay {
   if (isThanksgiving) {
     collects = ["thanksgiving"];
   } else if (observeHoly && holy) {
-    // "On these Holy Days the Collect, Epistle and Gospel for the Feast shall be used; but
-    // on Sundays the Collect for the Feast shall be followed by the Collect for the Sunday."
-    // On a weekday that is also an Ember Day, the Ember collect follows the feast's collect
-    // in the place the week's Sunday collect would otherwise hold, whether or not a seasonal
-    // collect is in force. Otherwise, in a season or octave that carries a repeating seasonal
-    // collect, a weekday Holy Day keeps the week's Sunday collect before the seasonal collect
-    // when they differ (excluding the days after Ash Wednesday and Ascension Day before the
-    // Sunday, and Christmas I where it repeats Christmas Day's text).
-    if (isSunday) {
+    if (is1662) {
+      // In 1662, a kept Red-Letter Holy Day reads its own Collect, followed by any
+      // repeating seasonal collect (Advent I, Christmas Dec 26–31, or Ash Wednesday).
+      collects = [holy.collectId];
+    } else if (isSunday) {
+      // "On these Holy Days the Collect, Epistle and Gospel for the Feast shall be used; but
+      // on Sundays the Collect for the Feast shall be followed by the Collect for the Sunday."
       collects = [holy.collectId, collectId];
     } else if (isEmberDay) {
+      // On a weekday that is also an Ember Day, the Ember collect follows the feast's collect
+      // in the place the week's Sunday collect would otherwise hold, whether or not a seasonal
+      // collect is in force.
       collects = [holy.collectId, "ember"];
     } else {
+      // Otherwise, in a season or octave that carries a repeating seasonal collect, a weekday
+      // Holy Day keeps the week's Sunday collect before the seasonal collect when they differ
+      // (excluding the days after Ash Wednesday and Ascension Day before the Sunday, and
+      // Christmas I where it repeats Christmas Day's text).
       const weeklyFollows =
         seasonalCollects.length > 0 &&
         !afterAshBeforeLent1 &&
@@ -536,9 +658,9 @@ export function liturgicalDay(input: Date): LiturgicalDay {
     }
   } else if (collectId === "good-friday") {
     collects = ["good-friday", "good-friday-2", "good-friday-3"];
-  } else if (isEmberDay) {
+  } else if (!is1662 && isEmberDay) {
     collects = ["ember"];
-  } else if (isRogationDay) {
+  } else if (!is1662 && isRogationDay) {
     collects = ["rogation"];
   } else if (independenceDay) {
     // Not in the Tables of Precedence, so a Sunday keeps its own Collect first.
@@ -602,15 +724,31 @@ export function isFeast(day: LiturgicalDay): boolean {
 }
 
 /**
+ * In 1662, "the Collect appointed for every Sunday, or for any Holy-day that hath a
+ * Vigil or Eve, shall be said at the Evening Service next before."
+ */
+function hasEveCollect1662(day: LiturgicalDay): boolean {
+  if (day.isSunday) return true;
+  if (day.holyDay && VIGIL_FEASTS_1662.has(day.holyDay.id)) return true;
+  return day.collectId === "ascension";
+}
+
+/**
  * Which of two days gives way at the Evening Service between them. The first Table of
  * Precedence decides, its Sundays before its weekdays; then the Holy Days, which the
  * Prayer Book keeps before an ordinary Sunday ("on Sundays the Collect for the Feast
  * shall be followed by the Collect for the Sunday"); then the Sundays.
  */
-function dignity(date: Date, day: LiturgicalDay): number {
+function dignity(date: Date, day: LiturgicalDay, prayerBook: PrayerBookId = "1928"): number {
   if (day.holyDay?.id === "christmas" || day.holyDay?.id === "epiphany" || day.collectId === "ascension") return 6;
   if (day.isSunday && (day.collectId === "easter" || day.collectId === "whitsunday" || day.collectId === "trinity")) return 6;
-  if (daysWithPrecedence(date.getFullYear()).has(dayNumber(date))) return day.isSunday ? 5 : 4;
+  if (prayerBook === "1662") {
+    if (daysWithPrecedence(date.getFullYear()).has(dayNumber(date)) && day.isSunday) return 5;
+    const dFromE = daysFromEaster(date);
+    if (dFromE === -46 || (dFromE >= -6 && dFromE <= 2) || dFromE === 50 || dFromE === 51) return 4;
+  } else if (daysWithPrecedence(date.getFullYear()).has(dayNumber(date))) {
+    return day.isSunday ? 5 : 4;
+  }
   if (day.holyDay) return 3;
   if (day.isSunday) return 2;
   return 1;
@@ -618,21 +756,17 @@ function dignity(date: Date, day: LiturgicalDay): number {
 
 /**
  * The day whose Collects are said at Evening Prayer on `input`, when that is not the
- * day itself. The second rubric at the head of the Collects:
- *
- *   The Collect appointed for any Sunday or other Feast may be used at the Evening
- *   Service of the day before.
- *
- * It is used when the morrow is a Feast of greater dignity than the day, so Saturday
- * evening takes Sunday's Collect, Christmas Eve takes Christmas Day's, and Easter Even
- * takes Easter Day's, while Advent Sunday keeps its own Collect on the eve of St. Andrew.
+ * day itself. In 1928, any Sunday or Feast of greater dignity; in 1662, only Sundays
+ * and the 16 Holy Days with a Vigil or Eve.
  */
-export function eveOf(input: Date): LiturgicalDay | null {
+export function eveOf(input: Date, prayerBook: PrayerBookId = "1928"): LiturgicalDay | null {
   const date = startOfDay(input);
   const morrow = addDays(date, 1);
-  const tomorrow = liturgicalDay(morrow);
-  if (!isFeast(tomorrow)) return null;
-  return dignity(morrow, tomorrow) > dignity(date, liturgicalDay(date)) ? tomorrow : null;
+  const tomorrow = liturgicalDay(morrow, prayerBook);
+  if (prayerBook === "1662" ? !hasEveCollect1662(tomorrow) : !isFeast(tomorrow)) return null;
+  return dignity(morrow, tomorrow, prayerBook) > dignity(date, liturgicalDay(date, prayerBook), prayerBook)
+    ? tomorrow
+    : null;
 }
 
 /**
@@ -640,13 +774,17 @@ export function eveOf(input: Date): LiturgicalDay | null {
  * Prayer on the eve of a greater Feast, which has the Feast's. An ordinary Sunday
  * giving way to a Holy Day keeps its Collect after the Feast's, as it would on the day.
  */
-export function officeCollects(input: Date, office: "mp" | "ep"): { collects: string[]; eve: LiturgicalDay | null } {
-  const day = liturgicalDay(input);
-  const eve = office === "ep" ? eveOf(input) : null;
+export function officeCollects(
+  input: Date,
+  office: OfficeId,
+  prayerBook: PrayerBookId = "1928",
+): { collects: string[]; eve: LiturgicalDay | null } {
+  const day = liturgicalDay(input, prayerBook);
+  const eve = office === "ep" ? eveOf(input, prayerBook) : null;
   if (!eve) return { collects: day.collects, eve: null };
   // Independence Day is not in the Table of Feasts, so its Collect waits for the day.
   const collects = eve.collects.filter((id) => id !== "independence");
-  const ordinarySunday = dignity(startOfDay(input), day) === 2;
+  const ordinarySunday = dignity(startOfDay(input), day, prayerBook) === 2;
   if (ordinarySunday && eve.holyDay && !collects.includes(day.collectId)) collects.push(day.collectId);
   return { collects, eve };
 }

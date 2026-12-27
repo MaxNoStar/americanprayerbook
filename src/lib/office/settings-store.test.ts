@@ -10,11 +10,20 @@ const localStorage = {
   removeItem: (k: string) => void saved.delete(k),
 };
 Object.defineProperty(globalThis, "window", { configurable: true, value: { localStorage } });
-const { matchesRubric1928, rubric1928Preset, sanitizeSettings, selectSettings, useOfficeStore } =
-  await import("./settings.ts");
+const {
+  matchesRubric1662,
+  matchesRubric1928,
+  prayerBookPatch,
+  rubric1662Preset,
+  rubric1928Preset,
+  sanitizeSettings,
+  selectSettings,
+  useOfficeStore,
+} = await import("./settings.ts");
 
 /** Every preference, none of them as it comes. */
 const CHANGED: Settings = {
+  prayerBook: "1662",
   translation: "web",
   lectionary: "1662",
   psalter: "1928",
@@ -24,6 +33,7 @@ const CHANGED: Settings = {
   devotionalKalendar: false,
   showRubrics: false,
   extraPrayers: false,
+  statePrayers: "royal",
   marianAnthems: true,
   hymns: false,
   officeReading: "both",
@@ -115,6 +125,7 @@ test("patching a 1928 preset updates stored rubric settings while keeping in-off
   const state = selectSettings(useOfficeStore.getState());
   assert.equal(matchesRubric1928(state, "1928"), true);
   assert.equal(state.translation, CHANGED.translation);
+  assert.equal(state.statePrayers, CHANGED.statePrayers);
   assert.equal(state.creed, CHANGED.creed);
   assert.equal(state.afterCollects, CHANGED.afterCollects);
   assert.equal(state.extraPrayers, CHANGED.extraPrayers);
@@ -127,6 +138,7 @@ test("patching a 1928 preset updates stored rubric settings while keeping in-off
   assert.equal(state.rosaryColor, CHANGED.rosaryColor);
   assert.equal(state.rosaryFinish, CHANGED.rosaryFinish);
   assert.equal(state.rosaryMetal, CHANGED.rosaryMetal);
+  assert.equal(stored().state.prayerBook, "1928");
   assert.equal(stored().state.psalter, "1928");
   assert.equal(stored().state.devotionalKalendar, false);
   assert.equal(stored().state.hymns, false);
@@ -134,4 +146,31 @@ test("patching a 1928 preset updates stored rubric settings while keeping in-off
   useOfficeStore.getState().patch(rubric1928Preset("30day"));
   assert.equal(matchesRubric1928(selectSettings(useOfficeStore.getState()), "30day"), true);
   assert.equal(stored().state.psalter, "30day");
+});
+
+test("patching a 1662 preset or Prayer Book switch persists the expected fields", () => {
+  useOfficeStore.getState().patch(CHANGED);
+  useOfficeStore.getState().patch(rubric1662Preset("1662"));
+  const state = selectSettings(useOfficeStore.getState());
+  assert.equal(matchesRubric1662(state, "1662"), true);
+  assert.equal(state.statePrayers, CHANGED.statePrayers);
+  assert.equal(state.translation, CHANGED.translation);
+  assert.equal(stored().state.prayerBook, "1662");
+  assert.equal(stored().state.lectionary, "1662");
+  assert.equal(stored().state.psalter, "30day");
+  assert.equal(stored().state.propers, "1662");
+
+  useOfficeStore.getState().patch(rubric1662Preset("1871"));
+  assert.equal(matchesRubric1662(selectSettings(useOfficeStore.getState()), "1871"), true);
+  assert.equal(stored().state.lectionary, "1871");
+
+  useOfficeStore.getState().patch({ hymns: true, devotionalKalendar: true });
+  useOfficeStore.getState().patch(prayerBookPatch("1928"));
+  const switched = selectSettings(useOfficeStore.getState());
+  assert.equal(switched.prayerBook, "1928");
+  assert.equal(switched.lectionary, "1928");
+  assert.equal(switched.propers, "1928");
+  assert.equal(switched.hymns, true);
+  assert.equal(switched.devotionalKalendar, true);
+  assert.equal(stored().state.prayerBook, "1928");
 });

@@ -1,10 +1,21 @@
 import * as Lit from "../../data/litany.ts";
+import * as Lit1662 from "../../data/litany-1662.ts";
 import * as L from "../../data/liturgy.ts";
+import * as L1662 from "../../data/liturgy-1662.ts";
 import { prayer, type Block, type OfficeChoices, type PrintRubric } from "./blocks.ts";
 import { namesPhrase } from "./compact-office.ts";
-import type { OfficeId, Settings } from "./types";
+import type { OfficeId, Settings, StatePrayersId } from "./types.ts";
 
-type AfterCollectsSettings = Pick<Settings, "afterCollects" | "intercessions" | "thanksgivings" | "showRubrics">;
+type AfterCollectsSettings = Pick<
+  Settings,
+  "afterCollects" | "intercessions" | "thanksgivings" | "showRubrics"
+> &
+  Partial<Pick<Settings, "prayerBook" | "statePrayers">>;
+
+export type AfterCollectsOptions = {
+  isEmberDay?: boolean;
+  isAshWednesday?: boolean;
+};
 
 const bidding: Block = { kind: "bidding", text: L.LET_US_PRAY };
 const apart = (text: string): Block => ({ kind: "said", text, space: "apart" });
@@ -36,6 +47,7 @@ export function conditionsAndThanksgiving(
 }
 
 const chrysostom = prayer("A Prayer of St. Chrysostom", L.CHRYSOSTOM);
+const chrysostom1662 = prayer("A Prayer of St. Chrysostom", L1662.CHRYSOSTOM_1662);
 
 function presidentPrayer(office: OfficeId, president: OfficeChoices["president"]): Block {
   const heading: Block = {
@@ -118,13 +130,134 @@ function penitentialOffice(rubric: PrintRubric, afterLitany: boolean): Block {
   };
 }
 
+function litany1662(rubric: PrintRubric, statePrayers: StatePrayersId): Block {
+  return {
+    kind: "section",
+    id: "litany",
+    blocks: [
+      { kind: "heading", text: "The Litany", rank: "service" },
+      { kind: "subtitle", text: "or General Supplication" },
+      ...rubric(Lit1662.LITANY_1662_RUBRIC),
+      { kind: "petitions", rows: Lit1662.LITANY_1662_INVOCATIONS },
+      { kind: "petitions", rows: [Lit1662.LITANY_1662_SPARE] },
+      { kind: "petitions", rows: Lit1662.LITANY_1662_DELIVER },
+      { kind: "petitions", rows: Lit1662.litanyIntercessions1662(statePrayers) },
+      { kind: "petitions", rows: Lit1662.LITANY_1662_AGNUS },
+      { kind: "petitions", rows: Lit1662.LITANY_1662_KYRIE },
+      ...rubric(Lit1662.LITANY_1662_LORDS_PRAYER_RUBRIC),
+      apart(Lit1662.LITANY_1662_LORDS_PRAYER),
+      { kind: "petitions", rows: [Lit1662.LITANY_1662_DEAL] },
+      bidding,
+      apart(Lit1662.LITANY_1662_MERCIFUL_FATHER),
+      { kind: "petitions", rows: Lit1662.LITANY_1662_ARISE },
+      bidding,
+      apart(Lit1662.LITANY_1662_HUMBLY),
+      ...rubric(Lit1662.LITANY_1662_END_RUBRIC),
+    ],
+  };
+}
+
+function prayers1662(
+  office: OfficeId,
+  settings: AfterCollectsSettings,
+  president: OfficeChoices["president"],
+  rubric: PrintRubric,
+  statePrayers: StatePrayersId,
+  isEmberDay: boolean,
+): Block[] {
+  const stateBlocks: Block[] =
+    statePrayers === "royal"
+      ? [
+          prayer("A Prayer for the King’s Majesty", L1662.PRAYER_KING_1662),
+          prayer("A Prayer for the Royal Family", L1662.PRAYER_ROYAL_FAMILY_1662),
+        ]
+      : [
+          presidentPrayer(office, president),
+          prayer("A Prayer for Congress", L1662.PRAYER_CONGRESS),
+        ];
+  return [
+    ...stateBlocks,
+    prayer("A Prayer for the Clergy and People", L1662.PRAYER_CLERGY_1662),
+    ...(isEmberDay
+      ? [
+          ...rubric(L1662.RUBRICS_1662.emberWeeks),
+          ...L1662.EMBER_PRAYERS_1662.map((p) => prayer(p.title, p.text)),
+        ]
+      : []),
+    bracketed(
+      "A Collect or Prayer for all Conditions of men",
+      L1662.PRAYER_ALL_CONDITIONS_1662,
+      settings.intercessions,
+      settings.showRubrics,
+    ),
+    bracketed(
+      "A General Thanksgiving",
+      L1662.GENERAL_THANKSGIVING_1662,
+      settings.thanksgivings,
+      settings.showRubrics,
+    ),
+    chrysostom1662,
+  ];
+}
+
+function afterCollects1662(
+  office: OfficeId,
+  settings: AfterCollectsSettings,
+  president: OfficeChoices["president"],
+  rubric: PrintRubric,
+  opts?: AfterCollectsOptions,
+): Block {
+  const statePrayers: StatePrayersId = settings.statePrayers ?? "us";
+  const isEmberDay = opts?.isEmberDay === true;
+  const isAshWednesday = opts?.isAshWednesday === true;
+
+  if (office === "ep") {
+    return {
+      kind: "section",
+      blocks: [
+        ...rubric(L1662.RUBRICS_1662.afterCollectsEp),
+        ...prayers1662(office, settings, president, rubric, statePrayers, isEmberDay),
+      ],
+    };
+  }
+
+  // Coerce 1928-only options without mutating stored settings.
+  const said: "prayers" | "litany" =
+    settings.afterCollects === "litany" || settings.afterCollects === "both" ? "litany" : "prayers";
+  const blocks: Block[] = [
+    ...rubric(L1662.RUBRICS_1662.afterCollectsMp),
+    {
+      kind: "choice",
+      name: "afterCollects",
+      value: said,
+      options: [
+        { id: "prayers", label: "The Prayers" },
+        { id: "litany", label: "The Litany" },
+      ],
+    },
+  ];
+  if (said === "prayers") {
+    blocks.push(...prayers1662(office, settings, president, rubric, statePrayers, isEmberDay));
+  } else {
+    blocks.push(litany1662(rubric, statePrayers), chrysostom1662);
+  }
+  if (isAshWednesday) {
+    blocks.push(...rubric(L1662.RUBRICS_1662.ashWednesdayCommination));
+  }
+  return { kind: "section", blocks };
+}
+
 /** What follows the third Collect: the Prayers, the Litany, the Penitential Office, or both of these. */
 export function afterCollects(
   office: OfficeId,
   settings: AfterCollectsSettings,
   president: OfficeChoices["president"],
   rubric: PrintRubric,
+  opts?: AfterCollectsOptions,
 ): Block {
+  if ((settings.prayerBook ?? "1928") === "1662") {
+    return afterCollects1662(office, settings, president, rubric, opts);
+  }
   const said = settings.afterCollects;
   const blocks: Block[] = [
     ...rubric(L.RUBRICS.afterCollects),

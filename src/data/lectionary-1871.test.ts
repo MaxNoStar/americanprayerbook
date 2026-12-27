@@ -26,7 +26,7 @@ const WITHOUT_A_TWIN = new Set([
   "Colossians 2:8-18", "Luke 3:15-23", "John 2:1-12", "Galatians 1:11-24", "Acts 26:1-21",
   "John 1:43-51", "Acts 4:31-37", "Acts 14:8-28", "Matthew 14:1-13", "John 21:15-23", "Acts 4:8-23",
   "Luke 9:51-57", "Acts 12:5-18", "Hebrews 11:38-12:7", "John 1:35-43", "John 12:20-42",
-  "John 19:1-24", "John 14:1-8", "Luke 2:1-15", "Titus 3:4-9", "Acts 8:1-9", "John 13:23-36",
+  "John 20:19-24", "John 14:1-8", "Luke 2:1-15", "Titus 3:4-9", "Acts 8:1-9", "John 13:23-36",
   // 29 February stands outside the course.
   "Matthew 7",
   // One chapter read at one sitting in one half of the year, and at two in the other.
@@ -73,6 +73,9 @@ test("the slips the page makes in the holy days are mended", () => {
   assert.equal(TABLE["12-27"]!.mp.second, "John 13:23-36");
   // St. Barnabas is named at Acts 4:36.
   assert.equal(TABLE["06-11"]!.mp.second, "Acts 4:31-37");
+  // Circumcision and St. Thomas (verified against the Schedule to 34 & 35 Vict. c. 37).
+  assert.equal(TABLE["01-01"]!.mp.first, "Genesis 17:9-27");
+  assert.equal(TABLE["12-21"]!.mp.second, "John 20:19-24");
 });
 
 test("a lesson ending a verse into the next chapter keeps that end", () => {

@@ -120,6 +120,8 @@ export const PROPERS_1662: Record<string, Proper> = {
   "trinity-22": { mp: o([], "Proverbs 2", ""), ep: o([], "Proverbs 3", "") },
   "trinity-23": { mp: o([], "Proverbs 11", ""), ep: o([], "Proverbs 12", "") },
   "trinity-24": { mp: o([], "Proverbs 13", ""), ep: o([], "Proverbs 14", "") },
+  "trinity-25": { mp: o([], "Proverbs 15", ""), ep: o([], "Proverbs 16", "") },
+  "trinity-26": { mp: o([], "Proverbs 17", ""), ep: o([], "Proverbs 19", "") },
   "next-before-advent": { mp: o([], "Proverbs 15", ""), ep: o([], "Proverbs 16", "") },
   stephen: {
     mp: o([], "Proverbs 28", "Acts 6:8-7:29"),
@@ -153,7 +155,7 @@ export const PROPERS_1662: Record<string, Proper> = {
   luke: { mp: o([], "Ecclesiasticus 51", ""), ep: o([], "Job 1", "") },
   "simon-jude": { mp: o([], "Job 24-25", ""), ep: o([], "Job 42", "") },
   "all-saints": {
-    mp: o([], "Wisdom 3:1-9", "Hebrews 11:32-12:6"),
+    mp: o([], "Wisdom 3:1-9", "Hebrews 11:33-12:6"),
     ep: o([], "Wisdom 5:1-16", "Revelation 19:1-16"),
   },
   andrew: { mp: o([], "Proverbs 20", ""), ep: o([], "Proverbs 21", "") },
