@@ -1,0 +1,2948 @@
+# The Readings after the Creed: The Psalter & thirty-day fallback slots.
+# One block per reading, blocks separated by a blank line. Lines beginning with "#" are ignored.
+# See 01-gospels-mp.txt and scripts/ingest-readings.py for field definitions (uses is whitespace-separated).
+
+id: augustine-psalm-23
+uses: psalm:23 slot:04-ep
+scripture: Psalm 23
+source: augustine-psalms
+start: The Church speaks to Christ: "The Lord feedeth me
+end: that I may dwell in the house of the Lord for ever.
+title: The Lord Jesus Christ is my Shepherd
+locator: On Psalm 23
+
+id: horne-psalm-1
+uses: psalm:1 slot:01-mp
+scripture: Psalm 1
+source: horne
+start: The Psalter, like the Sermon on the Mount, openeth
+end: portion of the wicked; " the way of the ungodly shall perish."
+omit: " 4. The ungodly a?^e not so ... compared to « chaff*."
+fix: All Would => All would
+fix: the ¶ Ps. 1.' assault => the assault
+fix: Satan I" => Satan!"
+fix: well- watered => well-watered
+fix: chaff* => chaff
+fix: stand eth => standeth
+title: The Psalter openeth with a beatitude
+locator: On Psalm 1
+
+id: calvin-psalm-8
+uses: psalm:8 slot:01-ep
+tradition: traditional
+scripture: Psalm 8
+source: calvin-psalms
+start: 3. When I see thy heavens, the works of thy fingers
+end: remiss in celebrating his praises.
+omit: As the Hebrew particle ky, ki, has often ... to follow the generally received opinion.
+omit: That the Psalmist makes this contrast may be inferred ... any strength or power which he possesses.
+omit: The verb, at the close of the third verse ... with which God has honored man.
+fix: visitest him? … My readers => visitest him? ¶ My readers
+fix: upon us. … The sum is this => upon us. ¶ The sum is this
+title: What is man, that thou art mindful of him?
+locator: On Psalm 8
+
+id: horne-psalm-11
+uses: psalm:11 slot:02-mp
+scripture: Psalm 11
+source: horne
+start: The Christian, like David, in perilous times, should make God his fortress
+end: a hfe of boundless and everlasting felicity.
+omit: "6. Upon the wicked he shall rain snares ... endure tribulation upon earth.
+omit: The cases of David and Saul, Christ and the ... pain, or disgrace.
+fix: destroy them. … => destroy them.
+fix: mountain^' => mountain"
+fix: " lighteous" => " righteous"
+fix: declared his ¶ trust => declared his trust
+fix: reason-to ¶ ings => reasonings
+fix: on his aide => on his side
+fix: *' Gold," => " Gold,"
+fix: '* 7. => " 7.
+fix: Ct^n-not => cannot
+fix: a hfe => a life
+title: Temptations are every where; and so is the grace of God
+locator: On Psalm 11
+
+id: horne-psalm-13
+uses: psalm:13 slot:02-ep
+scripture: Psalm 13
+source: horne
+start: While God permits his servants to continue under affliction
+end: the withered summit of an eastern mountain.
+fix: o/' death => of death
+fix: enhghtened => enlightened
+fix: we consider, ¶ Ps. 14.] that as => we consider, that as
+fix: 07', deals => or, deals
+title: A mournful beginning, a triumphant ending
+locator: On Psalm 13
+
+id: neale-psalm-38
+uses: psalm:38 slot:08-mp
+scripture: Psalm 38
+source: neale
+start: 15 For in thee, O Lord, have I put my trust: thou shalt answer for me, O Lord my God.
+end: I know not this Man of whom ye speak.
+fix: Judsea => Judæa
+fix: it s. Thomas is said => it is said
+fix: as if 'i'^"*^- he supplicated => as if he supplicated
+fix: And _ _, observe => And observe
+fix: over them, -L'- ^' but => over them, but
+fix: Eph. vi, is. knew => knew
+fix: When I Ludolph. yielded; or. When I fell; but. When => When I yielded; or, When I fell; but, When
+fix: Amnion => Ammon
+fix: sajdng => saying
+fix: Thou didst say. This is => Thou didst say, This is
+fix: I have said. Thou art => I have said, Thou art
+title: Thou shalt answer for me, O Lord my God
+locator: On Psalm 38
+
+id: neale-psalm-55
+uses: psalm:55 slot:10-ep
+scripture: Psalm 55
+source: neale
+start: 18 In the evening, and morning, and at noon-day will I pray, and that instantly
+end: shall then be more than ten thousand times realised.
+fix: hands • and => hands, and
+fix: blessed them. He was => blessed them, He was
+fix: lierce => Tierce
+fix: mediseval => mediæval
+fix: E-esur-rection => Resurrection
+fix: tilings => things
+fix: ffe shall hear => He shall hear
+fix: fuDy => fully
+title: Evening, and morning, and at noon-day will I pray
+locator: On Psalm 55
+
+id: neale-psalm-37
+uses: psalm:37 slot:07-ep
+scripture: Psalm 37
+source: neale
+start: 5 Commit thy way unto the Lord, and put thy trust in him: and he shall bring it to pass.
+end: will proclaim it before men and angels."
+omit: " O blessed word," cries another ... Se shall bring it to pass."
+fix: Aicuin. " Commit => " Commit
+fix: to the Lord, ¶ and then => to the Lord, and then
+fix: the D. 0. Father => the Father
+fix: kept under, ¶ Haymo. if ever => kept under, if ever
+fix: He shall ¶ Ezra viii. 21. bring it => He shall bring it
+fix: juniper- tree C. in the => juniper-tree in the
+fix: Bring it to ¶ Hugo Card. pass. … And in => Bring it to pass. And in
+fix: Cross P How => Cross? How
+fix: having said this. He gave => having said this, He gave
+fix: wbicb => which
+fix: our Hugo vic-Bighteousness was heralded to the Gentiles, was made clear *°'^"^- to => our Righteousness was heralded to the Gentiles, was made clear to
+title: Commit thy way unto the Lord
+locator: On Psalm 37
+
+id: neale-psalm-65
+uses: psalm:65 slot:12-ep
+scripture: Psalm 65
+source: neale
+start: 5 Thou shalt show us wonderful things in thy 2 Kings
+end: feeling themselves afar from Him.
+omit: Wonderful things again in the judgment on the guilty city ... herald the Second Coming of the Lord.
+fix: in thy 2 Kings XX. 13. ¶ Rev. vii. 9, Isa. xlii. 4. ¶ Isa. xlii. 12. ¶ A. ¶ S. Matt. iv. 19. ¶ S. Bern. Clun. Rhythm us. ¶ Pentecostar. Dom. Pent. Od. vi. ¶ righteousness => in thy righteousness
+fix: the earthy and => the earth, and
+fix: difi'erently => differently
+fix: Sear us, O God => Hear us, O God
+fix: ILope => Hope
+fix: Sope of them => Hope of them
+fix: in the sea afar. He would => in the sea afar, He would
+fix: for a s. Matt. viii. moment => for a moment
+fix: during the ^^• storm => during the storm
+fix: we g. Matt.xiv. perish => we perish
+fix: leads them 30. to come => leads them to come
+fix: His chief ^J' Apostle => His chief Apostle
+fix: net is laden ¶ With fishes => net is laden With fishes
+fix: in its fulness, ¶ Yet so => in its fulness, Yet so
+fix: of mortal cares, ¶ Tossing => of mortal cares, Tossing
+title: The Hope of all the ends of the earth
+locator: On Psalm 65
+
+id: neale-psalm-61
+uses: psalm:61 slot:11-ep
+scripture: Psalm 61
+source: neale
+start: 4 I will dwell in thy tabernacle for ever: and my trust shall be under the covering of thy wings.
+end: had in His Godhead, before the world was made.
+omit: And so Santolius Victorinus, speaking of S. Barnabas: ... En fundus ipse fit tuus.
+fix: 1^ for ever => If for ever
+fix: Thy icings => Thy wings
+fix: desire P The prayer => desire? The prayer
+fix: jomt-heirs => joint-heirs
+fix: use tliem of tlie Apostles => use them of the Apostles
+fix: Cheist => Christ
+fix: Christ Himself. … => Christ Himself.
+fix: this world Ay. Thou shalt => this world Thou shalt
+fix: King's days, G. those => King's days, those
+fix: in God isa. xxx. 26. the Son => in God the Son
+title: Great shade under the wings of God
+locator: On Psalm 61
+
+id: calvin-psalm-18
+uses: psalm:18 slot:03-ep
+tradition: traditional
+scripture: Psalm 18
+source: calvin-psalms
+start: 1. And he said, I will affectionately love thee, O Jehovah, my strength.
+end: by the mere creations of fancy.
+omit: 1. And he said, etc. I will not stop to examine ... by unfeigned love.
+fix: my rock, a my fortress => my rock, my fortress
+fix: I will trust in him Let us => I will trust in him. Let us
+title: A complete suit of armor
+locator: On Psalm 18
+
+id: horne-psalm-19
+uses: psalm:19 slot:04-mp
+scripture: Psalm 19
+source: horne
+start: " 10. More to be desired are they than gold, yea, than much fine gold
+end: the " Redeemer" of his people.
+fix: acknowledge ail this => acknowledge all this
+fix: " IL Moreover => " 11. Moreover
+fix: as if he had said. The several => as if he had said, The several
+fix: secret JhultsJ' => secret faults."
+fix: arc far otherwise => are far otherwise
+title: Cleanse thou me from secret faults
+locator: On Psalm 19
+
+id: calvin-psalm-25
+uses: psalm:25 slot:05-mp
+tradition: traditional
+scripture: Psalm 25
+source: calvin-psalms
+start: 7. Remember not the sins of my youth, nor my transgressions
+end: to receive us into his favor but his own good pleasure.
+omit: 4. O Jehovah! make me to know thy ways. By the ways ... it can never be extinguished.
+fix: do thou remember me When God => do thou remember me. When God
+title: Remember not the sins of my youth
+locator: On Psalm 25
+
+id: horne-psalm-27
+uses: psalm:27 slot:05-ep
+scripture: Psalm 27
+source: horne
+start: " 1. The Lord is my liglit and my salvation
+end: the ever-blooming pleasures, of eternal spring.
+omit: " 7. Hear, O Lord, \i:he7i I cry ... against the body and members of Christ.
+fix: my liglit and my salvation; whom shall I fear? The Lord is tlie strength => my light and my salvation; whom shall I fear? The Lord is the strength
+fix: '* If God," => " If God,"
+fix: encamp agamst me, my heart shall not fear: though war should rise ao-amst me => encamp against me, my heart shall not fear: though war should rise against me
+fix: *' 4. One tiling => " 4. One thing
+fix: he shall hide ¶ me in his pavilion: in the secret of his tabernacle ¶ shall he hide me => he shall hide me in his pavilion: in the secret of his tabernacle shall he hide me
+fix: " 13. Iliad fainted^ unless I had bchcved to see the goodness of the Loud in the land of the living.'* => " 13. I had fainted, unless I had believed to see the goodness of the Lord in the land of the living."
+fix: into heaven, wliich is the land of the *' living," => into heaven, which is the land of the " living,"
+fix: " 14. M ait on the Loud; be of good courage, and he shall strengthen thine heart: wait, I say, on the LoKU." => " 14. Wait on the Lord; be of good courage, and he shall strengthen thine heart: wait, I say, on the Lord."
+fix: manifohl => manifold
+fix: till the" few => till the few
+title: The Lord is my light and my salvation
+locator: On Psalm 27
+
+id: augustine-psalm-30
+uses: psalm:30 slot:06-mp
+scripture: Psalm 30
+source: augustine-psalms
+start: To the end, a Psalm of the joy of the Resurrection
+end: but that all my good is of Thee, who art "God, All in all."
+title: Thou hast turned my mourning into joy
+locator: On Psalm 30
+
+id: horne-psalm-32
+uses: psalm:32 slot:06-ep
+scripture: Psalm 32
+source: horne
+start: " 1. Blessed is he whose transgression is forgiven
+end: so shall we rejoice indeed!
+omit: Many might thereby be saved from the horrible crime ... remorse and despair.
+omit: " 9. Be ye not as the horse ... enjoy the light and protection of " mercy."
+fix: "dihose sin is covered => whose sin is covered
+fix: evangehcal => evangelical
+fix: above-mentioned, ¶ N2 the penitent => above-mentioned, the penitent
+fix: keeping silence/' => keeping silence,"
+fix: removing them. … => removing them.
+fix: his siu to => his sin to
+fix: '* The Lord hath put away thy sm:'* => " The Lord hath put away thy sin:"
+fix: with mine eye." ¶ [Ps. 32. ¶ The Redeemer => with mine eye." ¶ The Redeemer
+fix: of the righteous! he now => of the righteous; he now
+fix: rejoice, ye ¶ Ps. 3a] righteous: and shout for joy, all j/e that are upright in heart."* => rejoice, ye righteous: and shout for joy, all ye that are upright in heart."
+title: Let us rejoice in thee, and in thy salvation
+locator: On Psalm 32
+
+id: horne-psalm-36
+uses: psalm:36 slot:07-mp
+scripture: Psalm 36
+source: horne
+start: " 5. Thy mercy, O Lord, is in the heavens
+end: and the empire of sin fallen to rise no more.
+omit: Truth will engage mercy to accomplish ... the vengeance that is due.
+fix: a7id thy faithfulness reachcth unto the clouds, or^ skies. => and thy faithfulness reacheth unto the clouds, or, skies.
+fix: judgments arc a great deep => judgments are a great deep
+fix: waters of the great deep. … => waters of the great deep.
+fix: *'7. O Lord => " 7. O Lord
+fix: See Matt, xxiii. => See Matt. xxiii.
+fix: '* 8. They shall => " 8. They shall
+fix: can he satisfied => can be satisfied
+fix: before- mentioned => before-mentioned
+fix: suppHes => supplies
+fix: *' 10. O continue => " 10. O continue
+fix: tiie mercies => the mercies
+fix: maybe our portion => may be our portion
+fix: inic[uity => iniquity
+title: In thy light we shall see light
+locator: On Psalm 36
+
+id: augustine-psalm-42
+uses: psalm:42 slot:08-ep
+scripture: Psalm 42
+source: augustine-psalms
+start: We have undertaken the exposition of a Psalm corresponding to your own "longings,"
+end: so fulfil the Law of Christ"?
+omit: 2. The title then of it is ... let us follow it with our "understanding."...
+fix: in even greater intensity. … Run to the brooks => in even greater intensity. ¶ Run to the brooks
+title: Like as the hart desireth the water-brooks
+locator: On Psalm 42
+
+id: calvin-psalm-46
+uses: psalm:46 slot:09-mp
+tradition: traditional
+scripture: Psalm 46
+source: calvin-psalms
+start: 6. The peoples raged, the kingdoms were moved: he uttered his voice
+end: to preserve and defend his Church which he has adopted.
+omit: 6 The peoples raged Since the Church of God ... the turbulent commotions of the kingdoms of this world.
+omit: 8 Come ye, consider the works of Jehovah The Psalmist ... and agitated in a dreadful manner.
+fix: I will be exalted in the earth 11. => I will be exalted in the earth. 11.
+fix: 10 Be still, and know that I am God The Psalmist => 10. Be still, and know that I am God. The Psalmist
+title: Jehovah of armies is with us
+locator: On Psalm 46
+
+id: augustine-psalm-49
+uses: psalm:49 slot:09-ep
+scripture: Psalm 49
+source: augustine-psalms
+start: Endure thou the night, yearn for the morning.
+end: Where joy? In future hope.
+title: Endure thou the night, yearn for the morning
+locator: On Psalm 49
+
+id: calvin-psalm-51
+uses: psalm:51 slot:10-mp
+tradition: traditional
+scripture: Psalm 51
+source: calvin-psalms
+start: 1. Have mercy upon me, O God: according to thy lovingkindness
+end: a rigid and formidable scrutiny into the character of our transgressions.
+omit: Some take hrvh, herebeh, for a noun ... agrees best with the Hebrew idiom.
+fix: multiply to wash me … This, at least => multiply to wash me. … This, at least
+fix: aptly compared to washing This is a truth => aptly compared to washing. This is a truth
+fix: 3. For I know my sins He now discovers => 3. For I know my sins. He now discovers
+title: Blot out my transgressions
+locator: On Psalm 51
+
+id: augustine-psalm-57
+uses: psalm:57 slot:11-mp
+scripture: Psalm 57
+source: augustine-psalms
+start: "Prepared is my heart, O God, I will sing and play" (ver. 8). What hath he done to me?
+end: both the miracles and the sufferings of the Lord are preached.
+title: Prepared is my heart, O God
+locator: On Psalm 57
+
+id: calvin-psalm-63
+uses: psalm:63 slot:12-mp
+tradition: traditional
+scripture: Psalm 63
+source: calvin-psalms
+start: 1. O God! thou art my God; early will I seek thee
+end: not only when we sit at the Lord's table, but at all other times.
+omit: It is noticeable of ignorant and superstitious persons ... to fervent aspirations after God.
+title: O God, thou art my God; early will I seek thee
+locator: On Psalm 63
+
+
+id: augustine-psalm-68
+uses: psalm:68 slot:13-mp
+scripture: Psalm 68
+source: augustine-psalms
+start: "And let just men be joyous, and exult in the sight of God
+end: or "of one manner, in a house."
+omit: Which if they had known, ... they never would have crucified.
+fix: "For The Lord is His name." … => "For The Lord is His name."
+fix: hearkened unto....For as => hearkened unto.... For as
+title: The Father of orphans and Judge of widows
+locator: On Psalm 68
+
+id: neale-psalm-70
+uses: psalm:70 slot:13-ep
+scripture: Psalm 70
+source: neale
+start: 1 Haste thee^ O God, to deliver me: make haste to help me, O Lord.
+end: of Confessors on earth uttering the petition, " Thy kingdom come."
+omit: 2 Let them be ashamed and confounded that seek after my soul ... the poor in spirit, for theirs is the kingdom of heaven."
+fix: 1 Haste thee^ O God => 1 Haste thee, O God
+fix: The Versiele and Ke-sponse, 'f'. O God, make speed to save us. B^. O Lord => The Versicle and Response, O God, make speed to save us. O Lord
+fix: escape -all the snares => escape all the snares
+fix: verses of tlie earlier Psalm were passed over in their place, the eomments => verses of the earlier Psalm were passed over in their place, the comments
+fix: primarily a g, prayer for His own E-esurrection => primarily a prayer for His own Resurrection
+fix: Body, the -^7* Church => Body, the Church
+fix: false brethren and q^ of open enemies => false brethren and of open enemies
+fix: but ^• yet hoping. => but yet hoping.
+fix: 6 Thou art my helper^ and my redeemer => 6 Thou art my helper, and my redeemer
+fix: Seller, in all good works => Helper, in all good works
+fix: the individual sinner, D. C. The Hymn Heu, heu, mundi vita. ¶ asking for instant help => the individual sinner, asking for instant help
+fix: speedy coming of Cheist => speedy coming of Christ
+title: O God, make speed to save us
+locator: On Psalm 70
+
+id: augustine-psalm-72
+uses: psalm:72 slot:14-mp
+scripture: Psalm 72
+source: augustine-psalms
+start: "The kings of Tharsis and the isles shall offer gifts
+end: shed abroad in our hearts through the Holy Spirit which hath been given unto us.
+fix: to whom was no helper"(ver. 12) => to whom was no helper" (ver. 12)
+title: The kings of Tharsis and the isles shall offer gifts
+locator: On Psalm 72
+
+id: calvin-psalm-73
+uses: psalm:73 slot:14-ep
+tradition: traditional
+scripture: Psalm 73
+source: calvin-psalms
+start: 23 Nevertheless I was continually with thee. Here the Psalmist declares
+end: and even lifts us up when we have fallen.
+fix: 23 Nevertheless I was continually with thee. => 23. Nevertheless I was continually with thee.
+title: Nevertheless I was continually with thee
+locator: On Psalm 73
+
+id: augustine-psalm-77
+uses: psalm:77 slot:15-mp
+scripture: Psalm 77
+source: augustine-psalms
+start: Idithun is interpreted "leaping over those men,"
+end: not any other thing, but "God I have sought out."
+fix: is not yet one that leapeth over....He doth => is not yet one that leapeth over.... He doth
+title: In the day of tribulation I have sought out God
+locator: On Psalm 77
+
+id: calvin-psalm-78
+uses: psalm:78 slot:15-ep
+tradition: traditional
+scripture: Psalm 78
+source: calvin-psalms
+start: 6. That the generation to come might know them. In this verse
+end: we defraud him of the chief part of his honor.
+omit: 8. And that they might not be as their fathers, a rebellious ... the wonders which he had shown them.
+fix: but keep his commandments. … => but keep his commandments.
+fix: Genesis 18:19, ¶ "I know him => Genesis 18:19, "I know him
+fix: to do justice and judgment;" ¶ and after his death => to do justice and judgment;" and after his death
+fix: saying, ¶ "My Spirit that is upon thee => saying, "My Spirit that is upon thee
+fix: wretched toil to be ¶ "ever learning => wretched toil to be "ever learning
+fix: (2 Timothy 3:7.) ¶ When, therefore => (2 Timothy 3:7.) When, therefore
+title: That they might set their hope in God
+locator: On Psalm 78
+
+id: neale-psalm-16
+uses: psalm:16 slot:03-mp
+scripture: Psalm 16
+source: neale
+start: 6 The Lord himself is the portion of mine inheritance, and of my cup: thou shalt maintain my lot.
+end: the throne that is at Thy Eight Hand for evermore.
+omit: Neither must we fail to see how the two great Sacraments ... till the end of the world!
+fix: can be given to me P God loveth me => can be given to me? God loveth me
+fix: say to thee,. ¶ Ask what thou wilt: what office => say to thee, Ask what thou wilt: what office
+fix: wilt ^' thou receive => wilt thou receive
+fix: WeU, when God saith => Well, when God saith
+fix: and from. Him thou wilt => and from Him thou wilt
+fix: The Lord is the ^portion => The Lord is the portion
+fix: Thou, shalt maintain my lot. Or, as it is m the Vulgate => Thou shalt maintain my lot. Or, as it is in the Vulgate
+fix: diflference => difference
+fix: our translation has, *' Bring forth the hest robe => our translation has, " Bring forth the best robe
+fix: It is the same prayer s. John as that => It is the same prayer as that
+fix: glorify Thou Me with Thine xvii. 5. own self, with the glory which I had with Thee before the ¶ world was." => glorify Thou Me with Thine own self, with the glory which I had with Thee before the world was."
+fix: at Thy Eight Hand for evermore. => at Thy Right Hand for evermore.
+title: What better than God can be given to me?
+locator: On Psalm 16
+
+# Batch D2: psalm readings for days 16-30 of the 30-day psalter
+
+id: augustine-psalm-80
+uses: psalm:80 slot:16-mp
+scripture: Psalm 80
+source: augustine-psalms
+start: 10. "Things burned with fire, and dug up, by the rebuke of Thy countenance shall perish"
+end: "O Lord God of virtues, convert us, and show Thy face, and we shall be whole" (ver. 20).
+title: Thou wilt quicken us, and Thy Name we will invoke
+locator: On Psalm 80
+
+id: neale-psalm-84
+uses: psalm:84 slot:16-ep
+scripture: Psalm 84
+source: neale
+start: 3 Yea, the sparrow hath found her an house, and the swallow a nest
+end: the praise will be always new, always ardent, always delightful.
+omit: There is some variation of the readings here, as regards ... not less reverence was exhibited by the Jews.
+omit: Yes, Q-OD my King and portion, ... And worship face to face.
+fix: 3 Yea, the sparrow => Yea, the sparrow
+fix: 4 Blessed are they => Blessed are they
+fix: Cheist => Christ
+fix: ofiered => offered
+fix: clefts of the Bock => clefts of the Rock
+fix: dfescribed => described
+fix: palace of mi/ King => palace of my King
+fix: exiles AgeiUus. in => exiles in
+fix: may Titeiman. then => may then
+fix: praise. H"&° c^""^- But => praise. But
+fix: frail and narrow 7iest in which we BeUarmine. make => frail and narrow nest in which we make
+fix: remarks S. ^^ Augustine => remarks S. Augustine
+fix: weariness s. Bernard, and => weariness and
+fix: love Le Bianc. and => love and
+fix: Eeligious => Religious
+fix: His Fathee, => His Father,
+title: The praise will be always new
+locator: On Psalm 84
+
+id: calvin-psalm-86
+uses: psalm:86 slot:17-mp
+tradition: traditional
+scripture: Psalm 86
+source: calvin-psalms
+start: 11. Show me thy ways, O Jehovah! David now rises higher
+end: uprightness of heart is entirely the gift of God.
+omit: The original words which I have translated, unite my heart, ... fluctuates amidst its own affections.
+title: Show me thy ways, O Jehovah
+locator: On Psalm 86
+
+id: augustine-psalm-89
+uses: psalm:89 slot:17-ep
+scripture: Psalm 89
+source: augustine-psalms
+start: 27. "My mercy will I keep for Him for ever: and my Testament faithful with Him" (ver. 28).
+end: than to perish in the caresses of the robber.
+title: Better to be taught with the Father's rod
+locator: On Psalm 89
+
+id: neale-psalm-91
+uses: psalm:91 slot:18-mp
+scripture: Psalm 91
+source: neale
+start: 11 For he shall give his angels charge over thee: to keep thee in all thy ways.
+end: and our regard for truth by confession of sin.
+omit: S. Bernard. Serm. 12. ... Ps. xxy. 9-
+fix: 11 For he shall give => For he shall give
+fix: 12 They shall bear => They shall bear
+fix: whereby He Origen. Horn. sup. Num.20. S. Hieron. in S. Matt. c. 18. ¶ entrusts => whereby He entrusts
+fix: his craft, c^a"°" * since => his craft, since
+fix: and that Heb.i. a. even => and that even
+fix: LoED => Lord
+fix: Father M^hich is => Father which is
+fix: Majesty "Who hath => Majesty Who hath
+fix: heedfuUy => heedfully
+fix: in all thy loays? => in all thy ways?
+title: He shall give his angels charge over thee
+locator: On Psalm 91
+
+id: calvin-psalm-94
+uses: psalm:94 slot:18-ep
+tradition: traditional
+scripture: Psalm 94
+source: calvin-psalms
+start: 12 Blessed is the man whom thou hast instructed, O God! The Psalmist now passes
+end: to alleviate any present bitterness of affliction.
+omit: The Church is often cruelly oppressed by tyrants under color of law ... the necessity of that wisdom which comes from above.
+omit: Even supposing that a man should bear his trials without a tear ... contempt of calamities under color of fortitude.
+fix: that all things ¶ "were written => that all things "were written
+title: Only in the Lord's school
+locator: On Psalm 94
+
+id: augustine-psalm-96
+uses: psalm:96 slot:19-mp
+scripture: Psalm 96
+source: augustine-psalms
+start: 14. "Before the face of the Lord. For He cometh, for He cometh to judge the world" (ver. 13).
+end: who chose to act with mercy, with mercy shall be judged.
+omit: For Adam himself (this I had said before) ... thou hast the word Adam.
+title: Let us not resist His first coming
+locator: On Psalm 96
+
+id: neale-psalm-99
+uses: psalm:99 slot:19-ep
+scripture: Psalm 99
+source: neale
+start: 5 O magnify the Lord our God: and fall down before his footstool, for he is holy.
+end: it was treated with holy reverence by the Hebrews.
+fix: 5 O magnify the Lord => O magnify the Lord
+fix: explaining this/oo^*^ooZ to be => explaining this footstool to be
+fix: Godliead => Godhead
+fix: Chbist => Christ
+fix: the flesh profiteth s. John vi. nothing." => the flesh profiteth nothing."
+fix: prostratest thy- ^' self => prostratest thyself
+fix: Covenant was L. a type => Covenant was a type
+fix: tne golden => the golden
+title: Fall down before his footstool, for he is holy
+locator: On Psalm 99
+
+id: horne-psalm-103
+uses: psalm:103 slot:20-mp
+scripture: Psalm 103
+source: horne
+start: " 1. Bless the Lord, O my soul; and all that is within me, bless his holy name."
+end: to begin an immortal life, and be for ever young.
+fix: tonsrue => tongue
+fix: *' => "
+fix: « benefits" => " benefits"
+fix: justifica-[Ps. loa ¶ tion => justification
+fix: Man hath two " two lives;" => Man hath two " lives;"
+fix: with tlie " lovinir kindness" => with the " loving kindness"
+fix: left liand => left hand
+fix: true '* riches," => true " riches,"
+fix: bestow eth => bestoweth
+fix: young " eagle,"* so => young " eagle," so
+fix: at the" day => at the day
+title: The Physician of men's souls
+locator: On Psalm 103
+
+id: calvin-psalm-104
+uses: psalm:104 slot:20-ep
+tradition: traditional
+scripture: Psalm 104
+source: calvin-psalms
+start: 31. Glory be to Jehovah for ever The inspired writer shows for what purpose
+end: that it may keep itself fixed on God alone.
+fix: Glory be to Jehovah for ever The inspired => Glory be to Jehovah for ever. The inspired
+fix: whilst I live Here the Psalmist => whilst I live. Here the Psalmist
+title: The best of fathers
+locator: On Psalm 104
+
+id: augustine-psalm-105
+uses: psalm:105 slot:21-mp
+scripture: Psalm 105
+source: augustine-psalms
+start: 1. This Psalm is the first of those to which is prefixed the word Allelujah
+end: with the increase of love the seeking of the discovered One should increase.
+omit: This is very literally construed from the Greek ... others, "be ye corroborated."
+fix: (ver. 4). … ...While => (ver. 4). ...While
+fix: Be ye praise in His holy Name => Be ye praised in His holy Name
+title: Seek His face evermore
+locator: On Psalm 105
+
+id: horne-psalm-106
+uses: psalm:106 slot:21-ep
+scripture: Psalm 106
+source: horne
+start: '* 1. O give thanks unto the Lord, for he is good, for his mercy enduretJi for ever."
+end: afforded a very lively representation of this eternal felicity.
+omit: Ps. 106.] ... ^^
+fix: '* 1. O give thanks => " 1. O give thanks
+fix: enduretJi => endureth
+fix: tt^zo can show => who can show
+fix: Saviour *' at all times," => Saviour " at all times,"
+fix: ofFereth => offereth
+fix: feUcity => felicity
+fix: to '* thy people," in [Ps. 106. ¶ whom => to " thy people," in whom
+fix: '• that I may rejoice => " that I may rejoice
+title: O visit me with thy salvation
+locator: On Psalm 106
+
+id: calvin-psalm-107
+uses: psalm:107 slot:22-mp
+tradition: traditional
+scripture: Psalm 107
+source: calvin-psalms
+start: 23. They that go down to the sea in ships Here we have another instance
+end: that their lives were in the hand and under the protection of God.
+fix: go down to the sea in ships Here we have => go down to the sea in ships. Here we have
+fix: He maketh the storm a calm A profane author => He maketh the storm a calm. A profane author
+title: He maketh the storm a calm
+locator: On Psalm 107
+
+id: augustine-psalm-109
+uses: psalm:109 slot:22-ep
+scripture: Psalm 109
+source: augustine-psalms
+start: 4. "In place," saith he, "of loving me, they detracted from me" (ver. 3).
+end: "How often would I have gathered thy children together, and thou wouldest not!"
+title: But I gave myself unto prayer
+locator: On Psalm 109
+
+id: horne-psalm-110
+uses: psalm:110 slot:23-mp
+scripture: Psalm 110
+source: horne
+start: " 1. The Lord said unto my Lord, Sit thou at my right hand, until I make thine enemies thy footstool."
+end: than she shall cease to be preserved.
+fix: styleth, ••:nN, " my Lord;" => styleth, " my Lord;"
+fix: in other words. Seeing => in other words, Seeing
+fix: thine ene- ¶ mies." => thine enemies."
+fix: Christ's '* strength" => Christ's " strength"
+fix: ragino-against => raging against
+title: Rule thou in the midst of thine enemies
+locator: On Psalm 110
+
+id: calvin-psalm-115
+uses: psalm:115 slot:23-ep
+tradition: traditional
+scripture: Psalm 115
+source: calvin-psalms
+start: 1 Not unto us, O Jehovah! It is not certain by whom, or at what time, this psalm was composed.
+end: we ought to make a public acknowledgement of the same.
+title: Not unto us, O Jehovah
+locator: On Psalm 115
+
+id: augustine-psalm-116
+uses: psalm:116 slot:24-mp
+scripture: Psalm 116
+source: augustine-psalms
+start: 1. "I have loved, since the Lord will hear the voice of my prayer" (ver. 1). Let the soul that is sojourning
+end: and may call upon the Name of the Lord, and be saved
+fix: may call upon the Name of the Lord, and be saved => may call upon the Name of the Lord, and be saved.
+title: Because thou hast hoped, thou hast loved
+locator: On Psalm 116
+
+id: horne-psalm-119-9
+uses: psalm:119:1-32 slot:24-ep
+scripture: Psalm 119:1-32
+source: horne
+start: " 9. Wherewithal shall a young man cleanse his way? By taking heed thereto according to thy word."
+end: " we shall not forget thy word."
+fix: take wuth him => take with him
+fix: as it were. reclaim => as it were, reclaim
+fix: peace, and love". Thou art => peace, and love. Thou art
+fix: he who Vol. III. G [Ps. 119. ¶ delighteth => he who delighteth
+fix: duration. "15. I will meditate => duration. ¶ " 15. I will meditate
+fix: "13. With my lips => " 13. With my lips
+title: When the word of God is our lesson
+locator: On Psalm 119
+
+id: augustine-psalm-119-49
+uses: psalm:119:33-72 slot:25-mp
+scripture: Psalm 119:33-72
+source: augustine-psalms
+start: 50. "O remember Thy word unto Thy servant, wherein Thou hast given me hope" (ver. 49).
+end: that they might escape from the snare of the fowlers.
+omit: Which they have rendered more closely ... not logos, which is "word."
+title: The same is my comfort in my humiliation
+locator: On Psalm 119
+
+id: neale-psalm-119-97
+uses: psalm:119:73-104 slot:25-ep
+scripture: Psalm 119:73-104
+source: neale
+start: 97 Lord, what love have I unto thy law: all the J2 day long is my study in it.
+end: so the Saint of God is entirely busied in the one employment of doing His will.
+omit: 1 Tim. vi. 5. Mic. iii. 11. ... Bellarmine.
+omit: The Jew who is ruled by fear, ... advance in its divine mysteries.
+omit: while there are those who love it evilly ... as heretics do.
+fix: 97 Lord, what love => Lord, what love
+fix: all the J2 day long => all the day long
+fix: kept Thy Law 9 but tt since => kept Thy Law? but since
+fix: loves what he s. Ambros. does. => loves what he does.
+fix: Thou s. John xxi, knowest => Thou knowest
+fix: Cheist committed to him the is. feeding => Christ committed to him the feeding
+fix: He ac-Hugo Card. ¶ knowledj^ed => He acknowledged
+fix: G-od's law => God's law
+fix: of their GtOD;" => of their God;"
+title: Lord, what love have I unto thy law
+locator: On Psalm 119
+
+id: horne-psalm-119-105
+uses: psalm:119:105-144 slot:26-mp
+scripture: Psalm 119:105-144
+source: horne
+start: " 105. Thy word is a lamp unto my feet, and a light unto my path."
+end: whom they have not caused to " err from the precepts" of his Master.
+fix: Psalra xliii => Psalm xliii
+fix: ever}' => every
+fix: it^ that => it, that
+fix: maybe *' afflicted => may be " afflicted
+fix: *' => "
+fix: judgments. '* => judgments."
+fix: '* => "
+fix: soul," 12;33, or life => soul," or life
+fix: diaboHcal => diabolical
+fix: Acts XX. 23. => Acts xx. 23.
+title: Thy word is a lamp unto my feet
+locator: On Psalm 119
+
+id: augustine-psalm-119-163
+uses: psalm:119:145-176 slot:26-ep
+scripture: Psalm 119:145-176
+source: augustine-psalms
+start: 161. "As for iniquity, I hate and abhor it; but Thy law have I loved" (ver. 163).
+end: may then "appear with Him in glory."
+title: Seven times a day do I praise Thee
+locator: On Psalm 119
+
+id: horne-psalm-122
+uses: psalm:122 slot:27-mp
+scripture: Psalm 122
+source: horne
+start: " 1. I was glad when they said unto me, Let us go into the house of the Lord."
+end: resound with the hallelujahs of ten thousand times ten thousand.
+fix: IsraeUte => Israelite
+fix: hreth-ren => brethren
+fix: tahernacle => tabernacle
+fix: put oft* mortality => put off mortality
+fix: hijls => hills
+fix: *' 4. Whither => " 4. Whither
+fix: '* testimonies," => " testimonies,"
+fix: vi^ho => who
+fix: fiiith => faith
+fix: 1 Kings X. 7. => 1 Kings x. 7.
+title: Our feet shall stand within thy gates
+locator: On Psalm 122
+
+id: calvin-psalm-130
+uses: psalm:130 slot:27-ep
+tradition: traditional
+scripture: Psalm 130
+source: calvin-psalms
+start: 5. I have waited for Jehovah. After having testified in general that God is ready to show mercy
+end: should the Lord for any length of time keep us in suspense.
+fix: uninterrnitted => unintermitted
+title: My soul hath waited for the Lord
+locator: On Psalm 130
+
+id: horne-psalm-133
+uses: psalm:133 slot:28-mp
+scripture: Psalm 133
+source: horne
+start: " 1. Behold, how good and how pleasant it is fot brethren to dwell together in unity."
+end: and saints and angels shall sing this lovely Psalm together!
+omit: Bishop Lowth seemeth fully ... at Jerusalem^
+fix: fot brethren => for brethren
+fix: bc- ¶ M 2 [Ps. 133. ¶ cause => because
+fix: Hermon,* and => Hermon, and
+fix: ofZion => of Zion
+fix: eve?i => even
+fix: ** Unity => " Unity
+fix: Ilermon => Hermon
+fix: themselves."* Thus => themselves." Thus
+fix: heaUng => healing
+fix: finest em- ¶ ♦ … blcm of union => finest emblem of union
+fix: oil of gladness which ¶ * Life of King David, vol. iii. p. 204. ¶ ^70 [Ps. 134. ¶ Jehovah poured => oil of gladness which Jehovah poured
+title: The spirit of heavenly love
+locator: On Psalm 133
+
+id: neale-psalm-138
+uses: psalm:138 slot:28-ep
+scripture: Psalm 138
+source: neale
+start: 4 All the kings of the earth shall praise thee, O Lord: for they have heard the words of thy mouth.
+end: but try to find God out by their reason only.
+fix: 4 All the kings => All the kings
+fix: 5 Yea, they shall sing => Yea, they shall sing
+fix: 6 For though the Lord => For though the Lord
+fix: Xings => Kings
+fix: heholdeth => beholdeth
+fix: thev => they
+fix: should say. If God => should say, If God
+fix: magnify the Lord, s. Luke i. for He => magnify the Lord, for He
+fix: handmaiden." ^^' ^^" The interpretation => handmaiden." The interpretation
+fix: by Amobius is very striking, Arnobius. taking => by Arnobius is very striking, taking
+title: He hath respect unto the lowly
+locator: On Psalm 138
+
+id: calvin-psalm-139
+uses: psalm:139 slot:29-mp
+tradition: traditional
+scripture: Psalm 139
+source: calvin-psalms
+start: 7. Whither shall I go from thy Spirit? I consider that David prosecutes the same idea
+end: and stir ourselves up by them, when we feel disposed to become secure.
+omit: It is a mistake in my opinion to consider, ... from the particle gm, gam.
+fix: of its being' impossible => of its being impossible
+title: Whither shall I go from thy Spirit?
+locator: On Psalm 139
+
+id: neale-psalm-143
+uses: psalm:143 slot:29-ep
+scripture: Psalm 143
+source: neale
+start: 11 Quicken me, O Lord, for thy Name's sake: and for thy righteousness' sake bring my soul out of trouble.
+end: and rejoice in the glory of His might.
+omit: albeit the fearful punishment ... rebellious man,
+fix: 11 Quicken me => Quicken me
+fix: 12 And of thy goodness => And of thy goodness
+fix: and that q. for His => and that for His
+fix: entered into Rom. V. 12, S. Albert. ¶ Magnus. ¶ Epb. u. 6. ¶ S. Greg. Mag. H. ¶ Pepin. ¶ S. Greg. Mag. S. Bruno Carth. ¶ Ay. ¶ S. Albert. Mag. ¶ Act. S. Agathge. ¶ S. Greg. Mag. ¶ Cor. XV. ¶ Tsa. XXX iii. J 7. ¶ the world => entered into the world
+fix: -w-lioin => whom
+fix: miglit => might
+fix: Wbom => Whom
+fix: onghteousness' => righteousness'
+fix: dead in sins. He hath => dead in sins, He hath
+title: Quicken me, O Lord, for thy Name's sake
+locator: On Psalm 143
+
+id: horne-psalm-145
+uses: psalm:145 slot:30-mp
+scripture: Psalm 145
+source: horne
+start: " 10. All thy works shall praise thee, O Lord; and thy saints shall bless thee.
+end: " he will fulfil the desire of them that fear him."
+fix: those that he bowed down => those that be bowed down
+fix: Tlie eyes of all wait upon thcc => The eyes of all wait upon thee
+fix: heautiful picture is liere => beautiful picture is here
+fix: M^e see => We see
+fix: bcHevers => believers
+fix: opencth => openeth
+title: The Lord upholdeth all that fall
+locator: On Psalm 145
+
+id: neale-psalm-148
+uses: psalm:148 slot:30-ep
+scripture: Psalm 148
+source: neale
+start: 1 [Alleluia] O praise the Lord of heaven: praise him in the height.
+end: but so that man may catch the strain.
+fix: 1 [Alleluia] O praise => [Alleluia] O praise
+fix: 2 Praise him, all ye angels => Praise him, all ye angels
+fix: cxlvii. Jf. 1 => cxlvii. 1
+fix: develop-Rom. viii. 19. ¶ Cocceios. ment of tliat => development of that
+fix: Spieit => Spirit
+fix: LoED => Lord
+fix: G-od => God
+fix: from the heavens (LXX., Vulg., A.V.,) and that => from the heavens, and that
+title: The song of the new creation
+locator: On Psalm 148
+
+
+# === 15 ANGLO-CATHOLIC WEEKDAY PSALM COMMENTARIES ===
+
+id: augustine-psalm-8
+uses: psalm:8 slot:01-ep
+tradition: anglo-catholic
+scripture: Psalm 8
+source: augustine-psalms
+start: 10. "What is man, that Thou art mindful of him?
+end: to have been lowered a little lower than the Angels.
+fix: son of-man => son of man
+title: With glory and with honour hast Thou crowned Him
+locator: On Psalm 8
+
+id: augustine-psalm-18
+uses: psalm:18 slot:03-ep
+tradition: anglo-catholic
+scripture: Psalm 18
+source: augustine-psalms
+start: 2. Christ, then, and the Church, that is, whole Christ
+end: in all the preachers of the word of God there is obscure teaching.
+title: I will love Thee, O Lord, My strength
+locator: On Psalm 18
+
+id: pusey-psalm-25
+uses: psalm:25 slot:05-mp
+tradition: anglo-catholic
+scripture: Psalm 25
+source: pusey
+file: a605396202puseuoft_djvu.txt
+work: Parochial Sermons, vol. 2
+sourceUrl: https://archive.org/details/a605396202puseuoft
+start: What then? Because God must prepare the heart and open the ear
+end: No thickets a are too tangled to be penetrated by His Light.
+fix: u whether1 we will hear => "whether we will hear
+fix: forbear? " Not so. ¶ r Dent, xxxiii. 2. ¶ • S. Aug. in 1 Ep. S.Joh. Tr. iii. § 13. p. 1136. Oxf. Tr. ¶ * Ezek. ii. 7. ¶ He only speaketh => forbear?" Not so. He only speaketh
+fix: " The secret => "The secret
+fix: praise of menu. => praise of men.
+fix: " Come, ye blessed => "Come, ye blessed
+fix: fainter u S. John xii. 43. and fainter => fainter and fainter
+fix: wise manx, " cause => wise man, "cause
+fix: stinking savour; " that is => stinking savour;" that is
+fix: entertained or x Eccles. x. 1. harboured => entertained or harboured
+fix: book of Wisdom y, => book of Wisdom,
+fix: " fear z the Lord " " the Sun of Eighteousness => "fear the Lord" "the Sun of Righteousness
+fix: " hate the light => "hate the light
+fix: No thickets a are too tangled => No thickets are too tangled
+title: The secret of the Lord is with them that fear Him
+locator: Sermon 14, The Teaching of God Within and Without
+
+id: neale-psalm-46
+uses: psalm:46 slot:09-mp
+tradition: anglo-catholic
+scripture: Psalm 46
+source: neale
+file: commentaryonpsal02nealuoft_djvu.txt
+start: 4 The rivers of the flood thereof shall make glad the city of God
+end: late in hope, late in promise, late in effect.
+fix: 4 The rivers => The rivers
+fix: 5 God is => God is
+fix: billows— Me flood thereof— shall make glad that Church which cannot mil, for she is founded on the Eock. => billows—the flood thereof—shall make glad that Church which cannot fail, for she is founded on the Rock.
+fix: peacefid => peaceful
+fix: branching off" hither => branching off hither
+fix: by wliich the beautiful flock now feed and lie down, none making tliem afraid. => by which the beautiful flock now feed and lie down, none making them afraid.
+fix: with S. Ambrose and S. Ber- S- Ambros. nard, understand the verse of the "River of Water of Life, fal)^?^*"'^' clear as crystal => with S. Ambrose and S. Bernard, understand the verse of the "River of Water of Life, clear as crystal
+fix: mahe glad => make glad
+fix: on which ne writes S.Jacob, causes him who thus endeavours to enter into the meaning of " ^^^^' the Psalms => on which he writes causes him who thus endeavours to enter into the meaning of the Psalms
+fix: service oi Him Who is both God and Man, Jesus Chkist. => service of Him Who is both God and Man, Jesus Christ.
+fix: God is in tlie midst of her. So He was in the beginning, s. Ambros. in that => God is in the midst of her. So He was in the beginning, in that
+fix: His blessed Feet walked. Who, as => His blessed Feet walked, Who, as
+fix: Therefore notice that Ay. all tJie great => Therefore notice that all the great
+fix: carried off* in triumph => carried off in triumph
+fix: fiUed the wilder-Ay. ¶ S. Thomas Aquinas. ¶ Horn. 2, in Pentecost. ¶ D. C. ¶ Prutlentius. ¶ Distinct, xxxiii. 91. ¶ S Hieronym. in 2 S. Pet. iii. ¶ ness witli ditches => filled the wilderness with ditches
+title: God is in the midst of her
+locator: On Psalm 46
+
+id: pusey-psalm-51
+uses: psalm:51 slot:10-mp
+tradition: anglo-catholic
+scripture: Psalm 51
+source: pusey
+file: a605396202puseuoft_djvu.txt
+work: Parochial Sermons, vol. 2
+sourceUrl: https://archive.org/details/a605396202puseuoft
+start: David was forgiven. He had cast himself without defence
+end: through His Creative Voice, which bid the dead to live.
+fix: " I have sinned => "I have sinned
+fix: two words0 a whole => two words a whole
+fix: "I have sinned/7 and that " against => "I have sinned," and that "against
+fix: " against Thee => "against Thee
+fix: " The Lord hath also put away thy sin. " => "The Lord hath also put away thy sin."
+fix: "the man after God's own heart, " done => "the man after God's own heart," done
+fix: ""Wash me thoroughly," literally "more and more,6" => "Wash me thoroughly," literally "more and more,"
+fix: " wash me more and more," => "wash me more and more,"
+fix: good Bishop f, night by night, prayed " forgive => good Bishop, night by night, prayed "forgive
+fix: " Create in me a clean heart, 0 God, => "Create in me a clean heart, O God,
+fix: " the works were finished from the creation of the world; " => "the works were finished from the creation of the world;"
+fix: " created in Christ Jesus." => "created in Christ Jesus."
+fix: " We are His workmanship, created in Christ Jesus unto good works; " => "We are His workmanship, created in Christ Jesus unto good works;"
+fix: " if any man => "if any man
+fix: " neither circumcision => "neither circumcision
+fix: " a new creature," => "a new creature,"
+fix: true f Andrewes. made holiness => true holiness
+fix: His Eighteousness => His Righteousness
+fix: This " creation" => This "creation"
+fix: "We were decayed => We were decayed
+fix: " put off." => "put off."
+fix: "put off; " and the new man " put on," => "put off;" and the new man "put on,"
+title: Create in me a clean heart, O God
+locator: Sermon 11, Re-Creation of the Penitent
+
+id: augustine-psalm-63
+uses: psalm:63 slot:12-mp
+tradition: anglo-catholic
+scripture: Psalm 63
+source: augustine-psalms
+start: 1. This psalm hath the title, "For David himself, when he was in the desert
+end: where their souls ought to thirst for God.
+fix: slumber in death." ... => slumber in death."
+title: My soul hath thirsted for Thee
+locator: On Psalm 63
+
+id: neale-psalm-73
+uses: psalm:73 slot:14-ep
+tradition: anglo-catholic
+scripture: Psalm 73
+source: neale
+file: commentaryonpsal02nealuoft_djvu.txt
+start: Whom have I in heaven but thee: and there is none upon earth that I desire in comparison of thee.
+end: He that eateth Life, cannot die."
+omit: So the Cluniac: ... in omnia laus tua vicit.
+omit: and we, like her, may say, L, ... amas me, Jesu suavissime!
+fix: " In having nothing," says a Saint of old, " I have all s. Chrysnst. things, because I have Christ. Having, therefore, all things YUm. ^ "' in Him => "In having nothing," says a Saint of old, "I have all things, because I have Christ. Having, therefore, all things in Him
+fix: in the steps of ¶ Serm. in S. ¶ S. Augustine: joau => in the steps of S. Augustine:
+fix: if any be misled; Giles ¶ He is a robe, if any naked be; Fletcher, ¶ If any chance to hunger, He is Bread; Christ's ¶ If any be a bondman, He is free; ¶ If any be but weak, how strong is He! ¶ To dead men life He is, to sick men, health; ¶ To blind men, sight; and to the needy, wealth; ¶ A pleasure without loss; a treasure without stealth. => if any be misled; He is a robe, if any naked be; If any chance to hunger, He is Bread; If any be a bondman, He is free; If any be but weak, how strong is He! To dead men life He is, to sick men, health; To blind men, sight; and to the needy, wealth; A pleasure without loss; a treasure without stealth.
+fix: " fairer => "fairer
+fix: " the chiefest => "the chiefest
+fix: S. Anselm exclaim, ^^"*- ^'- '" " O how good and sweet art Thou, Lord Jesu, to the soul ^ which seeks Thee! Jesu, Redeemer of the captives, Sa- Medit. ix.' viouE of the lost, Hope of the exiles, Strength of the toiling, Ease* of the unquiet spirit => S. Anselm exclaim, "O how good and sweet art Thou, Lord Jesu, to the soul which seeks Thee! Jesu, Redeemer of the captives, Saviour of the lost, Hope of the exiles, Strength of the toiling, Ease of the unquiet spirit
+fix: Thyself most High God, let ¶ Eph. iv. 1«. Ps. xlv. A. ¶ Ay. ¶ 1 Cor. ii. 9. ¶ Bernard. Cluniacen. Rhythm us. ¶ Ps. Ixii. 8. ¶ Prov. xxiii. 26. ¶ . Albert us Sagnus. ¶ all things which are in heaven above => Thyself most High God, let all things which are in heaven above
+fix: or lohat have I desired => or what have I desired
+fix: in ray folly => in my folly
+fix: W^hat have Tin heaven? => What have I in heaven?
+fix: 25 My flesh => My flesh
+fix: M^i/ Jlesh faileth => My flesh faileth
+fix: M^ heart faileth => My heart faileth
+fix: " Eye hath not => "Eye hath not
+fix: heavenly glory. … => heavenly glory.
+fix: Sut God is the strength of my heart, and m^ portion for ever. " Thee, not Thine," => But God is the strength of my heart, and my portion for ever. "Thee, not Thine,"
+fix: So Cheist, that noble Bird => So Christ, that noble Bird
+fix: " Pour out => "Pour out
+fix: *' My son, give Me thine heart." => "My son, give Me thine heart."
+fix: " Set me as a seal upon ^*"*- ^"'- *'• Thine heart;" … => "Set me as a seal upon Thine heart."
+fix: both flesh and oeCiv Dei heart are said in one clause of the verse to fail, yet in the x. 25. second member => both flesh and heart are said in one clause of the verse to fail, yet in the second member
+fix: so I serm.^on can enjoy mine without any earthly thing, or heavenly thing. David's He, because He eternally holds His felicity entirely m Him- ^*"'^- self; => so I can enjoy mine without any earthly thing, or heavenly thing. He, because He eternally holds His felicity entirely in Himself;
+fix: 26 For lo, they => For lo, they
+fix: " those whom L. God forsakes," => "those whom God forsakes,"
+fix: S. Chrysostom Hugo Card, compares => S. Chrysostom compares
+fix: placed them" to avoid => placed them to avoid
+fix: puts us s, Albertus away, as it is written, " Your iniquities have separated be- Magnus, tween you and your God;" and again, " The Lord is far ^sa. lix. 2. from the wicked.". Not because of His will, but of theirs; Prov. xv.^y. for " they say unto God => puts us away, as it is written, "Your iniquities have separated between you and your God;" and again, "The Lord is far from the wicked." Not because of His will, but of theirs; for "they say unto God
+fix: The Vulgate is. They that "^"^ ^^'- ^*- put themselves far from Thee, as did the Prodigal by going i^ct°^^^ from his father => The Vulgate is, They that put themselves far from Thee, as did the Prodigal by going from his father
+fix: "What is further," asks Expos. S. Ambrose, "than to depart from oneself; to be separated in s. Luc. by habits, not by countries; to be divided by desires, not by ^^- '^• lands; => "What is further," asks S. Ambrose, "than to depart from oneself; to be separated by habits, not by countries; to be divided by desires, not by lands;
+fix: citizen o'f the world." => citizen of the world."
+fix: words before us as q^^^. spoken of those who shun partaking of the Holy Eucharist, ps. cxix. " Of this Bread it is written. All they who go far => words before us as spoken of those who shun partaking of the Holy Eucharist: "Of this Bread it is written, All they who go far
+title: Whom have I in heaven but thee?
+locator: On Psalm 73
+
+id: andrewes-psalm-78
+uses: psalm:78 slot:15-ep
+tradition: anglo-catholic
+scripture: Psalm 78
+source: andrewes
+file: ninetysixsermons01andr_djvu.txt
+start: This Psalm is a calendar, or roll of reports
+end: Of which kind of shooting, fruit can never come. This is the sum.
+fix: Cum, 8fC. => Cum, &c.
+fix: " What shall I say? => "What shall I say?
+fix: Neither iCor.i 1.22. he them => Neither he them
+fix: Non est bonus sermo hie, quern audio dc lSara.2.24. vubis, " this is no good report I hear," cum occideret, 8fc. => Non est bonus sermo hic, quem audio de vobis, "this is no good report I hear," cum occideret, &c.
+fix: "all these lCor.10.11. came unto them => "all these came unto them
+fix: the world." SERM. Both pertain => the world." Both pertain
+fix: Asaph's report, but ¶ [Maschil Asaph's " instruction." ¶ v^daAug. Now, we have here our report. May we find what our ¶ inloc] instruction is touching it? => Asaph's report, but Asaph's "instruction." ¶ Now, we have here our report. May we find what our instruction is touching it?
+fix: That this and other ¶ [Ps. 78.8.] errors of theirs are here upon the file, ne Jiant sicut patres eorum, " that we should => That this and other errors of theirs are here upon the file, ne fiant sicut patres eorum, "that we should
+fix: cum occideret, S^c. => cum occideret, &c.
+fix: I fear it ¶ Dan. 5. 27. will be found minus liahens, " far short of it." => I fear it will be found minus habens, "far short of it."
+fix: " which turned => "which turned
+fix: Cum occideret, Sfc. => Cum occideret, &c.
+fix: ne Jiant => ne fiant
+fix: upon record ¶ Of Rcj/entonce (uul Fasfiiif/. ¶ TTpo? ivTpoTTiju, to tlicir disgrace and destruction. And it cannot be to our comfort or commendation, to do the Hke. => upon record πρὸς ἐντροπήν, to their disgrace and destruction. And it cannot be to our comfort or commendation, to do the like.
+fix: ex cinere JudcBomm lixivium Christiu7ioi-um, 'of the Jews' ashes maketh a lye ' for Christians,' to cleanse us from this foul indignity. Ut [' Liter, videntes cadeiitcs, videant ne cadant, 'that heeding their fall, we pregnated take heed we fall not;' that is, seek, not as they sought, lest we lYn'e'^saUs' perish, by like example of seeking too late. from'The ¶ Therefore, that we set ourselves to seek, before this cum ashes of come; that is, in a word, seek God, as by repentance and the Wehster.] fruits; so by undelayed repentance, and the timely fruits of it; and be not like the Apostle J ude's Siv8pa (j^divoTrcopiva, our Jude ver. seeking all summer => ex cinere Judæorum lixivium Christianorum, 'of the Jews' ashes maketh a lye for Christians,' to cleanse us from this foul indignity. Ut videntes cadentes, videant ne cadant, 'that heeding their fall, we take heed we fall not;' that is, seek, not as they sought, lest we perish, by like example of seeking too late. ¶ Therefore, that we set ourselves to seek, before this cum come; that is, in a word, seek God, as by repentance and the fruits; so by undelayed repentance, and the timely fruits of it; and be not like the Apostle Jude's δένδρα φθινοπωρινά, our seeking all summer
+title: Undelayed repentance, and the timely fruits of it
+locator: Sermon 1 of Repentance and Fasting, 4 March 1598
+
+id: augustine-psalm-86
+uses: psalm:86 slot:17-mp
+tradition: anglo-catholic
+scripture: Psalm 86
+source: augustine-psalms
+start: 1. No greater gift could God have given to men than in making His Word
+end: For the rich Pharisee boasted of his merits: the poor Publican confessed his sins.
+fix: without thee.... => without thee.
+title: He prays for us, and prays in us, and is prayed to by us
+locator: On Psalm 86
+
+id: augustine-psalm-94
+uses: psalm:94 slot:18-ep
+tradition: anglo-catholic
+scripture: Psalm 94
+source: augustine-psalms
+start: 16. "If the Lord," he saith, "had not helped me
+end: Many sorrows, but many consolations: bitter wounds, and sweet remedies.
+fix: increase their number.... => increase their number.
+title: Bitter wounds, and sweet remedies
+locator: On Psalm 94
+
+id: augustine-psalm-104
+uses: psalm:104 slot:20-ep
+tradition: anglo-catholic
+scripture: Psalm 104
+source: augustine-psalms
+start: 40. "When thou openest Thy hand, they shall all be filled with good" (ver. 28).
+end: if good, it is through the grace of God. "The Lord shall rejoice in His works."
+fix: under His government.... => under His government.
+title: Thou shalt send forth Thy Spirit, and renew the face of the earth
+locator: On Psalm 104
+
+id: horne-psalm-107
+uses: psalm:107 slot:22-mp
+tradition: anglo-catholic
+scripture: Psalm 107
+source: horne
+file: commentaryonbook03horn_djvu.txt
+start: " 23. They that go down to the sea in ships, that do business in great waters:
+end: than the wonders of providence, considered as representing the mercies of redemption.
+fix: ITiey mount => They mount
+fix: Ueb. all => Heb. all
+fix: 3L O that => 31. O that
+fix: andyor => and for
+fix: wliich => which
+fix: P'or the church => For the church
+fix: In hoth cases => In both cases
+fix: witli => with
+fix: Arc v.e in danger => Are we in danger
+fix: •pledges => pledges
+fix: •their => their
+title: So he bringeth them unto their desired haven
+locator: On Psalm 107
+
+id: neale-psalm-115
+uses: psalm:115 slot:23-ep
+tradition: anglo-catholic
+scripture: Psalm 115
+source: neale
+file: commentaryonpsal03nealuoft_djvu.txt
+start: 1 Not unto usj O Lord, not unto us, but unto thy Name give the praise
+end: of which the Psalmist now begins to speak.
+fix: 1 Not unto usj O Lord => Not unto us, O Lord
+fix: thy truth^s sate. => thy truth's sake.
+fix: '* And I will set My Ezek. glory among the heathen, and all the heathen shall see My *^^^*2>' judgment => "And I will set My glory among the heathen, and all the heathen shall see My judgment
+fix: express the s. chrysost. ¶ III. Y deep sense of personal unwortliiness entertained by the sup- ^' pliants; and we may take them also as denoting the blended ¶ naymo. prayers of the two great constituent elements of the Church, Jew and Gentile. The words befit us now as much as they ¶ s. Bernard, did the struggling Hebrew Church. Not unto us, O Lord, ¶ Omn land; '"^^ ^^^^ ^*' ^^^ ^^^'^ '^^V ^(^f^^ 9^^^ the praise, is the cry of s. Liike u. " this time, when the Angels are crying " Glory to God in the!*• highest, and on earth peace to men of good will." And the ¶ s. John XX. LoED saith, " Touch Me not; for I am not yet ascended to 17. My Fathee." He is the JFathee's glory, and He saith, ¶ Touch Me not. Seek not glory here, shun it rather, and see that ye touch Me not till we come unto the Fathee, where Ps. xxxiv. 2. all glorying shall be secure. For there " my soul shall make her boast in the Losd, the humble shall hear thereof, and be glad." C. For Thy loving mercy and for Thy trutKs sake. God's ¶ honour is concerned in delivering His people, in order to show that loving mercy, and not the caprice of a despot, has ^ been the motive of His dealings with them; and His tt^uth is ¶ ^ * no less concerned in fulfilling His promises made to them => express the deep sense of personal unworthiness entertained by the suppliants; and we may take them also as denoting the blended prayers of the two great constituent elements of the Church, Jew and Gentile. The words befit us now as much as they did the struggling Hebrew Church. Not unto us, O Lord, not unto us, but unto Thy Name give the praise, is the cry of this time, when the Angels are crying "Glory to God in the highest, and on earth peace to men of good will." And the Lord saith, "Touch Me not; for I am not yet ascended to My Father." He is the Father's glory, and He saith, Touch Me not. Seek not glory here, shun it rather, and see that ye touch Me not till we come unto the Father, where all glorying shall be secure. For there "my soul shall make her boast in the Lord, the humble shall hear thereof, and be glad." For Thy loving mercy and for Thy truth's sake. God's honour is concerned in delivering His people, in order to show that loving mercy, and not the caprice of a despot, has been the motive of His dealings with them; and His truth is no less concerned in fulfilling His promises made to them
+fix: By vindicating Himself in these two fashions. He gives glory => By vindicating Himself in these two fashions, He gives glory
+fix: for the dear Didymus. sake of His mercy and truth, which are Jesus Cheist. => for the dear sake of His mercy and truth, which are Jesus Christ.
+fix: 2 Wherefore shall => Wherefore shall
+fix: C. This is ever the scoff, open or secret, of the persecutors ¶ of the righteous, of the slayers of the Martyrs; and is again and again urged on God by His prophets in the Old Testament as a reason for His deliverance of Israel out of each li- fresh calamity which sin had brought with it. So Moses Numb. xiv. pleaded with Him after the false report of the spies; so Joel Joel ii. 17. bid the priests cry weeping between the porch and the altar; Dan. ix. 19. so Daniel besought in his petition to the Lord. And there is a peculiar force in the verse, remembering, as we may, that the charge of Atheism was brought against both Jews and Christians by the Pagans, on the ground of the absence of 1 ¶ Smyrn!^des. ^^ images from their places of worship. So the Proconsul, Polycarpo. Statius Quadratus, addressing Polycarp, when endeavouring ' ¶ to persuade him to apostasy, said, " Kepent, and say, Away with the Atheists;" words which the aged martyr did thereupon utter, but in a very different sense, and without the denial of Cheist which was urged on him at the same time. => This is ever the scoff, open or secret, of the persecutors of the righteous, of the slayers of the Martyrs; and is again and again urged on God by His prophets in the Old Testament as a reason for His deliverance of Israel out of each fresh calamity which sin had brought with it. So Moses pleaded with Him after the false report of the spies; so Joel bid the priests cry weeping between the porch and the altar; so Daniel besought in his petition to the Lord. And there is a peculiar force in the verse, remembering, as we may, that the charge of Atheism was brought against both Jews and Christians by the Pagans, on the ground of the absence of images from their places of worship. So the Proconsul, Statius Quadratus, addressing Polycarp, when endeavouring to persuade him to apostasy, said, "Repent, and say, Away with the Atheists;" words which the aged martyr did thereupon utter, but in a very different sense, and without the denial of Christ which was urged on him at the same time.
+fix: 3 As for our God => As for our God
+fix: Le Blanc. ¶ In heaven, not as limited there, for in truth most copies of L. the LXX. and the Eoman Psalter add and in earth, but as Ageilius. denoting His mvisibility, His majesty, His holiness, and His ¶ Sower; while as for us, who recite daily in the Creed that HEIST ascended into heaven, we can use the words literally and in a local sense impossible to the Jew. He hath done whatsoever pleased Him, for all power is given to Him in heaven and in earth, and whatsoever the Fathee doeth => In heaven, not as limited there, for in truth most copies of the LXX. and the Roman Psalter add and in earth, but as denoting His invisibility, His majesty, His holiness, and His power; while as for us, who recite daily in the Creed that Christ ascended into heaven, we can use the words literally and in a local sense impossible to the Jew. He hath done whatsoever pleased Him, for all power is given to Him in heaven and in earth, and whatsoever the Father doeth
+title: Not unto us, O Lord, but unto thy Name give the praise
+locator: On Psalm 115
+
+id: augustine-psalm-130
+uses: psalm:130 slot:27-ep
+tradition: anglo-catholic
+scripture: Psalm 130
+source: augustine-psalms
+start: 1. "Out of the deep have I called unto Thee, O Lord: Lord, hear my voice" (ver. 1).
+end: in my very need Thou hast not forsaken the law of mercy.
+fix: greater unhappiness.... => greater unhappiness.
+title: Out of the deep have I called unto Thee
+locator: On Psalm 130
+
+id: horne-psalm-139
+uses: psalm:139 slot:29-mp
+tradition: anglo-catholic
+scripture: Psalm 139
+source: horne
+file: commentaryonbook03horn_djvu.txt
+start: " 7. Whither shall I go from thy Spirit? or whither shall I flee from thy presence?
+end: I will praise thee, for I am fearfully and wonderfully made!"
+fix: II. If I say. Surely => 11. If I say, Surely
+fix: hidetli => hideth
+fix: tliee.^^ => thee."
+fix: wliich arc => which are
+fix: exclaim. Whither => exclaim, Whither
+fix: in brxu;, or the grave => in Sheol, or the grave
+fix: thy hand ¶ ^96 [Pg. 139. ¶ lead me => thy hand lead me
+fix: formed^ my reins => formed, my reins
+fix: a?id wonderfully made: marvellous «r^ thy works => and wonderfully made: marvellous are thy works
+fix: '* covered" => " covered"
+fix: '* clothed => " clothed
+title: Never out of the sight and protection of our Maker
+locator: On Psalm 139
+
+
+# === COMPLETE 150-PSALM COVERAGE: 94 ADDITIONAL PSALMS (56 shared, 38 split = 132 readings) ===
+
+id: augustine-psalm-6
+uses: psalm:6
+tradition: anglo-catholic
+scripture: Psalm 6
+source: augustine-psalms
+start: 5. "Turn, O Lord, and deliver my soul" (ver. 4).
+end: she strives to turn to God, and feels her difficulties.
+title: Turn, O Lord, and deliver my soul
+locator: On Psalm 6
+
+id: augustine-psalm-22
+uses: psalm:22
+tradition: anglo-catholic
+scripture: Psalm 22
+source: augustine-psalms
+start: 1. "To the end," for His own resurrection, the Lord Jesus Christ
+end: Me, that I should not suck in the customs of the flesh.
+title: The Lord Jesus Christ Himself speaketh
+locator: On Psalm 22
+
+id: augustine-psalm-29
+uses: psalm:29
+tradition: anglo-catholic
+scripture: Psalm 29
+source: augustine-psalms
+start: 2. The Prophet speaks, "Bring unto the Lord, O ye Sons of
+end: "My peace I give unto you, My peace I leave with you."
+title: The Lord shall give His people the blessing of peace
+locator: On Psalm 29
+
+id: augustine-psalm-33
+uses: psalm:33
+tradition: anglo-catholic
+scripture: Psalm 33
+source: augustine-psalms
+start: 11. "But the counsel of the Lord standeth for ever;" but the
+end: upon us; for hope confoundeth not, because we have hoped in Thee.
+title: The counsel of the Lord standeth for ever
+locator: On Psalm 33
+
+id: augustine-psalm-40
+uses: psalm:40
+tradition: anglo-catholic
+scripture: Psalm 40
+source: augustine-psalms
+start: 6. "The just shall see, and shall fear, and shall trust in
+end: loves. He who made heaven and earth is more beautiful than all.
+title: He who made heaven and earth is more beautiful than all
+locator: On Psalm 40
+
+id: augustine-psalm-45
+uses: psalm:45
+tradition: anglo-catholic
+scripture: Psalm 45
+source: augustine-psalms
+start: 12. "Because of truth, meekness, and righteousness." Truth was restored unto us,
+end: to leave no one to doubt that they are spoken of Christ.
+title: Because of truth, meekness, and righteousness
+locator: On Psalm 45
+
+id: augustine-psalm-50
+uses: psalm:50
+tradition: anglo-catholic
+scripture: Psalm 50
+source: augustine-psalms
+start: 19. Who can explain, who expound that which is said to Him
+end: the Highest thy prayers." With this odour the Lord is well pleased.
+title: Offer unto God the sacrifice of praise
+locator: On Psalm 50
+
+id: augustine-psalm-66
+uses: psalm:66
+tradition: anglo-catholic
+scripture: Psalm 66
+source: augustine-psalms
+start: 20. "If I have beheld iniquity in my heart, may not the
+end: be secure, that His mercy hath not been thrust away from thee.
+title: His mercy hath not been thrust away from thee
+locator: On Psalm 66
+
+id: augustine-psalm-67
+uses: psalm:67
+tradition: anglo-catholic
+scripture: Psalm 67
+source: augustine-psalms
+start: 5. "That we may know on earth Thy way" (ver. 2). "On
+end: Thy Way!" In what earth? "In all nations." What Way? "Thy Salvation."
+title: That we may know on earth Thy Way
+locator: On Psalm 67
+
+id: augustine-psalm-69
+uses: psalm:69
+tradition: anglo-catholic
+scripture: Psalm 69
+source: augustine-psalms
+start: 13. "And I have covered in fasting My Soul, and it became
+end: Lord. Why mercy? In forgiving sins. Why truth? In fulfilling the promises.
+title: Mercy and truth are all the ways of the Lord
+locator: On Psalm 69
+
+id: augustine-psalm-85
+uses: psalm:85
+tradition: anglo-catholic
+scripture: Psalm 85
+source: augustine-psalms
+start: 9. "Mercy and truth have met together" (ver. 10). "Truth in our
+end: his sin: I too will change, so as to set him free.
+title: Mercy and truth have met together
+locator: On Psalm 85
+
+id: augustine-psalm-88
+uses: psalm:88
+tradition: anglo-catholic
+scripture: Psalm 88
+source: augustine-psalms
+start: 2. "O Lord God of my salvation, I have cried day and
+end: of Hell. "I have been as a man that hath no help."
+title: O Lord God of my salvation, I have cried day and night
+locator: On Psalm 88
+
+id: augustine-psalm-90
+uses: psalm:90
+tradition: anglo-catholic
+scripture: Psalm 90
+source: augustine-psalms
+start: 8. "Thou hast set our misdeeds before Thee" (ver. 8): that is,
+end: taught without labour and sorrow; since strength is made perfect in weakness.
+title: Strength is made perfect in weakness
+locator: On Psalm 90
+
+id: augustine-psalm-97
+uses: psalm:97
+tradition: anglo-catholic
+scripture: Psalm 97
+source: augustine-psalms
+start: 6. "His lightnings gave shine unto the world" (ver. 4). This is
+end: ye Him to enlighten them, that they may behold to good account.
+title: His lightnings gave shine unto the world
+locator: On Psalm 97
+
+id: augustine-psalm-100
+uses: psalm:100
+tradition: anglo-catholic
+scripture: Psalm 100
+source: augustine-psalms
+start: 12. "Enter into His gates with confession" (ver. 3). At the gates
+end: I am with you alway, even unto the end of the world."
+title: Enter into His gates with confession
+locator: On Psalm 100
+
+id: augustine-psalm-102
+uses: psalm:102
+tradition: anglo-catholic
+scripture: Psalm 102
+source: augustine-psalms
+start: 21. "That the name of the Lord may be declared in Sion"
+end: the path of His strength," not in the path of His weakness.
+title: That the Name of the Lord may be declared in Sion
+locator: On Psalm 102
+
+id: augustine-psalm-111
+uses: psalm:111
+tradition: anglo-catholic
+scripture: Psalm 111
+source: augustine-psalms
+start: 5. "He shall show His people the power of His works" (ver.
+end: "they will be alway praising" Him; for "His praise endureth for ever."
+title: His praise endureth for ever
+locator: On Psalm 111
+
+id: augustine-psalm-114
+uses: psalm:114
+tradition: anglo-catholic
+scripture: Psalm 114
+source: augustine-psalms
+start: 6. What is it, most beloved? ye who know yourselves to be
+end: said, "If any man thirst, let him come unto Me, and drink."
+title: If any man thirst, let him come unto Me and drink
+locator: On Psalm 114
+
+id: augustine-psalm-147
+uses: psalm:147
+tradition: anglo-catholic
+scripture: Psalm 147
+source: augustine-psalms
+start: 18. Be ye Jerusalem; remember of whom it is said, "Lord, in
+end: let us not be slothful in spirit. "Praise thy God, O Sion."
+title: Praise thy God, O Sion
+locator: On Psalm 147
+
+id: augustine-psalm-3
+uses: psalm:3
+scripture: Psalm 3
+source: augustine-psalms
+start: 8. "Salvation is of the Lord; and upon Thy people be Thy
+end: Lord: and," Thou, O Lord, may "Thy blessing" be "upon Thy people."
+title: Salvation is of the Lord
+locator: On Psalm 3
+
+id: augustine-psalm-5
+uses: psalm:5
+scripture: Psalm 5
+source: augustine-psalms
+start: 14. "According to the multitude of their ungodlinesses drive them out:" that
+end: the words, "judge them, O God," unto the end of the Psalm.
+title: Lead me, O Lord, in Thy righteousness
+locator: On Psalm 5
+
+id: augustine-psalm-7
+uses: psalm:7
+scripture: Psalm 7
+source: augustine-psalms
+start: 10. "My righteous help is from the Lord, who maketh whole the
+end: foreseen to be on the right hand, that is, in the heart.
+title: My righteous help is from the Lord
+locator: On Psalm 7
+
+id: augustine-psalm-9
+uses: psalm:9
+scripture: Psalm 9
+source: augustine-psalms
+start: 10. "And the Lord hath become a refuge to the poor" (ver.
+end: It has both been done, and will not cease to be done.
+title: The Lord hath become a refuge to the poor
+locator: On Psalm 9
+
+id: augustine-psalm-10
+uses: psalm:10
+scripture: Psalm 10
+source: augustine-psalms
+start: 3. "God is not in his sight, his ways are polluted in
+end: to kill the innocent, is of an innocent to make one guilty.
+title: Arise, O Lord God, and lift up Thine hand
+locator: On Psalm 10
+
+id: augustine-psalm-12
+uses: psalm:12
+scripture: Psalm 12
+source: augustine-psalms
+start: 3. "He hath talked vanity each man to his neighbour" (ver. 2).
+end: the height of God," when "they shall go from strength to strength."
+title: From strength to strength
+locator: On Psalm 12
+
+id: augustine-psalm-17
+uses: psalm:17
+scripture: Psalm 17
+source: augustine-psalms
+start: 8. "Who savest them that hope in Thee from such as resist
+end: works; and as by good children, good works, so by evil, evil.
+title: Who savest them that hope in Thee
+locator: On Psalm 17
+
+id: augustine-psalm-21
+uses: psalm:21
+scripture: Psalm 21
+source: augustine-psalms
+start: 2. "O Lord, the King shall rejoice in Thy strength" (ver. 1).
+end: an earthly kingdom, Thou shalt make ready their shamelessness for Thy passion.
+title: O Lord, the King shall rejoice in Thy strength
+locator: On Psalm 21
+
+id: augustine-psalm-35
+uses: psalm:35
+scripture: Psalm 35
+source: augustine-psalms
+start: 19. "They tempted Me, and mocked Me with mocking" (ver. 16). That
+end: the New Life is known to His friends, not to His enemies.
+title: The New Life is known to His friends
+locator: On Psalm 35
+
+id: augustine-psalm-41
+uses: psalm:41
+scripture: Psalm 41
+source: augustine-psalms
+start: 3. "And deliver him not into the hand of his enemy" (ver.
+end: to his country, he choose the inn instead of his own home.
+title: Choose not the inn instead of thine own home
+locator: On Psalm 41
+
+id: augustine-psalm-44
+uses: psalm:44
+scripture: Psalm 44
+source: augustine-psalms
+start: 13. "My shame is continually before me; and the confusion of my
+end: the "shadow" of death. The true death is condemnation with the devil.
+title: This mortality is but the shadow of death
+locator: On Psalm 44
+
+id: augustine-psalm-52
+uses: psalm:52
+scripture: Psalm 52
+source: augustine-psalms
+start: 2. Observe ye two kinds of men; the one of men labouring,
+end: of these words, "Why doth he glory in malice that is mighty?"
+title: Two kinds of men, and two loves
+locator: On Psalm 52
+
+id: augustine-psalm-53
+uses: psalm:53
+scripture: Psalm 53
+source: augustine-psalms
+start: 4. "The Lord from Heaven hath looked forth upon the sons of
+end: "There is none that doeth good, is not so much as one."
+title: The Lord from Heaven hath looked forth
+locator: On Psalm 53
+
+id: augustine-psalm-54
+uses: psalm:54
+scripture: Psalm 54
+source: augustine-psalms
+start: 7. "And mighty men have sought after my soul." For in a
+end: torments. "In Thy strength destroy," whom in Thy weakness Thou hast endured.
+title: In Thy strength, and in Thy weakness
+locator: On Psalm 54
+
+id: augustine-psalm-56
+uses: psalm:56
+scripture: Psalm 56
+source: augustine-psalms
+start: 18. "Because Thou hast rescued my soul from death, mine eyes from
+end: the living, in the sight of the Lord we may be pleasing.
+title: Before God in the light of the living
+locator: On Psalm 56
+
+id: augustine-psalm-58
+uses: psalm:58
+scripture: Psalm 58
+source: augustine-psalms
+start: 14. "Before that the bramble bringeth forth your thorns: as though living,
+end: when ye see that punishment, rejoice, because in it ye are not.
+title: The righteous shall rejoice in the Lord
+locator: On Psalm 58
+
+id: augustine-psalm-59
+uses: psalm:59
+scripture: Psalm 59
+source: augustine-psalms
+start: 16. "My strength to Thee I will keep" (ver. 9). For those
+end: hath been forgiven. "My God hath showed to me among mine enemies."
+title: My strength to Thee I will keep
+locator: On Psalm 59
+
+id: augustine-psalm-60
+uses: psalm:60
+scripture: Psalm 60
+source: augustine-psalms
+start: 13. "Wilt not Thou, O God, that hast driven us back? And
+end: whom at that time frenzied men did use with stones to persecute?
+title: March forth in our powers, O God
+locator: On Psalm 60
+
+id: augustine-psalm-64
+uses: psalm:64
+scripture: Psalm 64
+source: augustine-psalms
+start: 14. "And every man feared" (ver. 9). They that feared not, were
+end: not to thy heart, do thou consent to the heart of God.
+title: Consent to the heart of God
+locator: On Psalm 64
+
+id: augustine-psalm-74
+uses: psalm:74
+scripture: Psalm 74
+source: augustine-psalms
+start: 9. "How long, O God, shall the enemy revile?" (ver. 10). Cry
+end: are delirious. "He hath wrought Salvation in the midst of the earth."
+title: He hath wrought salvation in the midst of the earth
+locator: On Psalm 74
+
+id: augustine-psalm-75
+uses: psalm:75
+scripture: Psalm 75
+source: augustine-psalms
+start: 8. "Be not therefore lifted up: speak not iniquity against God" (ver.
+end: thou art good, if after having confessed thou shalt have invoked Him.
+title: Be not lifted up against God
+locator: On Psalm 75
+
+id: augustine-psalm-76
+uses: psalm:76
+scripture: Psalm 76
+source: augustine-psalms
+start: 4. "There He hath broken the strength of bows, and the shield,
+end: the emptiness of men dreaming, but in the faith of men awake....
+fix: of men awake.... => of men awake.
+title: In the faith of men awake
+locator: On Psalm 76
+
+id: augustine-psalm-79
+uses: psalm:79
+scripture: Psalm 79
+source: augustine-psalms
+start: 2. "They have defiled Thy holy Temple, they have made Jerusalem for
+end: the destruction of both the temple and city belonging to that people.
+title: Help us, O God of our salvation
+locator: On Psalm 79
+
+id: augustine-psalm-81
+uses: psalm:81
+scripture: Psalm 81
+source: augustine-psalms
+start: 13. "Israel, if thou shalt have heard Me, there shall not be
+end: finally for their "new gods;" "they shall go in their own affections."
+title: Hear, O My people, and I will speak
+locator: On Psalm 81
+
+id: augustine-psalm-82
+uses: psalm:82
+scripture: Psalm 82
+source: augustine-psalms
+start: 3. "How long will ye judge unrighteously, and accept the
+end: they be condemned, who did this of design and malice?
+title: How long will ye judge unrighteously?
+locator: On Psalm 82
+
+id: augustine-psalm-83
+uses: psalm:83
+scripture: Psalm 83
+source: augustine-psalms
+start: 7. Now let us see what the prophetic spirit prays may fall
+end: be angry when its ministers are moved to punish by its sanction.
+title: If God is for us, who can be against us?
+locator: On Psalm 83
+
+id: augustine-psalm-101
+uses: psalm:101
+scripture: Psalm 101
+source: augustine-psalms
+start: 8. The pious heart hath its banquets, the proud heart hath its
+end: spareth; that He granteth mercy; but beware, for the judgment will come.
+title: The pious heart hath its banquets
+locator: On Psalm 101
+
+id: augustine-psalm-120
+uses: psalm:120
+scripture: Psalm 120
+source: augustine-psalms
+start: 3. "Deliver my soul, O Lord, from unrighteous lips, and from a
+end: A great country indeed, and wretched are the wanderers from that country.
+title: Deliver my soul from a deceitful tongue
+locator: On Psalm 120
+
+id: augustine-psalm-135
+uses: psalm:135
+scripture: Psalm 135
+source: augustine-psalms
+start: 8. "Raising the clouds from the ends of the earth" (ver. 7).
+end: forget to call us, nor then will He forget to crown us.
+title: Neither doth He forget to call us, nor to crown us
+locator: On Psalm 135
+
+id: augustine-psalm-140
+uses: psalm:140
+scripture: Psalm 140
+source: augustine-psalms
+start: 5. "Who have imagined unrighteousnesses in their heart" (ver. 2)....From them free
+end: death, but One together with whom thou art to live for ever.
+title: Together with whom thou art to live for ever
+locator: On Psalm 140
+
+id: augustine-psalm-142
+uses: psalm:142
+scripture: Psalm 142
+source: augustine-psalms
+start: 8. "Bring forth my soul out of prison, that it may confess
+end: the last words? "The righteous shall sustain me, until thou recompense me."
+title: Bring forth my soul out of prison
+locator: On Psalm 142
+
+id: calvin-psalm-2
+uses: psalm:2
+tradition: traditional
+scripture: Psalm 2
+source: calvin-psalms
+file: calcom08.txt
+start: 7. I will declare the decree: The Lord hath said
+end: his manifestation, just as he does afterwards in these words
+title: Thou art my Son; this day have I begotten thee
+locator: On Psalm 2
+
+id: henry-psalm-4
+uses: psalm:4
+tradition: traditional
+scripture: Psalm 4
+source: matthew-henry
+file: mhc3.txt
+start: The title of the psalm acquaints us that David, having penned it
+end: not have the Messiah, the Son of David, to reign over them.
+title: Stand in awe, and commune with your own heart
+locator: On Psalm 4
+
+id: calvin-psalm-6
+uses: psalm:6
+tradition: traditional
+scripture: Psalm 6
+source: calvin-psalms
+file: calcom08.txt
+start: 2. Have mercy upon me, O Jehovah, for I am weak; heal
+end: wish him to make greater haste than shall seem good to him.
+title: Have mercy upon me, O Lord, for I am weak
+locator: On Psalm 6
+
+id: calvin-psalm-15
+uses: psalm:15
+tradition: traditional
+scripture: Psalm 15
+source: calvin-psalms
+file: calcom08.txt
+start: 2. He that walketh in integrity. Here we should mark, that in
+end: are, by an expressive form of speech, said to raise them up.
+title: He that walketh in integrity
+locator: On Psalm 15
+
+id: calvin-psalm-22
+uses: psalm:22
+tradition: traditional
+scripture: Psalm 22
+source: calvin-psalms
+file: calcom08.txt
+start: As our Savior Jesus Christ, when hanging on the cross, and when
+end: perplexities and distresses, and unburden them, as it were, into his bosom.
+title: Unburdening our perplexities into the bosom of God
+locator: On Psalm 22
+
+id: calvin-psalm-24
+uses: psalm:24
+tradition: traditional
+scripture: Psalm 24
+source: calvin-psalms
+file: calcom08.txt
+start: 1. The earth is Jehovah's, and the fullness thereof; the world, and
+end: is unclean, because, "the earth is the Lord's, and the fullness thereof."
+title: The earth is the Lord's, and the fullness thereof
+locator: On Psalm 24
+
+id: henry-psalm-29
+uses: psalm:29
+tradition: traditional
+scripture: Psalm 29
+source: matthew-henry
+file: mhc3.txt
+start: In this psalm we have, I. A demand of the
+end: puts an acceptable beauty upon all the acts of worship.
+title: Worship the Lord in the beauty of holiness
+locator: On Psalm 29
+
+id: calvin-psalm-31
+uses: psalm:31
+tradition: traditional
+scripture: Psalm 31
+source: calvin-psalms
+file: calcom08.txt
+start: 1. In thee, O Jehovah! have I put my trust, let me
+end: resist his enemies, his hope rests only on the protection of God.
+title: In thee, O Lord, have I put my trust
+locator: On Psalm 31
+
+id: calvin-psalm-33
+uses: psalm:33
+tradition: traditional
+scripture: Psalm 33
+source: calvin-psalms
+file: calcom08.txt
+start: 1. Rejoice in Jehovah, ye righteous; praise is comely for
+end: I must say, unadvised zeal, but wicked and perverse obstinacy.
+title: Rejoice in the Lord, ye righteous
+locator: On Psalm 33
+
+id: henry-psalm-34
+uses: psalm:34
+tradition: traditional
+scripture: Psalm 34
+source: matthew-henry
+file: mhc3.txt
+start: I. David engages and excites himself to praise God. Though it was
+end: the prayer of the destitute, Ps. cii. 17. See Isa. lvii. 15.
+title: I will bless the Lord at all times
+locator: On Psalm 34
+
+id: calvin-psalm-40
+uses: psalm:40
+tradition: traditional
+scripture: Psalm 40
+source: calvin-psalms
+file: calcom09.txt
+start: 16. Let all those that seek thee be glad and rejoice in thee: and let those that love thy salvation
+end: God, by which he had been hitherto preserved, would not fail him.
+title: Let all those that seek thee be glad
+locator: On Psalm 40
+
+id: calvin-psalm-45
+uses: psalm:45
+tradition: traditional
+scripture: Psalm 45
+source: calvin-psalms
+file: calcom09.txt
+start: 6. Thy throne, O God: is for ever and ever
+end: depended upon the kingdom promised to the house of David.
+title: Thy throne, O God, is for ever and ever
+locator: On Psalm 45
+
+id: calvin-psalm-47
+uses: psalm:47
+tradition: traditional
+scripture: Psalm 47
+source: calvin-psalms
+file: calcom09.txt
+start: 1. Clap your hands, all ye peoples: shout unto God with the
+end: clapping their hands for joy, until the advent of the promised Redeemer.
+fix: Clap your hands, all ye peoples As the Psalmist => Clap your hands, all ye peoples. As the Psalmist
+title: Clap your hands, all ye peoples
+locator: On Psalm 47
+
+id: calvin-psalm-48
+uses: psalm:48
+tradition: traditional
+scripture: Psalm 48
+source: calvin-psalms
+file: calcom09.txt
+start: 1. Great is Jehovah, and greatly to be praised in
+end: mount of the congregation, in the sides of the north."
+title: Great is the Lord in the city of our God
+locator: On Psalm 48
+
+id: calvin-psalm-50
+uses: psalm:50
+tradition: traditional
+scripture: Psalm 50
+source: calvin-psalms
+file: calcom09.txt
+start: 22 Now consider this, ye that forget God Here we have more
+end: his genuine worshippers how truly he sustained the character of their Savior.
+fix: Now consider this, ye that forget God Here we have => Now consider this, ye that forget God. Here we have
+fix: Whoso offereth praise will glorify me This is the third => Whoso offereth praise will glorify me. This is the third
+title: Now consider this, ye that forget God
+locator: On Psalm 50
+
+id: henry-psalm-66
+uses: psalm:66
+tradition: traditional
+scripture: Psalm 66
+source: matthew-henry
+file: mhc3.txt
+start: I. In these verses the psalmist calls upon all people to praise
+end: his essential glory, that we can contribute any thing by our praises.
+title: Make a joyful noise unto God, all ye lands
+locator: On Psalm 66
+
+id: henry-psalm-67
+uses: psalm:67
+tradition: traditional
+scripture: Psalm 67
+source: matthew-henry
+file: mhc3.txt
+start: The composition of this psalm is such as denotes the
+end: prayer is as sure as the performance of God's promises.
+title: That thy way may be known upon earth
+locator: On Psalm 67
+
+id: calvin-psalm-69
+uses: psalm:69
+tradition: traditional
+scripture: Psalm 69
+source: calvin-psalms
+file: calcom10.txt
+start: 34. Let the heavens and the earth praise him; the seas, and
+end: celestial power of God has been manifested, will ever fall into ruins.
+title: Let the heavens and the earth praise him
+locator: On Psalm 69
+
+id: calvin-psalm-85
+uses: psalm:85
+tradition: traditional
+scripture: Psalm 85
+source: calvin-psalms
+file: calcom10.txt
+start: 4 Turn us, O God of our salvation! The faithful now make
+end: that in the meantime they are well nigh worn out with sorrow.
+title: Turn us, O God of our salvation
+locator: On Psalm 85
+
+id: calvin-psalm-88
+uses: psalm:88
+tradition: traditional
+scripture: Psalm 88
+source: calvin-psalms
+file: calcom10.txt
+start: 13. But to thee have I cried, O Jehovah! There may have
+end: that God continues faithful, and never disappoints or forsakes his own children.
+title: God never forsakes his own children
+locator: On Psalm 88
+
+id: calvin-psalm-90
+uses: psalm:90
+tradition: traditional
+scripture: Psalm 90
+source: calvin-psalms
+file: calcom10.txt
+start: It is uncertain whether this psalm was composed by Moses, or whether
+end: years, during which time they dwelt under the wings of his protection.
+title: Dwelling under the wings of his protection
+locator: On Psalm 90
+
+id: calvin-psalm-92
+uses: psalm:92
+tradition: traditional
+scripture: Psalm 92
+source: calvin-psalms
+file: calcom10.txt
+start: 9. For, lo! thine enemies, O Jehovah! for, lo, thine enemies shall
+end: that his posterity should have set themselves up in rebellion against him.
+title: Thine enemies shall perish, O Lord
+locator: On Psalm 92
+
+id: henry-psalm-93
+uses: psalm:93
+tradition: traditional
+scripture: Psalm 93
+source: matthew-henry
+file: mhc3.txt
+start: Next to the being of God there is nothing that we are
+end: for in an eternal mind there could not but be eternal thoughts.
+title: The Lord reigneth, clothed with majesty
+locator: On Psalm 93
+
+id: calvin-psalm-97
+uses: psalm:97
+tradition: traditional
+scripture: Psalm 97
+source: calvin-psalms
+file: calcom11.txt
+start: 1 Jehovah reigns His inviting men to rejoice, is a proof that
+end: may very properly be said to announce and celebrate the Divine glory.
+fix: Jehovah reigns His inviting => Jehovah reigns. His inviting
+fix: The heavens have declared his righteousness Here he states => The heavens have declared his righteousness. Here he states
+title: The Lord reigneth; let the earth rejoice
+locator: On Psalm 97
+
+id: henry-psalm-98
+uses: psalm:98
+tradition: traditional
+scripture: Psalm 98
+source: matthew-henry
+file: mhc3.txt
+start: We are here called upon again to sing unto the Lord a
+end: 72. It was in consideration of that, and not of their merit.
+title: O sing unto the Lord a new song
+locator: On Psalm 98
+
+id: henry-psalm-100
+uses: psalm:100
+tradition: traditional
+scripture: Psalm 100
+source: matthew-henry
+file: mhc3.txt
+start: Here, I. The exhortations to praise are very importunate. The psalm does
+end: thing give thanks, in every ordinance, as well as in every providence.
+title: In every thing give thanks
+locator: On Psalm 100
+
+id: calvin-psalm-102
+uses: psalm:102
+tradition: traditional
+scripture: Psalm 102
+source: calvin-psalms
+file: calcom11.txt
+start: 13. Thou shalt arise, and have mercy upon Zion. We have here
+end: under obligation to us do not, in any degree, obscure his grace.
+title: Thou shalt arise, and have mercy upon Zion
+locator: On Psalm 102
+
+id: calvin-psalm-111
+uses: psalm:111
+tradition: traditional
+scripture: Psalm 111
+source: calvin-psalms
+file: calcom11.txt
+start: 9 He sent redemption to his people What he had already stated
+end: to spend their lives in the celebration of the praises of God.
+fix: He sent redemption to his people What he had => He sent redemption to his people. What he had
+title: He sent redemption to his people
+locator: On Psalm 111
+
+id: henry-psalm-112
+uses: psalm:112
+tradition: traditional
+scripture: Psalm 112
+source: matthew-henry
+file: mhc3.txt
+start: The psalmist begins with a call to us to praise God, but
+end: thing to forfeit the blessing entailed upon the generation of the upright.
+title: Blessed is the man that feareth the Lord
+locator: On Psalm 112
+
+id: henry-psalm-113
+uses: psalm:113
+tradition: traditional
+scripture: Psalm 113
+source: matthew-henry
+file: mhc3.txt
+start: 1. Let us look up with an eye of faith,
+end: save those that were lost! Herein indeed he humbled himself.
+title: How high his glory, how low his condescension
+locator: On Psalm 113
+
+id: henry-psalm-114
+uses: psalm:114
+tradition: traditional
+scripture: Psalm 114
+source: matthew-henry
+file: mhc3.txt
+start: The psalmist is here remembering the days of old, the
+end: Spirit that imaginations are cast down, 2 Cor. x. 5.
+title: Remembering the days of old
+locator: On Psalm 114
+
+id: calvin-psalm-118
+uses: psalm:118
+tradition: traditional
+scripture: Psalm 118
+source: calvin-psalms
+file: calcom11.txt
+start: At the time when this psalm was penned, whenever that was, David
+end: the time of sad adversity is most proper for abounding in prayer.
+fix: Praise ye Jehovah In this passage => Praise ye Jehovah. In this passage
+title: The time of adversity is most proper for prayer
+locator: On Psalm 118
+
+id: calvin-psalm-121
+uses: psalm:121
+tradition: traditional
+scripture: Psalm 121
+source: calvin-psalms
+file: calcom12.txt
+start: 6. The sun shall not smite thee by day, nor the moon
+end: we may bid adieu to all the vain confidences of the world.
+title: The Lord shall keep thy soul
+locator: On Psalm 121
+
+id: calvin-psalm-126
+uses: psalm:126
+tradition: traditional
+scripture: Psalm 126
+source: calvin-psalms
+file: calcom12.txt
+start: 4. O Jehovah! bring back our captivity, as rivers in the south.
+end: had been opened up for irrigating waters to flow through a desert.
+title: They who sow in tears shall reap in joy
+locator: On Psalm 126
+
+id: calvin-psalm-132
+uses: psalm:132
+tradition: traditional
+scripture: Psalm 132
+source: calvin-psalms
+file: calcom12.txt
+start: 9. Let thy priests, etc. He now prays in general for the
+end: the people had a figurative Mediator to embolden them in their supplications.
+title: Let thy priests be clothed with righteousness
+locator: On Psalm 132
+
+id: henry-psalm-147
+uses: psalm:147
+tradition: traditional
+scripture: Psalm 147
+source: matthew-henry
+file: mhc3.txt
+start: Jerusalem, and Zion, the holy city, the holy hill, are here called
+end: who carry his word and fulfil it, fly swiftly, Dan. ix. 21.
+title: Praise the Lord, O Jerusalem
+locator: On Psalm 147
+
+id: henry-psalm-149
+uses: psalm:149
+tradition: traditional
+scripture: Psalm 149
+source: matthew-henry
+file: mhc3.txt
+start: We have here, I. The calls given to God's Israel
+end: their death-beds, let them sing the praises of their God.
+title: The high praises of God in their mouth
+locator: On Psalm 149
+
+id: henry-psalm-150
+uses: psalm:150
+tradition: traditional
+scripture: Psalm 150
+source: matthew-henry
+file: mhc3.txt
+start: We are here, with the greatest earnestness imaginable, excited to
+end: mind and one mouth to glorify God, Rom. xv. 6.
+title: With one mind and one mouth to glorify God
+locator: On Psalm 150
+
+# === HORNE PSALMS (19: 12 shared, 7 anglo-catholic) ===
+
+id: horne-psalm-14
+uses: psalm:14
+scripture: Psalm 14
+source: horne
+file: commentaryonbook01horn_djvu.txt
+start: " 5. There were they in great fear; for God is in the generation of the righteous."
+end: heart shall exult, and all the sons of God shout aloud for joy!
+fix: afilicted => afflicted
+fix: 'And how doth => And how doth
+fix: believing ¶ l68 [Ps. 15. ¶ heart shall exult => believing heart shall exult
+title: God is in the generation of the righteous
+locator: On Psalm 14
+
+id: horne-psalm-15
+uses: psalm:15
+tradition: anglo-catholic
+scripture: Psalm 15
+source: horne
+file: commentaryonbook01horn_djvu.txt
+start: " 2. He that walketh uprightly, and worketh righteousness, and speaketh the truth in his heart."
+end: when she appointed it as one of the proper Psalms for Ascension-day.
+fix: hvely => lively
+fix: performing them aU. => performing them all.
+fix: deing good => doing good
+fix: well-incHned => well-inclined
+fix: things^ => things,
+title: Who shall dwell in thy holy hill?
+locator: On Psalm 15
+
+id: horne-psalm-20
+uses: psalm:20
+scripture: Psalm 20
+source: horne
+file: commentaryonbook01horn_djvu.txt
+start: " 2. Send thee help from the sanctuary, and strengthen thee out of Sion."
+end: he will finally save them from death, and rescue them from the o-rave.
+omit: to a Discourse entitled ... grateful hcrirt.
+fix: . " 3. Remember => " 3. Remember
+fix: … As Christ, in the days => As Christ, in the days
+fix: " 4), Grant thee => " 4. Grant thee
+fix: miirht see of the travail of his soul* => might see of the travail of his soul." ¶
+fix: o-rave. => grave.
+title: Send thee help from the sanctuary
+locator: On Psalm 20
+
+id: horne-psalm-24
+uses: psalm:24
+tradition: anglo-catholic
+scripture: Psalm 24
+source: horne
+file: commentaryonbook01horn_djvu.txt
+start: " 1. The earth is the Lord's, and the fulness thereof; the world, and they that dwell therein."
+end: which he is gone before to prepare for them.
+fix: Divine ' Person => Divine Person
+fix: '* Let us glorify => " Let us glorify
+fix: estabUshed => established
+fix: dehght => delight
+fix: apphes => applies
+fix: not made with ¶ hand ¶ " 4. => not made with hands. ¶ " 4.
+fix: m^^ placed => nor placed
+fix: or^ in the creature => or in the creature
+title: Who shall ascend into the hill of the Lord?
+locator: On Psalm 24
+
+id: horne-psalm-26
+uses: psalm:26
+scripture: Psalm 26
+source: horne
+file: commentaryonbook01horn_djvu.txt
+start: " 1. Judge me, O Lord, for I have walked in mine integrity; I have trusted also in the Lord;
+end: Let our lot, O Lord, be among thy children here, that it may be among them hereafter.
+fix: of good ¶ Ps. 26.] men in the world => of good men in the world
+fix: O Lord^ and prove me => O Lord, and prove me
+fix: prin-VoL. I. M ciples. => principles.
+fix: I wHl wash mine hands in my innoccncy => I will wash mine hands in my innocency
+fix: true *' habitation => true " habitation
+title: Lord, I have loved the habitation of thy house
+locator: On Psalm 26
+
+id: horne-psalm-28
+uses: psalm:28
+scripture: Psalm 28
+source: horne
+file: commentaryonbook01horn_djvu.txt
+start: " 1. Unto thee will I cry, O Lord, my rock; be not silent to me: lest, if thou be silent to me,
+end: the Redeemer intercedeth in the remaining verse of this Psalm.
+fix: people, with ¶ his " hands lifted up" toward " heaven," in fervent ¶ prayer: and — " I will," saith the apostle, " that ¶ men pray every where, lifting up holy hands:" ¶ M3 [Ps. 28. ¶ 1 Tim. ii. 8. => people, with his " hands lifted up" toward " heaven," in fervent prayer: and — " I will," saith the apostle, " that men pray every where, lifting up holy hands:" 1 Tim. ii. 8.
+fix: pctitioneth => petitioneth
+fix: ac-cordin": => according
+fix: mve them => give them
+fix: tlie works => the works
+fix: Give tlicm — render tliem => Give them — render them
+fix: wliich have been => which have been
+fix: Ps. 28.] " 6. => " 6.
+fix: supphcations => supplications
+fix: suflPerings => sufferings
+fix: ^ He who saved => He who saved
+fix: Rom. viii. 1 1. => Rom. viii. 11.
+title: The Lord is my strength and my shield
+locator: On Psalm 28
+
+id: horne-psalm-39
+uses: psalm:39
+scripture: Psalm 39
+source: horne
+file: commentaryonbook01horn_djvu.txt
+start: " 5. Behold, thou hast made my days as an hand-breadth, and mine age is as nothing before thee:
+end: To revenge ourselves on the instrument is folly; to murmur against the agent, is something worse.
+fix: *' span" => " span"
+fix: iiches => riches
+fix: "7. And now. Lord => " 7. And now, Lord
+fix: riches, which ¶ Ps. 39.] to-morrow => riches, which to-morrow
+fix: heard no more."* => heard no more."
+fix: because thou didst itr => because thou didst it."
+title: And now, Lord, what wait I for? My hope is in thee
+locator: On Psalm 39
+
+id: horne-psalm-112
+uses: psalm:112
+tradition: anglo-catholic
+scripture: Psalm 112
+source: horne
+file: commentaryonbook03horn_djvu.txt
+start: " 4. Unto the upright there ariseth light in the darkness; he is gracious, and full of compassion, and righteous."
+end: seated at the right hand of the Majesty in the heavens.
+fix: " G. Surely he shall not he moved => " 6. Surely he shall not be moved
+fix: heart?s established => heart is established
+fix: joy tlian with dread => joy than with dread
+fix: proper sea-[Ps. 112. ¶ son, => proper season,
+fix: endureth for ever:'* => endureth for ever:"
+title: Unto the upright there ariseth light in the darkness
+locator: On Psalm 112
+
+id: horne-psalm-121
+uses: psalm:121
+tradition: anglo-catholic
+scripture: Psalm 121
+source: horne
+file: commentaryonbook03horn_djvu.txt
+start: "1. I will lift up mine eyes to the hills, from whence cometh my help.
+end: there to become " pillars," and to " go no more out." Rev. iii. 12.
+fix: "1. I will lift => " 1. I will lift
+fix: whether he is travelling => whither he is travelling
+fix: Ahni^rhty => Almighty
+fix: '* liim who made => " him who made
+fix: slumber nor sleep.'* => slumber nor sleep."
+fix: « r; ¶ 5. The Lord => " 5. The Lord
+fix: by the [Ps. 122. ¶ moist and refreshing => by the moist and refreshing
+fix: mortcil state => mortal state
+title: He that keepeth Israel shall neither slumber nor sleep
+locator: On Psalm 121
+
+id: horne-psalm-123
+uses: psalm:123
+scripture: Psalm 123
+source: horne
+file: commentaryonbook03horn_djvu.txt
+start: ARGUMENT.—This Psalm containeth, 1, 2. an act of confidence in God,
+end: oppressed humility shall be exalted to a throne above the stars.
+fix: ARGUMENT.—This Psalm => This Psalm
+fix: v\hich => which
+fix: ** 2. Behold => " 2. Behold
+fix: and^.s the eyes => and as the eyes
+fix: whose they arc => whose they are
+fix: 4.. Our soul => 4. Our soul
+fix: tliey may justly => they may justly
+title: Unto thee lift I up mine eyes
+locator: On Psalm 123
+
+id: horne-psalm-124
+uses: psalm:124
+scripture: Psalm 124
+source: horne
+file: commentaryonbook03horn_djvu.txt
+start: " 1. If it had not been the Lord who was on our side, now may Israel say;
+end: ascribe " Salvation to God and to the Lamb."
+fix: 2. \iit had not been => 2. If it had not been
+fix: " Jehovah'* was => " Jehovah" was
+fix: ** the Israel of God" => " the Israel of God"
+fix: spiritual ene*- mies => spiritual enemies
+fix: *' 4. Then the waters => " 4. Then the waters
+fix: oi\ torrent => or, torrent
+title: Our help is in the name of the Lord
+locator: On Psalm 124
+
+id: horne-psalm-126
+uses: psalm:126
+tradition: anglo-catholic
+scripture: Psalm 126
+source: horne
+file: commentaryonbook03horn_djvu.txt
+start: " 1. When tlie Lord turned again the captivity of Zion, we were like them that dream."
+end: should be the prayer of every labourer in that vineyard, of every citizen in that city.
+fix: When tlie Lord => When the Lord
+fix: rehuild => rebuild
+fix: re* spects => respects
+fix: tlie same Jehovah => the same Jehovah
+fix: " 2/. Then was => " 2. Then was
+fix: heathen. The Lord => heathen, The Lord
+fix: 'w/ietrqfwe are glad => whereof we are glad
+fix: "4. Turn again => " 4. Turn again
+fix: " south,"* might => " south," might
+title: The Lord hath done great things for us
+locator: On Psalm 126
+
+id: horne-psalm-128
+uses: psalm:128
+scripture: Psalm 128
+source: horne
+file: commentaryonbook03horn_djvu.txt
+start: " 1. Blessed is every one that feareth the Lord: that walketh in his ways."
+end: assembled round the table of their heavenly Father. See Psalm Ixxx. 8. Rom. xi. IT.
+fix: shalt thou he, and => shalt thou be, and
+fix: to " eat,'* when => to " eat," when
+fix: " blessed'* and happy => " blessed" and happy
+fix: " Happy shall thou be => " Happy shalt thou be
+fix: Chaldee Pharaphrast on the place) ** it shall => Chaldee Paraphrast on the place) " it shall
+fix: its clus-[Ps. 128; ¶ fers, => its clusters,
+fix: gardens,* to cheer => gardens, to cheer
+fix: See Psalm Ixxx. 8. Rom. xi. IT. => See Psalm lxxx. 8; Rom. xi. 17.
+title: Blessed is every one that feareth the Lord
+locator: On Psalm 128
+
+id: horne-psalm-129
+uses: psalm:129
+scripture: Psalm 129
+source: horne
+file: commentaryonbook03horn_djvu.txt
+start: " 3. The ploughers ploughed upon my back; they made lonff their furrows.
+end: that worthless grass, " which to-day is, and to-morrow is cast into the oven."
+omit: fuisse oppugnatam ... [Ps. 129.
+fix: made lonff their furrows. 4. The Lord is ri^hte-ous: => made long their furrows. 4. The Lord is righteous:
+fix: The word lynn, which signifies => The original word, which signifies
+fix: see Exod. xxxv. 33. ¶ Jerem. xvii. 1. => see Exod. xxxv. 33; Jerem. xvii. 1.
+fix: the longfer the cords => the longer the cords
+fix: Isa. 1. 6. => Isa. l. 6.
+fix: upo?i the house-tops => upon the house-tops
+fix: pulled up:* => pulled up:
+fix: say, The ¶ * Mr. Harmer takes the idea of the Psalmist to be, " Which wthereth before it unsheaths its ear." Observ. 11. 463. blessing of the Lord => say, The blessing of the Lord
+fix: Ruth ii, 4. => Ruth ii. 4.
+fix: that of her ¶ & ¶ enemies => that of her enemies
+title: The righteous Lord hath cut asunder the cords of the wicked
+locator: On Psalm 129
+
+id: horne-psalm-134
+uses: psalm:134
+scripture: Psalm 134
+source: horne
+file: commentaryonbook03horn_djvu.txt
+start: " 1. Behold, bless ye the Lord, all 3/^ servants of the Lord,
+end: causing the little hills to rejoice, and the valleys to laugh and sing.
+fix: all 3/^ servants => all ye servants
+fix: were *' employed => were " employed
+fix: Rev. vii.15. => Rev. vii. 15.
+fix: Nicholas Farrer => Nicholas Ferrar
+fix: drawn up by ¶ ^72 [Ps. 135. ¶ Dr. Turner => drawn up by Dr. Turner
+fix: fruitful shovv^ers => fruitful showers
+title: Lift up your hands in the sanctuary, and bless the Lord
+locator: On Psalm 134
+
+id: horne-psalm-144
+uses: psalm:144
+scripture: Psalm 144
+source: horne
+file: commentaryonbook03horn_djvu.txt
+start: " 11. Rid me, and deliver me from the hand of strange children,
+end: to bring them and us to his everlasting rest, in the Jerusalem above.
+fix: ricfht hand is a ricrht hand => right hand is a right hand
+fix: may he as plants => may be as plants
+fix: may he as corner => may be as corner
+fix: may he full => may be full
+fix: or^ fields => or, fields
+fix: may he strong => may be strong
+fix: there he no breaking => there be no breaking
+fix: there he no complaining => there be no complaining
+fix: *' no breaking in => " no breaking in
+fix: use wliich they make => use which they make
+fix: we Iiave => we have
+fix: riches tliat fly not => riches that fly not
+fix: 7/ca, happy is => yea, happy is
+title: Happy is that people whose God is the Lord
+locator: On Psalm 144
+
+id: horne-psalm-146
+uses: psalm:146
+scripture: Psalm 146
+source: horne
+file: commentaryonbook03horn_djvu.txt
+start: " 3. Put not your trust in princes, no?^ in the son of man,
+end: " 10. The Lord shall reign for ever, even thy God, O Zion, unto all generations. Praise ye the Lord."
+fix: no?^ in the son => nor in the son
+fix: hope is in the [Ps. 146. ¶ Lord his God => hope is in the Lord his God
+fix: truth for ever:'* => truth for ever:"
+fix: and ail the thoughts => and all the thoughts
+fix: expected Christ; ** Go and tell => expected Christ; " Go and tell
+fix: to such as [Ps. 147. ¶ desired to hear => to such as desired to hear
+title: The Lord keepeth truth for ever
+locator: On Psalm 146
+
+id: horne-psalm-149
+uses: psalm:149
+tradition: anglo-catholic
+scripture: Psalm 149
+source: horne
+file: commentaryonbook03horn_djvu.txt
+start: *' 1. Praise ye the Lord. Sing unto the Lord a new song,
+end: " This honour will all his saints then have."
+fix: *' 1. Praise ye => " 1. Praise ye
+fix: children of Zion he joyful => children of Zion be joyful
+fix: They *' rejoice," => They " rejoice,"
+fix: leading them on to [Ps. 149. ¶ final conquest and triumph, to honour and immor-tahty. => leading them on to final conquest and triumph, to honour and immortality.
+fix: The saints* shall => The saints shall
+fix: Gospel how, ¶ * In this verse, the Hebrew verbs are in the future time. In the verse following, the original hath no verb at all. The liberty is therefore taken to render them accordingly. obvious is it => Gospel, how obvious is it
+fix: *' two-edged sword," => " two-edged sword,"
+fix: indissoluble chains." => indissoluble chains.
+title: Resting from their labours, but not from their hallelujahs
+locator: On Psalm 149
+
+id: horne-psalm-150
+uses: psalm:150
+tradition: anglo-catholic
+scripture: Psalm 150
+source: horne
+file: commentaryonbook03horn_djvu.txt
+start: " 3. Praise him with the sound of the trumpet: praise him with the psaltery and harp.
+end: one great instrument sounding forth the praises of God most high.
+fix: Ps. 150.] It is impossible => It is impossible
+fix: weariness from our minds. [Ps. 150. ¶ It adds solemnity => weariness from our minds. It adds solemnity
+title: Let every thing that hath breath praise the Lord
+locator: On Psalm 150
+
+
+# === NEALE & LITTLEDALE PSALMS (21: 13 shared, 8 anglo-catholic) ===
+
+id: neale-psalm-43
+uses: psalm:43
+scripture: Psalm 43
+source: neale
+file: commentaryonpsal02nealuoft_djvu.txt
+start: 3 O send out thy light and thy truth, that they may lead me:
+end: that Calvary might end in Mount Salem, that the Church of warfare might lead to the Church of peace!
+fix: 3 O send out => O send out
+fix: j^j^ Here he sets forth the only way of his liberation: — and ¶ what way is that, but by the Incarnation? T/ii/ Light: as it s. John xiv! is written: " That was the true light, which lighteth every man 6. that cometh into the world." Thy Truth: as He said Him- ¶ self:— "lam the way, and the truth, and the life." => Here he sets forth the only way of his liberation:—and what way is that, but by the Incarnation? Thy Light: as it is written: "That was the true light, which lighteth every man that cometh into the world." Thy Truth: as He said Himself:—"I am the way, and the truth, and the life."
+fix: covered the Lib. iii. (list, earth, and gross darkness the people! Truth indeed, when ^^' those things that were concealed from the wisest philosophers ¶ of Greece and E-ome are now revealed to babes and sucks. Chrysost. lings! => covered the earth, and gross darkness the people! Truth indeed, when those things that were concealed from the wisest philosophers of Greece and Rome are now revealed to babes and sucklings!
+fix: Son of God, Hesych. by Truth => Son of God, by Truth
+fix: the holy hill, Hesych. Mount Calvary => the holy hill, Mount Calvary
+fix: almost all s. Ambros. the Latin Fathers, to the Second. And then truly the light ^^ Spirit, s. wiU be shown => almost all the Latin Fathers, to the Second. And then truly the light will be shown
+fix: Hugh of S. Victor that by light is meant Hugo Vic-the faith by which we walk now; by truth, the reward which *°'^' we are hereafter => Hugh of S. Victor that by light is meant the faith by which we walk now; by truth, the reward which we are hereafter
+fix: in the Light: s. Athanas. and in the Truth. The Jews were in the habit of referring f^^^^A. the truth to Elijah; the light to the Messiah. And no doubt in s. Joan, there is a reference to the U rim => in the Light: and in the Truth. The Jews were in the habit of referring the truth to Elijah; the light to the Messiah. And no doubt there is a reference to the Urim
+fix: this divelling => this dwelling
+title: O send out thy light and thy truth
+locator: On Psalm 43
+
+id: neale-psalm-47
+uses: psalm:47
+tradition: anglo-catholic
+scripture: Psalm 47
+source: neale
+file: commentaryonpsal02nealuoft_djvu.txt
+start: 4 He shall choose out an heritage for us: even the worship of Jacob, whom he loved.
+end: the glorious " new heaven and new earth," wherein righteousness may and shall dwell.
+fix: S. Greg. Moral. 18, 19. ¶ =>
+fix: 4 He shall choose => He shall choose
+fix: original sin, tlie promised ¶ ?• Chrysost. Seed of the woman => original sin, the promised Seed of the woman
+fix: " I have gotten a man, even the LoED;" => "I have gotten a man, even the Lord;"
+fix: the promised laud, => the promised land,
+fix: lamented her barrenness, ¶ Jud. xi. 37. for Whose sake => lamented her barrenness, for Whose sake
+fix: thus ex« presses Ecclesia the manner of her selection. And why iKK\rj<Tia. rather the worshij) of Jacob than of Israel? For this rea- j) q^ son: => thus expresses (Ecclesia) the manner of her selection. And why rather the worship of Jacob than of Israel? For this reason:
+fix: as it would be G. to allude to the worship of Jacob in the next, where, through g Thomas God's goodness, there will be no enemies to supplant, no Aquinas, victories to win => as it would be to allude to the worship of Jacob in the next, where, through God's goodness, there will be no enemies to supplant, no victories to win
+title: He shall choose out an heritage for us
+locator: On Psalm 47
+
+id: neale-psalm-48
+uses: psalm:48
+tradition: anglo-catholic
+scripture: Psalm 48
+source: neale
+file: commentaryonpsal02nealuoft_djvu.txt
+start: 13 For this God is our God for ever and ever: he shall be our guide unto death.
+end: As it was in the beginning, is now, and ever shall be: world without end. Amen.
+fix: 13 For this God => For this God
+fix: " that ye may teU them that come after." Why P Because => "that ye may tell them that come after." Why? Because
+fix: He shall he our guide => He shall be our guide
+fix: Chaldajan => Chaldæan
+fix: earher commentators says. What is the difference? AU the days of a Christian's life in this world, — are they not the days of his youth, and of that only, ¶ Rev. i. 18. ¶ SO far as regards the next P Our guide unto death. So be it. mdoiph. ¶ He Who went up to His own death carrying the Cross, ¶ would have us in that, and in no other way, follow Him also. ¶ Our guide unto death; because He Himself bare the Cross; B, ¶ beyond it, because He Himself rose again from the dead; ¶ for ever and ever, because it is written, " I am He that liveth ¶ and was dead, and behold, I am alive for evermore." => earlier commentators says, What is the difference? All the days of a Christian's life in this world—are they not the days of his youth, and of that only, so far as regards the next? Our guide unto death. So be it. He Who went up to His own death carrying the Cross, would have us in that, and in no other way, follow Him also. Our guide unto death; because He Himself bare the Cross; beyond it, because He Himself rose again from the dead; for ever and ever, because it is written, "I am He that liveth and was dead, and behold, I am alive for evermore."
+fix: Glory be to the Fathee, => Glory be to the Father,
+title: He shall be our guide unto death
+locator: On Psalm 48
+
+id: neale-psalm-62
+uses: psalm:62
+scripture: Psalm 62
+source: neale
+file: commentaryonpsal02nealuoft_djvu.txt
+start: 10 O trust not in wrong and robbery, give not yourselves unto vanity:
+end: 12 And that thou, Lord, art merciful: for thou rewardest every man according to his work.
+fix: 10 O trust not => O trust not
+fix: 11 God spake once => God spake once
+fix: 12 And that thou => And that thou
+fix: mighty is nothing save. ¶ righteousness. => mighty is nothing save righteousness.
+fix: He shall ¶ Matt. V. feed thee that "maketh His sun to rise on the evil and on '• the good => He shall feed thee that "maketh His sun to rise on the evil and on the good
+fix: if riches Jlow => if riches flow
+fix: And the rich, too, ¶ Prosper, may rob => And the rich, too, may rob
+fix: because *' where your treasure is => because "where your treasure is
+fix: Eternal Wokd. => Eternal Word.
+fix: power heloncjeth unto God => power belongeth unto God
+title: If riches increase, set not your heart upon them
+locator: On Psalm 62
+
+id: neale-psalm-71
+uses: psalm:71
+scripture: Psalm 71
+source: neale
+file: commentaryonpsal02nealuoft_djvu.txt
+start: 20 Therefore will I praise thee and thy faithful-nessj O God,
+end: when the ghostly enemies of our souls have G. been brought to everlasting shame.
+fix: 20 Therefore will I praise thee and thy faithful-nessj O God => Therefore will I praise thee and thy faithfulness, O God
+fix: 21 My lips will be fain => My lips will be fain
+fix: 22 My tongue also => My tongue also
+fix: particular the clergy, Hugo Card, some of whom => particular the clergy, some of whom
+fix: honour, and some to dishonour. ¶ Amobius. Yet again => honour, and some to dishonour. Yet again
+fix: three ways, of ¶ Hugo Card, life, of righteousness => three ways, of life, of righteousness
+fix: kingdom of Cheist => kingdom of Christ
+fix: That mind and soul, according well, ¶ May make one music as before, ¶ But vaster. => That mind and soul, according well, May make one music as before, But vaster.
+fix: Gal. V. 17. Not here => Not here
+fix: stained is ¶ none, Eor the spiritual body and the soul at last are one; Dwell they now in peace eternal, with all stumbling they have ¶ done. => stained is none, For the spiritual body and the soul at last are one; Dwell they now in peace eternal, with all stumbling they have done.
+fix: have G. been brought => have been brought
+title: My lips will be fain when I sing unto thee
+locator: On Psalm 71
+
+id: neale-psalm-87
+uses: psalm:87
+scripture: Psalm 87
+source: neale
+file: commentaryonpsal03nealuoft_djvu.txt
+start: 6 The Lord shall rehearse it when he writeth up the people: that he was born there.
+end: in disproof of those who cast doubts on the fact of Cheist's nativity.
+fix: 6 The Lord shall rehearse => The Lord shall rehearse
+fix: This man was horn there => This man was born there
+fix: [LXX. hornl in her. => [LXX. born] in her.
+fix: when He had^ opened the book. He found => when He had opened the book, He found
+fix: archives at E-ome => archives at Rome
+fix: Cheist's nativity. => Christ's nativity.
+title: The Lord shall rehearse it when he writeth up the people
+locator: On Psalm 87
+
+id: neale-psalm-92
+uses: psalm:92
+tradition: anglo-catholic
+scripture: Psalm 92
+source: neale
+file: commentaryonpsal03nealuoft_djvu.txt
+start: 2 To tell of thy loving-kindness early in the morning: and of thy truth in the night-season.
+end: morning of the everlasting Sabbath, when all secrets shall be revealed:
+fix: 2 To tell of thy => To tell of thy
+fix: the Law ■was given => the Law was given
+fix: " see i Cor. xiu. through a glass, darkly, but then face to face;" then, in the ^^' morning => "see through a glass, darkly, but then face to face;" then, in the morning
+fix: shall be revealed: => shall be revealed.
+title: Loving-kindness in the morning, and truth in the night-season
+locator: On Psalm 92
+
+id: neale-psalm-93
+uses: psalm:93
+tradition: anglo-catholic
+scripture: Psalm 93
+source: neale
+file: commentaryonpsal03nealuoft_djvu.txt
+start: 6 Thy testimonies, O Lord, are very sure: holiness becometh thine house for ever.
+end: As it was in the beginning, is now, and ever shall be: world without end. Amen.
+fix: 6 Thy testimonies => Thy testimonies
+fix: Old Testament, D. C. the words => Old Testament, the words
+fix: Lord Himself, Honorius. and yet more => Lord Himself, and yet more
+fix: of His pro- The Gloss, phecy, => of His prophecy,
+fix: fit and ^-g^i^s peculiar => fit and peculiar
+fix: in mind the ^.- At^ana-Apostle's saying, " Know ye not that ye are the temple of q^ God, and that the Spirit of God dweUeth in you?" And icor.iii. 16, that no mere => in mind the Apostle's saying, "Know ye not that ye are the temple of God, and that the Spirit of God dwelleth in you?" And that no mere
+fix: Kingdom Amobius. on the Cross => Kingdom on the Cross
+fix: Eesurrec-tion. => Resurrection.
+fix: against tbe voice => against the voice
+fix: befits ^^ it, that it may dwell there for evermore. ^|| => befits it, that it may dwell there for evermore.
+fix: Glory be to the Fatheb, => Glory be to the Father,
+title: Holiness becometh thine house for ever
+locator: On Psalm 93
+
+id: neale-psalm-95
+uses: psalm:95
+scripture: Psalm 95
+source: neale
+file: commentaryonpsal03nealuoft_djvu.txt
+start: 4 In his hand are all the corners of the earth: and the strength of the hills is his also.
+end: to that which before was without form and void," by reason of Adam's sin.
+fix: 4 In his hand => In his hand
+fix: descriptive of AgeiUus. the power => descriptive of the power
+fix: " He hath measured isa. xl. 12. the waters in the hollow of His hand, and meted out heaven ■with the span => "He hath measured the waters in the hollow of His hand, and meted out heaven with the span
+fix: special 'T^^^'™*'^- places => special places
+fix: no longer Honorius, bounded => no longer bounded
+fix: Thibet => Tibet
+fix: o/'Titeiman. the hills => of the hills
+fix: untrodden regions, L. but the overthrow => untrodden regions, but the overthrow
+fix: brought out better III. L by the literal => brought out better by the literal
+fix: sway of Hugo Card, the same Lord => sway of the same Lord
+fix: glories of heaven. ¶ S. Bruno Carth. ¶ 5 The sea is his, and he made it prepared the dry land. ¶ and his hands Honorins. => glories of heaven. ¶ The sea is his, and he made it: and his hands prepared the dry land. ¶
+fix: God was not A. its Maker. => God was not its Maker.
+fix: But He ¶ isa. ixiii. i6. ^^(id^ them => But He made them
+fix: Thou, O Lobd, art our Fathee, => Thou, O Lord, art our Father,
+fix: And Sis hands prepared => And His hands prepared
+fix: He gave e and beauty => He gave form and beauty
+fix: was without form => was "without form
+title: In his hand are all the corners of the earth
+locator: On Psalm 95
+
+id: neale-psalm-98
+uses: psalm:98
+tradition: anglo-catholic
+scripture: Psalm 98
+source: neale
+file: commentaryonpsal03nealuoft_djvu.txt
+start: 8 Let the sea make a noise, and all that therein is: the round world, and they that dwell therein.
+end: glorious liberty of the children of God, is the theme of rejoicing.
+fix: 8 Let the sea => Let the sea
+fix: 9 Let the floods => Let the floods
+fix: awaiting the Sa-viouE, => awaiting the Saviour,
+fix: corruption into the 21. glorious liberty => corruption into the glorious liberty
+title: Let the floods clap their hands before the Lord
+locator: On Psalm 98
+
+id: neale-psalm-108
+uses: psalm:108
+scripture: Psalm 108
+source: neale
+file: commentaryonpsal03nealuoft_djvu.txt
+start: 1 O God, my heart is ready, my heart is ready:
+end: His truth, in punishing, awaits those who abide in wilful darkness.
+fix: 1 O God, my heart => O God, my heart
+fix: 2 Awake, thou lute => Awake, thou lute
+fix: 3 I will give thanks => I will give thanks
+fix: 4 For thy mercy => For thy mercy
+fix: alone can C. truly say => alone can truly say
+fix: whicli, however => which, however
+fix: My heart Honorius. is ready => My heart is ready
+fix: I toill give praise with My glory, (A.Y., LXX., Hugo Card. Vulg.) in the brightness => I will give praise with My glory, (A.V., LXX., Vulg.) in the brightness
+fix: soul of Cheist => soul of Christ
+fix: different C. aspects => different aspects
+fix: psaltery Ay. is the dogmatic => psaltery is the dogmatic
+fix: example of Cheist's life => example of Christ's life
+fix: I myself tvill awake right early. And that not merely in reference to nleron" the Resurrection => I myself will awake right early. And that not merely in reference to the Resurrection
+fix: personal speech. q^ Christ declares => personal speech. Christ declares
+fix: amongst the Jews: D. C. / will play (psaUam) among the nations => amongst the Jews: I will play among the nations
+fix: His instruments, g^ the Apostles => His instruments, the Apostles
+fix: it is only q by His sustaining grace that the Angels themselves are preT 2 Honorius. ¶ Hugo Card. ¶ served in holiness => it is only by His sustaining grace that the Angels themselves are preserved in holiness
+fix: And Cheist, Who is => And Christ, Who is
+title: O God, my heart is ready
+locator: On Psalm 108
+
+id: neale-psalm-113
+uses: psalm:113
+tradition: anglo-catholic
+scripture: Psalm 113
+source: neale
+file: commentaryonpsal03nealuoft_djvu.txt
+start: 2 Blessed be the Name of the Lord: from this time forth for evermore.
+end: who brought the Gentiles to confess His Name.
+fix: 2 Blessed be => Blessed be
+fix: 3 The Lord's Name => The Lord's Name
+fix: 4 The Lord is high => The Lord is high
+fix: A. Hence we learn that God's praises are not to cease with ¶ isa. xlvj. 4. our advancing years => Hence we learn that God's praises are not to cease with our advancing years
+fix: C. Here is a further => Here is a further
+fix: limits of Z. Judea => limits of Judea
+fix: Prophet: "From Mai. i. ii. the rising up => Prophet: "From the rising up
+fix: Lord Jesus Hugo Card, for His arising => Lord Jesus for His arising
+fix: Greek Fathers, to the Eusebias. preaching of the kingdom of Chbist, for the obvious sense ^- Chrysost. here of => Greek Fathers, to the preaching of the kingdom of Christ, for the obvious sense here of
+fix: And in adding „ His glory => And in adding, His glory
+fix: mission of the A. Paraclete => mission of the Paraclete
+title: From the rising up of the sun unto the going down of the same
+locator: On Psalm 113
+
+id: neale-psalm-117
+uses: psalm:117
+scripture: Psalm 117
+source: neale
+file: commentaryonpsal03nealuoft_djvu.txt
+start: 2 For his merciful kindness is ever more and more towards us:
+end: As it was in the beginning, is now, and ever shall be: world without end. Amen.
+fix: 2 For his merciful => For his merciful
+fix: Ageliius. The Rabbins, dwelling on the word us, argue that while ¶ the former verse embraces both Jews and Gentiles, this one can refer only to Israel; and it is true that such is the primary sense, for S. Paul, in his comment on the Psalm, ob- ¶ Rom. XV. 8. serves: " Now I say that Jesus Cheist => The Rabbins, dwelling on the word us, argue that while the former verse embraces both Jews and Gentiles, this one can refer only to Israel; and it is true that such is the primary sense, for S. Paul, in his comment on the Psalm, observes: "Now I say that Jesus Christ
+fix: But the Hebrew ¶ Gen. vii. 18 '5| is much more than this. It means to prevail like a ~^^' fiood above us, and is the word used thrice in this sense to ¶ describe the force of the Deluge. => But the Hebrew is much more than this. It means to prevail like a flood above us, and is the word used thrice in this sense to describe the force of the Deluge.
+fix: for "not ¶ •"*• *• by works of righteousness which we have done, but accord-Gen, vii. 20. ing to His mercy He saved us." => for "not by works of righteousness which we have done, but according to His mercy He saved us."
+fix: its mea-Ps. xxxvi. 5. sureless height => its measureless height
+fix: between earth and heaven, and Ps ciii 11 inundating it => between earth and heaven, and inundating it
+fix: them that fear Him." C. And the truth of the Lord endurethfor ever. That Truth ¶ is the Eternal Woed, => them that fear Him." And the truth of the Lord endureth for ever. That Truth is the Eternal Word,
+fix: And that the f Jo^^" ^i'- Jews in His day had arrived at the knowledge of the eternity ' -q q of Messiah, appears from their own saying to Him; " We g. joiin xii. have heard out of the Law that Christ abideth for ever." 34. That truth, too, which came by Jesus Christ, that Gospel Z. which is the substance => And that the Jews in His day had arrived at the knowledge of the eternity of Messiah, appears from their own saying to Him; "We have heard out of the Law that Christ abideth for ever." That truth, too, which came by Jesus Christ, that Gospel which is the substance
+fix: shall pass away, s. Matt, but My words shall not pass away." And the mercy which ^^i^- 35. began in His Incarnation, was confirmed in His Passion, Hugo Card, when He said => shall pass away, but My words shall not pass away." And the mercy which began in His Incarnation, was confirmed in His Passion, when He said
+fix: the Apostle, Beiiarmine. when saying => the Apostle, when saying
+fix: at the Last H^ieron.' Day => at the Last Day
+fix: Jews and GentiJes praise => Jews and Gentiles praise
+title: His merciful kindness is ever more and more towards us
+locator: On Psalm 117
+
+id: neale-psalm-118
+uses: psalm:118
+tradition: anglo-catholic
+scripture: Psalm 118
+source: neale
+file: commentaryonpsal03nealuoft_djvu.txt
+start: 1 O give thanks unto the Lord, for he is gracious: because his mercy endureth for ever. 2 Let Israel now confess
+end: imitating the memorable event of his translation of the xvi. 34. Ark to Jerusalem out of a Philistine household.
+fix: 1 O give thanks => O give thanks
+fix: 2 Let Israel => Let Israel
+fix: 3 Let the house => Let the house
+fix: 4 Yea, let them => Yea, let them
+fix: endureth for ever. ¶ Honorius. ¶ We read in the Eevelation of the Apostle John that a ^eat multitude => endureth for ever. ¶ We read in the Revelation of the Apostle John that a great multitude
+fix: praise of Cheist our true High Priest => praise of Christ our true High Priest
+fix: Apostles, when, a Acts vi. 7. little after => Apostles, when, a little after
+fix: bring the ¶ Bellarmine. ¶ Ps. cxv. 9 — 11. ¶ Jer. zxxiii. 10. sacrifice of praise => bring the sacrifice of praise
+fix: house of the Lord, when Ezra Ui. lo. the priests => house of the Lord, when the priests
+fix: appointed by David, as they j chron. were imitating the memorable event of his translation of the xvi. 34. Ark => appointed by David, as they were imitating the memorable event of his translation of the Ark
+title: O give thanks unto the Lord, for he is gracious
+locator: On Psalm 118
+
+id: neale-psalm-125
+uses: psalm:125
+scripture: Psalm 125
+source: neale
+file: commentaryonpsal04nealuoft_djvu.txt
+start: 1 They that put their trust in the Lord shall be even as the mount Sion:
+end: the glory of God lightens it, and the Lamb is Rgv. xxi. the light thereof. 23.
+fix: 1 They that put => They that put
+fix: 2 The hills stand => The hills stand
+fix: eastern side tliat its own heights Stanley, are dominated by Mount Olivet, (itself but slightly loftier sinai and than Zion,) which pushes out its spurs to the north-east and -P"'**""*- south-east => eastern side that its own heights are dominated by Mount Olivet (itself but slightly loftier than Zion), which pushes out its spurs to the north-east and south-east
+fix: descending i s. John ii. upon the Church and her children, anoints them as athletes ^®- for the combat => descending upon the Church and her children, anoints them as athletes for the combat
+fix: weary soon, but she ¶ sitteth (.Jtl^ -), she is throned => weary soon, but she sitteth, she is throned
+fix: about Sis people. " For the mountains shall depart, and the hills isa. liv. lo. be removed; but My kindness shaU not depart from thee, neither shall the covenant of My peace be removed, saith the LoED that hath mercy upon thee;" and it is written in another place, " Jerusalem shall be inhabited as towns without zgd,. ii. 4. walls, for the multitude of men and cattle therein: for I, saith the Lord, wiU be unto her => about His people. "For the mountains shall depart, and the hills be removed; but My kindness shall not depart from thee, neither shall the covenant of My peace be removed, saith the Lord that hath mercy upon thee;" and it is written in another place, "Jerusalem shall be inhabited as towns without walls, for the multitude of men and cattle therein: for I, saith the Lord, will be unto her
+fix: and the Lamb is Rgv. xxi. the light thereof. 23. => and the Lamb is the light thereof.
+title: Even as the mount Sion, which may not be removed
+locator: On Psalm 125
+
+id: neale-psalm-127
+uses: psalm:127
+scripture: Psalm 127
+source: neale
+file: commentaryonpsal04nealuoft_djvu.txt
+start: 3 It is but lost labour that ye haste to rise up early,
+end: " Let it not be in vain that ye rise early before the light; for the Lord hath promised a crown unto them that watch."
+fix: 3 It is but lost labour => It is but lost labour
+fix: Greek Father suggests, a ¶ Neh. iv.^gf reference here to the toilsome watch and labour of the ¶ 17. ' builders of the wall of Jerusalem, working with one hand ¶ and holding a weapon with the other, and keeping guard ¶ DeUtzsch. both day and night. The last clause in this verse may mean ¶ that God gives His beloved, as it were in their sleep, that ¶ bread for which those who do not put their trust in Him toil ¶ wearily and anxiously. That is, true confidence in God re- ¶ De Mais. moves the sense of care from His faithful servants, for they ¶ know that He is working for them even when they cannot ¶ do so for themselves, and therefore they can wait His good ¶ time as patiently and peacefully as if slumbering, "as if a man should cast seed into the ground; and should sleep, g. mj^.^ jy and rise night and day, and the seed should spring and grow 27. up, he knoweth not how." => Greek Father suggests, a reference here to the toilsome watch and labour of the builders of the wall of Jerusalem, working with one hand and holding a weapon with the other, and keeping guard both day and night. The last clause in this verse may mean that God gives His beloved, as it were in their sleep, that bread for which those who do not put their trust in Him toil wearily and anxiously. That is, true confidence in God removes the sense of care from His faithful servants, for they know that He is working for them even when they cannot do so for themselves, and therefore they can wait His good time as patiently and peacefully as if slumbering, "as if a man should cast seed into the ground; and should sleep, and rise night and day, and the seed should spring and grow up, he knoweth not how."
+fix: He blesseth words-His beloved in their sleep, as He did when He granted So- worth, lomon wisdom, power, and riches in a vision; or as He does J^JJP "*' when He grants => He blesseth His beloved in their sleep, as He did when He granted Solomon wisdom, power, and riches in a vision; or as He does when He grants
+fix: nor yet for s. Matt, vi, your body what ye shall put on.... for your heavenly Fa- ^^' ^^' THEE knoweth => nor yet for your body what ye shall put on.... for your heavenly Father knoweth
+fix: LXX. and Yulgate render => LXX. and Vulgate render
+fix: (Yulg.,) ye rise after ye have been sitting [up late, A.Y.] ye who eat the bread of sorrow, when Se gives Sis beloved sleep. There is » ¶ no use in rising, that is, in being proud and self-reliant, before the Light, which is Cheist, arises => (Vulg.,) ye rise after ye have been sitting [up late, A.V.] ye who eat the bread of sorrow, when He gives His beloved sleep. There is no use in rising, that is, in being proud and self-reliant, before the Light, which is Christ, arises
+fix: when they asked s. Matt. xx. for the chief seats in His kingdom; as Peter did, when he 22; xvi. 22. strove => when they asked for the chief seats in His kingdom; as Peter did, when he strove
+fix: giveth Sis beloved sleep => giveth His beloved sleep
+fix: It is to be s. Greg, noted that while it is vain to rise early for the toils of mere Mag. Mor. worldly success, there is a blessing in seeking to the Lord ^^' '^'^' before the morning watch, and therefore the Western Church in the Invitatory for the Midnight Office of the four first ^"^e^- Ro"»- Sundays in Lent => It is to be noted that while it is vain to rise early for the toils of mere worldly success, there is a blessing in seeking to the Lord before the morning watch, and therefore the Western Church in the Invitatory for the Midnight Office of the four first Sundays in Lent
+title: For so he giveth his beloved sleep
+locator: On Psalm 127
+
+id: neale-psalm-131
+uses: psalm:131
+scripture: Psalm 131
+source: neale
+file: commentaryonpsal04nealuoft_djvu.txt
+start: 2 I do not exercise myself in great matters: which are too high for me.
+end: although it is she who has denied him what he desired.
+fix: 2 I do not exercise => I do not exercise
+fix: 3 But I refrain => But I refrain
+fix: ^, That is, I have not sought for fame and influence amongst ¶ the ignorant => That is, I have not sought for fame and influence amongst the ignorant
+fix: things too H. wonderful for me. => things too wonderful for me.
+fix: For Gtod's words => For God's words
+fix: for He ¶ Deut. XXX. j^^^j^ gg^j^^ ti rpi^g commandment which I command thee this Q^ day is not too wonderful for thee." Pilate walked ia great ¶ s. Johnxix. thmgs, when he said to the Savioue, "KnowestThou not ¶ !<>• that I have power to crucify Thee, and have power to re- ¶ lease Thee?" Simon Magus walked in things too wonderful ¶ Acts viii. 19. for him, when he so misunderstood the gift of the Spirit as to think it might be purchased with money, and was merely ¶ s. Chrysost. a variety of the magic he professed himself. The Greek 2. Fathers => for He hath said, "This commandment which I command thee this day is not too wonderful for thee." Pilate walked in great things, when he said to the Saviour, "Knowest Thou not that I have power to crucify Thee, and have power to release Thee?" Simon Magus walked in things too wonderful for him, when he so misunderstood the gift of the Spirit as to think it might be purchased with money, and was merely a variety of the magic he professed himself. The Greek Fathers
+fix: of that LoED Who chose => of that Lord Who chose
+fix: to take it as ¶ Cocceius. denoting => to take it as denoting
+fix: levelled mj soul => levelled my soul
+fix: weaned cliild, upon (Heb., LXX., Yulg.) his mother, Tkat is, => weaned child, upon (Heb., LXX., Vulg.) his mother. That is,
+title: My soul is even as a weaned child
+locator: On Psalm 131
+
+id: neale-psalm-132
+uses: psalm:132
+tradition: anglo-catholic
+scripture: Psalm 132
+source: neale
+file: commentaryonpsal04nealuoft_djvu.txt
+start: 8 Arise, O Lord, into thy resting-place: thou, and the ark of thy strength.
+end: Till it pass from the land of sadness Through the open heavenly door.
+fix: 8 Arise, O Lord => Arise, O Lord
+fix: far as we know, 2 Chron. vi. at the ceremony of hringing up the Ark into the Holy of * holies of Solomon's temple, as a prayer that God's actual ahiding Presence might accompany that which was its sym-hol, => far as we know, at the ceremony of bringing up the Ark into the Holy of holies of Solomon's temple, as a prayer that God's actual abiding Presence might accompany that which was its symbol,
+fix: as He hes sleeping => as He lies sleeping
+fix: the Ark A. of His strength => the Ark of His strength
+fix: flood of sin. His C. precepts => flood of sin, His precepts
+fix: the rod R. of Aaron => the rod of Aaron
+fix: rose again, even 1 Thess. iv. so them also that sleep in Jesus will God bring with i** Him." => rose again, even so them also that sleep in Jesus will God bring with Him."
+fix: of the Lord, s. John His own dear Mother, that she might wake in heaven. " To- 5*'^*!'^* day," exclaims the last great Doctor of the Eastern Church, de Dormit. preaching on that festival with which East and West alike s. Marise. commemorate the event => of the Lord, His own dear Mother, that she might wake in heaven. "Today," exclaims S. John of Damascus, the last great Doctor of the Eastern Church, preaching on that festival with which East and West alike commemorate the event
+fix: with holy Mass and ¶ prayer, And tliey carved the sign of the Cross divine above her with ¶ loving care. They deemed she would lie till the trumpet-cry shall waken the ¶ dead from gloom: But He who in fight hath quelled Death's might, hath opened ¶ His Mother's tomb. => with holy Mass and prayer, And they carved the sign of the Cross divine above her with loving care. They deemed she would lie till the trumpet-cry shall waken the dead from gloom: But He who in fight hath quelled Death's might, hath opened His Mother's tomb.
+fix: serve below,^ Unto => serve below, Unto
+title: Arise, O Lord, into thy resting-place
+locator: On Psalm 132
+
+id: neale-psalm-136
+uses: psalm:136
+scripture: Psalm 136
+source: neale
+file: commentaryonpsal04nealuoft_djvu.txt
+start: 19 Sehon king of the Amorites: for his mercy endureth for ever;
+end: Such as these are not flesh, but stone, and are in no wise partakers of Him.
+fix: 19 Sehon king => Sehon king
+fix: 20 And Og => And Og
+fix: 21 And gave => And gave
+fix: 22 Even for => Even for
+fix: 23 Who remembered => Who remembered
+fix: 24 And hath => And hath
+fix: devil and the Ps. cxxxv. II. ¶ Hugo Card. ¶ A. C. ¶ Ay. ¶ flesh as found => devil and the flesh as found
+fix: through the E-esurrection. => through the Resurrection.
+fix: God deHvered His people => God delivered His people
+fix: 25 Who giveth endureth for ever. ¶ S. Bruno Carth. Rom. ii. 11. ¶ G. ¶ S. John vi. 54,60. ¶ food to all flesh: for his mercy => Who giveth food to all flesh: for his mercy endureth for ever.
+fix: This He gives to all^e*^; => This He gives to all flesh;
+fix: who can hear it P" => who can hear it?"
+title: Who giveth food to all flesh: for his mercy endureth for ever
+locator: On Psalm 136
+
+id: neale-psalm-137
+uses: psalm:137
+scripture: Psalm 137
+source: neale
+file: commentaryonpsal04nealuoft_djvu.txt
+start: 8 O daughter of Babylon, wasted with misery:
+end: Pass thy hand softly o'er each fragile wire, Look Zionward — and sing!
+fix: 8 O daughter => O daughter
+fix: 9 Blessed shall => Blessed shall
+fix: Targum. As the Jews ascribe the former verse to the Archangel ¶ S. Michael, Prince of Jerusalem, so this one is put by them into the mouth of S. Gabriel his fellow, Prince of Sion. Isa. xiii. i9j The coming doom of Babylon had been declared by the xlvii. I, 5, 9. Prophet => As the Jews ascribe the former verse to the Archangel S. Michael, Prince of Jerusalem, so this one is put by them into the mouth of S. Gabriel his fellow, Prince of Sion. The coming doom of Babylon had been declared by the Prophet
+fix: as the toaster or spoiler => as the waster or spoiler
+fix: entire empire, deH. pending on the capital, and the early expositors take its C spiritual meaning to be the flesh, as covering us with the Theodoret. confusion of sin. => entire empire, depending on the capital, and the early expositors take its spiritual meaning to be the flesh, as covering us with the confusion of sin.
+fix: fasts and austerities, A. depriving it => fasts and austerities, depriving it
+fix: and dashes 1 Cor. X. 4. them against that Rock which is Cheist, Who hath said of s. Matt. Himself, " Whosoever shall fall on this stone shall be xxi. 44. broken => and dashes them against that Rock which is Christ, Who hath said of Himself, "Whosoever shall fall on this stone shall be broken
+fix: spiritual Babylon: Rev. xviii. " And I heard another voice from heaven, saying, Come out 4. 20. of her, my people, that ye be not partakers of her sins, and ¶ that ye receive not => spiritual Babylon: "And I heard another voice from heaven, saying, Come out of her, my people, that ye be not partakers of her sins, and that ye receive not
+fix: rewarded j^ou, and double unto her double according to her works: m the cup => rewarded you, and double unto her double according to her works: in the cup
+fix: Exile, take down the lyre! Jane ¶ Shake off the dust from every tuneless string, Crewdson. ¶ Pass thy hand => Exile, take down the lyre! Shake off the dust from every tuneless string, Pass thy hand
+title: Look Zionward, and sing
+locator: On Psalm 137
+
+id: neale-psalm-141
+uses: psalm:141
+scripture: Psalm 141
+source: neale
+file: commentaryonpsal04nealuoft_djvu.txt
+start: 4 O let not mine heart he inclined to any evil thing:
+end: or as heresiarchs or other encouragers of falsehood in any form.
+fix: 4 O let not mine heart he inclined => O let not mine heart be inclined
+fix: Incline not my hearty Sfc, as rightly given by A.V., LXX., and Yulgate. => Incline not my heart, &c., as rightly given by A.V., LXX., and Vulgate.
+fix: sentinel at the s. chrysost. gate => sentinel at the gate
+fix: And in cocceius. his saying 'iweZiwe noty => And in his saying, Incline not,
+fix: deals first with AgeUius. idolatry => deals first with idolatry
+fix: the Gentiles 1 cor. x. 20. sacrifice, they sacrifice to devils, not to God, and I would 2 Mace. vi. 18. ¶ Acta ¶ Sanctorum, Julii ix. ¶ A. C. ¶ Hugo Card. ¶ Seneca, Delra.ii. 31 Bellarmine. ¶ A. ¶ S. Bruno ¶ Carth. ¶ S. Lake xi. not that ye should => the Gentiles sacrifice, they sacrifice to devils, not to God, and I would not that ye should
+fix: It runs. Incline => It runs, Incline
+fix: self -excuse => self-excuse
+fix: ' I didn't think.' "^ The closing words of the Yulgate => 'I didn't think.'" The closing words of the Vulgate
+title: O let not mine heart be inclined to any evil thing
+locator: On Psalm 141
+
+
+# === TRACTARIAN & CLASSIC ANGLICAN PSALM SERMONS (4, anglo-catholic) ===
+
+id: newman-psalm-2
+uses: psalm:2
+tradition: anglo-catholic
+scripture: Psalm 2
+source: newman
+file: parochialandp01newmuoft_djvu.txt
+start: " Serve the Lord with fear, and rejoice with trembling." HY did Christ show Himself
+end: withdraw Himself from the eyes of men when He was exalted over all things.
+fix: HY did Christ => Why did Christ
+fix: Onlybegotten => Only-begotten
+fix: Lord God of Israel/' => Lord God of Israel,"
+fix: openly in the synagogues/' => openly in the synagogues,"
+title: Serve the Lord with fear, and rejoice with trembling
+locator: Sermon 23, Christian Reverence
+
+id: keble-psalm-4
+uses: psalm:4
+tradition: anglo-catholic
+scripture: Psalm 4
+source: keble-holyweek
+file: sermonsforchrist0005kebl_djvu.txt
+start: Tus is one of those many verses in the Bible, in the Psalms especially,
+end: for it ig Thou, Lord, only, Who makest me dwell in safety.”
+omit: 2 Ps. xe. 6. ... (232 The Christian good-night.
+fix: Tus is one => This is one
+fix: dark-~ ness => darkness
+fix: hissleep => his sleep
+fix: ‘athe pestilence => “the pestilence
+fix: ‘any more => any more
+fix: ‘I will lay me down in peace,” => “I will lay me down in peace,”
+fix: ‘I will lay me down,” says holy David, ‘‘ ail together:” => “I will lay me down,” says holy David, “all together:”
+fix: one mn and remorse => one hand and remorse
+fix: as eenel by 8S. Paul, ‘¢b The good that I would I do not: but the evil that T would not that I do,” and again, ‘I delight => as described by S. Paul, “The good that I would I do not: but the evil that I would not that I do,” and again, “I delight
+fix: “ceThe very God => “The very God
+fix: Christ.”’ => Christ.”
+fix: it ig Thou => it is Thou
+title: The Christian good-night
+locator: Sermon 22, The Christian Good-Night
+
+id: pusey-psalm-31
+uses: psalm:31
+tradition: anglo-catholic
+scripture: Psalm 31
+source: pusey
+file: a605396202puseuoft_djvu.txt
+work: Parochial Sermons, vol. 2
+sourceUrl: https://archive.org/details/a605396202puseuoft
+start: SATAN ensnares mankind, alike through false hopes or through hopelessness.
+end: thereby our other graces and our whole tone of mind are impaired.
+fix: leads them _,to follow => leads them to follow
+fix: seaman a, whose => seaman, whose
+fix: going he kne^ not whither => going he knew not whither
+fix: hopes a Preached in Hayling Island. of those => hopes of those
+fix: "What but that => What but that
+title: My hope hath been in Thee, O Lord
+locator: Sermon 2, Hope
+
+id: newman-psalm-34
+uses: psalm:34
+tradition: anglo-catholic
+scripture: Psalm 34
+source: newman-7
+file: parochialplainse07newm_djvu.txt
+start: This excellence and desirableness of God^s gifts is a subject again and again set before us
+end: more pleasant than a life of liberty, laxity, and enjoyment
+fix: God^s gifts => God's gifts
+fix: well refined3/" => well refined."
+fix: Trees of Righteousness V => Trees of Righteousness."
+fix: wine of Leba- ¶ 1 Ezek. xxxiii. 11. Isa. v. 4. 2 Ecclus. xxiv. 21. ¶ s Isa. xxv. 6. * Isa. lxi. 1—3. ¶ [Vll] O non l" => wine of Lebanon."
+fix: hearkened unto Me.•... the haters => hearkened unto Me.... the haters
+fix: satisfied thee V => satisfied thee."
+fix: oil increased 3" => oil increased."
+fix: The lot is fallen ¶ 1 Hos. xiv. 5-7. 2 Ps. lxxxi. 13-16. ¶ a Ps. iv. 7. unto me in a fair ground, yea, I have a goodly heritage V => The lot is fallen unto me in a fair ground, yea, I have a goodly heritage."
+fix: honeycomb2/' => honeycomb."
+fix: praise Him V => praise Him."
+fix: holy temple => holy temple."
+fix: fulness of joy/' "the well of life/' and they are satisfied with "the plenteousness of His house/' and "drink of His pleasures as out of a river but this is => fulness of joy," "the well of life," and they are satisfied with "the plenteousness of His house," and "drink of His pleasures as out of a river;" but this is
+fix: laxity, and enjoyment => laxity, and enjoyment.
+title: O taste and see how gracious the Lord is
+locator: Sermon 14, Religion Pleasant to the Religious

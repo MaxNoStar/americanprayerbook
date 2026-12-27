@@ -1,0 +1,598 @@
+# The Readings after the Creed: Eves of Principal Feasts & Red-Letter Holy Days.
+# One block per reading, blocks separated by a blank line. Lines beginning with "#" are ignored.
+#
+# All 26 Principal Feast & Red-Letter Eves of the 1928 and 1662 Books of Common Prayer:
+#   6 Principal Feasts: christmas, epiphany, easter, ascension, whitsunday, trinity
+#   20 Red-Letter Holy Days: circumcision, paul, purification, matthias, annunciation,
+#     mark, philip-james, barnabas, baptist, peter, james, transfiguration, bartholomew,
+#     matthew, michael, luke, simon-jude, all-saints, andrew, thomas
+#
+# Every text was published before 1931 and is kept word for word, in the edition's own
+# spelling. Only scanning errors are corrected, and each correction is listed here.
+
+
+# === 6 PRINCIPAL FEAST EVES ===
+
+id: calvin-eve-christmas
+uses: eve:christmas
+tradition: traditional
+scripture: Zechariah 2:10-13
+source: calvin-ot
+file: calcom30.txt
+work: Commentary on Zechariah
+sourceUrl: https://ccel.org/ccel/calvin/calcom30
+start: But he now exhorts Sion to rejoice, as though the happiness which he predicts was already enjoyed.
+end: possess the completion of all those things which God only shadowed forth under the law.
+fix: in a great measure laid, => in a great measure hid,
+title: Sing and rejoice, O daughter of Zion, for lo, I come
+locator: On Zechariah 2:10
+
+id: keble-eve-christmas
+uses: eve:christmas
+tradition: anglo-catholic
+scripture: St Luke 1:78-79
+source: keble-advent
+start: The True Light, the Light of Heaven, is in very many respects like the ordinary day light
+end: Who He is that will come among us to-morrow; and Who is even now saying to us, *^ Prepare Me a lodging in your hearts."
+omit: One clear and glorious warning of sunrise ... leaving us without excuse if we will not think of it in earnest?
+fix: is to ¶ B be seen => is to be seen
+fix: in a measui'e hide => in a measure hide
+fix: ' ^*He knoweth => "He knoweth
+fix: " ^ Thou canst => "Thou canst
+fix: He ¶ * Ps. ciii. 14. »» Ex. xxxiii. 20, 22, 23. shewed => He shewed
+fix: The True Siin rising => The True Sun rising
+fix: Eemember when => Remember when
+fix: entered ¶ c Joel ii. 28. into the house => entered into the house
+fix: her child 8. John => her child S. John
+fix: order of CsBsar Augustus => order of Cæsar Augustus
+fix: " There was => "There was
+fix: could not know. Who He is => could not know, Who He is
+fix: *^ Prepare Me => "Prepare Me
+title: The very Eve of the first Christmas Day
+locator: Sermon for Christmas Eve, The Dayspring from on High
+
+id: leo-eve-epiphany
+uses: eve:epiphany
+scripture: St Matthew 2:1-12
+source: leo
+start: Although I know, dearly-beloved, that you are fully aware of the purpose of to-day's festival
+end: Who with God the Father and the Holy Spirit lives and reigns for ever and ever. Amen.
+omit: III. The chosen race is no longer the Jews ... nor without that sojourn would the symbolism of that One Victim have been complete; for there first by the slaying of the lamb was fore-shadowed the health-bringing sign of the Cross and the Lord's Passover.
+fix: II. The wise men from the East are typical fulfilments of God's promise to Abraham. ¶ =>
+fix: V. We must keep this festival as thankful sons of light. ¶ =>
+fix: [which to those who gaze aright ceases not daily to appear. And if it could make Christ known when concealed in infancy, how much more able was it to reveal Him when reigning in majesty] . => which to those who gaze aright ceases not daily to appear. And if it could make Christ known when concealed in infancy, how much more able was it to reveal Him when reigning in majesty.
+title: He points out to many the way to the Lord like a star
+locator: Sermon 33, On the Feast of the Epiphany III
+
+id: calvin-eve-easter
+uses: eve:easter
+tradition: traditional
+scripture: Romans 6:3-11
+source: calvin-nt
+file: calcom38.txt
+work: Commentary on the Epistle to the Romans
+sourceUrl: https://ccel.org/ccel/calvin/calcom38
+start: 3. Know ye not, etc. What he intimated in the last verse -- that Christ destroys sin in his people
+end: other benefits which we receive from the resurrection of Christ, should be highly commended to us.
+fix: 3. Know ye not, etc. => Know ye not.
+fix: 4. We have then been buried with him, etc. => We have then been buried with him.
+title: Buried with him by baptism, that we should walk in newness of life
+locator: On Romans 6:3-4
+
+id: athanasius-eve-easter
+uses: eve:easter
+tradition: anglo-catholic
+scripture: 1 Corinthians 5:7-8
+source: athanasius
+work: Festal Letters
+start: Come, my beloved, the season calls us to keep the feast.
+end: if only we will be prepared to hear, and to conform to the proclamation of every trumpet.
+fix: Stand (ready) in season, and out of season ' => 'Stand (ready) in season, and out of season'
+fix: the Wisdom of God ,' => 'the Wisdom of God,'
+fix: fashioning the friends of God and the prophets ;' => 'fashioning the friends of God and the prophets;'
+fix: O that the salvation of God were come out of Sion !' => 'O that the salvation of God were come out of Sion!'
+fix: O that Thou wert my sister's son, that sucked the breasts of my mother !' => 'O that Thou wert my sister's son, that sucked the breasts of my mother!'
+fix: In an acceptable time have I heard Thee, and in the day of salvation I have helped Thee .' => 'In an acceptable time have I heard Thee, and in the day of salvation I have helped Thee.'
+fix: Behold, now is the accepted time; behold, now is the day of salvation .' => 'Behold, now is the accepted time; behold, now is the day of salvation.'
+fix: Three times in a year ye shall keep a feast to Me ' => 'Three times in a year ye shall keep a feast to Me'
+fix: Blow with the trumpet in the new moon, on the [solemn] day of your feast .' => 'Blow with the trumpet in the new moon, on the solemn day of your feast.'
+fix: Make to thee two trumpets; of silver shalt thou make them, and they shall be for thee to call the congregation ;' => 'Make to thee two trumpets; of silver shalt thou make them, and they shall be for thee to call the congregation;'
+fix: till the time of reformation .' => 'till the time of reformation.'
+fix: For' (said He) if ye shall go out to battle in your land against your enemies that rise up against you ' => 'For' (said He) 'if ye shall go out to battle in your land against your enemies that rise up against you'
+fix: then ye shall proclaim with the trumpets, and shall be remembered before the Lord, and be delivered from your enemies.' => 'then ye shall proclaim with the trumpets, and shall be remembered before the Lord, and be delivered from your enemies.'
+fix: And in the day of your gladness, and in your feasts, and your new moons, ye shall blow with the trumpets .' => 'And in the day of your gladness, and in your feasts, and your new moons, ye shall blow with the trumpets.'
+fix: We wrestle not with flesh and blood, but with principalities, with powers, with the rulers of this dark world, with wicked spirits in heaven .' => 'We wrestle not with flesh and blood, but with principalities, with powers, with the rulers of this dark world, with wicked spirits in heaven.'
+fix: To virgins, the things of virgins => 'To virgins, the things of virgins
+fix: same [Apostle] blowing => same Apostle blowing
+fix: Christ our Passover is sacrificed; therefore let us keep the feast, not with old leaven, neither with the leaven of malice and wickedness .' => 'Christ our Passover is sacrificed; therefore let us keep the feast, not with old leaven, neither with the leaven of malice and wickedness.'
+fix: In that last and great day of the feast, Jesus stood and cried, saying, If any man thirst, let him come unto Me and drink .' => 'In that last and great day of the feast, Jesus stood and cried, saying, If any man thirst, let him come unto Me and drink.'
+fix: to the great feast;' => to 'the great feast;'
+title: Come, my beloved, the season calls us to keep the feast
+locator: Festal Letter 1, for Easter 329
+
+id: leo-eve-ascension
+uses: eve:ascension
+scripture: St Luke 24:44-53
+source: leo
+start: Those days, therefore, dearly-beloved, which intervened between the Lord's Resurrection and Ascension
+end: with Whom He lives and reigns in the unity of the Holy Spirit, God for ever and ever. Amen.
+omit: and to the blessed Apostle Peter beyond the rest ... the keys of the kingdom.
+fix: Those days, therefore, dearly-beloved => Those days, dearly-beloved
+fix: III. They prove the Resurrection of the flesh. ¶ =>
+fix: IV. Christ's ascension has given us greater privileges and joys than the devil had taken from us. ¶ =>
+title: Christ's Ascension is our uplifting
+locator: Sermon 73, On the Lord's Ascension I
+
+id: wesley-eve-whitsunday
+uses: eve:whitsunday
+tradition: traditional
+scripture: Romans 8:12-18
+source: wesley
+start: III. 1. Them it is that this miserable bondage ends, and he is no more "under the law, but under grace."
+end: "being now made free from sin, he is become the servant of righteousness."
+fix: III. 1. Them it is => Then it is
+fix: and proclaims the name of the Lord." => and "proclaims the name of the Lord."
+fix: cried out, "My Lord and my God;" => cries out, "My Lord and my God;"
+fix: eternal in the heavens; he groaneth => eternal in the heavens;" he groaneth
+title: The Spirit of adoption, whereby we cry, Abba, Father
+locator: Sermon 9, The Spirit of Bondage and of Adoption
+
+id: basil-eve-whitsunday
+uses: eve:whitsunday
+tradition: anglo-catholic
+scripture: St John 14:16-17
+source: basil
+work: On the Holy Spirit
+start: 22. Let us now investigate what are our common conceptions concerning the Spirit
+end: by the oracles of the Spirit themselves.
+title: Souls wherein the Spirit dwells become spiritual
+locator: Chapter 9
+
+id: chrysostom-eve-trinity
+uses: eve:trinity
+scripture: 2 Corinthians 13:5-14
+source: chrysostom-corinthians
+work: Homilies on the Second Epistle to the Corinthians
+start: Ver. 14. "The grace of our Lord Jesus Christ, and the love of God," and the Father, "and the communion of the Holy Ghost, be with you all."
+end: For nothing doth so secure our salvation as to love Him.
+fix: Ver. 14. "The grace => "The grace
+fix: expression [or not] indifferently => expression indifferently
+fix: Ye are washed in the name of the Father?' => 'Ye are washed in the name of the Father?'
+fix: for [we read], "Grace => for we read, "Grace
+fix: [4.] Let us then => Let us then
+fix: when [beloved] by God => when beloved by God
+title: The things of the Trinity are undivided
+locator: Homily 30
+
+
+# === 20 FIXED RED-LETTER HOLY DAY EVES ===
+
+id: wesley-eve-circumcision
+uses: eve:circumcision
+tradition: traditional
+scripture: Romans 2:29
+source: wesley
+start: 3. That "circumcision is that of the heart, in the spirit, and not in the letter;"
+end: renew our whole souls in righteousness and true holiness.
+omit: I design First, particularly to inquire ... which will receive the praise of God.
+fix: Well done, good and faithful servant!' => 'Well done, good and faithful servant!'
+fix: blind, and naked. "It convinces us => blind, and naked." It convinces us
+title: Circumcision is that of the heart, in the spirit
+locator: Sermon 17, The Circumcision of the Heart
+
+id: newman-eve-circumcision
+uses: eve:circumcision
+tradition: anglo-catholic
+scripture: St Matthew 3:15
+source: newman-2
+start: TTTHEN our Lord came to John to be baptized, He gave this reason for it
+end: though they are not enjoined in Scripture.
+fix: TTTHEN our Lord => When our Lord
+fix: " Thus it => "Thus it
+fix: righteousness; " which => righteousness;" which
+fix: — " It is => —"It is
+fix: " born of a woman, born under the Law,"1 => "born of a woman, born under the Law,"
+fix: place.2 => place.
+fix: the sinoffering commanded => the sin-offering commanded
+fix: full and ¶ 1 Gal. iv. 4. 2 Matt, xxiii. 2, 3. sufficient => full and sufficient
+fix: to the Jews.1 => to the Jews.
+fix: under a vow,2 => under a vow,
+fix: enjoined 1 Acts xvi. 1—3. 8 Acts xviii. 18. and displayed => enjoined and displayed
+fix: " They are indifferent matters; we do not read of them in the Bible/' => "They are indifferent matters; we do not read of them in the Bible."
+fix: " Nature," => "Nature,"
+title: Thus it becometh us to fulfil all righteousness
+locator: Sermon 7, Ceremonies of the Church (Feast of the Circumcision)
+
+id: chrysostom-eve-paul
+uses: eve:paul
+scripture: Galatians 1:11-24
+source: chrysostom-epistles
+work: Commentary on the Epistle to the Galatians
+start: Ver. 11, 12. "For I make known to you, brethren, as touching the Gospel which was preached by me
+end: when the worst of men had shared His bounty.
+fix: Ver. 11, 12. "For => "For
+fix: Ver. 13. "For => "For
+fix: Ver. 14. "And => "And
+fix: Ver. 15, 16. "But => "But
+title: Called through His grace to reveal His Son
+locator: Chapter 1, on Galatians 1:11-16
+
+id: chrysostom-eve-purification
+uses: eve:purification
+scripture: Hebrews 10:1-10
+source: chrysostom-hebrews
+start: [1.] In what has gone before he had shown that the sacrifices were unavailing for perfect purification
+end: If therefore He forgave the sins through the one sacrifice, there is no longer need of a second.
+fix: [1.] In what => In what
+fix: New [Testament], => New Testament,
+fix: that it [the old system] comes => that the old system comes
+fix: not now [only], => not now only,
+fix: convicted [of weakness], => convicted of weakness,
+fix: [sacrifice] for sin => sacrifice for sin
+fix: "oftentimes" [offered] => "oftentimes" offered
+fix: [2.] And why => And why
+fix: turn unto [Me] and live => turn unto Me and live
+fix: [3.] "And every => "And every
+fix: this [man] after => this man after
+fix: those [sacrifices] are => those sacrifices are
+fix: written, [and] from => written, and from
+title: Lo, I come to do Thy will, O God
+locator: Homily 18
+
+id: augustine-eve-matthias
+uses: eve:matthias
+scripture: 1 John 2:15-29
+source: augustine-1john
+start: 8. But let us not be made sad: "They went out from us, but they were not of us
+end: A liar in this, that he speaks one thing, and does another.
+title: Let us mark not the tongue, but the deeds
+locator: Homily 3
+
+id: calvin-eve-annunciation
+uses: eve:annunciation
+tradition: traditional
+scripture: Genesis 3:1-15
+source: calvin-ot
+file: calcom01.txt
+work: Commentary on Genesis
+sourceUrl: https://ccel.org/ccel/calvin/calcom01
+start: We must now make a transition from the serpent to the author of this mischief himself
+end: so she had peculiar need of consolation.
+fix: fur what end => for what end
+fix: obvious to and how slender => obvious to all how slender
+fix: Satan yea, a great part => Satan—yea, a great part
+fix: in grafted in us => ingrafted in us
+fix: between thee and the seed of the woman,' => "between thee and the seed of the woman,"
+fix: subtlety of the devils => subtlety of the devil,
+title: Victory promised in the Seed of the woman
+locator: On Genesis 3:15
+
+id: keble-eve-annunciation
+uses: eve:annunciation
+tradition: anglo-catholic
+scripture: St Luke 1:28
+source: keble-saints
+start: Wnueruer this day is much thought of or no, it is surely a very great day with all who believe the Gospel and the Creed
+end: that His Incarnation and Death may bring us the blessing He intended.
+fix: Wnueruer this day => Whether this day
+fix: ‘* Before the mountains were brought forth, or ever the earth and ¶ a Py. xe. 2. the world were made,’ => “Before the mountains were brought forth, or ever the earth and the world were made,”
+fix: ‘God from everlasting => “God from everlasting
+fix: out ‘ from => out from
+fix: hath youch-safed => hath vouchsafed
+fix: ‘‘ Pour Thy grace => “Pour Thy grace
+fix: Incarnation of - Thy Son => Incarnation of Thy Son
+fix: because 0 they can => because they can
+title: God is become Man for ever
+locator: Sermon 20, Entire Self-Surrender and Humility (The Annunciation)
+
+id: chrysostom-eve-mark
+uses: eve:mark
+scripture: 2 Timothy 4:9-13
+source: chrysostom-epistles
+work: Homilies on the Second Epistle to Timothy
+start: It is worth while to enquire why he calls Timothy to him, inasmuch as he was intrusted with a Church
+end: and again, "It is more blessed to give than to receive."
+title: Take Mark, for he is profitable for the ministry
+locator: Homily 10
+
+id: augustine-eve-philip-james
+uses: eve:philip-james
+scripture: St John 12:20-26
+source: augustine-john
+start: 8. "And there were certain Gentiles among them that had come up to worship at the feast: the same came therefore to Philip
+end: Happy they who have so hated their life while keeping it, that their love shall not cause them to lose it.
+title: Sir, we would see Jesus
+locator: Tractate 51
+
+id: chrysostom-eve-barnabas
+uses: eve:barnabas
+scripture: Acts 4:32-37
+source: chrysostom-acts-romans
+work: Homilies on the Acts of the Apostles
+start: "And when they had prayed, the place was shaken where they were assembled together."
+end: "Having land, sold it, and brought the price, and laid it at the Apostles' feet. "
+fix: they laid them at the Apostles' feet. And Joses => they laid them at the Apostles' feet." "And Joses
+fix: The son of consolation.')" => 'The son of consolation.')"
+fix: [Barsabas, but this, Joses and] "Barnabas" ["son of consolation"]. => Barsabas, but this, Joses and "Barnabas," "son of consolation."
+fix: Apostles' feet. " => Apostles' feet."
+title: They were all of one heart and of one soul
+locator: Homily 11
+
+id: calvin-eve-baptist
+uses: eve:baptist
+tradition: traditional
+scripture: St Luke 1:5-23
+source: calvin-harmony
+file: calcom31.txt
+start: 15. For he shall be great He confirms what he said about joy
+end: what God hath joined together let us not put asunder, (Matthew 19:6.)
+omit: But if the ancient Church was so awfully dissolute ... the crowd of the ungodly.
+fix: 15. For he shall be great He confirms => For he shall be great. He confirms
+fix: He shall be filled with the Holy Ghost These words => "He shall be filled with the Holy Ghost." These words
+fix: 16. And many of the children of Israel shall he bring back These words => "And many of the children of Israel shall he bring back." These words
+fix: grace of the spirit an => grace of the Spirit an
+title: Filled with the Holy Ghost from his mother's womb
+locator: On St Luke 1:15-16
+
+id: keble-eve-baptist
+uses: eve:baptist
+tradition: anglo-catholic
+scripture: St Luke 1:15
+source: keble-saints
+start: S.Joun Baptist (as you know) is, in time, the first saint of the New Testament
+end: ‘‘* Be ye holy; for I the Lord, your God, am Holy.”
+fix: S.Joun Baptist => S. John Baptist
+fix: ‘filled ¶ with the Holy Ghost => “filled with the Holy Ghost
+fix: womb.” S And we know => womb.” And we know
+fix: kind © of type => kind of type
+fix: saint, Le. great => saint, i.e. great
+fix: Asa prophet => As a prophet
+fix: ‘‘* Be ye holy => “Be ye holy
+title: From his mother's womb he was sealed to be a saint
+locator: Sermon 28, The Sevenfold Gifts of the Holy Ghost (St John Baptist)
+
+id: calvin-eve-peter
+uses: eve:peter
+tradition: traditional
+scripture: Acts 4:8-20
+source: calvin-nt
+file: calcom36.txt
+work: Commentary upon the Acts of the Apostles
+sourceUrl: https://ccel.org/ccel/calvin/calcom36
+start: 8. Peter, being filled with the Holy Ghost It is not without great cause that Luke addeth this
+end: an invincible defender, as he himself affirmeth.
+omit: 9. If we be judged. ... pass over unto the matter.
+omit: Whereby the vain boasting of the Pope ... mix heaven and earth together.
+fix: 8. Peter, being filled with the Holy Ghost It is => Peter, being filled with the Holy Ghost. It is
+fix: Holy God, [Spirit.] And we => Holy Spirit. And we
+fix: 10. Be it known unto you. => Be it known unto you.
+fix: 11. This is the stone. => This is the stone.
+fix: give Christ that humor which => give Christ that honor which
+title: Valiant and without fear in maintaining the kingdom of Christ
+locator: On Acts 4:8-11
+
+id: keble-eve-peter
+uses: eve:peter
+tradition: anglo-catholic
+scripture: St John 1:42
+source: keble-saints
+start: Wuen God names any person by the name of any grace or power, He gives that person also a gift
+end: whatsoever thou shalt loose on earth shall be loosed in heaven.”
+fix: Wuen God names => When God names
+fix: brother 8. Andrew => brother S. Andrew
+fix: Apostle 8. Peter => Apostle S. Peter
+fix: concerned inthem => concerned in them
+fix: new name - from => new name from
+fix: in - Baptism => in Baptism
+fix: like 8. Peter’s name, 2¢ also => like S. Peter’s name, it also
+fix: ‘‘the grace => “the grace
+fix: ‘‘having escaped => “having escaped
+fix: all _ things => all things
+fix: with §. Peter => with S. Peter
+fix: ‘‘Thou shalt => “Thou shalt
+fix: ‘‘ Whom say ye that Iam?” => “Whom say ye that I am?”
+fix: Thenit was => Then it was
+fix: ‘‘ The Christ => “The Christ
+fix: ‘ca Thou art Christ => “Thou art Christ
+fix: ‘‘> went back => “went back
+fix: ‘Will you also => “Will you also
+fix: ‘‘ Lord, to whom => “Lord, to whom
+fix: ‘‘° Blessed art thou => “Blessed art thou
+fix: revealed ¢¢ unto thee => revealed it unto thee
+fix: which is in ¶ a §. Matt. xvi. 16. > §. John vi. 66—68. ¢ §. Matt. xvi. 17—19. heaven. And-I say => which is in heaven. And I say
+fix: AndI will give => And I will give
+title: Thou art Peter, and upon this rock I will build My Church
+locator: Sermon 30, The Name and Character of St Peter
+
+id: chrysostom-eve-james
+uses: eve:james
+scripture: Acts 12:1-5
+source: chrysostom-acts-romans
+work: Homilies on the Acts of the Apostles
+start: "At that time," of course meaning the time immediately following: for this is the custom of Scripture.
+end: "And the angel said to him, Gird thyself, and bind on thy sandals." (v. 8.)
+omit: "And it was the day of unleavened bread." Again, the idle preciseness ... such things!
+fix: to seize Peter also. O excessive wickedness! => to seize Peter also." O excessive wickedness!
+title: Even when slain, the Apostles prevail
+locator: Homily 26
+
+id: chrysostom-eve-transfiguration
+uses: eve:transfiguration
+scripture: St Matthew 17:1-8
+source: chrysostom-matthew
+start: 2. "And after six days He taketh with Him Peter and James and John."
+end: and to console Peter and the others in their dread of the passion, and to raise up their minds.
+title: His face did shine as the sun
+locator: Homily 56
+
+id: augustine-eve-bartholomew
+uses: eve:bartholomew
+scripture: St John 1:47-51
+source: augustine-john
+start: 18. Let us now see the rest concerning this man. "Behold an Israelite indeed, in whom is no guile."
+end: which made it impossible for them to be healed.
+fix: The Lord says dolus [guile]; => The Lord says dolus (guile);
+title: Behold an Israelite indeed, in whom is no guile
+locator: Tractate 7
+
+id: chrysostom-eve-matthew
+uses: eve:matthew
+scripture: St Matthew 9:9-13
+source: chrysostom-matthew
+start: For when He had performed the miracle, He did not remain, lest, being in sight
+end: by his complete obedience he bare witness that He who called him had chosen a good time.
+title: He left his receipt of custom, and followed
+locator: Homily 30
+
+id: wesley-eve-michael
+uses: eve:michael
+tradition: traditional
+scripture: Hebrews 1:14
+source: wesley
+start: 4. Revelation only is able to supply this defect: This only gives us a clear, rational, consistent account
+end: And they are still drinking in more love from this "Fountain of living water."
+fix: I. 1. The question => The question
+title: Ministering spirits, continually beholding the face of their Father
+locator: Sermon 71, Of Good Angels
+
+id: keble-eve-michael
+uses: eve:michael
+tradition: anglo-catholic
+scripture: Revelation 7:11
+source: keble-saints
+start: THESE words represent to us in vision, that which the Church’s collect for Michaelmas-day teaches
+end: what the spirits of the just made perfect may hope then to witness and partake.
+fix: THESE words => These words
+fix: exactly where © he ought => exactly where he ought
+fix: “‘ That he was => “That he was
+fix: so on earth *!” => so on earth!”
+fix: appointed °. => appointed.
+fix: Michael the ¶ a Walton’s Life of Hooker. b Rey. xiy. 18; xvi. 5; vii 1. great prince => Michael the great prince
+fix: God’s people’; => God’s people;”
+fix: ‘in heaven their Angels do always behold the face of My Father which is in heaven’.” ‘Their Angels,” => “in heaven their Angels do always behold the face of My Father which is in heaven.” “Their Angels,”
+fix: when 8S. Peter => when S. Peter
+fix: ‘The Angels stand => “The Angels stand
+fix: ‘‘ The Lord” was seen ‘sitting on a throne, high and lifted up, and His train,” => “The Lord” was seen “sitting on a throne, high and lifted up, and His train,”
+fix: full of His glory °.” => full of His glory.”
+fix: ¢ Dan. x. 20, 21; ‘xii. 1. a §. Matt. xviii. 10. © Isa, vi. 1—8. ¶ =>
+fix: visions of 8. John => visions of S. John
+fix: ‘ About the throne => “About the throne
+fix: ‘‘I saw the seven => “I saw the seven
+fix: before the throne '.” => before the throne.”
+title: Angelical order and obedience around the Throne
+locator: Sermon 39, Angelical Order and Obedience (St Michael and All Angels)
+
+id: jerome-eve-luke
+uses: eve:luke
+scripture: St Luke 1:1-4
+source: jerome-letters
+start: 9. [In Migne, 8.] You see how, carried away by my love of the scriptures
+end: Let us learn upon earth that knowledge which will continue with us in heaven.
+fix: 9. [In Migne, 8.] You see => You see
+fix: 10. [In Migne, 9.] I beg => I beg
+title: All the words of Luke the physician are medicine for the sick soul
+locator: Letter 53, To Paulinus
+
+id: chrysostom-eve-simon-jude
+uses: eve:simon-jude
+scripture: Acts 1:12-14
+source: chrysostom-acts-romans
+work: Homilies on the Acts of the Apostles
+start: "And when they were come in," it says, "they went up into an upper room, where they were making their abode:"
+end: Always he comforts them by the prophecies. So does Christ on all occasions.
+fix: Good. (kalhos). => Good.
+fix: How then [is it said, that "that disciple"] took her to his own home" => How then is it said, that "that disciple took her to his own home"
+fix: ("The number of the names together were about an hundred and twenty.) Men and brethren," => "The number of the names together were about an hundred and twenty. Men and brethren,"
+fix: ["Men," he says]: => "Men," he says:
+title: Continuing with one accord in prayer
+locator: Homily 3
+
+id: calvin-eve-all-saints
+uses: eve:all-saints
+tradition: traditional
+scripture: Hebrews 11:32-12:2
+source: calvin-nt
+file: calcom44.txt
+work: Commentary on the Epistle to the Hebrews
+sourceUrl: https://ccel.org/ccel/calvin/calcom44
+start: 1. Wherefore, seeing we also, etc. This conclusion is, as it were, an epilogue to the former chapter
+end: far superior to the elements of the world.
+fix: 1. Wherefore, seeing we also, etc. => Wherefore, seeing we also.
+fix: our course for Satan => our course; for Satan
+fix: but approves to applaud => but approvers to applaud
+title: Surrounded by so great a cloud of witnesses
+locator: On Hebrews 12:1
+
+id: keble-eve-all-saints
+uses: eve:all-saints
+tradition: anglo-catholic
+scripture: Psalm 149:9
+source: keble-saints
+start: THERE are two words in the Old and New Testament, as they were originally written
+end: how lowly soever we may be placed beneath the footstool of the lowest of them.
+fix: THERE are two words => There are two words
+fix: ‘‘ Holy, Holy, Holy, is the Lord of hosts.”? => “Holy, Holy, Holy, is the Lord of hosts.”
+fix: ‘‘*Thou shalt => “Thou shalt
+fix: ‘‘> Preserve Thou my soul, for lam holy:” => “Preserve Thou my soul, for I am holy:”
+fix: *¢ All Thy works => “All Thy works
+fix: power, ¶ ® Ps. xvi. 11. b Tb. lxxxvi. 2. ¶ Thy glory => power, Thy glory
+fix: those - whom => those whom
+fix: “ knit together => “knit together
+title: Such honour have all His saints
+locator: Sermon 47, The Glory of the Saints (All Saints' Day)
+
+id: calvin-eve-andrew
+uses: eve:andrew
+tradition: traditional
+scripture: St John 1:35-42
+source: calvin-nt
+file: calcom34.txt
+work: Commentary on the Gospel of St John
+sourceUrl: https://ccel.org/ccel/calvin/calcom34
+start: 40. Andrew, Simon Peter's brother. The design of the Evangelist, down to the end of the chapter
+end: and therefore he does not say that this is now his name, but delays it till a future time.
+fix: 40. Andrew, Simon Peter's brother. => Andrew, Simon Peter's brother.
+fix: 41. We have found the Messiah. => We have found the Messiah.
+fix: 42. Thou art Simon. => Thou art Simon.
+fix: it is not For the sake => it is not for the sake
+title: Andrew immediately brings his brother to Christ
+locator: On St John 1:40-42
+
+id: newman-eve-andrew
+uses: eve:andrew
+tradition: anglo-catholic
+scripture: St John 1:40
+source: newman-2
+start: VITITH this Festival we begin our year, — thus ushering in, with a few weeks of preparation
+end: whom he was the means of bringing to the knowledge of his Saviour.
+fix: VITITH this Festival => With this Festival
+fix: The Baptist, ¶ II] £«2L B who had => The Baptist, who had
+fix: " What seek ye? " => "What seek ye?"
+fix: " He first findeth => "He first findeth
+fix: that, Little as is known => that, little as is known
+fix: " Philip cometh => "Philip cometh
+fix: " There is a lad => "There is a lad
+fix: " Peter, James => "Peter, James
+fix: these things be?"1 => these things be?"
+fix: to.these four => to these four
+fix: martyred 1 Mark xiii. 3. ¶ B2 in Achaia. => martyred in Achaia.
+title: The first among the Apostles who found the Messiah
+locator: Sermon 1, The World's Benefactors (Feast of St Andrew)
+
+id: chrysostom-eve-thomas
+uses: eve:thomas
+scripture: St John 11:1-16
+source: chrysostom-john
+start: Ver. 7. "Then saith He to his disciples, Let us go into Judea."
+end: dwelt in the midst of nations that were full of murder, and desirous to kill him.
+fix: Ver. 7. "Then => "Then
+fix: Ver. 8. "The => "The
+fix: Ver. 9. "Are => "Are
+fix: Ver. 11, 12. "Our => "Our
+fix: Ver. 12. "Then => "Then
+fix: [2.] Ver. 14. "He => "He
+fix: Ver. 15. "And => "And
+fix: heal him Matt. viii. 7 ,) => heal him," Matt. viii. 7,)
+fix: Ver. 16. "Let => "Let
+title: Weak before the Cross, invincible after the Resurrection
+locator: Homily 62

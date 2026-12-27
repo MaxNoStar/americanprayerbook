@@ -24,7 +24,8 @@ export const GUIDE_SECTIONS: GuideSection[] = [
     title: "The Reading",
     body: [
       "If you’d like a short spiritual reading after the Creed, much like the Office of Readings, you can turn on A Reading in Settings. It draws from the Church Fathers, the Reformers (such as Luther and Calvin), and English divines like Andrewes, Latimer, Keble, Newman, Pusey, and Wesley.",
-      "On Sundays and holy days you’ll read a homily on the day’s Gospel; on weekdays, a commentary on one of the appointed psalms. You can pick Traditional or Anglo-Catholic under Reading tradition in Settings to shape which voices appear, and you can also browse the full collection under Articles or read any passage one word at a time with RSVP. The shorter office leaves the Reading out.",
+      "On Sundays and holy days, Morning Prayer pairs with a homily on the day’s Gospel and Evening Prayer brings a second reading for the feast, with dedicated readings on the eves of principal feasts and red-letter days. On weekdays, the office matches a commentary to one of the appointed Old or New Testament lessons or psalms, scheduled so no reading repeats during the year.",
+      "You can pick Traditional or Anglo-Catholic under Reading tradition in Settings to shape which voices appear, and you can browse or search the whole collection under Articles, or read any passage one word at a time with RSVP. The shorter office leaves the Reading out.",
     ],
   },
   {

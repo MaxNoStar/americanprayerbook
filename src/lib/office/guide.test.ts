@@ -60,6 +60,8 @@ test("first-time guide explains the office, settings, rosary, articles, and priv
   assert.match(all, /lessons appointed for today/);
   assert.match(all, /A Reading/);
   assert.match(all, /homily on the day’s Gospel/);
+  assert.match(all, /eves of principal feasts/);
+  assert.match(all, /no reading repeats/);
   assert.match(all, /Reading tradition/);
   assert.match(all, /Luther and Calvin/);
   assert.match(all, /1662 Book of Common Prayer/);

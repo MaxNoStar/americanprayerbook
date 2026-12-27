@@ -296,15 +296,18 @@ function creed({ settings, rubric }: Context): Block[] {
  * reader has asked for one: where the Communion office has its sermon, and the
  * 1662 book appointed its Homilies to be read. The shorter office omits it.
  */
-function reading({ date, office, settings, resolved, day, parts }: Context): Block[] {
+function reading({ date, office, settings, parts }: Context): Block[] {
   if (!parts.reading) return [];
-  const choice = officeReading(office, date, day, settings, resolved.psalms);
+  const choice = officeReading(office, date, settings);
   if (!choice) return [];
   return [
     {
       kind: "section",
       id: "reading",
-      blocks: [{ kind: "overline", text: "A Reading" }, { kind: "reading", ...choice }],
+      blocks: [
+        { kind: "overline", text: "A Reading" },
+        { kind: "reading", id: choice.id, why: choice.why, connection: choice.connection },
+      ],
     },
   ];
 }

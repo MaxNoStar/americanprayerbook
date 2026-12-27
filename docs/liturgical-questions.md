@@ -812,6 +812,9 @@ unchanged.
 `src/components/articles/ReadingsView.tsx`, pinned by `readings.test.ts`, `settings.test.ts`,
 `settings-store.test.ts`, and `office-document.test.ts` (and mirrored in `macApp/`).
 
+*(See item 28 for the expansion to Morning & Evening feast pairs, feast eves, weekday Scripture
+lesson commentaries, expanded psalter coverage, and zero-repeat annual scheduling.)*
+
 ### 25. The shorter office redesigned — *changed*
 
 The 1928 American Book of Common Prayer prints rubrics that allow Morning and Evening Prayer to
@@ -1026,6 +1029,83 @@ reviewed or revised deliberately:
 `src/lib/office/settings.ts`, and `src/components/settings/RubricPresets.tsx`, pinned by
 `office-1662.test.ts`, `settings.test.ts`, `settings-store.test.ts`, and
 `resolve-office.test.ts`.
+
+### 28. Optional Office Readings — Feast Morning & Evening Pairs, Eves, Scripture Lessons & Annual Zero-Repeat Scheduling — *changed*
+
+The optional Reading after the Creed (item 24) has been expanded from a 212-reading Gospel and
+60-psalm set into an annual zero-repeat library covering Morning and Evening Prayer on Sundays
+and Holy Days, Principal and Red-Letter Feast Eves, weekday Scripture lessons, and an expanded
+Psalter across both the 1928 and 1662 offices and all three lectionaries (American 1945, 1662,
+and 1871).
+
+- **Why feast Evening Prayer previously fell back to unread psalms.** Previously,
+  `READING_FOR_GOSPEL` held only one homily per day per tradition, and `officeReading()` locked
+  it to `gospelOffice = setting === "ep" ? "ep" : "mp"`. Whenever `officeReading === "both"`,
+  Evening Prayer on Christmas Day, Easter Day, Sundays, and every Holy Day bypassed the feast
+  reading and entered the psalm scan. Because `READINGS_FOR_PSALM` indexed only 60 psalms or
+  Psalm 119 sections (one per 30-day slot), any office whose proper or lectionary psalms fell
+  outside those 60 keys—including Christmas Day EP (Psalm 45), Christmas Eve EP (Psalm 85),
+  Good Friday EP (Psalms 69 and 88), Easter Day EP (Psalms 98 and 114), Ascension Day EP
+  (Psalms 24 and 47), 10 of 25 1928 Fixed Holy Days EP, and 8 of 19 Fixed Holy Day Eves—silently
+  fell back to `READING_FOR_SLOT["DD-ep"]`, serving a commentary on a 30-day psalter psalm that
+  was never read in that office (such as Psalm 119:73–104 on Christmas Day EP).
+- **1662 reading-key fixes (zero duplicate keys across 2000–2100).** Under 1662 rubrics, the
+  Second Sunday after Christmas uses the Collect of the Circumcision, so `gospelKey()`
+  previously mapped both January 1 and a January 2–5 Sunday to `"circumcision"` (colliding in 9
+  of 15 years). `gospelKey()` now keys `day.isSunday && day.weekKey === "christmas-2"` as
+  `"christmas-2"`, and restores the eight 1662 proper weekdays (`holy-monday` through
+  `maundy-thursday`, `easter-monday` and `easter-tuesday`, and `whit-monday` and `whit-tuesday`)
+  from `weekKey` and weekday without changing 1662 collect or eve rules. Across every civil year
+  from 2000 to 2100, neither the 1928 nor the 1662 calendar produces a duplicate reading key.
+- **Feast Morning & Evening pairs and 26 Principal & Red-Letter Eves.** Every Sunday and Holy
+  Day (`PROPERS_1928`, 94 keys) carries a Morning Prayer reading (`gospel:<key>`) and a distinct
+  Evening Prayer reading (`ep:<key>`). Dedicated Eve readings (`eve:<key>`) cover all **26**
+  Principal Feasts and Red-Letter Holy Days that ever trigger `eveOf(date, prayerBook)`—100% of
+  the **26** eves in the 1928 calendar (the six Principal Feasts plus 20 Fixed Holy Days,
+  including the Eve of the Circumcision on December 31) and 100% of the **19** eves in the 1662
+  calendar (the 16 Vigil feasts plus Trinity Sunday, and Circumcision or Epiphany when kept on a
+  Sunday). Ordinary Saturday eves of plain Sundays return `null` from `eveKey()` so ordinary
+  Saturday Evening Prayer draws from the weekday pool. When a Principal or Red-Letter Eve lands
+  on a Proper Day (such as Easter Even → Easter Day, Advent IV → Christmas, or an ordinary Sunday
+  before a Holy Day), Morning Prayer keeps the day's own reading and Evening Prayer takes the
+  morrow's Eve reading (matching `officeCollects` and `hymnFor`), never repeating tomorrow's
+  Morning or Evening reading.
+- **Lesson-first + appointed-Psalm annual zero-repeat solver.** `scripts/ingest-readings.py` and
+  `src/data/readings-schedule.ts` extend the schedule with `READING_FOR_EP`, `READING_FOR_EVE`,
+  and `READINGS_FOR_LESSON` (indexed by book, chapter, or verse range and matched by `VerseRef`
+  overlap via `parseLesson()`), alongside expanded `READINGS_FOR_PSALM` covering missing proper
+  and lectionary psalms. `solveYearReadings()` solves all 730–732 offices of a civil year once
+  per `(year, prayerBook, lectionary, propers, psalter, useProperPsalms, readingTradition)` in a
+  deterministic two-pass schedule (so switching `officeReading` between `"both"`, `"mp"`, and
+  `"ep"` projects from the same year plan without reshuffling):
+  1. **Pass 1** locks all Proper MP (`gospel:`), Feast Eve (`eve:`), and Proper EP (`ep:`)
+     readings into the year's used set.
+  2. **Pass 2** builds ordered candidate lists for each remaining weekday office—exact pericope
+     or chapter overlap on the Second and First Lessons first, then book-level lesson matches,
+     then appointed Psalm matches—and assigns them by Most-Restricted-Variable (MRV) ordering
+     with a bounded DFS augmenting-path repair step, guaranteeing **zero repeated readings across
+     all 730–732 offices of the year** under the American (1945), 1662, and 1871 lectionaries.
+  Each office reading carries a pure liturgical `connection` line (for example, *For Christmas
+  Day · Evening*, *For the Eve of Christmas*, *On the Second Lesson · Titus 3:4–8*, or *On Psalm
+  45*) alongside `why: "gospel" | "ep" | "eve" | "lesson" | "psalm"`.
+- **Tier 1 off-topic replacements and ~60%/40% tradition curation.** Replaced off-topic and
+  seasonally mismatched readings from the original 212-reading set—including `newman-psalm-104`
+  (a Michaelmas sermon on angels previously firing on Whitsunday EP), `andrewes-easter-4` (a
+  Whitsunday sermon firing three weeks before Pentecost), `calvin-maundy-thursday` (commenting
+  on Luke 23:34 from the Crucifixion rather than the Last Supper) and `newman-maundy-thursday`,
+  `wesley-trinity` (*The New Birth*), `wesley-all-saints`, `luther-stephen`, `calvin-paul`, and
+  `chrysostom-luke` (a Matthew homily filed for St. Luke). The expanded ~1,150-reading library
+  keeps roughly 60% shared readings (`both`) and 40% tradition-specific readings split between
+  **Traditional** and **Anglo-Catholic**, enforcing all existing invariants: every text from a
+  public-domain edition or translation published on or before 1930, 400–1,300 words per reading,
+  and zero writings of John Calvin in the Anglo-Catholic schedule or filtered Readings library.
+
+`scripts/ingest-readings.py`, `scripts/readings/`, `src/data/readings-schedule.ts`,
+`src/lib/office/blocks.ts`, `src/lib/office/readings.ts`, `src/lib/office/office-document.ts`,
+`src/lib/office/office-1662.ts`, `src/components/office/OfficeBlocks.tsx`,
+`src/components/office/OfficeReading.tsx`, `src/components/articles/ReadingsView.tsx`,
+`src/components/settings/LessonSettings.tsx`, and `src/data/guide.ts`, pinned by
+`readings.test.ts`, `office-document.test.ts`, `office-1662.test.ts`, and `guide.test.ts`.
 
 ## Open
 

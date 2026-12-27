@@ -108,7 +108,9 @@ function OfficeReadingCard() {
       <p className="mt-1 font-display text-2xl leading-tight text-ink">A Reading</p>
       <p className="mt-2 text-sm leading-snug text-ink-soft">
         Adds a short passage from the Church Fathers, the Reformers, or the English divines after
-        the Creed: a Gospel homily on Sundays and holy days, and a psalm commentary on weekdays.
+        the Creed: Morning and Evening readings for Sundays and holy days, dedicated readings on
+        feast eves, and weekday commentaries on the appointed Scripture lessons and psalms, arranged
+        with no repeats through the year.
       </p>
       <div className="mt-3">
         <Segmented
@@ -138,10 +140,9 @@ function OfficeReadingCard() {
             />
           </div>
           <p className="mt-2 text-xs leading-snug text-muted">
-            Traditional blends the Fathers with the Reformers and classic High Church divines
-            (including Calvin on weekdays). Anglo-Catholic pairs the Fathers with Caroline and
-            Oxford divines and uses Fathers and High Church commentators in place of Calvin on
-            weekdays.
+            Traditional blends the Fathers with the Reformers (including Luther and Calvin) and
+            classic Anglican divines. Anglo-Catholic pairs the Fathers with Caroline and Oxford
+            divines, using patristic and High Church commentators in place of Calvin.
           </p>
         </div>
       ) : null}

@@ -168,7 +168,7 @@ function OfficeBlock({ block, onChoose }: { block: Block; onChoose: Choose }) {
         />
       );
     case "reading":
-      return <OfficeReading id={block.id} />;
+      return <OfficeReading id={block.id} why={block.why} connection={block.connection} />;
     case "end":
       return <p className="rubric mt-10 text-center">{block.text}</p>;
   }

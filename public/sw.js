@@ -234,9 +234,9 @@ async function cacheContent() {
 
     let done = 0;
     await post({ type: "OFFLINE_PROGRESS", done: 0, total: missing.length });
-    for (let i = 0; i < missing.length; i += 6) {
+    for (let i = 0; i < missing.length; i += 10) {
       await Promise.all(
-        missing.slice(i, i + 6).map(async (url) => {
+        missing.slice(i, i + 10).map(async (url) => {
           try {
             // no-cache: revalidate, so a file fetched just after a deploy
             // cannot come back as the old copy from the HTTP cache.

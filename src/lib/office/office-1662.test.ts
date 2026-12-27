@@ -748,3 +748,163 @@ test("1928 defaults and officeDocument output remain unchanged (regression guard
   assert.equal(mpLast?.kind === "end" ? mpLast.text : "", "Here endeth the Order of Morning Prayer.");
   assert.equal(epLast?.kind === "end" ? epLast.text : "", "Here endeth the Order of Evening Prayer.");
 });
+
+test("1662 optional readings cover Christmas, eves, Easter, proper weekdays, and Second Sunday after Christmas in both traditions", () => {
+  const readingBlock1662 = (
+    date: Date,
+    office: OfficeId,
+    readingTradition: Settings["readingTradition"],
+    officeReading: Settings["officeReading"] = "both",
+  ) =>
+    flatten(doc1662(date, office, { officeReading, readingTradition }).blocks).find(
+      (b): b is Extract<Block, { kind: "reading" }> => b.kind === "reading",
+    );
+
+  // Off by default; respects mp/ep-only modes; placed after the Creed and before the Salutation.
+  assert.equal(readingBlock1662(on(2026, 12, 25), "mp", "traditional", "off"), undefined);
+  assert.equal(readingBlock1662(on(2026, 12, 25), "ep", "traditional", "mp"), undefined);
+  assert.equal(readingBlock1662(on(2026, 12, 25), "mp", "traditional", "ep"), undefined);
+  const xmasMpOutline = outline1662(on(2026, 12, 25), "mp", { officeReading: "both" });
+  const creedIdx = xmasMpOutline.indexOf("The Creed of Saint Athanasius");
+  const readingIdx = xmasMpOutline.indexOf("#reading");
+  const salutationIdx = xmasMpOutline.indexOf("V: The Lord be with you.");
+  assert.ok(creedIdx >= 0 && readingIdx > creedIdx && salutationIdx > readingIdx);
+
+  for (const trad of ["traditional", "anglo-catholic"] as const) {
+    const isTrad = trad === "traditional";
+
+    // Christmas Eve EP (weekday 2026 & Advent IV Sunday 2028)
+    for (const eveDate of [on(2026, 12, 24), on(2028, 12, 24)]) {
+      assert.deepEqual(
+        readingBlock1662(eveDate, "ep", trad),
+        {
+          kind: "reading",
+          id: isTrad ? "calvin-eve-christmas" : "keble-eve-christmas",
+          why: "eve",
+          connection: "For the Eve of Christmas",
+        },
+        `1662 Christmas Eve ${eveDate.toDateString()} (${trad})`,
+      );
+    }
+
+    // Christmas Day MP & EP
+    const xmasMp = readingBlock1662(on(2026, 12, 25), "mp", trad);
+    const xmasEp = readingBlock1662(on(2026, 12, 25), "ep", trad);
+    assert.deepEqual(xmasMp, {
+      kind: "reading",
+      id: "leo-christmas",
+      why: "gospel",
+      connection: "For Christmas Day",
+    });
+    assert.deepEqual(xmasEp, {
+      kind: "reading",
+      id: isTrad ? "homilies-ep-christmas" : "chrysostom-ep-christmas",
+      why: "ep",
+      connection: "For Christmas Day · Evening",
+    });
+
+    // St. Stephen MP & EP
+    assert.deepEqual(readingBlock1662(on(2026, 12, 26), "mp", trad), {
+      kind: "reading",
+      id: isTrad ? "luther-stephen" : "jerome-stephen",
+      why: "gospel",
+      connection: "For St. Stephen’s Day",
+    });
+    assert.deepEqual(readingBlock1662(on(2026, 12, 26), "ep", trad), {
+      kind: "reading",
+      id: "chrysostom-ep-stephen",
+      why: "ep",
+      connection: "For St. Stephen’s Day · Evening",
+    });
+
+    // Easter Even MP & EP (Eve of Easter)
+    assert.deepEqual(readingBlock1662(on(2027, 3, 27), "mp", trad), {
+      kind: "reading",
+      id: isTrad ? "calvin-easter-even" : "keble-easter-even",
+      why: "gospel",
+      connection: "For Easter Even",
+    });
+    assert.deepEqual(readingBlock1662(on(2027, 3, 27), "ep", trad), {
+      kind: "reading",
+      id: isTrad ? "calvin-eve-easter" : "athanasius-eve-easter",
+      why: "eve",
+      connection: "For the Eve of Easter",
+    });
+
+    // Easter Day MP & EP
+    assert.deepEqual(readingBlock1662(EASTER, "mp", trad), {
+      kind: "reading",
+      id: "gregory-nazianzen-easter",
+      why: "gospel",
+      connection: "For Easter Day",
+    });
+    assert.deepEqual(readingBlock1662(EASTER, "ep", trad), {
+      kind: "reading",
+      id: isTrad ? "homilies-ep-easter" : "newman-ep-easter",
+      why: "ep",
+      connection: "For Easter Day · Evening",
+    });
+
+    // All 8 1662 proper weekdays (Holy Mon–Thu, Easter Mon–Tue, Whit Mon–Tue)
+    const weekdays: [Date, string, string, string][] = [
+      [on(2027, 3, 22), isTrad ? "calvin-holy-monday" : "andrewes-holy-monday", isTrad ? "calvin-ep-holy-monday" : "keble-ep-holy-monday", "For Monday before Easter"],
+      [on(2027, 3, 23), "leo-holy-tuesday", isTrad ? "calvin-ep-holy-tuesday" : "keble-ep-holy-tuesday", "For Tuesday before Easter"],
+      [on(2027, 3, 24), isTrad ? "calvin-holy-wednesday" : "keble-holy-wednesday", "chrysostom-ep-holy-wednesday", "For Wednesday before Easter"],
+      [on(2027, 3, 25), isTrad ? "calvin-maundy-thursday" : "augustine-maundy-thursday", "chrysostom-ep-maundy-thursday", "For Maundy Thursday"],
+      [on(2027, 3, 29), "gregory-great-easter-monday", "chrysostom-ep-easter-monday", "For Monday in Easter Week"],
+      [on(2027, 3, 30), isTrad ? "luther-easter-tuesday" : "newman-easter-tuesday", "chrysostom-ep-easter-tuesday", "For Tuesday in Easter Week"],
+      [on(2027, 5, 17), "augustine-whit-monday", "chrysostom-ep-whit-monday", "For Monday in Whitsun Week"],
+      [on(2027, 5, 18), isTrad ? "luther-whit-tuesday" : "augustine-whit-tuesday", "basil-ep-whit-tuesday", "For Tuesday in Whitsun Week"],
+    ];
+    for (const [date, mpId, epId, mpConn] of weekdays) {
+      assert.deepEqual(
+        readingBlock1662(date, "mp", trad),
+        { kind: "reading", id: mpId, why: "gospel", connection: mpConn },
+        `1662 ${date.toDateString()} MP (${trad})`,
+      );
+      assert.deepEqual(
+        readingBlock1662(date, "ep", trad),
+        { kind: "reading", id: epId, why: "ep", connection: `${mpConn} · Evening` },
+        `1662 ${date.toDateString()} EP (${trad})`,
+      );
+    }
+
+    // Second Sunday after Christmas (Jan 2–5) is distinct from Jan 1 Circumcision despite sharing its 1662 Collect.
+    for (const [circDate, xmas2Date] of [
+      [on(2026, 1, 1), on(2026, 1, 4)],
+      [on(2028, 1, 1), on(2028, 1, 2)],
+    ] as const) {
+      assert.equal(liturgicalDay(xmas2Date, "1662").collectId, "circumcision");
+      const circMp = readingBlock1662(circDate, "mp", trad);
+      const circEp = readingBlock1662(circDate, "ep", trad);
+      const xmas2Mp = readingBlock1662(xmas2Date, "mp", trad);
+      const xmas2Ep = readingBlock1662(xmas2Date, "ep", trad);
+
+      assert.deepEqual(circMp, {
+        kind: "reading",
+        id: isTrad ? "calvin-circumcision" : "keble-circumcision",
+        why: "gospel",
+        connection: "For the Circumcision of Christ",
+      });
+      assert.deepEqual(circEp, {
+        kind: "reading",
+        id: "chrysostom-ep-circumcision",
+        why: "ep",
+        connection: "For the Circumcision of Christ · Evening",
+      });
+      assert.deepEqual(xmas2Mp, {
+        kind: "reading",
+        id: "chrysostom-christmas-2",
+        why: "gospel",
+        connection: "For the Second Sunday after Christmas",
+      });
+      assert.deepEqual(xmas2Ep, {
+        kind: "reading",
+        id: isTrad ? "calvin-ep-christmas-2" : "newman-ep-christmas-2",
+        why: "ep",
+        connection: "For the Second Sunday after Christmas · Evening",
+      });
+      assert.equal(new Set([circMp?.id, circEp?.id, xmas2Mp?.id, xmas2Ep?.id]).size, 4);
+    }
+  }
+});

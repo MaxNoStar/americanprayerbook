@@ -1,0 +1,4487 @@
+# The Readings after the Creed: New Testament Weekday Scripture Lessons.
+# One block per reading, blocks separated by a blank line. Lines beginning with "#" are ignored.
+#
+# Fields (see scripts/ingest-readings.py):
+#   id          the file name in public/readings (<author>-nt-<book>-<ch>)
+#   uses        lesson:<book>:<ch> [lesson:<book>]; whitespace-separated
+#   tradition   both (default), traditional, or anglo-catholic
+#   scripture   the New Testament lesson, as shown
+#   source      a key of SOURCES in scripts/ingest-readings.py
+#   start, end  the first and last words of the passage, as printed; each must be found once
+#   omit        "first words ... last words" of a stretch left out
+#   fix         "as scanned => as printed", for a scanning error (¶ is a paragraph break)
+#   title       a phrase from the text or theme, as the Office of Readings heads its readings
+#   locator     where in the work
+#
+# Every text was published before 1931 and is kept word for word, in the edition's own
+# spelling. Only scanning errors are corrected, and each correction is listed here.
+
+
+
+
+id: chrysostom-nt-mat-1
+uses: lesson:mat:1
+scripture: St Matthew 1
+source: chrysostom-matthew
+start: And this one may perceive was
+end: to us with all facility.
+title: The generation of Jesus Christ
+locator: Homily 1
+
+id: chrysostom-nt-mat-2
+uses: lesson:mat:2
+scripture: St Matthew 2:1, 2
+source: chrysostom-matthew
+start: 6. But "when Herod," saith the
+end: hard rock a fruitful field.
+title: We have seen His star in the east
+locator: Homily 6
+
+id: chrysostom-nt-mat-3
+uses: lesson:mat:3
+scripture: St Matthew 3:1, 2
+source: chrysostom-matthew
+start: But Luke expresses somewhat further: not
+end: a kingdom, and of repentance.
+title: Prepare ye the way of the Lord
+locator: Homily 10
+
+id: chrysostom-nt-mat-4
+uses: lesson:mat:4
+scripture: St Matthew 4:1
+source: chrysostom-matthew
+start: "And, behold, angels came and ministered
+end: woman speaking at his instigation.
+title: Man shall not live by bread alone
+locator: Homily 13
+
+id: leo-nt-mat-5
+uses: lesson:mat:5 lesson:mat
+scripture: St Matthew 5:1-9
+source: leo
+start: The nature then of Christ's teaching
+end: leads him on to glory.
+title: Blessed are the pure in heart
+locator: Sermon 95, On the Beatitudes
+
+id: calvin-nt-mat-5
+uses: lesson:mat:5 lesson:mat
+tradition: traditional
+scripture: St Matthew 5
+source: calvin-harmony
+file: calcom31.txt
+start: We learn from these words, how
+end: him in gentleness and kindness.
+title: Ye are the light of the world
+locator: On St Matthew 5
+
+id: newman-nt-mat-5
+uses: lesson:mat:5 lesson:mat
+tradition: anglo-catholic
+scripture: St Matthew 5:14
+source: newman
+start: 1. Now, first, much might be
+end: which is the first consideration.
+title: Profession without ostentation
+locator: Sermon 12
+
+id: chrysostom-nt-mat-6
+uses: lesson:mat:6 lesson:mat
+scripture: St Matthew 6:1
+source: chrysostom-matthew
+start: With this view He hath again
+end: our sins are done away.
+title: Where your treasure is, there will your heart be also
+locator: Homily 19
+
+id: calvin-nt-mat-6
+uses: lesson:mat:6 lesson:mat
+tradition: traditional
+scripture: St Matthew 6
+source: calvin-harmony
+file: calcom31.txt
+start: Matthew 6:32. For all those things
+end: fear as to daily food.
+title: Seek ye first the kingdom of God
+locator: On St Matthew 6
+
+id: newman-nt-mat-6
+uses: lesson:mat:6 lesson:mat
+tradition: anglo-catholic
+scripture: St Matthew 6:6
+source: newman
+start: 1. It brings religious subjects before
+end: to enter into our closet.
+fix: evening1 prayer => evening prayer
+fix: prayed *, — 1 Matt. xxvi. 39. Luke xxii. 41. so did His Apostles *; => prayed; so did His Apostles;
+title: Times of private prayer
+locator: Sermon 19
+
+id: chrysostom-nt-mat-7
+uses: lesson:mat:7 lesson:mat
+scripture: St Matthew 7:1
+source: chrysostom-matthew
+start: Let us then imagine a wondrous
+end: what treatment He had received.
+title: Enter ye in at the strait gate
+locator: Homily 23
+
+id: henry-nt-mat-7
+uses: lesson:mat:7 lesson:mat
+tradition: traditional
+scripture: St Matthew 7
+source: matthew-henry
+file: mhc5.txt
+start: Our Saviour, in the foregoing chapter,
+end: though he tarry, yet wait."
+title: Built upon the rock
+locator: On St Matthew 7
+
+id: chrysostom-nt-mat-7-a
+uses: lesson:mat:7 lesson:mat
+tradition: anglo-catholic
+scripture: St Matthew 7:21
+source: chrysostom-matthew
+start: And now, what can be happier
+end: is said of the house.
+title: Enter ye in at the strait gate (II)
+locator: Homily 24
+
+id: chrysostom-nt-mat-8
+uses: lesson:mat:8
+scripture: St Matthew 8:5
+source: chrysostom-matthew
+start: And yet surely there were many
+end: withal clothing himself in sackcloth.
+title: Speak the word only, and my servant shall be healed
+locator: Homily 26
+
+id: chrysostom-nt-mat-9
+uses: lesson:mat:9
+scripture: St Matthew 9:1, 2
+source: chrysostom-matthew
+start: Now Matthew indeed saith, that "they
+end: not me, believe the works."
+title: The whole need not a physician
+locator: Homily 29
+
+id: chrysostom-nt-mat-10
+uses: lesson:mat:10
+scripture: St Matthew 10:16
+source: chrysostom-matthew
+start: And first, his knowing nothing certain
+end: this he had no sight.
+title: Freely ye have received, freely give
+locator: Homily 33
+
+id: chrysostom-nt-mat-11
+uses: lesson:mat:11 lesson:mat
+scripture: St Matthew 11:1
+source: chrysostom-matthew
+start: What then do some affirm? That
+end: "who will confess unto thee?"
+title: Come unto Me, all ye that labour
+locator: Homily 36
+
+id: chrysostom-nt-mat-12
+uses: lesson:mat:12
+scripture: St Matthew 12:1
+source: chrysostom-matthew
+start: For because they could not have
+end: and entered into the Heavens.
+title: A bruised reed shall He not break
+locator: Homily 39
+
+id: chrysostom-nt-mat-13
+uses: lesson:mat:13 lesson:mat
+scripture: St Matthew 13:10, 11
+source: chrysostom-matthew
+start: Then of virtue also He brings
+end: visit me only when sick."
+title: The pearl of great price
+locator: Homily 45
+
+id: calvin-nt-mat-13
+uses: lesson:mat:13 lesson:mat
+tradition: traditional
+scripture: St Matthew 13
+source: calvin-harmony
+file: calcom32.txt
+start: We must attend to the points
+end: the confirmation of her faith.
+title: The kingdom of heaven is like unto treasure hid
+locator: On St Matthew 13
+
+id: chrysostom-nt-mat-13-a
+uses: lesson:mat:13 lesson:mat
+tradition: anglo-catholic
+scripture: St Matthew 13:24-30
+source: chrysostom-matthew
+start: And marvel not, if discoursing about
+end: it away when it exists.
+title: The pearl of great price (II)
+locator: Homily 46
+
+id: chrysostom-nt-mat-14
+uses: lesson:mat:14
+scripture: St Matthew 14:13
+source: chrysostom-matthew
+start: Will ye then that I let
+end: a bad kind of skill.
+title: Be of good cheer; it is I; be not afraid
+locator: Homily 49
+
+id: chrysostom-nt-mat-15
+uses: lesson:mat:15
+scripture: St Matthew 15:1
+source: chrysostom-matthew
+start: And this I say, not forbidding them to wash
+end: law of the Most High."
+title: Great is thy faith
+locator: Homily 51
+
+id: wesley-nt-mat-16
+uses: lesson:mat:16 lesson:mat
+tradition: traditional
+scripture: St Matthew 16:3
+source: wesley
+start: 4. But may it not be
+end: or the things of God?
+title: Discerning the signs of the times
+locator: Sermon 66, The Signs of the Times
+
+id: newman-nt-mat-16
+uses: lesson:mat:16
+tradition: anglo-catholic
+scripture: St Matthew 16:26
+source: newman
+start: But there are other persons who
+end: as the world could give.
+title: The immortality of the soul
+locator: Sermon 2
+
+id: chrysostom-nt-mat-17
+uses: lesson:mat:17
+scripture: St Matthew 17:10
+source: chrysostom-matthew
+start: And, if thou wilt, let us
+end: Spirit, world without end. Amen.
+title: Lord, it is good for us to be here
+locator: Homily 57
+
+id: calvin-nt-mat-18
+uses: lesson:mat:18
+tradition: traditional
+scripture: St Matthew 18
+source: calvin-harmony
+file: calcom32.txt
+start: But here another question arises. As
+end: bear to ten thousand talents?
+title: Where two or three are gathered in My Name
+locator: On St Matthew 18
+
+id: chrysostom-nt-mat-18
+uses: lesson:mat:18
+tradition: anglo-catholic
+scripture: St Matthew 18:15
+source: chrysostom-matthew
+start: "Are there then indeed nowhere two
+end: by this, will never desist.
+title: Except ye become as little children
+locator: Homily 60
+
+id: chrysostom-nt-mat-19
+uses: lesson:mat:19
+scripture: St Matthew 19:1
+source: chrysostom-matthew
+start: 5. And before hell too, we
+end: let us lead you on.
+title: With God all things are possible
+locator: Homily 62
+
+id: chrysostom-nt-mat-20
+uses: lesson:mat:20
+scripture: St Matthew 20:17-19
+source: chrysostom-matthew
+start: At least Paul puts it as
+end: of their own good works.
+title: The Son of Man came to minister
+locator: Homily 65
+
+id: henry-nt-mat-21
+uses: lesson:mat:21
+tradition: traditional
+scripture: St Matthew 21
+source: matthew-henry
+file: mhc5.txt
+start: 1. How he proves that John's
+end: after Christ, Ps. x. 4.
+title: The stone which the builders rejected
+locator: On St Matthew 21
+
+id: newman-nt-mat-21
+uses: lesson:mat:21
+tradition: anglo-catholic
+scripture: St Matthew 21:28-30
+source: newman
+start: 2. And this conviction of our
+end: Person of His Only-begotten Son.
+omit: ij6 Promising ... without Doing.
+title: Promising without doing
+locator: Sermon 13
+
+id: chrysostom-nt-mat-22
+uses: lesson:mat:22
+scripture: St Matthew 22:1-14
+source: chrysostom-matthew
+start: They have no occasion to be
+end: be but for a season.
+title: Render unto God the things that are God’s
+locator: Homily 69
+
+id: chrysostom-nt-mat-23
+uses: lesson:mat:23
+scripture: St Matthew 23:1-3
+source: chrysostom-matthew
+start: But here He is discoursing about
+end: transgression in a teacher's place.
+title: One is your Master, even Christ
+locator: Homily 72
+
+id: chrysostom-nt-mat-24
+uses: lesson:mat:24
+scripture: St Matthew 24:1, 2
+source: chrysostom-matthew
+start: 5. Dost thou not see at
+end: together, and ye would not!"
+title: Heaven and earth shall pass away, but My words shall not pass away
+locator: Homily 75
+
+id: chrysostom-nt-mat-25
+uses: lesson:mat:25 lesson:mat
+scripture: St Matthew 25:1-30
+source: chrysostom-matthew
+start: 2. Seest thou what great profit
+end: do not enjoy the same.
+title: Well done, thou good and faithful servant
+locator: Homily 78
+
+id: calvin-nt-mat-25
+uses: lesson:mat:25 lesson:mat
+tradition: traditional
+scripture: St Matthew 25
+source: calvin-harmony
+file: calcom32.txt
+start: 20. And he who had received five talents.
+end: some advantage to human society.
+title: Inasmuch as ye have done it unto one of the least
+locator: On St Matthew 25
+
+id: augustine-nt-mat-25
+uses: lesson:mat:25 lesson:mat
+tradition: anglo-catholic
+scripture: St Matthew 25:1
+source: augustine-sermons
+start: 10. For, lo, those "foolish virgins,
+end: even his good conscience trembleth.
+title: Well done, thou good and faithful servant (II)
+locator: Sermon 43
+
+id: chrysostom-nt-mat-26
+uses: lesson:mat:26
+scripture: St Matthew 26:6, 7
+source: chrysostom-matthew
+start: Why then dost thou mourn, being
+end: have most need of drink.
+title: Not as I will, but as Thou wilt
+locator: Homily 80
+
+id: calvin-nt-mat-26
+uses: lesson:mat:26
+tradition: traditional
+scripture: St Matthew 26
+source: calvin-harmony
+file: calcom33.txt
+start: But there are three mistakes against
+end: may be found to agree.
+title: Watch and pray, that ye enter not into temptation
+locator: On St Matthew 26
+
+id: chrysostom-nt-mat-26-a
+uses: lesson:mat:26
+tradition: anglo-catholic
+scripture: St Matthew 26:17, 18
+source: chrysostom-matthew
+start: Would ye that I show next,
+end: of a soul past feeling.
+title: Not as I will, but as Thou wilt (II)
+locator: Homily 81
+
+id: chrysostom-nt-mat-27
+uses: lesson:mat:27
+scripture: St Matthew 27:11, 12
+source: chrysostom-matthew
+start: Seest thou order reversed? For the
+end: entreaty that cannot be gainsaid.
+title: Truly this was the Son of God
+locator: Homily 86
+
+id: henry-nt-mat-28
+uses: lesson:mat:28 lesson:mat
+tradition: traditional
+scripture: St Matthew 28
+source: matthew-henry
+file: mhc5.txt
+start: II. The appearance of an angel
+end: an account of his resurrection.
+title: He is not here: for He is risen
+locator: On St Matthew 28
+
+id: chrysostom-nt-mat-28
+uses: lesson:mat:28 lesson:mat
+tradition: anglo-catholic
+scripture: St Matthew 28:11-14
+source: chrysostom-matthew
+start: Children, the Three, humble confession of,18,92;
+end: unsoundness, 523; arms of, 524.
+title: Lo, I am with you alway, even unto the end of the world
+locator: Homily 90
+
+id: wesley-nt-mrk-1
+uses: lesson:mrk:1 lesson:mrk
+tradition: traditional
+scripture: St Mark 1:15
+source: wesley
+start: 12. But let it be supposed,
+end: me my sins of omission!"
+title: Repent ye, and believe the Gospel
+locator: Sermon 14, The Repentance of Believers
+
+id: keble-nt-mrk-1
+uses: lesson:mrk:1 lesson:mrk
+tradition: anglo-catholic
+scripture: St Mark 1:27
+source: keble
+start: One clear and glorious warning of
+end: are to look for him.
+fix: wheréwith => wherewith
+fix: entered ¶ ¢ Joel ii. 28. into the => entered into the
+fix: child §. John => child S. John
+fix: she staid rr her => she stayed with her
+title: Our Lord’s power over the unseen world
+locator: Sermon 47, Fourth Sunday after Epiphany
+
+id: ambrose-nt-mrk-2
+uses: lesson:mrk:2 lesson:mrk
+scripture: St Mark 2:5-12
+source: ambrose-works
+start: 135. But they are unable to
+end: Godhead with the Father and the Son.
+title: The Son of Man hath power on earth to forgive sins
+locator: On the Holy Spirit, Book 3, Chapter 18
+
+id: augustine-nt-mrk-3
+uses: lesson:mrk:3
+scripture: St Mark 3:28-29
+source: augustine-sermons
+start: 24. Wherefore, neither must we imagine,
+end: God is come unto you."
+title: Whosoever shall do the will of God
+locator: Sermon 21
+
+id: henry-nt-mrk-4
+uses: lesson:mrk:4 lesson:mrk
+tradition: traditional
+scripture: St Mark 4
+source: matthew-henry
+file: mhc5.txt
+start: 21 And he said unto them, Is
+end: himself only, but others also.
+title: The seed growing secretly
+locator: On St Mark 4
+
+id: keble-nt-mrk-4
+uses: lesson:mrk:4
+tradition: anglo-catholic
+scripture: St Mark 4:37-41
+source: keble-advent
+start: B S. Mark iv. 39. perhaps
+end: with this visible world only.
+omit: ^ S. Luke viii. ... ^ n,. Ixxvii. 19.
+omit: ^ Job xxxviii. 11. ... sinful man, 0 Lord."
+fix: B S. Mark iv. 39. perhaps => Nowhere perhaps
+fix: *'^What => "What
+fix: "^stilleth => "stilleth
+fix: "^way => "way
+fix: "^Hitherto => "Hitherto
+fix: how near Jffe was => how near He was
+fix: they said^ as => they said, as
+fix: aweful tLin the => awful than the
+title: He stilled the waves of the sea
+locator: Fourth Sunday after Epiphany
+
+id: calvin-nt-mrk-5
+uses: lesson:mrk:5
+tradition: traditional
+scripture: St Mark 5
+source: calvin-harmony
+file: calcom31.txt
+start: 49. While he was still speaking,
+end: whatever as to her death.
+title: Tell them how great things the Lord hath done for thee
+locator: On St Mark 5
+
+id: keble-nt-mrk-5
+uses: lesson:mrk:5
+tradition: anglo-catholic
+scripture: St Mark 5:1-15
+source: keble-advent
+start: See here, what the Evil one
+end: darts of the Evil one."
+omit: « S. Mark v. ... P Is. lix. 10.
+fix: ?" ^'Art => ?" "Art
+fix: say, *^ What => say, "What
+fix: *^I beseech => "I beseech
+fix: ^^Come out => "Come out
+fix: ^ =>
+title: Deliverance from the bondage of the evil one
+locator: Fourth Sunday after Epiphany
+
+id: henry-nt-mrk-6
+uses: lesson:mrk:6
+tradition: traditional
+scripture: St Mark 6
+source: matthew-henry
+file: mhc5.txt
+start: 7 And he called unto him
+end: would cheerfully accommodate them with.
+title: A prophet is not without honour
+locator: On St Mark 6
+
+id: newman-nt-mrk-6
+uses: lesson:mrk:6
+tradition: anglo-catholic
+scripture: St Mark 6:18
+source: newman-2
+start: I notice this peculiarity of the
+end: His Church this high authority?
+title: Rebuking sin with faithfulness
+locator: Sermon 24, Rebuking Sin
+
+id: calvin-nt-mrk-7
+uses: lesson:mrk:7
+tradition: traditional
+scripture: St Mark 7
+source: calvin-harmony
+file: calcom32.txt
+start: 25. And she came and worshipped him.
+end: it with warmth and earnestness.
+title: Cleanse the heart from within
+locator: On St Mark 7
+
+id: williams-nt-mrk-7
+uses: lesson:mrk:7
+tradition: anglo-catholic
+scripture: St Mark 7:31-37
+source: williams-epistles
+file: sermonsonepistle02will_djvu.txt
+start: The Epistle, indeed, appointed for the
+end: come to the occasion itself.
+fix: w^hich => which
+fix: of power % => of power.
+title: The healing of the deaf and stammering
+locator: Vol. 2, Twelfth Sunday after Trinity
+
+id: augustine-nt-mrk-8
+uses: lesson:mrk:8 lesson:mrk
+scripture: St Mark 8:5
+source: augustine-sermons
+start: 6. For in truth, dearly Beloved,
+end: was naked now be clothed.
+title: Take up his cross, and follow Me
+locator: Sermon 45
+
+id: henry-nt-mrk-8
+uses: lesson:mrk:8 lesson:mrk
+tradition: traditional
+scripture: St Mark 8
+source: matthew-henry
+file: mhc5.txt
+start: 2. Peter opposed it; He took
+end: be folly in the end.
+title: Compassion on the multitude
+locator: On St Mark 8
+
+id: keble-nt-mrk-8
+uses: lesson:mrk:8 lesson:mrk
+tradition: anglo-catholic
+scripture: St Mark 8:2
+source: keble-trinity
+file: sermonsforchrist0011kebl_djvu.txt
+start: But thirdly, I said that our
+end: just enough for one day.
+fix: <A poor => A poor
+fix: _ But although => But although
+fix: of meal*. => of meal.
+fix: when the ¶ ¢1 Kings xvil. 12. same little => when the same little
+title: The pattern of our Lord’s bountifulness
+locator: Vol. 11, Sermon 16
+
+id: calvin-nt-mrk-9
+uses: lesson:mrk:9 lesson:mrk
+tradition: traditional
+scripture: St Mark 9
+source: calvin-harmony
+file: calcom31.txt
+start: Mark 9:50. Have salt in yourselves
+end: justly be ascribed to himself.
+title: If any man desire to be first, let him be servant of all
+locator: On St Mark 9
+
+id: keble-nt-mrk-9
+uses: lesson:mrk:9 lesson:mrk
+tradition: anglo-catholic
+scripture: St Mark 9:36-37
+source: keble-saints
+start: Which then-are the three sorts of
+end: knowing better whither they went.
+fix: then-are => then are
+fix: Tierafok He => Therefore He
+fix: youch-safed => vouchsafed
+fix: asin => as in
+fix: increas ing => increasing
+title: Receiving a little child in His Name
+locator: Sermons for Saints’ Days
+
+id: henry-nt-mrk-10
+uses: lesson:mrk:10 lesson:mrk
+tradition: traditional
+scripture: St Mark 10
+source: matthew-henry
+file: mhc5.txt
+start: Here is, I. Christ's prediction of
+end: can desire, Eph. iii. 20.
+title: The Son of Man came to give His life a ransom
+locator: On St Mark 10
+
+id: pusey-nt-mrk-10
+uses: lesson:mrk:10
+tradition: anglo-catholic
+scripture: St Mark 10:13-14
+source: pusey
+file: a605396203puseuoft_djvu.txt
+start: WE have been accustomed to allege
+end: services of York and Sarum.
+omit: c npia. d Apost. ... their act of charity.
+fix: use oneb which => use one which
+fix: infants0," => infants,"
+fix: was Yery God => was Very God
+title: Suffer the little children to come unto Me
+locator: Vol. 3, Sermon 13
+
+id: henry-nt-mrk-11
+uses: lesson:mrk:11
+tradition: traditional
+scripture: St Mark 11
+source: matthew-henry
+file: mhc5.txt
+start: II. His clearing the temple of
+end: into a den of thieves.
+title: My house shall be called a house of prayer
+locator: On St Mark 11
+
+id: pusey-nt-mrk-11
+uses: lesson:mrk:11
+tradition: anglo-catholic
+scripture: St Mark 11:25
+source: pusey-cathedral
+start: God willeth that we should (if
+end: God for ever and ever.
+omit: m Mai. iii. 10. ... is our soul's life.
+fix: herewith/' => herewith;'
+fix: "nhope => "hope
+fix: "° which => "which
+fix: own Eighteousness => own Righteousness
+fix: Thy Eedeemer => Thy Redeemer
+title: Forgiving from the heart when we pray
+locator: Sermon 19, Prayer
+
+id: henry-nt-mrk-12
+uses: lesson:mrk:12
+tradition: traditional
+scripture: St Mark 12
+source: matthew-henry
+file: mhc5.txt
+start: III. The scribe consented to what
+end: cavil, were afraid to ask.
+title: She of her want did cast in all that she had
+locator: On St Mark 12
+
+id: pusey-nt-mrk-12
+uses: lesson:mrk:12
+tradition: anglo-catholic
+scripture: St Mark 12:41-44
+source: pusey-cathedral
+start: This limit, the words had even
+end: back to the earth again.
+omit: b S. Luke ix. ... S. Pet. v. 1.
+omit: e 2 Cor. xii. ... 1 Kings xix. 4.
+fix: "cnot knowing => "not knowing
+fix: "eMy grace => "My grace
+fix: "flt is enough => "It is enough
+title: Earnest zeal and the offering of the heart
+locator: Sermon 18, Christian Zeal
+
+id: augustine-nt-mrk-13
+uses: lesson:mrk:13 lesson:mrk
+scripture: St Mark 13:32
+source: augustine-sermons
+start: 2. And how have we in
+end: in the world to come.
+title: Watch and pray, for ye know not when the time is
+locator: Sermon 47
+
+id: calvin-nt-mrk-13
+uses: lesson:mrk:13 lesson:mrk
+tradition: traditional
+scripture: St Mark 13
+source: calvin-harmony
+file: calcom33.txt
+start: Mark 13:11. Neither premeditate. This sentence,
+end: a liberty to commit crimes.
+title: What I say unto you I say unto all, Watch
+locator: On St Mark 13
+
+id: newman-nt-mrk-13
+uses: lesson:mrk:13 lesson:mrk
+tradition: anglo-catholic
+scripture: St Mark 13:33
+source: newman-4
+start: Love then is the motion within
+end: faith and the believing love.
+fix: Pavement^ => Pavement,
+fix: tlirone; => throne;
+fix: ex ternal => external
+title: Take ye heed, watch and pray
+locator: Sermon 22, Watching
+
+id: henry-nt-mrk-14
+uses: lesson:mrk:14
+tradition: traditional
+scripture: St Mark 14
+source: matthew-henry
+file: mhc5.txt
+start: VI. He addressed himself to God
+end: we are entering into temptation.
+title: The spirit truly is ready, but the flesh is weak
+locator: On St Mark 14
+
+id: newman-nt-mrk-14
+uses: lesson:mrk:14
+tradition: anglo-catholic
+scripture: St Mark 14:31
+source: newman
+start: In like manner, whenever we fall
+end: expression to the Christian character.
+omit: for ... so doing.
+omit: 1 Prov. xxx. 7, ... 2 Tim. iv. 6—8.
+fix: for me/' => for me;'
+fix: the Lord/' => the Lord;'
+fix: Lord Jesus/' => Lord Jesus;'
+fix: G od *; => God;
+title: Steadfast obedience above passing emotion
+locator: Sermon 14, Religious Emotion
+
+id: calvin-nt-mrk-15
+uses: lesson:mrk:15
+tradition: traditional
+scripture: St Mark 15
+source: calvin-harmony
+file: calcom33.txt
+start: Matthew 27:50. Jesus having again cried
+end: frail hovel of our flesh.
+title: Crucified for our salvation
+locator: On St Mark 15
+
+id: williams-nt-mrk-15
+uses: lesson:mrk:15
+tradition: anglo-catholic
+scripture: St Mark 15:1-39
+source: williams-epistles
+file: sermonsonepistle01will_djvu.txt
+start: And again, St. Peter describes as
+end: the crown of their endurance.
+fix: I Tcnoio that => I know that
+fix: not he ashamed => not be ashamed
+fix: ivho is he => who is he
+fix: shall ivax old => shall wax old
+title: Behold the Man of Sorrows
+locator: Vol. 1, Sermon 29, Tuesday before Easter
+
+id: henry-nt-mrk-16
+uses: lesson:mrk:16 lesson:mrk
+tradition: traditional
+scripture: St Mark 16
+source: matthew-henry
+file: mhc5.txt
+start: II. The commission which he gave
+end: or profaneness of their parents."
+title: The Lord working with them
+locator: On St Mark 16
+
+id: pusey-nt-mrk-16
+uses: lesson:mrk:16 lesson:mrk
+tradition: anglo-catholic
+scripture: St Mark 16:9
+source: pusey
+file: a605396201puseuoft_djvu.txt
+start: Is EASTER-TIDE then, too, a Festival
+end: "seven devils dwelt f; "
+fix: penitents? "Well might => penitents? Well might
+fix: by the Cross ¶ a Is. liii. 6. b Ib. i. 3. of Christ; => by the Cross of Christ;
+fix: Eedeemer => Redeemer
+fix: Be-deemer => Redeemer
+fix: overshadowed6," => overshadowed,"
+title: Our risen Lord’s love for penitents
+locator: Vol. 1, Sermon 17, Easter
+
+id: augustine-nt-luk-1
+uses: lesson:luk:1 lesson:luk
+scripture: St Luke 1:1-4
+source: augustine-sermons
+start: 8. Now upon this thus faithfully
+end: Ghost of the Virgin Mary.
+title: The Dayspring from on high hath visited us
+locator: Sermon 1
+
+id: henry-nt-luk-1
+uses: lesson:luk:1 lesson:luk
+tradition: traditional
+scripture: St Luke 1
+source: matthew-henry
+file: mhc5.txt
+start: 26 And in the sixth month
+end: being born of a virgin.
+title: My soul doth magnify the Lord
+locator: On St Luke 1
+
+id: neale-nt-luk-1
+uses: lesson:luk:1 lesson:luk
+tradition: anglo-catholic
+scripture: St Luke 1:43
+source: neale-sermons
+start: Whence indeed? And whence is it
+end: and glory for ever. Amen.
+fix: " Behold the Man \" — => "Behold the Man"—
+title: Whence is this to me, that the mother of my Lord should come?
+locator: Sermon 8, The Visitation
+
+id: leo-nt-luk-2
+uses: lesson:luk:2 lesson:luk
+scripture: St Luke 2:1-14
+source: leo
+start: The Divine goodness, dearly beloved, has
+end: because no one is heavenly.
+title: Glory to God in the highest, and on earth peace
+locator: Sermon 24, On the Nativity IV
+
+id: henry-nt-luk-2
+uses: lesson:luk:2 lesson:luk
+tradition: traditional
+scripture: St Luke 2
+source: matthew-henry
+file: mhc5.txt
+start: 25 And, behold, there was a
+end: a son a bigoted Pharisee.
+title: Mine eyes have seen Thy salvation
+locator: On St Luke 2
+
+id: keble-nt-luk-2
+uses: lesson:luk:2 lesson:luk
+tradition: anglo-catholic
+scripture: St Luke 2:14
+source: keble-advent
+start: By and by the same hymn
+end: on itself what sin deserved.
+fix: in the highest V^ => in the highest.
+fix: "*the eternal => "the eternal
+fix: for the first ¶ »Eph. iii. 11. time since => for the first time since
+title: The angels’ Christmas hymn of peace
+locator: Sermon 9, Christmas Day
+
+id: calvin-nt-luk-3
+uses: lesson:luk:3
+tradition: traditional
+scripture: St Luke 3
+source: calvin-harmony
+file: calcom31.txt
+start: Though we are like dead men,
+end: from the baptism of Christ.
+title: Bring forth fruits worthy of repentance
+locator: On St Luke 3
+
+id: gregory-great-nt-luk-3
+uses: lesson:luk:3
+tradition: anglo-catholic
+scripture: St Luke 3:1-6
+source: hubert
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: Homilies on the Gospels
+start: IV. When the multitude saw the
+end: heart of the proud man.
+fix: holi ness => holiness
+fix: njoiceth => rejoiceth
+fix: recog nised Wlio => recognised Who
+title: Every valley shall be filled
+locator: Homily 20 on the Gospels
+
+id: henry-nt-luk-4
+uses: lesson:luk:4
+tradition: traditional
+scripture: St Luke 4
+source: matthew-henry
+file: mhc5.txt
+start: 2. He then quitted the field:
+end: he began his ministry there.
+title: Full of the Holy Ghost in temptation
+locator: On St Luke 4
+
+id: pusey-nt-luk-4
+uses: lesson:luk:4
+tradition: anglo-catholic
+scripture: St Luke 4:1-2
+source: pusey
+file: a605396202puseuoft_djvu.txt
+start: OUR Blessed Lord endured temptation, as
+end: " Who hesitates, is lost."
+title: Victory over the besetting sin
+locator: Vol. 2, Sermon 9
+
+id: calvin-nt-luk-5
+uses: lesson:luk:5
+tradition: traditional
+scripture: St Luke 5
+source: calvin-harmony
+file: calcom31.txt
+start: 1. And it happened, while he
+end: is of far greater importance.
+title: They forsook all, and followed Him
+locator: On St Luke 5
+
+id: williams-nt-luk-5
+uses: lesson:luk:5
+tradition: anglo-catholic
+scripture: St Luke 5:1-11
+source: williams-epistles
+file: sermonsonepistle02will_djvu.txt
+start: What more beautiful and interesting lesson
+end: it to the eternal shore!
+fix: godly quietness % => godly quietness.
+fix: Presence •? => Presence?
+fix: Is'or => Nor
+fix: serve Hiir. with => serve Him with
+fix: % => .
+title: Launch out into the deep
+locator: Vol. 2, Fifth Sunday after Trinity
+
+id: henry-nt-luk-6
+uses: lesson:luk:6
+tradition: traditional
+scripture: St Luke 6
+source: matthew-henry
+file: mhc5.txt
+start: 1. The heart is the tree,
+end: prayer shall be an abomination.
+title: Give, and it shall be given unto you
+locator: On St Luke 6
+
+id: newman-nt-luk-6
+uses: lesson:luk:6
+tradition: anglo-catholic
+scripture: St Luke 6:24
+source: newman-2
+start: Let us then see what the
+end: than the possession of it.
+fix: kingdom of God"i => kingdom of God."
+fix: trusting than ¶ 1 Luke xvi. 25; xviii. 24, 25. makes => trusting than makes
+fix: receivedst iky good => receivedst thy good
+fix: according^ to => according to
+title: The danger of riches
+locator: Sermon 28, The Danger of Riches
+
+id: augustine-nt-luk-7
+uses: lesson:luk:7
+scripture: St Luke 7:2
+source: augustine-sermons
+start: 2. The widowed mother rejoiced at
+end: learn also something from them.
+title: Her sins, which are many, are forgiven; for she loved much
+locator: Sermon 48
+
+id: calvin-nt-luk-8
+uses: lesson:luk:8
+tradition: traditional
+scripture: St Luke 8
+source: calvin-harmony
+file: calcom31.txt
+start: 28. Do you believe that I
+end: on the wicked after long-suffering.
+title: The seed is the word of God
+locator: On St Luke 8
+
+id: neale-nt-luk-8
+uses: lesson:luk:8
+tradition: anglo-catholic
+scripture: St Luke 8:5
+source: neale-sermons
+start: Three-fourths of the seed, then, was
+end: did God's work most faithfully?
+fix: and /should be => and I should be
+fix: the parahle teaches => the parable teaches
+title: A sower went out to sow his seed
+locator: Sermon 13, On the Parable of the Sower
+
+id: augustine-nt-luk-9
+uses: lesson:luk:9
+scripture: St Luke 9:57
+source: augustine-sermons
+start: 3. See now how another disciple
+end: us turn to the Lord."
+title: No man having put his hand to the plough
+locator: Sermon 50
+
+id: wesley-nt-luk-9
+uses: lesson:luk:9 lesson:luk
+tradition: traditional
+scripture: St Luke 9:23
+source: wesley
+start: 5. But this man did receive
+end: of God in Christ Jesus.
+title: Deny himself, and take up his cross daily
+locator: Sermon 48, Self-Denial
+
+id: augustine-nt-luk-10
+uses: lesson:luk:10 lesson:luk
+scripture: St Luke 10:2
+source: augustine-sermons
+start: 9. But there is another more
+end: my salvation through your prayer."
+title: Mary hath chosen that good part
+locator: Sermon 51
+
+id: augustine-nt-luk-10-a
+uses: lesson:luk:10 lesson:luk
+scripture: St Luke 10:16
+source: augustine-sermons
+start: 1. What our Lord Jesus Crist
+end: Master, he died most ill.
+title: Rejoice, because your names are written in heaven
+locator: Sermon 52
+
+id: taylor-nt-luk-11
+uses: lesson:luk:11 lesson:luk
+scripture: St Luke 11:1-13
+source: taylor
+start: 2. We may lawfully pray to
+end: we are not yet assured.
+title: The rule and exercise of prayer
+locator: Chapter 4, Section 7, Of Prayer
+
+id: augustine-nt-luk-12
+uses: lesson:luk:12 lesson:luk
+scripture: St Luke 12:15
+source: augustine-sermons
+start: 6. "And God," who doth not
+end: and who do them not!
+title: Let your loins be girded about, and your lights burning
+locator: Sermon 57
+
+id: augustine-nt-luk-12-a
+uses: lesson:luk:12 lesson:luk
+scripture: St Luke 12:35
+source: augustine-sermons
+start: 2. Therefore He would that "our
+end: that do I seek also.
+title: Fear not, little flock
+locator: Sermon 58
+
+id: augustine-nt-luk-13
+uses: lesson:luk:13
+scripture: St Luke 13:6
+source: augustine-sermons
+start: 2. What is that "woman who
+end: the quick and the dead.
+title: Strive to enter in at the strait gate
+locator: Sermon 60
+
+id: augustine-nt-luk-14
+uses: lesson:luk:14
+scripture: St Luke 14:16
+source: augustine-sermons
+start: 4. By such an impediment was
+end: the wound of thy doubting."
+title: Count the cost of discipleship
+locator: Sermon 62
+
+id: ryle-nt-luk-14
+uses: lesson:luk:14 lesson:luk
+tradition: traditional
+scripture: St Luke 14:28
+source: ryle-holiness
+start: These are solemn and painful truths.
+end: time to "count the cost."
+title: Counting the cost of discipleship
+locator: Chapter 5, The Cost
+
+id: newman-nt-luk-14
+uses: lesson:luk:14 lesson:luk
+tradition: anglo-catholic
+scripture: St Luke 14:23
+source: newman-4
+start: 1. In the first place, consider
+end: to take, use, and improve.
+fix: in ducements => inducements
+title: The feast of the Gospel
+locator: Sermon 17, The Gospel Feast
+
+id: henry-nt-luk-15
+uses: lesson:luk:15 lesson:luk
+tradition: traditional
+scripture: St Luke 15
+source: matthew-henry
+file: mhc5.txt
+start: 3. The explication of these two
+end: others most grateful to Heaven.
+title: He was dead, and is alive again
+locator: On St Luke 15
+
+id: keble-nt-luk-15
+uses: lesson:luk:15 lesson:luk
+tradition: anglo-catholic
+scripture: St Luke 15:17-18
+source: keble-lent
+start: For so it is, that while
+end: and dreary banishment in sin.
+fix: ‘* From => “From
+fix: His Kye ¶ pursues => His Eye pursues
+title: When he came to himself
+locator: Sermon 44, The Prodigal Son
+
+id: augustine-nt-luk-16
+uses: lesson:luk:16
+scripture: St Luke 16:9
+source: augustine-sermons
+start: 3. But if ye have done
+end: they would give thee security.
+title: He that is faithful in that which is least
+locator: Sermon 63
+
+id: augustine-nt-luk-17
+uses: lesson:luk:17
+scripture: St Luke 17:3
+source: augustine-sermons
+start: 2. Whosoever then thou art that
+end: corrupts this heart of ours.
+title: The kingdom of God is within you
+locator: Sermon 64
+
+id: augustine-nt-luk-18
+uses: lesson:luk:18 lesson:luk
+scripture: St Luke 18:1
+source: augustine-sermons
+start: 2. But inasmuch as faith belongs
+end: blamed who give thanks proudly?
+title: Men ought always to pray, and not to faint
+locator: Sermon 65
+
+id: calvin-nt-luk-19
+uses: lesson:luk:19
+tradition: traditional
+scripture: St Luke 19
+source: calvin-harmony
+file: calcom32.txt
+start: Luke 19:11. While they were hearing
+end: may learn to endure delay.
+title: This day is salvation come to this house
+locator: On St Luke 19
+
+id: williams-nt-luk-19
+uses: lesson:luk:19
+tradition: anglo-catholic
+scripture: St Luke 19:41-47
+source: williams-epistles
+file: sermonsonepistle02will_djvu.txt
+start: And when He was come near,
+end: the time of thy visitation."
+fix: for ever."^ => for ever."
+fix: tliine enemies => thine enemies
+fix: andkeep thee => and keep thee
+fix: xcithin thee => within thee
+fix: thou hnewest not => thou knewest not
+fix: hadst knoicn in => hadst known in
+fix: " Xow is the axe => "Now is the axe
+title: The things which belong unto thy peace
+locator: Vol. 2, Tenth Sunday after Trinity
+
+id: henry-nt-luk-20
+uses: lesson:luk:20
+tradition: traditional
+scripture: St Luke 20
+source: matthew-henry
+file: mhc5.txt
+start: II. We have them here struck
+end: dissembled piety is double iniquity.
+title: The head of the corner
+locator: On St Luke 20
+
+id: newman-nt-luk-20
+uses: lesson:luk:20 lesson:luk
+tradition: anglo-catholic
+scripture: St Luke 20:37-38
+source: newman
+start: When God called Himself the God
+end: and attributes, will never die.
+title: All live unto Him
+locator: Sermon 21, The Resurrection of the Body
+
+id: calvin-nt-luk-21
+uses: lesson:luk:21
+tradition: traditional
+scripture: St Luke 21
+source: calvin-harmony
+file: calcom33.txt
+start: 26. Lo, he is in the
+end: their allegiance to a robber.
+title: Watch ye therefore, and pray always
+locator: On St Luke 21
+
+id: williams-nt-luk-21
+uses: lesson:luk:21
+tradition: anglo-catholic
+scripture: St Luke 21:25-33
+source: williams-epistles
+file: sermonsonepistle01will_djvu.txt
+start: And there shall he signs, says
+end: us to interpret the writing.
+fix: And there shall he signs => And there shall be signs
+fix: ivith perplexity => with perplexity
+fix: the loa/oes roaring => the waves roaring
+fix: Great Day % => Great Day.
+fix: literally *? => literally?
+fix: Eighteous-ness. => Righteousness,
+fix: let fiill from => let fall from
+fix: sight ftir greater => sight far greater
+fix: but wlien it => but when it
+title: Lift up your heads, for your redemption draweth nigh
+locator: Vol. 1, Second Sunday in Advent
+
+id: henry-nt-luk-22
+uses: lesson:luk:22
+tradition: traditional
+scripture: St Luke 22
+source: matthew-henry
+file: mhc5.txt
+start: 2. The shedding of Christ's blood,
+end: and to the present purpose.
+title: This do in remembrance of Me
+locator: On St Luke 22
+
+id: keble-nt-luk-22
+uses: lesson:luk:22
+tradition: anglo-catholic
+scripture: St Luke 22:45-46
+source: keble-holyweek
+start: But we must consider, first, that
+end: more diligent watching and prayer.
+title: Christ’s cure for spiritual languor
+locator: Sermon 5, Palm Sunday
+
+id: calvin-nt-luk-23
+uses: lesson:luk:23
+tradition: traditional
+scripture: St Luke 23
+source: calvin-harmony
+file: calcom33.txt
+start: 27. Then the soldiers of the governor.
+end: we derive eminence and renown.
+title: Father, into Thy hands I commend My spirit
+locator: On St Luke 23
+
+id: williams-nt-luk-23
+uses: lesson:luk:23
+tradition: anglo-catholic
+scripture: St Luke 23:1-49
+source: williams-epistles
+file: sermonsonepistle01will_djvu.txt
+start: Another circumstance recorded by St. Luke
+end: sceptre of this our King!
+fix: peoplz, => people,
+fix: lohich also => which also
+fix: tueep not => weep not
+fix: but lueep for => but weep for
+fix: Trom this => From this
+fix: re-memtrance => remembrance
+fix: should Qiot he judged => should not be judged
+fix: in sufl:ering => in suffering
+fix: ^vithin us => within us
+title: The memorial of the great Sacrifice
+locator: Vol. 1, Thursday before Easter
+
+id: leo-nt-luk-24
+uses: lesson:luk:24 lesson:luk
+scripture: St Luke 24:1-9
+source: leo
+start: Accordingly, since the Apostle says, "the
+end: already possess what we believe.
+title: Partakers in Christ’s resurrection life
+locator: Sermon 71, On the Lord’s Resurrection I
+
+id: pusey-nt-luk-24
+uses: lesson:luk:24 lesson:luk
+tradition: anglo-catholic
+scripture: St Luke 24:28-29
+source: pusey
+file: a605396201puseuoft_djvu.txt
+start: And this, to the disciples of
+end: mention some parts of it.
+title: Abide with us, for it is toward evening
+locator: Vol. 1, Sermon 18, Easter
+
+id: chrysostom-nt-jhn-1
+uses: lesson:jhn:1 lesson:jhn
+scripture: St John 1:1
+source: chrysostom-john
+start: For this house is a spiritual
+end: glory world without end. Amen.
+title: In the beginning was the Word
+locator: Homily 2
+
+id: calvin-nt-jhn-1
+uses: lesson:jhn:1 lesson:jhn
+tradition: traditional
+scripture: St John 1
+source: calvin-nt
+file: calcom34.txt
+start: And we beheld his glory. for
+end: while Christ was lying low.
+title: Behold the Lamb of God
+locator: On St John 1
+
+id: newman-nt-jhn-1
+uses: lesson:jhn:1 lesson:jhn
+tradition: anglo-catholic
+scripture: St John 1:14
+source: newman-2
+start: He, indeed, when man fell, might
+end: — and dwelt among us."
+omit: 1 John ... iii. 6.
+title: The Word was made flesh
+locator: Sermon 3, The Incarnation
+
+id: augustine-nt-jhn-2
+uses: lesson:jhn:2
+scripture: St John 2:1-4
+source: augustine-john
+start: 11. Nevertheless, being deceived, they deceive
+end: burden those who are fastidious.
+title: Whatsoever He saith unto you, do it
+locator: Tractate 8
+
+id: chrysostom-nt-jhn-3
+uses: lesson:jhn:3 lesson:jhn
+scripture: St John 3:5
+source: chrysostom-john
+start: Let us now attend to the
+end: transcending reason, easily take place.
+title: God so loved the world
+locator: Homily 25
+
+id: calvin-nt-jhn-3
+uses: lesson:jhn:3 lesson:jhn
+tradition: traditional
+scripture: St John 3
+source: calvin-nt
+file: calcom34.txt
+start: Unless a man be born again.
+end: stand amazed at small matters.
+title: Except a man be born again
+locator: On St John 3
+
+id: augustine-nt-jhn-3
+uses: lesson:jhn:3 lesson:jhn
+tradition: anglo-catholic
+scripture: St John 3:22-29
+source: augustine-john
+start: 13. What shall I say, then,
+end: because of the Bridegroom's voice."
+title: God so loved the world (II)
+locator: Tractate 13
+
+id: augustine-nt-jhn-4
+uses: lesson:jhn:4
+scripture: St John 4:1-42
+source: augustine-john
+start: 26. "The hour cometh, and now
+end: city, and came to Him."
+title: A well of water springing up into everlasting life
+locator: Tractate 15
+
+id: henry-nt-jhn-5
+uses: lesson:jhn:5
+tradition: traditional
+scripture: St John 5
+source: matthew-henry
+file: mhc5.txt
+start: First, By the Father's wisdom: I
+end: shall ye believe my words?
+title: The Son quickeneth whom He will
+locator: On St John 5
+
+id: newman-nt-jhn-5
+uses: lesson:jhn:5
+tradition: anglo-catholic
+scripture: St John 5:2-3
+source: newman
+start: Nor let it seem as if
+end: part of the whole Bible.
+fix: be atfected => be affected
+title: Scripture a record of human sorrow
+locator: Sermon 25
+
+id: augustine-nt-jhn-6
+uses: lesson:jhn:6 lesson:jhn
+scripture: St John 6:1-14
+source: augustine-john
+start: 5. To run over it briefly:
+end: the pith of the barley.
+title: I am the Bread of Life
+locator: Tractate 24
+
+id: calvin-nt-jhn-6
+uses: lesson:jhn:6 lesson:jhn
+tradition: traditional
+scripture: St John 6
+source: calvin-nt
+file: calcom34.txt
+start: 51. I am the living bread.
+end: concealment, or at a distance.
+title: Lord, to whom shall we go? Thou hast the words of eternal life
+locator: On St John 6
+
+id: chrysostom-nt-jhn-6
+uses: lesson:jhn:6 lesson:jhn
+tradition: anglo-catholic
+scripture: St John 6:16-18
+source: chrysostom-john
+start: The Jews under the guidance of
+end: and world without end. Amen.
+title: I am the Bread of Life (II)
+locator: Homily 43
+
+id: chrysostom-nt-jhn-7
+uses: lesson:jhn:7
+scripture: St John 7:1, 2
+source: chrysostom-john
+start: As though He had said, "Though ye
+end: the sufferings of their Master.
+title: Never man spake like this Man
+locator: Homily 48
+
+id: ryle-nt-jhn-7
+uses: lesson:jhn:7 lesson:jhn
+tradition: traditional
+scripture: St John 7:37
+source: ryle-holiness
+start: But who is there among the
+end: rest, relief, comfort, and hope.
+title: If any man thirst, let him come unto Me, and drink
+locator: Chapter 17, Thirst Relieved
+
+id: augustine-nt-jhn-7
+uses: lesson:jhn:7
+tradition: anglo-catholic
+scripture: St John 7:14-18
+source: augustine-john
+start: 1. What follows of the Gospel
+end: Thou art is of another?
+title: If any man thirst, let him come unto Me, and drink (II)
+locator: Tractate 29
+
+id: augustine-nt-jhn-8
+uses: lesson:jhn:8
+scripture: St John 8:12
+source: augustine-john
+start: 1. What we have just heard
+end: givest to be in health.
+title: I am the Light of the world
+locator: Tractate 34
+
+id: chrysostom-nt-jhn-9
+uses: lesson:jhn:9
+scripture: St John 9:1, 2
+source: chrysostom-john
+start: But when He said, "That the
+end: which our body is composed.
+title: Whereas I was blind, now I see
+locator: Homily 56
+
+id: augustine-nt-jhn-10
+uses: lesson:jhn:10 lesson:jhn
+scripture: St John 10:1-10
+source: augustine-john
+start: 6. Thus far, however, the Lord
+end: attained, let us walk therein."
+title: I am the Good Shepherd
+locator: Tractate 45
+
+id: chrysostom-nt-jhn-11
+uses: lesson:jhn:11
+scripture: St John 11:1, 2
+source: chrysostom-john
+start: As though they spoke of some
+end: wise as well as loving.
+title: I am the Resurrection, and the Life
+locator: Homily 62
+
+id: calvin-nt-jhn-11
+uses: lesson:jhn:11
+tradition: traditional
+scripture: St John 11
+source: calvin-nt
+file: calcom34.txt
+start: 27. Yes, Lord. To prove that
+end: little good by their consolations.
+title: If thou wouldest believe, thou shouldest see the glory of God
+locator: On St John 11
+
+id: augustine-nt-jhn-11
+uses: lesson:jhn:11
+tradition: anglo-catholic
+scripture: St John 11:55-57
+source: augustine-john
+start: 12. But what follows? "For the
+end: as a subject of doubt.
+title: I am the Resurrection, and the Life (II)
+locator: Tractate 50
+
+id: augustine-nt-jhn-12
+uses: lesson:jhn:12
+scripture: St John 12:12-26
+source: augustine-john
+start: 3. But when it is said,
+end: to recognize its Master's crib.
+title: Except a corn of wheat fall into the ground and die
+locator: Tractate 51
+
+id: chrysostom-nt-jhn-13
+uses: lesson:jhn:13
+scripture: St John 13:1
+source: chrysostom-john
+start: "Before the feast of the Passover,"
+end: thither, trampling down all pride.
+title: Having loved His own, He loved them unto the end
+locator: Homily 70
+
+id: augustine-nt-jhn-14
+uses: lesson:jhn:14 lesson:jhn
+scripture: St John 14:1-3
+source: augustine-john
+start: 3. Every Christian heart, therefore, must
+end: at a more suitable opportunity.
+title: I am the Way, the Truth, and the Life
+locator: Tractate 67
+
+id: henry-nt-jhn-14
+uses: lesson:jhn:14 lesson:jhn
+tradition: traditional
+scripture: St John 14
+source: matthew-henry
+file: mhc5.txt
+start: 1. In what way they were
+end: in the successes of it.
+title: Peace I leave with you, My peace I give unto you
+locator: On St John 14
+
+id: chrysostom-nt-jhn-14
+uses: lesson:jhn:14 lesson:jhn
+tradition: anglo-catholic
+scripture: St John 14:15-17
+source: chrysostom-john
+start: It is not enough merely to
+end: the Father's which sent Me."
+title: I am the Way, the Truth, and the Life (II)
+locator: Homily 75
+
+id: chrysostom-nt-jhn-15
+uses: lesson:jhn:15 lesson:jhn
+scripture: St John 15:11, 12
+source: chrysostom-john
+start: "Now if your fruit remain, much
+end: Me, hateth My Father also."
+title: Abide in Me, and I in you
+locator: Homily 77
+
+id: augustine-nt-jhn-16
+uses: lesson:jhn:16
+scripture: St John 16:1-4
+source: augustine-john
+start: 3. Finally, to what He had
+end: be in reference to them.
+title: Be of good cheer; I have overcome the world
+locator: Tractate 93
+
+id: henry-nt-jhn-17
+uses: lesson:jhn:17 lesson:jhn
+tradition: traditional
+scripture: St John 17
+source: matthew-henry
+file: mhc5.txt
+start: 2. He pleads that he was
+end: world would hate and persecute.
+title: That they all may be one
+locator: On St John 17
+
+id: augustine-nt-jhn-17
+uses: lesson:jhn:17 lesson:jhn
+tradition: anglo-catholic
+scripture: St John 17:1-5
+source: augustine-john
+start: 3. "And this," He adds, "is
+end: things that are to be."
+title: Sanctify them through Thy truth
+locator: Tractate 105
+
+id: augustine-nt-jhn-18
+uses: lesson:jhn:18
+scripture: St John 18:1-12
+source: augustine-john
+start: 1. When the grand and lengthened
+end: the good and the evil.
+title: My kingdom is not of this world
+locator: Tractate 112
+
+id: chrysostom-nt-jhn-19
+uses: lesson:jhn:19
+scripture: St John 19:16-18
+source: chrysostom-john
+start: "And He came to the place
+end: the thieves had no titles.
+title: It is finished
+locator: Homily 85
+
+id: henry-nt-jhn-20
+uses: lesson:jhn:20 lesson:jhn
+tradition: traditional
+scripture: St John 20
+source: matthew-henry
+file: mhc5.txt
+start: 3. She found the stone taken
+end: repentance, why should not we?
+title: My Lord and my God
+locator: On St John 20
+
+id: pusey-nt-jhn-20
+uses: lesson:jhn:20 lesson:jhn
+tradition: anglo-catholic
+scripture: St John 20:21
+source: pusey-cathedral
+start: How then may we know, my
+end: of God, he had blessed.
+fix: delusion. * I have => delusion. "I have
+fix: speak." UnHis heart => speak." His heart
+fix: counsel ° to seduce => counsel to seduce
+title: True peace and false peace
+locator: Sermon 31
+
+id: chrysostom-nt-jhn-21
+uses: lesson:jhn:21
+scripture: St John 21:15
+source: chrysostom-john
+start: Most prominent in this latter class
+end: written by the same author.
+title: Simon, son of Jonas, lovest thou Me?
+locator: Homily 88
+
+id: chrysostom-nt-act-1
+uses: lesson:act:1 lesson:act
+scripture: Acts 1:4-8
+source: chrysostom-acts-romans
+start: But why did the Holy Ghost
+end: time for judgment and examination.
+title: Wait for the promise of the Father
+locator: Homily 1 on Acts
+
+id: chrysostom-nt-act-2
+uses: lesson:act:2 lesson:act
+scripture: Acts 2:1, 2
+source: chrysostom-acts-romans
+start: Was it upon the twelve that
+end: are full of new wine!"
+title: They were all filled with the Holy Ghost
+locator: Homily 4 on Acts
+
+id: henry-nt-act-2
+uses: lesson:act:2 lesson:act
+tradition: traditional
+scripture: Acts 2
+source: matthew-henry
+file: mhc6.txt
+start: We have seen the wonderful effect
+end: souls as for their own.
+title: They continued stedfastly in the apostles’ doctrine and fellowship
+locator: On Acts 2
+
+id: chrysostom-nt-act-2-a
+uses: lesson:act:2 lesson:act
+tradition: anglo-catholic
+scripture: Acts 2:14
+source: chrysostom-acts-romans
+start: Now if in worldly matters, amusements
+end: ever, world without end. Amen.
+title: They were all filled with the Holy Ghost (II)
+locator: Homily 5 on Acts
+
+id: chrysostom-nt-act-3
+uses: lesson:act:3
+scripture: Acts 3:1
+source: chrysostom-acts-romans
+start: And in the former instance, it
+end: more set to work zealously.
+title: In the Name of Jesus Christ of Nazareth rise up and walk
+locator: Homily 8 on Acts
+
+id: chrysostom-nt-act-4
+uses: lesson:act:4 lesson:act
+scripture: Acts 4:1
+source: chrysostom-acts-romans
+start: Already these as martyrs have borne
+end: we incur even worse ridicule.
+title: Neither is there salvation in any other
+locator: Homily 10 on Acts
+
+id: calvin-nt-act-4
+uses: lesson:act:4 lesson:act
+tradition: traditional
+scripture: Acts 4
+source: calvin-nt
+file: calcom36.txt
+start: And surely where faith beareth the
+end: he passed all the rest.
+title: Of one heart and of one soul
+locator: On Acts 4
+
+id: pusey-nt-act-4
+uses: lesson:act:4 lesson:act
+tradition: anglo-catholic
+scripture: Acts 4:36-37
+source: pusey
+file: a605396203puseuoft_djvu.txt
+start: BLESSED saint! who thus at the
+end: called to be Apostles.; as,
+omit: a Phil. ... ii. 13.
+fix: had an ¶ Apostolic reward => had an Apostolic reward
+fix: Apostles.; as, => Apostles.
+fix: Scripture saithb, => Scripture saith,
+fix: "cthey chose => "they chose
+title: Christian kindliness and charity
+locator: Vol. 3, Sermon 16
+
+id: chrysostom-nt-act-5
+uses: lesson:act:5
+scripture: Acts 5:17, 18
+source: chrysostom-acts-romans
+start: But it is necessary now to
+end: any one have persuaded them?
+title: We ought to obey God rather than men
+locator: Homily 13 on Acts
+
+id: chrysostom-nt-act-6
+uses: lesson:act:6
+scripture: Acts 6:8
+source: chrysostom-acts-romans
+start: For how can it but be
+end: ever, and world without end.
+title: We will give ourselves continually to prayer and the ministry of the word
+locator: Homily 15 on Acts
+
+id: chrysostom-nt-act-7
+uses: lesson:act:7 lesson:act
+scripture: Acts 7:6, 7
+source: chrysostom-acts-romans
+start: Ah me! for one may well
+end: and ever, world without end.
+title: Lord Jesus, receive my spirit
+locator: Homily 16 on Acts
+
+id: henry-nt-act-7
+uses: lesson:act:7 lesson:act
+tradition: traditional
+scripture: Acts 7
+source: matthew-henry
+file: mhc6.txt
+start: Stephen was going on in his
+end: called victorious grace than irresistible.
+title: Behold, I see the heavens opened
+locator: On Acts 7
+
+id: chrysostom-nt-act-7-a
+uses: lesson:act:7 lesson:act
+tradition: anglo-catholic
+scripture: Acts 7:35
+source: chrysostom-acts-romans
+start: See in what way gentleness is
+end: evermore, world without end. Amen.
+title: Lord Jesus, receive my spirit (II)
+locator: Homily 17 on Acts
+
+id: chrysostom-nt-act-8
+uses: lesson:act:8
+scripture: Acts 8:26, 27
+source: chrysostom-acts-romans
+start: "And the Angel of the Lord spake
+end: not have been (so) delighted.
+title: They that were scattered abroad went everywhere preaching the word
+locator: Homily 19 on Acts
+
+id: henry-nt-act-8
+uses: lesson:act:8
+tradition: traditional
+scripture: Acts 8
+source: matthew-henry
+file: mhc6.txt
+start: 26 And the angel of the
+end: whom he was to meet.
+title: Understandest thou what thou readest?
+locator: On Acts 8
+
+id: chrysostom-nt-act-8-a
+uses: lesson:act:8
+tradition: anglo-catholic
+scripture: Acts 8:26, 27
+source: chrysostom-acts-romans
+start: But, as I said, for the
+end: everything rather than the Bible.
+title: They that were scattered abroad went everywhere preaching the word (II)
+locator: Homily 19 on Acts
+
+id: chrysostom-nt-act-9
+uses: lesson:act:9
+scripture: Acts 9:10, 12
+source: chrysostom-acts-romans
+start: What may be the reason that He
+end: laid his hands upon him.
+title: Lord, what wilt Thou have me to do?
+locator: Homily 20 on Acts
+
+id: henry-nt-act-10
+uses: lesson:act:10 lesson:act
+tradition: traditional
+scripture: Acts 10
+source: matthew-henry
+file: mhc6.txt
+start: 2. He never did, nor ever
+end: on which they may build.
+title: To Him give all the prophets witness
+locator: On Acts 10
+
+id: newman-nt-act-10
+uses: lesson:act:10 lesson:act
+tradition: anglo-catholic
+scripture: Acts 10:40-41
+source: newman
+start: But even without insisting upon the
+end: a populace ever become such?
+fix: all nations ' \" this => all nations;" this
+fix: have been the ¶ 1 Matt, xxviii. 19. effect of this? => have been the effect of this?
+fix: seen Him ¶ . ' Luke v. 26. both before => seen Him both before
+fix: His Churcli; => His Church;
+title: Witnesses of the Resurrection
+locator: Sermon 22
+
+id: chrysostom-nt-act-11
+uses: lesson:act:11
+scripture: Acts 11:19
+source: chrysostom-acts-romans
+start: "Now they which were scattered abroad upon the persecution,"
+end: fit they should be offended.
+title: Then hath God also to the Gentiles granted repentance unto life
+locator: Homily 25 on Acts
+
+id: chrysostom-nt-act-12
+uses: lesson:act:12
+scripture: Acts 12:1, 2
+source: chrysostom-acts-romans
+start: "He slew," it says, "James the
+end: sensible of what had happened.
+title: Prayer was made without ceasing of the Church unto God
+locator: Homily 26 on Acts
+
+id: henry-nt-act-13
+uses: lesson:act:13 lesson:act
+tradition: traditional
+scripture: Acts 13
+source: matthew-henry
+file: mhc6.txt
+start: VIII. Paul and Barnabas, having sown
+end: their coasts would have done.
+title: A light of the Gentiles
+locator: On Acts 13
+
+id: chrysostom-nt-act-13
+uses: lesson:act:13 lesson:act
+tradition: anglo-catholic
+scripture: Acts 13:16-25
+source: chrysostom-acts-romans
+start: But ye will assuredly say to
+end: much wrath, and the Assyrian.
+title: Through this Man is preached unto you the forgiveness of sins
+locator: Homily 29 on Acts
+
+id: chrysostom-nt-act-14
+uses: lesson:act:14
+scripture: Acts 14:14, 15
+source: chrysostom-acts-romans
+start: For that it is themselves they
+end: and ever, world without end.
+title: Through much tribulation we must enter into the kingdom of God
+locator: Homily 31 on Acts
+
+id: chrysostom-nt-act-15
+uses: lesson:act:15
+scripture: Acts 15:1
+source: chrysostom-acts-romans
+start: "And certain men which came down
+end: been spoken, nor what follows.
+title: Purifying their hearts by faith
+locator: Homily 32 on Acts
+
+id: chrysostom-nt-act-16
+uses: lesson:act:16
+scripture: Acts 16:13, 14
+source: chrysostom-acts-romans
+start: "If ye have judged me," that
+end: 22.) O the irrational conduct!
+title: Believe on the Lord Jesus Christ, and thou shalt be saved
+locator: Homily 35 on Acts
+
+id: chrysostom-nt-act-17
+uses: lesson:act:17 lesson:act
+scripture: Acts 17:1, 2, 3
+source: chrysostom-acts-romans
+start: "Now when they had passed through
+end: at what has been said.
+title: In Him we live, and move, and have our being
+locator: Homily 37 on Acts
+
+id: henry-nt-act-17
+uses: lesson:act:17 lesson:act
+tradition: traditional
+scripture: Acts 17
+source: matthew-henry
+file: mhc6.txt
+start: 16 Now while Paul waited for
+end: themselves went down the stream.
+title: Him declare I unto you
+locator: On Acts 17
+
+id: pusey-nt-act-17
+uses: lesson:act:17 lesson:act
+tradition: anglo-catholic
+scripture: Acts 17:28
+source: pusey
+file: a605396202puseuoft_djvu.txt
+start: Since then all is of God,
+end: of the Body of Christ?"
+fix: ~by whom => by whom
+title: Our being in God
+locator: Vol. 2, Sermon 21
+
+id: chrysostom-nt-act-18
+uses: lesson:act:18
+scripture: Acts 18:18
+source: chrysostom-acts-romans
+start: When they desired him to tarry
+end: Holy Ghost since ye believed?
+title: Be not afraid, but speak, for I am with thee
+locator: Homily 40 on Acts
+
+id: chrysostom-nt-act-19
+uses: lesson:act:19
+scripture: Acts 19:8, 9
+source: chrysostom-acts-romans
+start: For from each several sin that
+end: in a turmoil and tempest.
+title: So mightily grew the word of God and prevailed
+locator: Homily 41 on Acts
+
+id: henry-nt-act-20
+uses: lesson:act:20 lesson:act
+tradition: traditional
+scripture: Acts 20
+source: matthew-henry
+file: mhc6.txt
+start: 1. He does not know particularly
+end: rather than to deny him.
+title: It is more blessed to give than to receive
+locator: On Acts 20
+
+id: chrysostom-nt-act-20
+uses: lesson:act:20 lesson:act
+tradition: anglo-catholic
+scripture: Acts 20:17-21
+source: chrysostom-acts-romans
+start: "Ye know." For just as Samuel,
+end: glory." (2 Cor. iv. 17).
+title: Feed the Church of God, which He hath purchased with His own blood
+locator: Homily 44 on Acts
+
+id: chrysostom-nt-act-21
+uses: lesson:act:21
+scripture: Acts 21:18, 19
+source: chrysostom-acts-romans
+start: These sayings are not contrary, nay,
+end: ever, world without end. Amen.
+title: The will of the Lord be done
+locator: Homily 46 on Acts
+
+id: chrysostom-nt-act-22
+uses: lesson:act:22
+scripture: Acts 22:17-20
+source: chrysostom-acts-romans
+start: See how he thrusts himself (into
+end: a worse punishment. (See Sueton.
+title: Arise, and be baptized, and wash away thy sins
+locator: Homily 48 on Acts
+
+id: chrysostom-nt-act-23
+uses: lesson:act:23
+scripture: Acts 23:6-8
+source: chrysostom-acts-romans
+start: True, but even this was for
+end: not fraught with endless annoyance.
+title: Be of good cheer, Paul
+locator: Homily 49 on Acts
+
+id: chrysostom-nt-act-24
+uses: lesson:act:24
+scripture: Acts 24:22, 23
+source: chrysostom-acts-romans
+start: If to injure another is not
+end: together be glory forever. Amen.
+title: A conscience void of offence toward God and toward men
+locator: Homily 51 on Acts
+
+id: chrysostom-nt-act-25
+uses: lesson:act:25
+scripture: Acts 25:23
+source: chrysostom-acts-romans
+start: "What then, if though the sect
+end: faith that is in Me."
+title: One Jesus, which was dead, whom Paul affirmed to be alive
+locator: Homily 52 on Acts
+
+id: chrysostom-nt-act-26
+uses: lesson:act:26
+scripture: Acts 26:30-32
+source: chrysostom-acts-romans
+start: Then fearing lest they should have
+end: the centurion attached to him.
+title: I was not disobedient unto the heavenly vision
+locator: Homily 53 on Acts
+
+id: chrysostom-nt-act-27
+uses: lesson:act:27
+scripture: Acts 27:10-44
+source: chrysostom-acts-romans
+start: For they departed thence a long
+end: "must be brought before Cæsar."
+title: Be of good cheer: for I believe God
+locator: Homily 53 on Acts
+
+id: henry-nt-act-28
+uses: lesson:act:28
+tradition: traditional
+scripture: Acts 28
+source: matthew-henry
+file: mhc6.txt
+start: IV. The miraculous cure of an
+end: returns, 1 Cor. ix. 11.
+title: The salvation of God is sent unto the Gentiles
+locator: On Acts 28
+
+id: chrysostom-nt-act-28
+uses: lesson:act:28
+tradition: anglo-catholic
+scripture: Acts 28:17-20
+source: chrysostom-acts-romans
+start: A far higher qualification for interpreting
+end: ii. 16, and viii. 26.
+title: Preaching the kingdom of God with all confidence
+locator: Homily 55 on Acts
+
+id: chrysostom-nt-rom-1
+uses: lesson:rom:1
+scripture: Romans 1:1, 2
+source: chrysostom-acts-romans
+start: Oh address, that bringeth countless blessings
+end: even unto all ages. Amen.
+title: I am not ashamed of the Gospel of Christ
+locator: Homily 1 on Romans
+
+id: chrysostom-nt-rom-2
+uses: lesson:rom:2
+scripture: Romans 2:17, 18
+source: chrysostom-acts-romans
+start: There are two accusations which he
+end: and brings them before you.
+title: The goodness of God leadeth thee to repentance
+locator: Homily 6 on Romans
+
+id: homilies-nt-rom-3
+uses: lesson:rom:3 lesson:rom
+tradition: traditional
+scripture: Romans 3:23-26
+source: homilies
+file: 1-03.json
+part: 1
+work: The First Book of Homilies
+start: And they which in Act or
+end: Merits of deserving our Justification.
+title: Of the salvation of all mankind
+locator: Book 1, Homily 3, Part 1
+
+id: chrysostom-nt-rom-3
+uses: lesson:rom:3 lesson:rom
+tradition: anglo-catholic
+scripture: Romans 3:9-18
+source: chrysostom-acts-romans
+start: Here he utters a great thing,
+end: blood, to declare His righteousness."
+title: Being justified freely by His grace
+locator: Homily 7 on Romans
+
+id: henry-nt-rom-4
+uses: lesson:rom:4
+tradition: traditional
+scripture: Romans 4
+source: matthew-henry
+file: mhc6.txt
+start: In the close of the chapter,
+end: foundation of all our comfort.
+title: Who was delivered for our offences, and raised for our justification
+locator: On Romans 4
+
+id: newman-nt-rom-4
+uses: lesson:rom:4 lesson:rom
+tradition: anglo-catholic
+scripture: Romans 4:20-21
+source: newman
+start: Next, I observe, that these unbelieving
+end: which quenches the Holy Spirit.
+omit: 2OO Religious ... Faith Rational.
+omit: 1 Isa. ... xliv. 20.
+omit: 1O2 Religious ... Faith Rational.
+fix: like it •" => like it,"
+fix: right hand1?" => right hand?"
+title: Religious faith is rational
+locator: Sermon 15
+
+id: chrysostom-nt-rom-5
+uses: lesson:rom:5 lesson:rom
+scripture: Romans 5:12
+source: chrysostom-acts-romans
+start: The phrase "till the Law" some
+end: hath abounded unto the many."
+title: Being justified by faith, we have peace with God
+locator: Homily 10 on Romans
+
+id: calvin-nt-rom-5
+uses: lesson:rom:5 lesson:rom
+tradition: traditional
+scripture: Romans 5
+source: calvin-nt
+file: calcom38.txt
+start: 2. By whom also we have
+end: to cleave always to Christ.
+title: Where sin abounded, grace did much more abound
+locator: On Romans 5
+
+id: chrysostom-nt-rom-5-a
+uses: lesson:rom:5 lesson:rom
+tradition: anglo-catholic
+scripture: Romans 5:12
+source: chrysostom-acts-romans
+start: Since then he had shown that
+end: grace may abound? God forbid."
+title: Being justified by faith, we have peace with God (II)
+locator: Homily 10 on Romans
+
+id: chrysostom-nt-rom-6
+uses: lesson:rom:6 lesson:rom
+scripture: Romans 6:5
+source: chrysostom-acts-romans
+start: He well says, "reckon," because there
+end: are alive from the dead."
+title: We also should walk in newness of life
+locator: Homily 11 on Romans
+
+id: chrysostom-nt-rom-7
+uses: lesson:rom:7
+scripture: Romans 7:14
+source: chrysostom-acts-romans
+start: Observe how he shows the necessity
+end: life hath made me free."
+title: I thank God through Jesus Christ our Lord
+locator: Homily 13 on Romans
+
+id: chrysostom-nt-rom-8
+uses: lesson:rom:8 lesson:rom
+scripture: Romans 8:12, 13
+source: chrysostom-acts-romans
+start: Now since he had dwelt upon
+end: pray for as we ought."
+title: Nothing shall separate us from the love of Christ
+locator: Homily 14 on Romans
+
+id: wesley-nt-rom-8
+uses: lesson:rom:8 lesson:rom
+tradition: traditional
+scripture: Romans 8:16
+source: wesley
+start: 8. But the point in question
+end: and gave himself for me."
+title: The Spirit itself beareth witness with our spirit
+locator: Sermon 11, The Witness of the Spirit II
+
+id: newman-nt-rom-8
+uses: lesson:rom:8 lesson:rom
+tradition: anglo-catholic
+scripture: Romans 8:9
+source: newman-2
+start: To proceed: The Holy Ghost, I
+end: should suffer by our silence.
+omit: i 2 Pet. i. ... 2 Tim. ii. 21.
+fix: own pivscuce => own presence
+fix: pervading lu-altli => pervading health
+title: The indwelling Spirit
+locator: Sermon 19, The Indwelling Spirit
+
+id: chrysostom-nt-rom-9
+uses: lesson:rom:9
+scripture: Romans 9:1
+source: chrysostom-acts-romans
+start: So himself offering up thanksgiving for
+end: the power of "the promise?"
+title: The purpose of God according to election
+locator: Homily 16 on Romans
+
+id: chrysostom-nt-rom-10
+uses: lesson:rom:10
+scripture: Romans 10:1
+source: chrysostom-acts-romans
+start: See the judgment of Paul. For
+end: not say this, but what?
+title: With the heart man believeth unto righteousness
+locator: Homily 17 on Romans
+
+id: chrysostom-nt-rom-11
+uses: lesson:rom:11
+scripture: Romans 11:7
+source: chrysostom-acts-romans
+start: So here another encomium, and for
+end: still even now despair not.
+title: O the depth of the riches both of the wisdom and knowledge of God
+locator: Homily 19 on Romans
+
+id: chrysostom-nt-rom-12
+uses: lesson:rom:12 lesson:rom
+scripture: Romans 12:14-21
+source: chrysostom-acts-romans
+start: After teaching them how they ought
+end: them good in deeds also.
+title: Overcome evil with good
+locator: Homily 22 on Romans
+
+id: calvin-nt-rom-12
+uses: lesson:rom:12 lesson:rom
+tradition: traditional
+scripture: Romans 12
+source: calvin-nt
+file: calcom38.txt
+start: By bodies he means not only
+end: opposed it is to God.
+title: Be not overcome of evil, but overcome evil with good
+locator: On Romans 12
+
+id: chrysostom-nt-rom-12-a
+uses: lesson:rom:12 lesson:rom
+tradition: anglo-catholic
+scripture: Romans 12:4, 5
+source: chrysostom-acts-romans
+start: For this also gendereth love when
+end: be given to finding them.
+title: Present your bodies a living sacrifice (II)
+locator: Homily 21 on Romans
+
+id: henry-nt-rom-13
+uses: lesson:rom:13
+tradition: traditional
+scripture: Romans 13
+source: matthew-henry
+file: mhc6.txt
+start: We are here taught a lesson of sobriety
+end: 2 Pet. iii. 11, 14.
+title: Put ye on the Lord Jesus Christ
+locator: On Romans 13
+
+id: newman-nt-rom-13
+uses: lesson:rom:13 lesson:rom
+tradition: anglo-catholic
+scripture: Romans 13:11
+source: newman
+start: Now I do not for an
+end: profess to be Christ's disciples.
+fix: which yeu would => which you would
+fix: ask youselves => ask yourselves
+title: Self-denial the test of earnestness
+locator: Sermon 5
+
+id: chrysostom-nt-rom-14
+uses: lesson:rom:14
+scripture: Romans 14:1, 2
+source: chrysostom-acts-romans
+start: "Him that is weak in the faith receive ye, but not to doubtful disputations.
+end: despise him that eateth not."
+title: Whether we live or die, we are the Lord’s
+locator: Homily 25 on Romans
+
+id: chrysostom-nt-rom-15
+uses: lesson:rom:15 lesson:rom
+scripture: Romans 15:14-24
+source: chrysostom-acts-romans
+start: Inasmuch as he had humbled himself
+end: "have fully preached the Gospel of Christ."
+title: The God of hope fill you with all joy and peace
+locator: Homily 29 on Romans
+
+id: chrysostom-nt-rom-16
+uses: lesson:rom:16
+scripture: Romans 16:5
+source: chrysostom-acts-romans
+start: How is this? a woman again
+end: also in Christ before me."
+title: The God of peace shall bruise Satan under your feet
+locator: Homily 31 on Romans
+
+id: chrysostom-nt-1co-1
+uses: lesson:1co:1 lesson:1co
+scripture: 1 Corinthians 1:1-3
+source: chrysostom-corinthians
+start: Or again thus; which I also
+end: be an object of love.
+title: Christ the power of God, and the wisdom of God
+locator: Homily 1 on 1 Corinthians
+
+id: calvin-nt-1co-1
+uses: lesson:1co:1 lesson:1co
+tradition: traditional
+scripture: 1 Corinthians 1
+source: calvin-nt
+file: calcom39.txt
+start: 13. Is Christ divided? was Paul
+end: faith, but also one confession.
+title: We preach Christ crucified
+locator: On 1 Corinthians 1
+
+id: chrysostom-nt-1co-1-a
+uses: lesson:1co:1 lesson:1co
+tradition: anglo-catholic
+scripture: 1 Corinthians 1:4, 5
+source: chrysostom-corinthians
+start: But thou sayest, "I had rather
+end: the contrary cases award honors.
+title: Christ the power of God, and the wisdom of God (II)
+locator: Homily 2 on 1 Corinthians
+
+id: chrysostom-nt-1co-2
+uses: lesson:1co:2
+scripture: 1 Corinthians 2:1, 2
+source: chrysostom-corinthians
+start: And I, brethren, when I came
+end: of Him whom I preach."
+title: I determined not to know anything among you, save Jesus Christ
+locator: Homily 6 on 1 Corinthians
+
+id: calvin-nt-1co-3
+uses: lesson:1co:3 lesson:1co
+tradition: traditional
+scripture: 1 Corinthians 3
+source: calvin-nt
+file: calcom39.txt
+start: 5. Who then is Paul? Here
+end: a work of human industry.
+title: Ye are God’s husbandry, ye are God’s building
+locator: On 1 Corinthians 3
+
+id: pusey-nt-1co-3
+uses: lesson:1co:3 lesson:1co
+tradition: anglo-catholic
+scripture: 1 Corinthians 3:16
+source: pusey-cathedral
+start: IT is then possible, that a
+end: sin and to hate it!
+omit: a S. Matt. xxi. ... 1 Cor. ii. 11.
+fix: "dWho can => "Who can
+fix: "fflattereth => "flattereth
+fix: " aThe publicans => "The publicans
+title: Ye are the temple of God
+locator: Sermon 35
+
+id: chrysostom-nt-1co-4
+uses: lesson:1co:4
+scripture: 1 Corinthians 4:3, 4
+source: chrysostom-corinthians
+start: No, you will reply; but because
+end: the ages of eternity. Amen.
+title: Stewards of the mysteries of God
+locator: Homily 11 on 1 Corinthians
+
+id: chrysostom-nt-1co-5
+uses: lesson:1co:5
+scripture: 1 Corinthians 5:1, 2
+source: chrysostom-corinthians
+start: It is actually reported that there is fornication among you,
+end: orders his discourse more vehemently.
+title: Christ our passover is sacrificed for us
+locator: Homily 15 on 1 Corinthians
+
+id: chrysostom-nt-1co-6
+uses: lesson:1co:6
+scripture: 1 Corinthians 6:12
+source: chrysostom-corinthians
+start: Mortality then is not the cause
+end: henceforth, and for evermore. Amen.
+title: Ye are bought with a price: therefore glorify God
+locator: Homily 17 on 1 Corinthians
+
+id: chrysostom-nt-1co-7
+uses: lesson:1co:7
+scripture: 1 Corinthians 7:1, 2
+source: chrysostom-corinthians
+start: Next he adds also the cause;
+end: in bondage it shines through.
+title: The time is short
+locator: Homily 19 on 1 Corinthians
+
+id: chrysostom-nt-1co-8
+uses: lesson:1co:8
+scripture: 1 Corinthians 8:1
+source: chrysostom-corinthians
+start: "Not however," say you, "of his
+end: recompense, to obey the Lord.
+title: Knowledge puffeth up, but charity edifieth
+locator: Homily 20 on 1 Corinthians
+
+id: chrysostom-nt-1co-9
+uses: lesson:1co:9
+scripture: 1 Corinthians 9:1
+source: chrysostom-corinthians
+start: But we are not only not
+end: a fiercer flame in hell.
+title: So run, that ye may obtain
+locator: Homily 21 on 1 Corinthians
+
+id: chrysostom-nt-1co-10
+uses: lesson:1co:10 lesson:1co
+scripture: 1 Corinthians 10:13
+source: chrysostom-corinthians
+start: Let us therefore rouse ourselves up
+end: the grace and mercy, &c.
+title: God is faithful, who will not suffer you to be tempted above that ye are able
+locator: Homily 24 on 1 Corinthians
+
+id: henry-nt-1co-11
+uses: lesson:1co:11
+tradition: traditional
+scripture: 1 Corinthians 11
+source: matthew-henry
+file: mhc6.txt
+start: In this passage the apostle sharply
+end: debauch. This was scandalous irregularity.
+title: Let a man examine himself
+locator: On 1 Corinthians 11
+
+id: chrysostom-nt-1co-11
+uses: lesson:1co:11
+tradition: anglo-catholic
+scripture: 1 Corinthians 11:17
+source: chrysostom-corinthians
+start: "What then? ought we to fast
+end: first swell of the sea.
+title: Ye do shew the Lord’s death till He come
+locator: Homily 27 on 1 Corinthians
+
+id: chrysostom-nt-1co-12
+uses: lesson:1co:12 lesson:1co
+scripture: 1 Corinthians 12:1, 2
+source: chrysostom-corinthians
+start: Now concerning spiritual gifts, brethren, I would not have you ignorant.
+end: and which by an impure.
+title: Diversities of gifts, but the same Spirit
+locator: Homily 29 on 1 Corinthians
+
+id: chrysostom-nt-1co-13
+uses: lesson:1co:13 lesson:1co
+scripture: 1 Corinthians 13:4
+source: chrysostom-corinthians
+start: Thus, whereas he had showed, that
+end: these thorns to spring up.
+title: The greatest of these is charity
+locator: Homily 33 on 1 Corinthians
+
+id: homilies-nt-1co-13
+uses: lesson:1co:13 lesson:1co
+tradition: traditional
+scripture: 1 Corinthians 13:1-13
+source: homilies
+file: 1-06.json
+part: 1
+work: The First Book of Homilies
+start: OF all things that be good
+end: his everlasting Inheritance in Heaven.
+title: Of Christian love and charity
+locator: Book 1, Homily 6, Part 1
+
+id: chrysostom-nt-1co-13-a
+uses: lesson:1co:13 lesson:1co
+tradition: anglo-catholic
+scripture: 1 Corinthians 13:8
+source: chrysostom-corinthians
+start: But again the discourse reverts to
+end: and world without end. Amen.
+title: The greatest of these is charity (II)
+locator: Homily 34 on 1 Corinthians
+
+id: chrysostom-nt-1co-14
+uses: lesson:1co:14
+scripture: 1 Corinthians 14:1
+source: chrysostom-corinthians
+start: But "rather" and "greater," do not
+end: where he shows its unprofitableness.
+title: Let all things be done unto edifying
+locator: Homily 35 on 1 Corinthians
+
+id: chrysostom-nt-1co-15
+uses: lesson:1co:15 lesson:1co
+scripture: 1 Corinthians 15:1, 2
+source: chrysostom-corinthians
+start: Thus, since he had mentioned the
+end: first tastes of His grace.
+title: Now is Christ risen from the dead
+locator: Homily 38 on 1 Corinthians
+
+id: calvin-nt-1co-15
+uses: lesson:1co:15 lesson:1co
+tradition: traditional
+scripture: 1 Corinthians 15
+source: calvin-nt
+file: calcom40.txt
+start: 54. Then shall be brought to
+end: not at all thereby diminished.
+title: Thanks be to God, which giveth us the victory
+locator: On 1 Corinthians 15
+
+id: chrysostom-nt-1co-15-a
+uses: lesson:1co:15 lesson:1co
+tradition: anglo-catholic
+scripture: 1 Corinthians 15:11
+source: chrysostom-corinthians
+start: But if this be absurd, (for
+end: resurrection of the body .
+title: Now is Christ risen from the dead (II)
+locator: Homily 39 on 1 Corinthians
+
+id: chrysostom-nt-1co-16
+uses: lesson:1co:16
+scripture: 1 Corinthians 16:1
+source: chrysostom-corinthians
+start: "And how did God permit it?"
+end: and obey the blessed Paul.
+title: Watch ye, stand fast in the faith
+locator: Homily 43 on 1 Corinthians
+
+id: chrysostom-nt-2co-1
+uses: lesson:2co:1 lesson:2co
+scripture: 2 Corinthians 1:1, 4
+source: chrysostom-corinthians
+start: Paul, an Apostle of Jesus Christ
+end: rebuke on this subject also.
+title: The Father of mercies, and the God of all comfort
+locator: Homily 1 on 2 Corinthians
+
+id: chrysostom-nt-2co-2
+uses: lesson:2co:2
+scripture: 2 Corinthians 2:12, 13
+source: chrysostom-corinthians
+start: That the words then in question
+end: we become observed and conspicuous.'
+title: Always causeth us to triumph in Christ
+locator: Homily 5 on 2 Corinthians
+
+id: chrysostom-nt-2co-3
+uses: lesson:2co:3
+scripture: 2 Corinthians 3:7, 8
+source: chrysostom-corinthians
+start: Now by "ministration of death" he
+end: ministration of condemnation is glory."
+title: Where the Spirit of the Lord is, there is liberty
+locator: Homily 7 on 2 Corinthians
+
+id: calvin-nt-2co-4
+uses: lesson:2co:4 lesson:2co
+tradition: traditional
+scripture: 2 Corinthians 4
+source: calvin-nt
+file: calcom40.txt
+start: 13. Having the same spirit. This
+end: by their prayers and sympathy.
+title: The things which are not seen are eternal
+locator: On 2 Corinthians 4
+
+id: chrysostom-nt-2co-4
+uses: lesson:2co:4 lesson:2co
+tradition: anglo-catholic
+scripture: 2 Corinthians 4:8, 9
+source: chrysostom-corinthians
+start: He has reminded us of a
+end: to encourage by the other.
+title: We have this treasure in earthen vessels
+locator: Homily 9 on 2 Corinthians
+
+id: chrysostom-nt-2co-5
+uses: lesson:2co:5 lesson:2co
+scripture: 2 Corinthians 5:1
+source: chrysostom-corinthians
+start: The word "of good courage" is
+end: that we be well pleasing.
+title: God was in Christ, reconciling the world unto Himself
+locator: Homily 10 on 2 Corinthians
+
+id: henry-nt-2co-5
+uses: lesson:2co:5 lesson:2co
+tradition: traditional
+scripture: 2 Corinthians 5
+source: matthew-henry
+file: mhc6.txt
+start: 12 For we commend not ourselves
+end: Christ, who died for us.
+title: We walk by faith, not by sight
+locator: On 2 Corinthians 5
+
+id: chrysostom-nt-2co-5-a
+uses: lesson:2co:5 lesson:2co
+tradition: anglo-catholic
+scripture: 2 Corinthians 5:11
+source: chrysostom-corinthians
+start: For seeing he had exhorted unto
+end: By the sacrifice of Christ.
+title: God was in Christ, reconciling the world unto Himself (II)
+locator: Homily 11 on 2 Corinthians
+
+id: chrysostom-nt-2co-6
+uses: lesson:2co:6
+scripture: 2 Corinthians 6:1, 2
+source: chrysostom-corinthians
+start: And working together with Him we
+end: hold of their own salvation.
+title: Behold, now is the day of salvation
+locator: Homily 12 on 2 Corinthians
+
+id: chrysostom-nt-2co-7
+uses: lesson:2co:7
+scripture: 2 Corinthians 7:2, 3
+source: chrysostom-corinthians
+start: For since he said, "our tribulation;"
+end: to much fervor of mind.
+title: Godly sorrow worketh repentance to salvation
+locator: Homily 14 on 2 Corinthians
+
+id: chrysostom-nt-2co-8
+uses: lesson:2co:8 lesson:2co
+scripture: 2 Corinthians 8:7
+source: chrysostom-corinthians
+start: And yet Christ praised the contrary
+end: lose aught by his poverty.
+title: Though He was rich, yet for your sakes He became poor
+locator: Homily 17 on 2 Corinthians
+
+id: chrysostom-nt-2co-9
+uses: lesson:2co:9
+scripture: 2 Corinthians 9:1
+source: chrysostom-corinthians
+start: For as touching the ministering to
+end: not inferior to your disciples.'
+title: God loveth a cheerful giver
+locator: Homily 19 on 2 Corinthians
+
+id: chrysostom-nt-2co-10
+uses: lesson:2co:10
+scripture: 2 Corinthians 10:1, 2
+source: chrysostom-corinthians
+start: Having completed, in such sort as
+end: of his confidence in them.
+title: The weapons of our warfare are mighty through God
+locator: Homily 21 on 2 Corinthians
+
+id: chrysostom-nt-2co-11
+uses: lesson:2co:11
+scripture: 2 Corinthians 11:1
+source: chrysostom-corinthians
+start: "For I espoused you to one
+end: vain-glory any is so .
+title: The simplicity that is in Christ
+locator: Homily 23 on 2 Corinthians
+
+id: chrysostom-nt-2co-12
+uses: lesson:2co:12 lesson:2co
+scripture: 2 Corinthians 12:1
+source: chrysostom-corinthians
+start: "For I shall speak the truth;
+end: time alloweth and permitteth them.
+title: My grace is sufficient for thee
+locator: Homily 26 on 2 Corinthians
+
+id: chrysostom-nt-2co-13
+uses: lesson:2co:13
+scripture: 2 Corinthians 13:1
+source: chrysostom-corinthians
+start: He doth not employ those words
+end: did nothing, but from long-suffering.
+title: The grace of the Lord Jesus Christ be with you all
+locator: Homily 29 on 2 Corinthians
+
+id: chrysostom-nt-gal-1
+uses: lesson:gal:1
+scripture: Galatians 1
+source: chrysostom-epistles
+start: See the Apostle's wisdom; to obviate
+end: before the Lord of all.
+title: Who gave Himself for our sins
+locator: Commentary on Galatians, Chapter 1
+
+id: chrysostom-nt-gal-2
+uses: lesson:gal:2 lesson:gal
+scripture: Galatians 2
+source: chrysostom-epistles
+start: Having said, "I am dead," lest
+end: gave Himself up for me."
+title: I am crucified with Christ: nevertheless I live
+locator: Commentary on Galatians, Chapter 2
+
+id: calvin-nt-gal-3
+uses: lesson:gal:3 lesson:gal
+tradition: traditional
+scripture: Galatians 3
+source: calvin-nt
+file: calcom41.txt
+start: As to the word righteousness, we
+end: given to us by God.
+title: Ye are all one in Christ Jesus
+locator: On Galatians 3
+
+id: newman-nt-gal-3
+uses: lesson:gal:3 lesson:gal
+tradition: anglo-catholic
+scripture: Galatians 3:27
+source: newman
+start: Now the obvious answer to this
+end: seem almost to go out.
+title: Profession without hypocrisy
+locator: Sermon 11
+
+id: chrysostom-nt-gal-4
+uses: lesson:gal:4 lesson:gal
+scripture: Galatians 4
+source: chrysostom-epistles
+start: Who is this who before was
+end: she surpassed the fruitful synagogue.
+title: When the fulness of the time was come, God sent forth His Son
+locator: Commentary on Galatians, Chapter 4
+
+id: chrysostom-nt-gal-5
+uses: lesson:gal:5 lesson:gal
+scripture: Galatians 5:1-14
+source: chrysostom-epistles
+start: Observe how bitterly he speaks here
+end: an occasion to the flesh."
+title: Faith which worketh by love
+locator: Commentary on Galatians, Chapter 5
+
+id: calvin-nt-gal-5
+uses: lesson:gal:5 lesson:gal
+tradition: traditional
+scripture: Galatians 5
+source: calvin-nt
+file: calcom41.txt
+start: He that troubleth you The sentiment
+end: of God should be withdrawn.
+title: The fruit of the Spirit is love, joy, peace
+locator: On Galatians 5
+
+id: chrysostom-nt-gal-5-a
+uses: lesson:gal:5 lesson:gal
+tradition: anglo-catholic
+scripture: Galatians 5
+source: chrysostom-epistles
+start: By the word "yoke" he signifies
+end: force, not even a part.
+title: Faith which worketh by love (II)
+locator: Commentary on Galatians, Chapter 5
+
+id: chrysostom-nt-gal-6
+uses: lesson:gal:6 lesson:gal
+scripture: Galatians 6
+source: chrysostom-epistles
+start: Truly this symbol is thought despicable;
+end: ways, and follow after grace.
+title: Bear ye one another’s burdens, and so fulfil the law of Christ
+locator: Commentary on Galatians, Chapter 6
+
+id: chrysostom-nt-eph-1
+uses: lesson:eph:1 lesson:eph
+scripture: Ephesians 1:1-2
+source: chrysostom-epistles
+start: What is meant by, "He chose
+end: but the Only-begotten Son Himself.
+title: Blessed with all spiritual blessings in heavenly places
+locator: Homily 1 on Ephesians
+
+id: chrysostom-nt-eph-2
+uses: lesson:eph:2 lesson:eph
+scripture: Ephesians 2:1-3
+source: chrysostom-epistles
+start: Now then, why, it may be
+end: for ages of ages. Amen.
+title: He is our peace, who hath made both one
+locator: Homily 4 on Ephesians
+
+id: wesley-nt-eph-2
+uses: lesson:eph:2 lesson:eph
+tradition: traditional
+scripture: Ephesians 2:8
+source: wesley
+start: 5. And herein does it differ
+end: in Christ Jesus our Lord."
+title: By grace are ye saved through faith
+locator: Sermon 1, Salvation by Faith
+
+id: chrysostom-nt-eph-2-a
+uses: lesson:eph:2 lesson:eph
+tradition: anglo-catholic
+scripture: Ephesians 2:11, 12
+source: chrysostom-epistles
+start: Is this then the great privilege,
+end: abolished, the law of commandments."
+title: By grace are ye saved through faith (II)
+locator: Homily 5 on Ephesians
+
+id: chrysostom-nt-eph-3
+uses: lesson:eph:3 lesson:eph
+scripture: Ephesians 3:8-11
+source: chrysostom-epistles
+start: It seems necessary to state what
+end: notwithstanding he loves her still.
+title: Filled with all the fulness of God
+locator: Homily 7 on Ephesians
+
+id: ryle-nt-eph-3
+uses: lesson:eph:3 lesson:eph
+tradition: traditional
+scripture: Ephesians 3:8
+source: ryle-holiness
+start: Once more I say, Pray for
+end: briefly at some of them.
+title: The unsearchable riches of Christ
+locator: Chapter 18, Unsearchable Riches
+
+id: chrysostom-nt-eph-3-a
+uses: lesson:eph:3 lesson:eph
+tradition: anglo-catholic
+scripture: Ephesians 3:8-11
+source: chrysostom-epistles
+start: But possibly we shall find love
+end: to aim at their salvation.
+title: The unsearchable riches of Christ (II)
+locator: Homily 7 on Ephesians
+
+id: chrysostom-nt-eph-4
+uses: lesson:eph:4 lesson:eph
+scripture: Ephesians 4:1, 2
+source: chrysostom-epistles
+start: Surely then the faith of the
+end: it is said, "their stripes."
+title: Keep the unity of the Spirit in the bond of peace
+locator: Homily 8 on Ephesians
+
+id: henry-nt-eph-4
+uses: lesson:eph:4 lesson:eph
+tradition: traditional
+scripture: Ephesians 4
+source: matthew-henry
+file: mhc6.txt
+start: 2 With all lowliness and meekness,
+end: therein to learn of him.
+title: Put on the new man, created in righteousness and true holiness
+locator: On Ephesians 4
+
+id: chrysostom-nt-eph-4-a
+uses: lesson:eph:4 lesson:eph
+tradition: anglo-catholic
+scripture: Ephesians 4:1-3
+source: chrysostom-epistles
+start: So then, to return, there is
+end: who wound himself? No one.
+title: Keep the unity of the Spirit in the bond of peace (II)
+locator: Homily 9 on Ephesians
+
+id: calvin-nt-eph-5
+uses: lesson:eph:5 lesson:eph
+tradition: traditional
+scripture: Ephesians 5
+source: calvin-nt
+file: calcom41.txt
+start: Washing it with the washing of
+end: is found in the Word.
+title: Awake thou that sleepest, and Christ shall give thee light
+locator: On Ephesians 5
+
+id: pusey-nt-eph-5
+uses: lesson:eph:5 lesson:eph
+tradition: anglo-catholic
+scripture: Ephesians 5:1
+source: pusey-cathedral
+start: " FOLLOWERS of GOD! " Copy
+end: be all things to them.
+fix: our Eedeemer, => our Redeemer,
+fix: our God, "Who => our God, Who
+fix: own way, and ¶ a S. Matt. v. 48. be himself => own way, and be himself
+fix: "bnone knoweth => "none knoweth
+title: Christ’s love in acts, the Christian’s model
+locator: Sermon 15
+
+id: chrysostom-nt-eph-6
+uses: lesson:eph:6 lesson:eph
+scripture: Ephesians 6:1-3
+source: chrysostom-epistles
+start: "Children, obey your parents in the Lord,
+end: and admonition of the Lord."
+title: Put on the whole armour of God
+locator: Homily 21 on Ephesians
+
+id: chrysostom-nt-php-1
+uses: lesson:php:1 lesson:php
+scripture: Philippians 1:1, 2
+source: chrysostom-epistles
+start: Since then it is possible also
+end: it is Christ that receiveth?
+title: For to me to live is Christ, and to die is gain
+locator: Homily 1 on Philippians
+
+id: chrysostom-nt-php-2
+uses: lesson:php:2 lesson:php
+scripture: Philippians 2:1-4
+source: chrysostom-epistles
+start: That the exhortation might not seem
+end: to avenge itself by attack.
+title: Let this mind be in you, which was also in Christ Jesus
+locator: Homily 5 on Philippians
+
+id: calvin-nt-php-2
+uses: lesson:php:2 lesson:php
+tradition: traditional
+scripture: Philippians 2
+source: calvin-nt
+file: calcom42.txt
+start: Found means here, known or seen.
+end: the reward of man's work!
+title: Work out your own salvation with fear and trembling
+locator: On Philippians 2
+
+id: chrysostom-nt-php-2-a
+uses: lesson:php:2 lesson:php
+tradition: anglo-catholic
+scripture: Philippians 2:5-8
+source: chrysostom-epistles
+start: And if it seem good to
+end: God and a great one?
+title: Let this mind be in you, which was also in Christ Jesus (II)
+locator: Homily 6 on Philippians
+
+id: chrysostom-nt-php-3
+uses: lesson:php:3 lesson:php
+scripture: Philippians 3:1-3
+source: chrysostom-epistles
+start: For as the artificer works the
+end: should make this your business.
+title: I press toward the mark for the prize of the high calling
+locator: Homily 10 on Philippians
+
+id: henry-nt-php-4
+uses: lesson:php:4 lesson:php
+tradition: traditional
+scripture: Philippians 4
+source: matthew-henry
+file: mhc6.txt
+start: 10 But I rejoiced in the
+end: gratitude, but for their encouragement.
+title: I can do all things through Christ which strengtheneth me
+locator: On Philippians 4
+
+id: pusey-nt-php-4
+uses: lesson:php:4 lesson:php
+tradition: anglo-catholic
+scripture: Philippians 4:6-7
+source: pusey-cathedral
+start: And should we the less love
+end: goodness and love to us.
+fix: hearts love> share => hearts love, share
+title: In everything by prayer with thanksgiving
+locator: Sermon 20
+
+id: chrysostom-nt-col-1
+uses: lesson:col:1 lesson:col
+scripture: Colossians 1:1, 2
+source: chrysostom-epistles
+start: Come then, now that we have
+end: even their attempt to rescue.
+title: The image of the invisible God
+locator: Homily 1 on Colossians
+
+id: chrysostom-nt-col-2
+uses: lesson:col:2 lesson:col
+scripture: Colossians 2:16-19
+source: chrysostom-epistles
+start: Having first said darkly, "Take heed
+end: nor invention of human fancy.
+title: Holding the Head, from which all the body is nourished
+locator: Homily 7 on Colossians
+
+id: chrysostom-nt-col-3
+uses: lesson:col:3 lesson:col
+scripture: Colossians 3:5-7
+source: chrysostom-epistles
+start: Nothing is holier than that tongue,
+end: imposture of the devil dances.
+title: Seek those things which are above
+locator: Homily 8 on Colossians
+
+id: ryle-nt-col-3
+uses: lesson:col:3 lesson:col
+tradition: traditional
+scripture: Colossians 3:11
+source: ryle-holiness
+start: Christ's sacrifice and death for sinners,
+end: these things David represented Christ.
+title: Christ is all, and in all
+locator: Chapter 20, Christ Is All
+
+id: chrysostom-nt-col-3-a
+uses: lesson:col:3 lesson:col
+tradition: anglo-catholic
+scripture: Colossians 3:18-25
+source: chrysostom-epistles
+start: "Wives, be in subjection to your husbands, as is fitting in the Lord. Husbands,
+end: the weaker to be endurable.
+title: Whatsoever ye do, do it heartily, as to the Lord
+locator: Homily 10 on Colossians
+
+id: chrysostom-nt-col-4
+uses: lesson:col:4 lesson:col
+scripture: Colossians 4:5, 6
+source: chrysostom-epistles
+start: "And how?" saith one, "for the
+end: that thou art in punishment.
+title: Continue in prayer, and watch in the same with thanksgiving
+locator: Homily 11 on Colossians
+
+id: chrysostom-nt-1th-1
+uses: lesson:1th:1 lesson:1th
+scripture: 1 Thessalonians 1:1-3
+source: chrysostom-epistles
+start: "To the Church of the Thessalonians,"
+end: were thus bound to him.
+title: Your work of faith, and labour of love, and patience of hope
+locator: Homily 1 on 1 Thessalonians
+
+id: chrysostom-nt-1th-2
+uses: lesson:1th:2
+scripture: 1 Thessalonians 2:9-12
+source: chrysostom-epistles
+start: Do you see how he introduces
+end: command himself in his affection.
+title: Walk worthy of God, who hath called you unto His kingdom
+locator: Homily 3 on 1 Thessalonians
+
+id: chrysostom-nt-1th-3
+uses: lesson:1th:3
+scripture: 1 Thessalonians 3:5-8
+source: chrysostom-epistles
+start: "Lest by any means the tempter had tempted you."
+end: live," the life to come.
+title: The Lord make you to increase and abound in love
+locator: Homily 4 on 1 Thessalonians
+
+id: chrysostom-nt-1th-4
+uses: lesson:1th:4 lesson:1th
+scripture: 1 Thessalonians 4:1-3
+source: chrysostom-epistles
+start: I said indeed to your fathers,
+end: the grace and lovingkindness, &c.
+title: So shall we ever be with the Lord
+locator: Homily 5 on 1 Thessalonians
+
+id: calvin-nt-1th-4
+uses: lesson:1th:4 lesson:1th
+tradition: traditional
+scripture: 1 Thessalonians 4
+source: calvin-nt
+file: calcom42.txt
+start: 11. Et altius contendatis, ut colatis
+end: life in their own houses.
+title: This is the will of God, even your sanctification
+locator: On 1 Thessalonians 4
+
+id: chrysostom-nt-1th-4-a
+uses: lesson:1th:4 lesson:1th
+tradition: anglo-catholic
+scripture: 1 Thessalonians 4:9, 10
+source: chrysostom-epistles
+start: Why then having discoursed with them
+end: the disgracefulness of the thing.
+title: So shall we ever be with the Lord (II)
+locator: Homily 6 on 1 Thessalonians
+
+id: chrysostom-nt-1th-5
+uses: lesson:1th:5 lesson:1th
+scripture: 1 Thessalonians 5:1, 2
+source: chrysostom-epistles
+start: Here he shows, that to be
+end: produced, and may become strong.
+title: Rejoice evermore; pray without ceasing
+locator: Homily 9 on 1 Thessalonians
+
+id: chrysostom-nt-2th-1
+uses: lesson:2th:1 lesson:2th
+scripture: 2 Thessalonians 1:1, 2
+source: chrysostom-epistles
+start: This blessed man therefore saw how
+end: the rest of the body.
+title: Glorified in His saints
+locator: Homily 2 on 2 Thessalonians
+
+id: chrysostom-nt-2th-2
+uses: lesson:2th:2 lesson:2th
+scripture: 2 Thessalonians 2:6-9
+source: chrysostom-epistles
+start: Again a prayer after an admonition.
+end: more behove us to pray?
+title: Stand fast, and hold the traditions which ye have been taught
+locator: Homily 4 on 2 Thessalonians
+
+id: chrysostom-nt-2th-3
+uses: lesson:2th:3 lesson:2th
+scripture: 2 Thessalonians 3:3-5
+source: chrysostom-epistles
+start: Neither ought we, having committed everything
+end: and not to be troubled.
+title: The Lord direct your hearts into the love of God
+locator: Homily 5 on 2 Thessalonians
+
+id: chrysostom-nt-1ti-1
+uses: lesson:1ti:1 lesson:1ti
+scripture: 1 Timothy 1:1, 2
+source: chrysostom-epistles
+start: Observe the gentleness of the expression,
+end: for they enumerated their Gods.
+title: Christ Jesus came into the world to save sinners
+locator: Homily 1 on 1 Timothy
+
+id: chrysostom-nt-1ti-2
+uses: lesson:1ti:2 lesson:1ti
+scripture: 1 Timothy 2:1-4
+source: chrysostom-epistles
+start: "I exhort therefore that, first of all, supplications, prayers, intercessions, and giving of thanks be made for all men;
+end: all things for our good.
+title: One Mediator between God and men, the Man Christ Jesus
+locator: Homily 6 on 1 Timothy
+
+id: chrysostom-nt-1ti-3
+uses: lesson:1ti:3 lesson:1ti
+scripture: 1 Timothy 3:1-4
+source: chrysostom-epistles
+start: Let us then return to a
+end: our Lord, with whom, &c.
+title: Great is the mystery of godliness
+locator: Homily 10 on 1 Timothy
+
+id: chrysostom-nt-1ti-4
+uses: lesson:1ti:4 lesson:1ti
+scripture: 1 Timothy 4:1-3
+source: chrysostom-epistles
+start: But what is "expressly"? Plainly, clearly,
+end: doctrine, whereunto thou hast attained."
+title: Godliness is profitable unto all things
+locator: Homily 12 on 1 Timothy
+
+id: chrysostom-nt-1ti-5
+uses: lesson:1ti:5
+scripture: 1 Timothy 5:8
+source: chrysostom-epistles
+start: It is of great benefit even
+end: wild fancies and monstrous visions.
+title: Honour and care within the household of faith
+locator: Homily 14 on 1 Timothy
+
+id: ryle-nt-1ti-6
+uses: lesson:1ti:6 lesson:1ti
+tradition: traditional
+scripture: 1 Timothy 6:12
+source: ryle-holiness
+start: Would anyone fight the fight of
+end: exploits. Surely this is good!
+title: Fight the good fight of faith
+locator: Chapter 4, The Fight
+
+id: chrysostom-nt-1ti-6
+uses: lesson:1ti:6 lesson:1ti
+tradition: anglo-catholic
+scripture: 1 Timothy 6:13-16
+source: chrysostom-epistles
+start: And that this rule is superior
+end: whom, to the Father, &c.
+title: Godliness with contentment is great gain
+locator: Homily 18 on 1 Timothy
+
+id: chrysostom-nt-2ti-1
+uses: lesson:2ti:1 lesson:2ti
+scripture: 2 Timothy 1:1, 2
+source: chrysostom-epistles
+start: "I thank God,' he says, that
+end: me from coming to thee?
+title: God hath not given us the spirit of fear, but of power and of love
+locator: Homily 1 on 2 Timothy
+
+id: chrysostom-nt-2ti-2
+uses: lesson:2ti:2 lesson:2ti
+scripture: 2 Timothy 2:1-7
+source: chrysostom-epistles
+start: And what need to mention what
+end: the grace and lovingkindness, &c.
+title: Endure hardness, as a good soldier of Jesus Christ
+locator: Homily 4 on 2 Timothy
+
+id: chrysostom-nt-2ti-3
+uses: lesson:2ti:3 lesson:2ti
+scripture: 2 Timothy 3:1-7
+source: chrysostom-epistles
+start: Let us then behold their madness,
+end: justice was conjoined with friendship.
+title: All Scripture is given by inspiration of God
+locator: Homily 7 on 2 Timothy
+
+id: ryle-nt-2ti-4
+uses: lesson:2ti:4 lesson:2ti
+tradition: traditional
+scripture: 2 Timothy 4:6-8
+source: ryle-holiness
+start: IN the words of Scripture which
+end: forward to, and nothing more."
+title: I have fought a good fight, I have kept the faith
+locator: Chapter 7, Assurance
+
+id: chrysostom-nt-2ti-4
+uses: lesson:2ti:4 lesson:2ti
+tradition: anglo-catholic
+scripture: 2 Timothy 4:9-13
+source: chrysostom-epistles
+start: Wherefore having these examples, I beseech
+end: we can seize no spoil.
+title: There is laid up for me a crown of righteousness
+locator: Homily 10 on 2 Timothy
+
+id: chrysostom-nt-tit-1
+uses: lesson:tit:1 lesson:tit
+scripture: Titus 1:1-4
+source: chrysostom-epistles
+start: Because he had called him his
+end: this rule, is this power?
+title: In hope of eternal life, which God promised
+locator: Homily 1 on Titus
+
+id: chrysostom-nt-tit-2
+uses: lesson:tit:2 lesson:tit
+scripture: Titus 2:2-5
+source: chrysostom-epistles
+start: When therefore it is seen that
+end: his previous respect for him.
+title: The grace of God that bringeth salvation hath appeared to all men
+locator: Homily 4 on Titus
+
+id: chrysostom-nt-tit-3
+uses: lesson:tit:3 lesson:tit
+scripture: Titus 3:8-11
+source: chrysostom-epistles
+start: See the fruit of almsgiving, the
+end: afflicted, hold fast these examples.
+title: According to His mercy He saved us
+locator: Homily 6 on Titus
+
+id: chrysostom-nt-phm-1
+uses: lesson:phm:1 lesson:phm
+scripture: Philemon 1-3
+source: chrysostom-epistles
+start: Do you see then that we
+end: which is heavier than lead.
+title: Not now as a servant, but a brother beloved
+locator: Homily 1 on Philemon
+
+id: chrysostom-nt-heb-1
+uses: lesson:heb:1 lesson:heb
+scripture: Hebrews 1:1, 2
+source: chrysostom-hebrews
+start: O! the wisdom of the Apostle!
+end: Him according to the flesh.
+title: The brightness of His glory, and the express image of His person
+locator: Homily 1
+
+id: chrysostom-nt-heb-2
+uses: lesson:heb:2
+scripture: Hebrews 2:5-7
+source: chrysostom-hebrews
+start: If however any man disregard the
+end: and world without end. Amen.
+title: The Captain of their salvation made perfect through sufferings
+locator: Homily 4
+
+id: chrysostom-nt-heb-3
+uses: lesson:heb:3
+scripture: Hebrews 3:1-6
+source: chrysostom-hebrews
+start: Being about to place Him before
+end: being shaken by their trials.
+title: Consider the Apostle and High Priest of our profession
+locator: Homily 5
+
+id: chrysostom-nt-heb-4
+uses: lesson:heb:4 lesson:heb
+scripture: Hebrews 4:1-10
+source: chrysostom-hebrews
+start: Consider then, I pray you: for
+end: and world without end. Amen.
+title: Let us come boldly unto the throne of grace
+locator: Homily 6
+
+id: calvin-nt-heb-4
+uses: lesson:heb:4 lesson:heb
+tradition: traditional
+scripture: Hebrews 4
+source: calvin-nt
+file: calcom44.txt
+start: 16. Let us therefore come boldly unto
+end: more inclined to succor us.
+title: There remaineth therefore a rest to the people of God
+locator: On Hebrews 4
+
+id: chrysostom-nt-heb-4-a
+uses: lesson:heb:4 lesson:heb
+tradition: anglo-catholic
+scripture: Hebrews 4:11-13
+source: chrysostom-hebrews
+start: What "throne of grace" is he
+end: is the prize in suspense.
+title: Let us come boldly unto the throne of grace (II)
+locator: Homily 7
+
+id: chrysostom-nt-heb-5
+uses: lesson:heb:5
+scripture: Hebrews 5:1-3
+source: chrysostom-hebrews
+start: "And was heard," (he says), "in
+end: perfect He became the Author of salvation to them that obey Him."
+title: He learned obedience by the things which He suffered
+locator: Homily 8
+
+id: chrysostom-nt-heb-6
+uses: lesson:heb:6
+scripture: Hebrews 6:1-3
+source: chrysostom-hebrews
+start: For behold the love of God
+end: to bear all things meekly.
+title: Which hope we have as an anchor of the soul
+locator: Homily 9
+
+id: chrysostom-nt-heb-7
+uses: lesson:heb:7 lesson:heb
+scripture: Hebrews 7:1-3
+source: chrysostom-hebrews
+start: "Now consider" (he says) "how great
+end: on also to the descendants.
+title: He ever liveth to make intercession for them
+locator: Homily 12
+
+id: chrysostom-nt-heb-8
+uses: lesson:heb:8
+scripture: Hebrews 8:1, 2
+source: chrysostom-hebrews
+start: And observe what safeguards he lays
+end: cause why He forsakes them.
+title: I will put My laws into their mind, and write them in their hearts
+locator: Homily 14
+
+id: chrysostom-nt-heb-9
+uses: lesson:heb:9
+scripture: Hebrews 9:1-5
+source: chrysostom-hebrews
+start: Everywhere the devil leads the dance,
+end: be able to propitiate Him?
+title: By His own blood He entered in once into the holy place
+locator: Homily 15
+
+id: henry-nt-heb-10
+uses: lesson:heb:10 lesson:heb
+tradition: traditional
+scripture: Hebrews 10
+source: matthew-henry
+file: mhc6.txt
+start: And now we have gone through
+end: here and of fruition hereafter.
+title: A new and living way
+locator: On Hebrews 10
+
+id: chrysostom-nt-heb-10
+uses: lesson:heb:10 lesson:heb
+tradition: anglo-catholic
+scripture: Hebrews 10:19-23
+source: chrysostom-hebrews
+start: "Which he hath inaugurated," that is,
+end: reasonings. Our [religion] needs faith.
+title: Let us draw near with a true heart in full assurance of faith
+locator: Homily 19
+
+id: chrysostom-nt-heb-11
+uses: lesson:heb:11 lesson:heb
+scripture: Hebrews 11:3, 4
+source: chrysostom-hebrews
+start: And observe whom he puts first,
+end: neither do they pass away.
+title: Faith is the substance of things hoped for
+locator: Homily 22
+
+id: homilies-nt-heb-11
+uses: lesson:heb:11 lesson:heb
+tradition: traditional
+scripture: Hebrews 11:1-6
+source: homilies
+file: 1-04.json
+part: 1
+work: The First Book of Homilies
+start: THE First coming unto God (good
+end: doing gladly all good Works.
+title: Of the true and lively faith
+locator: Book 1, Homily 4, Part 1
+
+id: chrysostom-nt-heb-11-a
+uses: lesson:heb:11 lesson:heb
+tradition: anglo-catholic
+scripture: Hebrews 11:7
+source: chrysostom-hebrews
+start: Possibly there may be some here
+end: for ever and ever. Amen.
+title: Faith is the substance of things hoped for (II)
+locator: Homily 23
+
+id: ryle-nt-heb-12
+uses: lesson:heb:12 lesson:heb
+tradition: traditional
+scripture: Hebrews 12:14
+source: ryle-holiness
+start: I. First, then, let me try
+end: He were in my place?"
+title: Holiness, without which no man shall see the Lord
+locator: Chapter 3, Holiness
+
+id: newman-nt-heb-12
+uses: lesson:heb:12 lesson:heb
+tradition: anglo-catholic
+scripture: Hebrews 12:14
+source: newman
+start: We see, then, that holiness, or
+end: hearts with a heavenly character.
+fix: God ifnplants => God implants
+title: Holiness necessary for future blessedness
+locator: Sermon 1
+
+id: chrysostom-nt-heb-13
+uses: lesson:heb:13 lesson:heb
+scripture: Hebrews 13:17
+source: chrysostom-hebrews
+start: Jews, the, blindness of,32; cast off
+end: by the acts of Christ,225.
+title: Jesus Christ the same yesterday, and today, and for ever
+locator: Homily 34
+
+id: taylor-nt-jas-1
+uses: lesson:jas:1 lesson:jas
+scripture: James 1:21-25
+source: taylor
+start: Reading and hearing the word of God are
+end: dead to preach unto them.'
+title: Of reading and hearing the Word of God
+locator: Chapter 4, Section 4
+
+id: calvin-nt-jas-1
+uses: lesson:jas:1 lesson:jas
+tradition: traditional
+scripture: James 1
+source: calvin-nt
+file: calcom45.txt
+start: But that we may know more
+end: by which patience is produced.
+title: Be ye doers of the word, and not hearers only
+locator: On James 1
+
+id: henry-nt-jas-1
+uses: lesson:jas:1 lesson:jas
+tradition: traditional
+scripture: James 1
+source: matthew-henry
+file: mhc6.txt
+start: II. The apostle here mentions the
+end: to them that love him.
+title: Every good gift and every perfect gift is from above
+locator: On James 1
+
+id: keble-nt-jas-1
+uses: lesson:jas:1 lesson:jas
+tradition: anglo-catholic
+scripture: James 1:18
+source: keble-saints
+start: Almost ever afterwards, he continued the
+end: beholding the grace of God.
+fix: because} this => because this
+fix: in~the-Apostle.of Consolation => in the Apostle of Consolation
+fix: ‘He was glad--when-he~saw -the grace => “He was glad when he saw the grace
+fix: and offaith;* => and of faith.”
+fix: of faith.” | => of faith.”
+fix: And it. is => And it is
+fix: of which 8S. Barnabas => of which S. Barnabas
+fix: | =>
+title: Of His own will begat He us
+locator: Sermon 24, SS. Philip and James
+
+id: pusey-nt-jas-1
+uses: lesson:jas:1 lesson:jas
+tradition: anglo-catholic
+scripture: James 1:2-3
+source: pusey-cathedral
+start: S. James, then, too bids us
+end: cuts off offences, guards virtues.
+fix: by His grace • Heb. xii. 6. to endure => by His grace to endure
+title: The benefit of temptations
+locator: Sermon 14, Benefit of Temptations
+
+id: hooker-nt-jas-2
+uses: lesson:jas:2 lesson:jas
+scripture: James 2:1
+source: hooker
+start: As for us that have handled
+end: it to your everlasting comfort!
+title: Have not the faith of our Lord Jesus Christ with respect of persons
+locator: Section 40
+
+id: henry-nt-jas-3
+uses: lesson:jas:3 lesson:jas
+tradition: traditional
+scripture: James 3
+source: matthew-henry
+file: mhc6.txt
+start: 1 My brethren, be not many
+end: our judgments of other people.
+title: The fruit of righteousness is sown in peace
+locator: On James 3
+
+id: keble-nt-jas-3
+uses: lesson:jas:3 lesson:jas
+tradition: anglo-catholic
+scripture: James 3:2
+source: keble-advent
+start: This is the right use to
+end: the days of our life."
+fix: *^ unprofitable => “unprofitable
+fix: Apostle's paying, => Apostle's saying,
+fix: '• that we => "that we
+fix: other ^'enemies, => other enemies,
+title: Discipline of heart and tongue
+locator: Sermons from Advent to Christmas Eve
+
+id: calvin-nt-jas-4
+uses: lesson:jas:4 lesson:jas
+tradition: traditional
+scripture: James 4
+source: calvin-nt
+file: calcom45.txt
+start: 11 Speak not evil, or, defame
+end: to save and to destroy.
+title: God resisteth the proud, but giveth grace unto the humble
+locator: On James 4
+
+id: andrewes-nt-jas-4
+uses: lesson:jas:4
+tradition: anglo-catholic
+scripture: James 4:5-6
+source: andrewes-more
+file: ninetysixsermons05andr_djvu.txt
+start: Out of these two grounds may
+end: he cared not for it.
+fix: men's bumours => men's humours
+fix: ex-Ex. 16. 20, periment => experiment
+title: He giveth more grace unto the humble
+locator: Ninety-Six Sermons, Vol. 5
+
+id: henry-nt-jas-5
+uses: lesson:jas:5 lesson:jas
+tradition: traditional
+scripture: James 5
+source: matthew-henry
+file: mhc6.txt
+start: 2. But let your yea be
+end: with this kind of devotion.
+title: Be patient therefore unto the coming of the Lord
+locator: On James 5
+
+id: newman-nt-jas-5
+uses: lesson:jas:5 lesson:jas
+tradition: anglo-catholic
+scripture: James 5:13
+source: newman-3
+start: Here, then, if we knew how
+end: while you aim at perfection.
+title: Religious worship a remedy for excitements
+locator: Sermon 23
+
+id: taylor-nt-1pe-1
+uses: lesson:1pe:1 lesson:1pe
+scripture: 1 Peter 1:7-9
+source: taylor
+start: 4. To be a stranger upon
+end: in our way to heaven.
+title: The living faith of a Christian
+locator: Chapter 4, Section 1, Of Faith
+
+id: calvin-nt-1pe-1
+uses: lesson:1pe:1 lesson:1pe
+tradition: traditional
+scripture: 1 Peter 1
+source: calvin-nt
+file: calcom45.txt
+start: The order is to be noticed;
+end: which are to be endured.
+title: Be ye holy, for I am holy
+locator: On 1 Peter 1
+
+id: andrewes-nt-1pe-1
+uses: lesson:1pe:1 lesson:1pe
+tradition: anglo-catholic
+scripture: 1 Peter 1:3-4
+source: andrewes
+file: ninetysixsermons02andr_djvu.txt
+start: But then, an inheritance is no
+end: dpth not, is a debtor.
+omit: OJ ... the Resurrection.
+fix: fi"uit => fruit
+fix: "han^est" => "harvest"
+fix: resurrectionem^ => resurrectionem,
+fix: This hia the Sta rraawv => This is the diapason
+fix: Lu. 1. 6S. Zachary => Zachary
+fix: the caus^ ¶ moving. => the cause moving.
+fix: quaUfied; => qualified;
+title: Begotten again unto a lively hope
+locator: Sermon 13 Of the Resurrection
+
+id: calvin-nt-1pe-2
+uses: lesson:1pe:2 lesson:1pe
+tradition: traditional
+scripture: 1 Peter 2
+source: calvin-nt
+file: calcom45.txt
+start: Let it then be noticed, that
+end: shall not labor in vain.
+title: A chosen generation, a royal priesthood
+locator: On 1 Peter 2
+
+id: henry-nt-1pe-2
+uses: lesson:1pe:2 lesson:1pe
+tradition: traditional
+scripture: 1 Peter 2
+source: matthew-henry
+file: mhc6.txt
+start: II. The case of servants wanted
+end: for us unspeakable advantages afterwards?
+title: By whose stripes ye were healed
+locator: On 1 Peter 2
+
+id: keble-nt-1pe-2
+uses: lesson:1pe:2 lesson:1pe
+tradition: anglo-catholic
+scripture: 1 Peter 2:5
+source: keble-saints
+start: If Christians, the living stones of
+end: that which we already have.
+fix: temple, _ sincerely => temple, sincerely
+title: The Church a spiritual building
+locator: Sermon 44, SS. Simon and Jude
+
+id: pusey-nt-1pe-2
+uses: lesson:1pe:2 lesson:1pe
+tradition: anglo-catholic
+scripture: 1 Peter 2:21-23
+source: pusey
+file: a605396202puseuoft_djvu.txt
+start: In God's Hands their evil will
+end: find everlasting rest and peace.
+fix: the Eomans, => the Romans,
+title: Leaving us an example of patience
+locator: Vol. 2, Sermon 5, Second Sunday after Easter
+
+id: calvin-nt-1pe-3
+uses: lesson:1pe:3 lesson:1pe
+tradition: traditional
+scripture: 1 Peter 3
+source: calvin-nt
+file: calcom45.txt
+start: 19 By which also Peter added
+end: them a kind of prison.
+title: Ready always to give an answer of the hope that is in you
+locator: On 1 Peter 3
+
+id: keble-nt-1pe-3
+uses: lesson:1pe:3 lesson:1pe
+tradition: anglo-catholic
+scripture: 1 Peter 3:14-15
+source: keble-trinity
+file: sermonsforchrist0009kebl_djvu.txt
+start: Now the advice and direction of
+end: of speaking on its side.
+fix: deny wn 2 our Lord => deny our Lord
+title: True Christian presence of mind
+locator: Vol. 9, Sermon 17, Fifth Sunday after Trinity
+
+id: henry-nt-1pe-4
+uses: lesson:1pe:4 lesson:1pe
+tradition: traditional
+scripture: 1 Peter 4
+source: matthew-henry
+file: mhc6.txt
+start: The frequent repetition of counsel and
+end: Spirit is glorified in them.
+title: Commit the keeping of their souls to Him in well doing
+locator: On 1 Peter 4
+
+id: williams-nt-1pe-4
+uses: lesson:1pe:4 lesson:1pe
+tradition: anglo-catholic
+scripture: 1 Peter 4:7-11
+source: williams-epistles
+file: sermonsonepistle01will_djvu.txt
+start: But the highest and best gifts
+end: will be unto the end.
+fix: Theij shall => They shall
+fix: ivill think => will think
+fix: Presence % => Presence.
+fix: Ealse religions => False religions
+title: The end of all things is at hand
+locator: Vol. 1, Sermon 43, Sunday after Ascension
+
+id: calvin-nt-1pe-5
+uses: lesson:1pe:5 lesson:1pe
+tradition: traditional
+scripture: 1 Peter 5
+source: calvin-nt
+file: calcom45.txt
+start: He then says that pastors ought
+end: he had of future life.
+title: The God of all grace make you perfect, stablish, strengthen, settle you
+locator: On 1 Peter 5
+
+id: williams-nt-1pe-5
+uses: lesson:1pe:5
+tradition: anglo-catholic
+scripture: 1 Peter 5:5-11
+source: williams-epistles
+file: sermonsonepistle02will_djvu.txt
+start: St. Peter himself knew by sad
+end: he will fly from you."
+fix: humilit}^ => humility
+fix: wdiereas, => whereas,
+fix: due tirae. => due time.
+fix: one w^ho always => one who always
+fix: roaring liony walketh => roaring lion, walketh
+fix: resist stedfust => resist stedfast
+fix: wherewith jq shall => wherewith ye shall
+fix: unto God." ^ Lay => unto God." Lay
+fix: short time. "^ And => short time." And
+fix: wicked one;"^ and => wicked one;" and
+fix: " Eesist the devil => "Resist the devil
+title: Be clothed with humility
+locator: Vol. 2, Third Sunday after Trinity
+
+id: calvin-nt-2pe-1
+uses: lesson:2pe:1 lesson:2pe
+tradition: traditional
+scripture: 2 Peter 1
+source: calvin-nt
+file: calcom45.txt
+start: That pertain to life and godliness,
+end: of his power and glory.
+title: A more sure word of prophecy
+locator: On 2 Peter 1
+
+id: keble-nt-2pe-1
+uses: lesson:2pe:1 lesson:2pe
+tradition: anglo-catholic
+scripture: 2 Peter 1:5-7
+source: keble-trinity
+file: sermonsforchrist0009kebl_djvu.txt
+start: Thus we may in some measure
+end: man will work against you.
+fix: weare apt => we are apt
+fix: at atime => at a time
+fix: left offin => left off in
+fix: prac-. tise => practise
+fix: by 8. Peter => by S. Peter
+title: More steps towards heaven
+locator: Vol. 9, Sermon 3, First Sunday after Trinity
+
+id: gregory-great-nt-2pe-2
+uses: lesson:2pe:2 lesson:2pe
+scripture: 2 Peter 2:20-22
+source: leo
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: The Book of Pastoral Rule
+translator: James Barmby
+start: (Admonition 32.) Differently to be admonished
+end: into the hell of iniquity.
+title: Knowing the right way yet forsaking not evil
+locator: Book of Pastoral Rule, Part III, Chapter 31
+
+id: ryle-nt-2pe-3
+uses: lesson:2pe:3 lesson:2pe
+tradition: traditional
+scripture: 2 Peter 3:18
+source: ryle-holiness
+start: II. The second point I propose
+end: look within for increased holiness.
+title: Grow in grace and in the knowledge of our Lord
+locator: Chapter 6, Growth
+
+id: keble-nt-2pe-3
+uses: lesson:2pe:3 lesson:2pe
+tradition: anglo-catholic
+scripture: 2 Peter 3:14-15
+source: keble-advent
+start: Here then we see that, on
+end: repentance, even after grievous sin.
+fix: ^nd not => and not
+fix: find Qod so => find God so
+fix: ^* Return => "Return
+fix: " Eetum unto => "Return unto
+title: Looking for the eternal new year
+locator: Sermon 22, For the New Year
+
+id: augustine-nt-1jn-1
+uses: lesson:1jn:1 lesson:1jn
+scripture: 1 John 1:1-
+source: augustine-1john
+start: "That which was from the beginning, which we have heard, and
+end: we might see the Word.
+title: God is light, and in Him is no darkness at all
+locator: Homily 1
+
+id: augustine-nt-1jn-2
+uses: lesson:1jn:2 lesson:1jn
+scripture: 1 John 2:12-17
+source: augustine-1john
+start: 9. Ye have heard that "if
+end: already fixed upon the land.
+title: We have an Advocate with the Father
+locator: Homily 2
+
+id: augustine-nt-1jn-3
+uses: lesson:1jn:3 lesson:1jn
+scripture: 1 John 3:9-18
+source: augustine-1john
+start: 6. But this, as we have
+end: itself, and within dwelleth God.
+title: Behold, what manner of love the Father hath bestowed upon us
+locator: Homily 5
+
+id: augustine-nt-1jn-4
+uses: lesson:1jn:4 lesson:1jn
+scripture: 1 John 4:4-12
+source: augustine-1john
+start: 1. So is this world to
+end: wild beasts to be devoured!
+title: God is love
+locator: Homily 7
+
+id: calvin-nt-1jn-4
+uses: lesson:1jn:4 lesson:1jn
+tradition: traditional
+scripture: 1 John 4
+source: calvin-nt
+file: calcom45.txt
+start: When he commands mutual love, he
+end: no right and pious feelings.
+title: We love Him, because He first loved us
+locator: On 1 John 4
+
+id: pusey-nt-1jn-4
+uses: lesson:1jn:4 lesson:1jn
+tradition: anglo-catholic
+scripture: 1 John 4:7-8
+source: pusey
+file: a605396202puseuoft_djvu.txt
+start: Love runs through the compass of
+end: it knows that He loves?
+fix: Eather all => Rather all
+title: The power and greatness of love
+locator: Vol. 2, Sermon 20
+
+id: calvin-nt-1jn-5
+uses: lesson:1jn:5 lesson:1jn
+tradition: traditional
+scripture: 1 John 5
+source: calvin-nt
+file: calcom45.txt
+start: 8 There are three He applies
+end: efficacy which flows from it.
+title: He that hath the Son hath life
+locator: On 1 John 5
+
+id: newman-nt-1jn-5
+uses: lesson:1jn:5 lesson:1jn
+tradition: anglo-catholic
+scripture: 1 John 5:3
+source: newman
+start: Thus Christ's commandments, viewed as He
+end: all who are not such.
+omit: io6 God's ... Commandments not Grievous.
+omit: unto many Where sin ... abounded, grace did much
+fix: obedience rmist => obedience must
+fix: enjoins them on, us => enjoins them on us
+title: God’s commandments are not grievous
+locator: Sermon 8
+
+id: henry-nt-2jn-1
+uses: lesson:2jn:1 lesson:2jn
+tradition: traditional
+scripture: 2 John
+source: matthew-henry
+file: mhc6.txt
+start: 1 The elder unto the elect
+end: Which shall be with us for ever.
+title: Walk in truth and love
+locator: On 2 John
+
+id: newman-nt-2jn-1
+uses: lesson:2jn:1 lesson:2jn
+tradition: anglo-catholic
+scripture: 2 John 9-11
+source: newman
+start: To conclude. — The question is
+end: consequence of our Christian profession.
+fix: ours l" Thus Chris-1 Mark xii. 7. • tians => ours." Thus Christians
+title: Abiding faithfully in the doctrine of Christ
+locator: Parochial and Plain Sermons, Vol. 1
+
+id: henry-nt-3jn-1
+uses: lesson:3jn:1 lesson:3jn
+tradition: traditional
+scripture: 3 John
+source: matthew-henry
+file: mhc6.txt
+start: I. The good report that the
+end: therein, and designing his glory.
+title: Walking in the truth
+locator: On 3 John
+
+id: newman-nt-3jn-1
+uses: lesson:3jn:1 lesson:3jn
+tradition: anglo-catholic
+scripture: 3 John 9-11
+source: newman-3
+start: Again, we may consider the Church
+end: without leave of Holy Scripture.
+fix: two bodies/ merely => two bodies, merely
+title: Walking in truth and godly order
+locator: Parochial and Plain Sermons, Vol. 3
+
+id: calvin-nt-jud-1
+uses: lesson:jud:1 lesson:jud
+tradition: traditional
+scripture: Jude
+source: calvin-nt
+file: calcom45.txt
+start: Praying in the Holy Ghost. The
+end: but the ministers of salvation.
+title: Earnestly contend for the faith once delivered to the saints
+locator: On Jude
+
+id: henry-nt-jud-1
+uses: lesson:jud:1 lesson:jud
+tradition: traditional
+scripture: Jude
+source: matthew-henry
+file: mhc6.txt
+start: Here we have the preface or
+end: ii. 11, and following verses.
+title: Keep yourselves in the love of God
+locator: On Jude
+
+id: keble-nt-jud-1
+uses: lesson:jud:1 lesson:jud
+tradition: anglo-catholic
+scripture: Jude 3
+source: keble-saints
+start: But is not this a very
+end: are in conformity with Him.
+fix: ‘‘*one star => “one star
+fix: all this 7s expected => all this is expected
+fix: the cha- ¶ 41 Cor: xv. 441, Ff 2 racter => the character
+title: How the simplest may contend for the faith
+locator: Sermon 45, SS. Simon and Jude
+
+id: newman-nt-jud-1
+uses: lesson:jud:1 lesson:jud
+tradition: anglo-catholic
+scripture: Jude 11
+source: newman-4
+start: Accordingly, these are the two sins
+end: days make light of it.
+omit: Matt. xx. 26. James ... Pet. v. 2, 3.
+fix: com memoration => commemoration
+fix: cele brating => celebrating
+fix: con tinually => continually
+title: The gainsaying of Korah
+locator: Sermon 18, The Gainsaying of Korah
+
+id: henry-nt-rev-1
+uses: lesson:rev:1 lesson:rev
+tradition: traditional
+scripture: Revelation 1
+source: matthew-henry
+file: mhc6.txt
+start: I. The account given of the
+end: vision opened itself to him.
+title: I am Alpha and Omega, the beginning and the ending
+locator: On Revelation 1
+
+id: keble-nt-rev-1
+uses: lesson:rev:1 lesson:rev
+tradition: anglo-catholic
+scripture: Revelation 1:12-16
+source: keble-saints
+start: In short, S. John himself describes
+end: and punish ourselves for them.
+title: In the midst of the seven golden candlesticks
+locator: Sermons for Saints’ Days
+
+id: henry-nt-rev-2
+uses: lesson:rev:2 lesson:rev
+tradition: traditional
+scripture: Revelation 2
+source: matthew-henry
+file: mhc6.txt
+start: II. From the inscription we proceed
+end: will be displeased with it.
+title: Be thou faithful unto death, and I will give thee a crown of life
+locator: On Revelation 2
+
+id: neale-nt-rev-2
+uses: lesson:rev:2
+tradition: anglo-catholic
+scripture: Revelation 2:17
+source: neale-sermons
+start: This promise is to the Church
+end: are only for the conqueror.
+fix: and Ephcsus => and Ephesus
+title: The hidden manna and the white stone
+locator: Sermon 3
+
+id: williams-nt-rev-2
+uses: lesson:rev:2 lesson:rev
+tradition: anglo-catholic
+scripture: Revelation 2:10
+source: williams-epistles
+file: sermonsonepistle01will_djvu.txt
+start: The Spirit by which good men
+end: pity as of Divine judgment.
+fix: wonderful ways, ^ Jei. XV, 1. here was => wonderful ways; here was
+fix: His Godhead."* => His Godhead."
+title: Love strong as death
+locator: Vol. 1, Sermon 6
+
+id: henry-nt-rev-3
+uses: lesson:rev:3 lesson:rev
+tradition: traditional
+scripture: Revelation 3
+source: matthew-henry
+file: mhc6.txt
+start: 2. A severe punishment threatened: I
+end: will be wretched and miserable.
+title: Behold, I stand at the door, and knock
+locator: On Revelation 3
+
+id: newman-nt-rev-3
+uses: lesson:rev:3 lesson:rev
+tradition: anglo-catholic
+scripture: Revelation 3:11
+source: newman-2
+start: Lastly, in order to complete the
+end: OF THE BLESSED VIRGIN MARY.
+title: Divine decrees and steadfast perseverance
+locator: Sermon 11, Divine Decrees
+
+id: pusey-nt-rev-3
+uses: lesson:rev:3
+tradition: anglo-catholic
+scripture: Revelation 3:14-16
+source: pusey-cathedral
+start: THEY are startling words, and therefore
+end: case was the more hopeless.
+omit: a Rom. i. 8. ... b Acts xviii. 25.
+omit: c Rom. xii. 11. ... Heb. vi. 4, 5.
+fix: title, SEOTO?, "fervent," => title, "fervent,"
+fix: follower of ¶ * Preached at a College-Service, 1st Sunday in Lent, 1877. Jesus => follower of Jesus
+fix: "b boiling, Jeovre?," "c fervent => "boiling," "fervent
+fix: Pharisees6; as "fmany => Pharisees; as "many
+fix: ' lukewarm/ wrere => 'lukewarm,' were
+title: The peril of lukewarmness
+locator: Sermon 28, Lukewarmness
+
+id: henry-nt-rev-4
+uses: lesson:rev:4 lesson:rev
+tradition: traditional
+scripture: Revelation 4
+source: matthew-henry
+file: mhc6.txt
+start: I. He heard the song of
+end: by him all things consist.
+title: Holy, holy, holy, Lord God Almighty
+locator: On Revelation 4
+
+id: keble-nt-rev-4
+uses: lesson:rev:4 lesson:rev
+tradition: anglo-catholic
+scripture: Revelation 4:1
+source: keble-ascension
+start: And this goes on day and
+end: and never turn back again.
+fix: their ~ God => their God
+fix: ‘*Every man => “Every man
+fix: the Evilone. => the Evil one.
+title: A door was opened in heaven
+locator: Sermon 37, Trinity Sunday
+
+id: pusey-nt-rev-4
+uses: lesson:rev:4
+tradition: anglo-catholic
+scripture: Revelation 4:8
+source: pusey
+file: a605396202puseuoft_djvu.txt
+start: Truly it would be infinite bliss
+end: to Him love for love.
+omit: " That the substance ... i. 4. et ult.)
+fix: glorfied. => glorified.
+title: The rest of love and praise
+locator: Vol. 2, Sermon 15, Trinity Sunday
+
+id: henry-nt-rev-5
+uses: lesson:rev:5 lesson:rev
+tradition: traditional
+scripture: Revelation 5
+source: matthew-henry
+file: mhc6.txt
+start: II. The apostle observes the universal
+end: office and faithful in it.
+title: Worthy is the Lamb that was slain
+locator: On Revelation 5
+
+id: keble-nt-rev-5
+uses: lesson:rev:5
+tradition: anglo-catholic
+scripture: Revelation 5:11-12
+source: keble-trinity
+file: sermonsforchrist0011kebl_djvu.txt
+start: Hear, accordingly, how the psalmist speaks
+end: for ever and ever. Amen.”
+fix: the Fvil one => the Evil one
+title: The song of ten thousand times ten thousand
+locator: Vol. 11, Sermons after Trinity
+
+id: henry-nt-rev-6
+uses: lesson:rev:6
+tradition: traditional
+scripture: Revelation 6
+source: matthew-henry
+file: mhc6.txt
+start: I. Upon opening the second seal,
+end: as well as the promises.
+title: The opening of the seals and the cry of the martyrs
+locator: On Revelation 6
+
+id: keble-nt-rev-6
+uses: lesson:rev:6
+tradition: anglo-catholic
+scripture: Revelation 6:4
+source: keble-trinity
+file: sermonsforchrist0011kebl_djvu.txt
+start: Moreover, in eur Lord’s own history,
+end: to waste, or to destroy?
+fix: communion ~ standeth => communion standeth
+fix: §. Paul => S. Paul
+fix: exer. cise => exercise
+fix: Hach person => Each person
+fix: <Almighty God => Almighty God
+title: The Prince of Peace amid earthly strife
+locator: Vol. 11, Sermons after Trinity
+
+id: henry-nt-rev-7
+uses: lesson:rev:7 lesson:rev
+tradition: traditional
+scripture: Revelation 7
+source: matthew-henry
+file: mhc6.txt
+start: 1. The praises offered up by
+end: all tears from their eyes.
+title: Salvation to our God which sitteth upon the throne
+locator: On Revelation 7
+
+id: keble-nt-rev-7
+uses: lesson:rev:7 lesson:rev
+tradition: anglo-catholic
+scripture: Revelation 7:17
+source: keble-trinity
+file: sermonsforchrist0010kebl_djvu.txt
+start: I have mentioned what I take
+end: Him and declaring His excellencies.
+fix: ‘¢ Where => “Where
+fix: af--flicted => afflicted
+title: God’s returns of comfort
+locator: Vol. 10, Sermon 22
+
+id: neale-nt-rev-7
+uses: lesson:rev:7
+tradition: anglo-catholic
+scripture: Revelation 7:13-14
+source: neale-sermons
+start: Now, therefore, I intend, by God's
+end: of weakness was made strong."
+fix: these dajrs => these days
+title: What are these which are arrayed in white robes?
+locator: Sermon 1, Introductory
+
+id: henry-nt-rev-8
+uses: lesson:rev:8
+tradition: traditional
+scripture: Revelation 8
+source: matthew-henry
+file: mhc6.txt
+start: 1 And when he had opened
+end: the angels discharge their duty.
+title: The prayers of all saints before the throne
+locator: On Revelation 8
+
+id: henry-nt-rev-10
+uses: lesson:rev:10
+tradition: traditional
+scripture: Revelation 10
+source: matthew-henry
+file: mhc6.txt
+start: 8 And the voice which I
+end: great God will be adored.
+title: The mighty angel and the little book
+locator: On Revelation 10
+
+id: henry-nt-rev-11
+uses: lesson:rev:11
+tradition: traditional
+scripture: Revelation 11
+source: matthew-henry
+file: mhc6.txt
+start: 3 And I will give power
+end: spiritual life, light, and zeal.
+title: The kingdoms of this world are become the kingdoms of our Lord
+locator: On Revelation 11
+
+id: henry-nt-rev-12
+uses: lesson:rev:12
+tradition: traditional
+scripture: Revelation 12
+source: matthew-henry
+file: mhc6.txt
+start: 2. The parties--Michael and his angels
+end: the testimony of Jesus Christ.
+title: They overcame him by the blood of the Lamb
+locator: On Revelation 12
+
+id: williams-nt-rev-12
+uses: lesson:rev:12
+tradition: anglo-catholic
+scripture: Revelation 12:7-12
+source: williams-epistles
+file: sermonsonepistle02will_djvu.txt
+start: At the same time, says St.
+end: them must be our portion.
+fix: ye lie converted, and l)eco7ne => ye be converted, and become
+fix: shall ¶ VOL. TI. G g hu7nhle => shall humble
+fix: Kingdo7n => Kingdom
+fix: lohich believe => which believe
+fix: '^oi but => but
+title: War in heaven and the victory of the Lamb
+locator: Vol. 2, St Michael and All Angels
+
+id: henry-nt-rev-14
+uses: lesson:rev:14 lesson:rev
+tradition: traditional
+scripture: Revelation 14
+source: matthew-henry
+file: mhc6.txt
+start: In this part of the chapter we have
+end: now you see it rewarded.
+title: Blessed are the dead which die in the Lord
+locator: On Revelation 14
+
+id: keble-nt-rev-14
+uses: lesson:rev:14 lesson:rev
+tradition: anglo-catholic
+scripture: Revelation 14:13
+source: keble-holyweek
+start: THESE are words of prophecy, relating
+end: the Grave, or in Heaven.
+fix: before usin the => before us in the
+title: The rest of the faithful departed
+locator: Sermon 23, Easter Eve
+
+id: henry-nt-rev-15
+uses: lesson:rev:15
+tradition: traditional
+scripture: Revelation 15
+source: matthew-henry
+file: mhc6.txt
+start: 5 And after that I looked,
+end: and astonishing steps of Providence.
+title: Great and marvellous are Thy works, Lord God Almighty
+locator: On Revelation 15
+
+id: henry-nt-rev-16
+uses: lesson:rev:16
+tradition: traditional
+scripture: Revelation 16
+source: matthew-henry
+file: mhc6.txt
+start: 17 And the seventh angel poured
+end: certain token of utter destruction.
+title: True and righteous are Thy judgments
+locator: On Revelation 16
+
+id: henry-nt-rev-19
+uses: lesson:rev:19
+tradition: traditional
+scripture: Revelation 19
+source: matthew-henry
+file: mhc6.txt
+start: 11 And I saw heaven opened,
+end: trodden under foot by him.
+title: Alleluia: for the Lord God omnipotent reigneth
+locator: On Revelation 19
+
+id: keble-nt-rev-19
+uses: lesson:rev:19
+tradition: anglo-catholic
+scripture: Revelation 19:5
+source: keble-saints
+start: And not only on this day,
+end: be accounted as honouring God.
+fix: coming witha simple => coming with a simple
+title: Praise to God from all His saints
+locator: Sermon 48, All Saints’ Day
+
+id: henry-nt-rev-20
+uses: lesson:rev:20
+tradition: traditional
+scripture: Revelation 20
+source: matthew-henry
+file: mhc6.txt
+start: III. An account of the return
+end: was cast into the lake of fire.
+title: Blessed and holy is he that hath part in the first resurrection
+locator: On Revelation 20
+
+id: neale-nt-rev-20
+uses: lesson:rev:20 lesson:rev
+tradition: anglo-catholic
+scripture: Revelation 20:12-13
+source: neale-sermons
+start: But now think: suppose it were
+end: I press toward the mark."
+title: The sea giving up her dead
+locator: Sermon 40
+
+id: ambrose-nt-rev-21
+uses: lesson:rev:21 lesson:rev
+scripture: Revelation 21:1-5
+source: ambrose-works
+start: 102. We have seen, then, how
+end: would interpret them to us.
+title: Behold, I make all things new
+locator: On Belief in the Resurrection, Book 2
+
+id: pusey-nt-rev-21
+uses: lesson:rev:21 lesson:rev
+tradition: anglo-catholic
+scripture: Revelation 21:6
+source: pusey
+file: a605396201puseuoft_djvu.txt
+start: Things take place in time only. In Eternity
+end: His Love and His Joy.
+fix: Eternal h Rev. x. 6. ¶ Foreknowledge => Eternal Foreknowledge
+fix: seems ¶ i Gal. v. 22. * See S. Aug. Serm. 104, § 3. [54. p. 419, ¶ Oxf. Tr.] i Rev. xiv. 13. to cut off => seems to cut off
+fix: follow them1; => follow them;
+title: I am Alpha and Omega, the Beginning and the End
+locator: Vol. 1, Sermon 1, Advent
+
+id: henry-nt-rev-22
+uses: lesson:rev:22 lesson:rev
+tradition: traditional
+scripture: Revelation 22
+source: matthew-henry
+file: mhc6.txt
+start: 20 He which testifieth these things
+end: from those that walk uprightly.
+title: Surely I come quickly: Amen, even so, come, Lord Jesus
+locator: On Revelation 22
+
+id: newman-nt-rev-22
+uses: lesson:rev:22 lesson:rev
+tradition: anglo-catholic
+scripture: Revelation 22:20
+source: newman-6
+start: Yet though to us He seems
+end: considered as a mere weakness.
+omit: 1] Thess. i. 10. ... them from expecting Him.
+fix: itis to be => it is to be
+title: Waiting for Christ
+locator: Sermon 17, Waiting for Christ

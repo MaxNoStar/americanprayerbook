@@ -1,0 +1,4944 @@
+# The Readings after the Creed: Old Testament & Apocrypha Weekday Lessons.
+# One block per reading, blocks separated by a blank line. Lines beginning with "#" are ignored.
+#
+# Curated for Morning and Evening Prayer across the 1928, 1662, and 1871 lectionaries:
+#   - ~60% shared (both): Church Fathers, Classic Anglican divines, Elizabethan Homilies,
+#     Speaker's Commentary on the Apocrypha, and Isaac Williams.
+#   - ~40% split: Traditional (John Calvin, Matthew Henry, J. C. Ryle) vs. Anglo-Catholic
+#     (John Keble, John Henry Newman, E. B. Pusey, Isaac Williams, J. M. Neale, Lancelot
+#     Andrewes, and Patristic homilies; zero Calvin, Henry, Luther, Wesley, or Ryle).
+#
+# Every text was published before 1931 and is kept word for word, in the edition's own
+# spelling. Only scanning errors are corrected, and each correction is listed in fix:.
+
+# --- Genesis ---
+
+id: basil-ot-gen-1-a
+uses: lesson:gen:1 lesson:gen
+scripture: Genesis 1
+source: basil
+start: 4. One day, doubtless, their terrible
+end: the senses, began to exist.
+title: In the Beginning God Created Heaven and Earth
+locator: Hexaemeron, Homily 1
+
+id: basil-ot-gen-1-b
+uses: lesson:gen:1
+scripture: Genesis 1
+source: basil
+start: 2. But the corrupters of the
+end: and return to our subject.
+title: Let There Be Light
+locator: Hexaemeron, Homily 2
+
+id: basil-ot-gen-1-c
+uses: lesson:gen:1
+scripture: Genesis 1
+source: basil
+start: 1. We have now recounted the
+end: whom the words are addressed.
+title: The Firmament in the Midst of the Waters
+locator: Hexaemeron, Homily 3
+
+id: basil-ot-gen-1-f
+uses: lesson:gen:1
+scripture: Genesis 1
+source: basil
+start: 1. At the shows in the
+end: the firmament of the heaven."
+title: The Greater and the Lesser Lights
+locator: Hexaemeron, Homily 6
+
+id: basil-ot-gen-1-i
+uses: lesson:gen:1
+scripture: Genesis 1
+source: basil
+start: 1. How did you like the
+end: earth produce a living creature."
+title: Let Us Make Man in Our Image
+locator: Hexaemeron, Homily 9
+
+id: chrysostom-ot-gen-1-a
+uses: lesson:gen:1
+scripture: Genesis 1
+source: chrysostom-statues
+start: 2. What need then is there
+end: of God becomes their bond.
+title: The Wonders of Creation Proclaim the Maker
+locator: Homilies on the Statues, Homily 10
+
+id: nyssa-ot-gen-1-a
+uses: lesson:gen:1 lesson:gen
+scripture: Genesis 1
+source: gregory-nyssa
+start: 1. "This is the book of
+end: to the more Divine nature.
+title: The Order and Harmony of Creation
+locator: On the Making of Man, Chapter 1
+
+id: nyssa-ot-gen-1-c
+uses: lesson:gen:1
+scripture: Genesis 1
+source: gregory-nyssa
+start: If we had to honour with
+end: preceded the genesis of man.
+title: Let Us Make Man in Our Own Image
+locator: On the Making of Man, Chapter 16
+
+id: nyssa-ot-gen-1-d
+uses: lesson:gen:1
+scripture: Genesis 1
+source: gregory-nyssa
+start: 1. It is true, indeed, that
+end: man in our image ."
+title: Man Crowned as Ruler Over the Visible Creation
+locator: On the Making of Man, Chapters 2–5
+
+id: basil-ot-gen-1-ac-a
+uses: lesson:gen:1
+tradition: anglo-catholic
+scripture: Genesis 1
+source: basil
+start: "Let the earth bring forth." See
+end: the attacks of tiny creatures.
+title: The Earth Brings Forth Living Seed
+locator: Hexaemeron, Homily 5
+
+id: basil-ot-gen-1-ac-b
+uses: lesson:gen:1
+tradition: anglo-catholic
+scripture: Genesis 1
+source: basil
+start: 1. And God said "Let the
+end: to set your heart ablaze!
+title: The Fowl of the Air and Living Creatures
+locator: Hexaemeron, Homily 8
+
+id: athanasius-ot-gen-2
+uses: lesson:gen:2
+scripture: Genesis 2
+source: athanasius
+start: Now in truth this great work
+end: fitting to have taken place.
+title: Creation Out of Nothing and the Image of God
+locator: On the Incarnation of the Word, Sections 2–5
+
+id: chrysostom-ot-gen-2
+uses: lesson:gen:2
+scripture: Genesis 2
+source: chrysostom-statues
+start: 8. One mode, then, of knowing
+end: to come to the confession.
+title: The Creation of Man and the Law Written in Conscience
+locator: Homilies on the Statues, Homily 12
+
+id: nyssa-ot-gen-2-b
+uses: lesson:gen:2
+scripture: Genesis 2
+source: gregory-nyssa
+start: 1. What then is that which
+end: says, "like unto vanity ."
+title: The Life in Paradise and the Forbidden Tree
+locator: On the Making of Man, Chapter 20
+
+id: keble-ot-gen-2
+uses: lesson:gen:2
+tradition: anglo-catholic
+scripture: Genesis 2
+source: keble-holyweek
+start: Father’s Will and His own, that the
+end: ones, because they-belong to Him.
+title: The Tree of Life, a Type of the Cross
+locator: Sermons for the Christian Year: Holy Week, Sermon 53
+
+id: williams-ot-gen-2
+uses: lesson:gen:2
+tradition: anglo-catholic
+scripture: Genesis 2
+source: williams-ot
+start: Thus were they in a state
+end: in the sufferings of mankind.
+fix: impKed => implied
+fix: origin of evO, B 2 wliich lias => origin of evil, which has
+fix: wrai)s us about => wraps us about
+fix: soul of maa Add => soul of man. Add
+title: Adam in the Garden of God
+locator: Sermon 1, Adam
+
+id: athanasius-ot-gen-3
+uses: lesson:gen:3
+scripture: Genesis 3
+source: athanasius
+start: Why, now that the common Saviour
+end: but to the very Life.
+title: The Renewal of the Divine Image After the Fall
+locator: On the Incarnation of the Word, Sections 6–14
+
+id: chrysostom-ot-gen-3-a
+uses: lesson:gen:3 lesson:gen
+scripture: Genesis 3
+source: chrysostom-statues
+start: 1. Yesterday, I discoursed unto your
+end: an instruction about the creation?
+title: Sin Brought Death and Sorrow, Yet God Turns It to Healing
+locator: Homilies on the Statues, Homily 7
+
+id: chrysostom-ot-gen-3-b
+uses: lesson:gen:3
+scripture: Genesis 3
+source: chrysostom-statues
+start: Ye have lately heard, how all
+end: they are conversing about them.
+title: God Walking in Paradise in the Cool of the Day
+locator: Homilies on the Statues, Homily 8
+
+id: nyssa-ot-gen-3
+uses: lesson:gen:3
+scripture: Genesis 3
+source: gregory-nyssa
+start: 1. For I think that from
+end: beauty of the Divine image.
+title: The Fall and the Passions of Our Nature
+locator: On the Making of Man, Chapter 18
+
+id: calvin-ot-gen-3
+uses: lesson:gen:3 lesson:gen
+tradition: traditional
+scripture: Genesis 3
+source: calvin-ot
+file: calcom01.txt
+work: Commentary on Genesis
+start: The question occurs, what had impelled
+end: reason did not manifestly appear.
+title: On Genesis 3
+locator: On Genesis 3
+
+id: keble-ot-gen-3
+uses: lesson:gen:3
+tradition: anglo-catholic
+scripture: Genesis 3
+source: keble-trinity
+file: sermonsforchrist0011kebl_djvu.txt
+start: All baptized infants then are in
+end: of the water of Life.
+fix: venemous => venomous
+title: Tilling the Ground After the Fall
+locator: Sermons for the Christian Year: Trinity, vol. 3, Sermon 2
+
+id: williams-ot-gen-4
+uses: lesson:gen:4 lesson:gen
+tradition: anglo-catholic
+scripture: Genesis 4
+source: williams-ot
+start: And all this appears the more
+end: then themselves also to die.
+fix: and the Elood; => and the Blood;
+fix: nor tliat wliicli => nor that which
+fix: If thou brmg => If thou bring
+fix: by ojQTering up => by offering up
+fix: Lamb whicli was => Lamb which was
+title: The More Excellent Sacrifice of Abel
+locator: Sermon 2, Abel and Cain
+
+id: williams-ot-gen-6
+uses: lesson:gen:6 lesson:gen
+tradition: anglo-catholic
+scripture: Genesis 6
+source: williams-ot
+start: And thus if Koah signifies comfort,
+end: the meek shall not perish."
+fix: if Koah signifies => if Noah signifies
+fix: till Il^oah entered => till Noah entered
+fix: example of!N"oah, => example of Noah,
+fix: as though » Gen. ix. 20. they had => as though they had
+fix: fashion of tliis world passeth away\" => fashion of this world passeth away."
+title: Noah, Preacher of Righteousness
+locator: Sermon 3, Noah
+
+id: calvin-ot-gen-12
+uses: lesson:gen:12
+tradition: traditional
+scripture: Genesis 12
+source: calvin-ot
+file: calcom01.txt
+work: Commentary on Genesis
+start: 2. And I will make of thee a great nation.
+end: any one belonging to him.
+title: In thee shall all families of the earth be blessed
+locator: On Genesis 12
+
+id: ryle-ot-gen-13
+uses: lesson:gen:13
+tradition: traditional
+scripture: Genesis 13
+source: ryle-holiness
+start: This is a most important point.
+end: of this. Yet "he lingered."
+title: Lot, a Beacon to Believers
+locator: Chapter 9, Lot—a Beacon
+
+id: newman-ot-gen-13
+uses: lesson:gen:13
+tradition: anglo-catholic
+scripture: Genesis 13
+source: newman-3
+start: This, I have said, was a
+end: the approaching birth of Isaac.
+fix: to go beiore Him. => to go before Him.
+fix: been on opportunity => been an opportunity
+title: Abraham and Lot
+locator: Parochial and Plain Sermons, vol. 3, Sermon 1
+
+id: aphrahat-ot-gen-15
+uses: lesson:gen:15
+scripture: Genesis 15
+source: gregory-ephraim
+author: Aphrahat
+authorNote: The Persian Sage, c. 280–345
+work: Demonstrations
+translator: John Gwynn
+start: 2. Faith is compounded of many
+end: built up in these works.
+title: The Building of Faith from Abel to the Prophets
+locator: Demonstration 1, Of Faith
+
+id: calvin-ot-gen-15
+uses: lesson:gen:15 lesson:gen
+tradition: traditional
+scripture: Genesis 15
+source: calvin-ot
+file: calcom01.txt
+work: Commentary on Genesis
+start: 7. I am the Lord that
+end: pleasure, shall judge most eligible.
+title: I am the Lord that brought thee
+locator: On Genesis 15
+
+id: newman-ot-gen-16
+uses: lesson:gen:16
+tradition: anglo-catholic
+scripture: Genesis 16
+source: newman-3
+start: God beholds thee individually, whoever thou
+end: would invite us to Him?
+title: A Particular Providence as Revealed in the Gospel
+locator: Parochial and Plain Sermons, vol. 3, Sermon 9
+
+id: gregory-ot-gen-19
+uses: lesson:gen:19
+scripture: Genesis 19
+source: leo
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: Book of Pastoral Rule
+translator: James Barmby
+start: Husbands and wives are to be admonished to
+end: prayer (1 Cor. vii. 5).
+title: Fleeing from Sodom to the Mountain of Salvation
+locator: Book of Pastoral Rule, Part 3, Chapter 27
+
+id: ryle-ot-gen-19
+uses: lesson:gen:19
+tradition: traditional
+scripture: Genesis 19
+source: ryle-holiness
+start: When Abraham first received the promises,
+end: man will ever be saved.
+title: Remember Lot’s Wife
+locator: Chapter 10, A Woman to Be Remembered
+
+id: ambrose-ot-gen-22
+uses: lesson:gen:22 lesson:gen
+scripture: Genesis 22
+source: ambrose-works
+start: A reason is given why this
+end: concentrate their hate on himself.
+title: The Faith of Abraham and the Patriarchs
+locator: On the Duties of the Clergy, Book 1, Chapters 24–25
+
+id: calvin-ot-gen-22
+uses: lesson:gen:22 lesson:gen
+tradition: traditional
+scripture: Genesis 22
+source: calvin-ot
+file: calcom01.txt
+work: Commentary on Genesis
+start: 1. And it came to pass.
+end: the faith of his servant.
+title: After these things God did tempt Abraham
+locator: On Genesis 22
+
+id: williams-ot-gen-22
+uses: lesson:gen:22
+tradition: anglo-catholic
+scripture: Genesis 22
+source: williams-ot
+start: It would appear as if Scripture
+end: of the Most High God.
+fix: under hia guidance => under his guidance
+fix: in tlie earthly => in the earthly
+fix: saying so httle. => saying so little.
+fix: midst of wliich => midst of which
+fix: waited in fLiith => waited in faith
+title: Abraham, the Father of the Faithful
+locator: Sermon 4, Abraham
+
+id: calvin-ot-gen-28
+uses: lesson:gen:28
+tradition: traditional
+scripture: Genesis 28
+source: calvin-ot
+file: calcom02.txt
+work: Commentary on Genesis
+start: 2. Arise, go to Padan-aram. In
+end: to depart into distant exile.
+title: On Genesis 28
+locator: On Genesis 28
+
+id: henry-ot-gen-32
+uses: lesson:gen:32
+tradition: traditional
+scripture: Genesis 32
+source: matthew-henry
+file: mhc1.txt
+start: I. He sends a very kind
+end: his agony, was sorely amazed.
+title: Jacob Pursuing His Journey
+locator: On Genesis 32
+
+id: henry-ot-gen-37
+uses: lesson:gen:37
+tradition: traditional
+scripture: Genesis 37
+source: matthew-henry
+file: mhc1.txt
+start: Here is, I. The kind visit which Joseph,
+end: tearing a piece of themselves.
+title: The History of Joseph
+locator: On Genesis 37
+
+id: ambrose-ot-gen-39
+uses: lesson:gen:39
+scripture: Genesis 39
+source: ambrose-works
+start: 10. There is, then, a blessedness
+end: so many helps toward it.
+title: True Blessedness Is Not Shaken by Affliction
+locator: On the Duties of the Clergy, Book 2, Chapters 4–5
+
+id: ambrose-ot-gen-41
+uses: lesson:gen:41 lesson:gen
+scripture: Genesis 41
+source: ambrose-works
+start: 87. Such was Paul, who gave
+end: you, our heart is enlarged."
+title: The Prudence and Faithfulness of Joseph
+locator: On the Duties of the Clergy, Book 2, Chapter 17
+
+id: calvin-ot-gen-45
+uses: lesson:gen:45
+tradition: traditional
+scripture: Genesis 45
+source: calvin-ot
+file: calcom02.txt
+work: Commentary on Genesis
+start: 1. Then Joseph could not refrain himself Moses
+end: by the hand of God.
+title: Come near to me, I pray you
+locator: On Genesis 45
+
+id: newman-ot-gen-47
+uses: lesson:gen:47
+tradition: anglo-catholic
+scripture: Genesis 47
+source: newman-4
+start: Our earthly life then gives promise
+end: we exalt its impor tance.
+fix: ten derness => tenderness
+fix: convic tion => conviction
+fix: impor tance => importance
+title: The Greatness and Littleness of Human Life
+locator: Parochial and Plain Sermons, vol. 4, Sermon 14
+
+id: andrewes-ot-gen-49
+uses: lesson:gen:49
+scripture: Genesis 49
+source: andrewes-more
+file: worksninetysix04andruoft_djvu.txt
+start: To open the case here in
+end: as the murder of Shechem.
+title: Enter Not Into Their Secret
+locator: Ninety-Six Sermons, vol. 4, Sermon 8 (1623)
+
+# --- Exodus ---
+
+id: ryle-ot-exo-2
+uses: lesson:exo:2
+tradition: traditional
+scripture: Exodus 2
+source: ryle-holiness
+start: Set down beside all this, that
+end: beyond what was absolutely needed.
+title: Moses, an Example of Living Faith
+locator: Chapter 8, Moses—an Example
+
+id: ambrose-ot-exo-3
+uses: lesson:exo:3 lesson:exo
+scripture: Exodus 3
+source: ambrose-works
+start: 122. It is said, therefore, that
+end: carries anything more with it.
+title: Moses and the Source of True Wisdom
+locator: On the Duties of the Clergy, Book 1, Chapters 26–27
+
+id: calvin-ot-exo-3
+uses: lesson:exo:3 lesson:exo
+tradition: traditional
+scripture: Exodus 3
+source: calvin-ot
+file: calcom03.txt
+work: Harmony of the Law
+start: 13. Behold, when I come to
+end: which this is the root.
+title: Behold, when I come to the children of Israel
+locator: On Exodus 3
+
+id: neale-ot-exo-3
+uses: lesson:exo:3 lesson:exo
+tradition: anglo-catholic
+scripture: Exodus 3
+source: neale-sermons
+start: The Bush, then, is a type
+end: for ever and ever. Amen.
+fix: regarded the lowliness/' => regarded the lowliness,'
+title: The Bush That Burned and Was Not Burnt
+locator: Sackville College Sermons, vol. 4, Sermon 43
+
+id: williams-ot-exo-9
+uses: lesson:exo:9 lesson:exo
+tradition: anglo-catholic
+scripture: Exodus 9
+source: williams-ot
+start: The same order of Divine Providence
+end: in the eyes oi God*.
+fix: profitable^"." K"ow man => profitable." Now man
+fix: man's o^vn obedience => man's own obedience
+fix: eyes oi God*. => eyes of God.
+title: Pharaoh and the Hardening of the Heart
+locator: Sermon 10, Pharaoh
+
+id: nazianzen-ot-exo-12
+uses: lesson:exo:12 lesson:exo
+scripture: Exodus 12
+source: gregory-nazianzen
+start: XV. Then comes the Sacred Night,
+end: for their hardness of heart.
+title: The Passover of the Lord and the True Lamb
+locator: Oration 45, Second Oration on Easter
+
+id: calvin-ot-exo-12
+uses: lesson:exo:12
+tradition: traditional
+scripture: Exodus 12
+source: calvin-ot
+file: calcom03.txt
+work: Harmony of the Law
+start: Now, although it was common to
+end: very bones to be burnt.
+title: On Exodus 12
+locator: On Exodus 12
+
+id: ambrose-ot-exo-14
+uses: lesson:exo:14 lesson:exo
+scripture: Exodus 14
+source: ambrose-works
+start: 8. What did you see? Water,
+end: for the purpose of grace.
+title: The Red Sea, Marah, and Naaman in Jordan
+locator: On the Mysteries, Chapters 3–4
+
+id: calvin-ot-exo-14
+uses: lesson:exo:14 lesson:exo
+tradition: traditional
+scripture: Exodus 14
+source: calvin-ot
+file: calcom03.txt
+work: Harmony of the Law
+start: 1. And the Lord spoke unto Moses.
+end: been cast into a sepulcher.
+title: On Exodus 14
+locator: On Exodus 14
+
+id: gregory-ot-exo-15
+uses: lesson:exo:15
+scripture: Exodus 15
+source: leo
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: Book of Pastoral Rule
+translator: James Barmby
+start: (Admonition 27.) Differently to be admonished
+end: of eternal blessedness condemns them.
+title: Keeping Humility in Prosperity
+locator: Book of Pastoral Rule, Part 3, Chapter 26
+
+id: henry-ot-exo-15
+uses: lesson:exo:15
+tradition: traditional
+scripture: Exodus 15
+source: matthew-henry
+file: mhc1.txt
+start: I. That in the wilderness of
+end: the length of our days.
+title: The Waters of Marah
+locator: On Exodus 15
+
+id: ambrose-ot-exo-17
+uses: lesson:exo:17
+scripture: Exodus 17
+source: ambrose-works
+start: 179. The glory of fortitude, therefore,
+end: is profitable unto all things."
+title: Fortitude in Defending the Weak and Ruling the Soul
+locator: On the Duties of the Clergy, Book 1, Chapter 36
+
+id: gregory-ot-exo-18
+uses: lesson:exo:18
+scripture: Exodus 18
+source: leo
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: Book of Pastoral Rule
+translator: James Barmby
+start: The ruler should not relax his
+end: the instruction of the people.
+title: Guarding the Inward Life Amid Outward Cares
+locator: Book of Pastoral Rule, Part 2, Chapter 7
+
+id: calvin-ot-exo-19
+uses: lesson:exo:19
+tradition: traditional
+scripture: Exodus 19
+source: calvin-ot
+file: calcom03.txt
+work: Harmony of the Law
+start: The antithesis here proves, that what
+end: foolish and truly Rabbinical gloss.
+title: On Exodus 19
+locator: On Exodus 19
+
+id: chrysostom-ot-exo-20
+uses: lesson:exo:20 lesson:exo
+scripture: Exodus 20
+source: chrysostom-statues
+start: 1. At length the season is
+end: and unforgiving to thy fellow-servant?
+title: Fasting Without Holiness Avails Nothing
+locator: Homilies on the Statues, Homily 20
+
+id: chrysostom-ot-exo-20-ac
+uses: lesson:exo:20
+tradition: anglo-catholic
+scripture: Exodus 20
+source: chrysostom-statues
+start: 1. Not a little did the
+end: from its inclination toward oaths.
+title: Reverence for the Name of God Against Oaths
+locator: Homilies on the Statues, Homily 14
+
+id: ambrose-ot-exo-22-ac
+uses: lesson:exo:22
+tradition: anglo-catholic
+scripture: Exodus 22
+source: ambrose-works
+start: 37. Let not, therefore, expediency get
+end: gain is the public loss.
+title: Justice Against Greed in Time of Scarcity
+locator: On the Duties of the Clergy, Book 3, Chapter 6
+
+id: gregory-ot-exo-25
+uses: lesson:exo:25
+scripture: Exodus 25
+source: leo
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: Book of Pastoral Rule
+translator: James Barmby
+start: But all this is duly executed
+end: be withdrawn from the rings.
+title: Meditating Continually in the Sacred Law
+locator: Book of Pastoral Rule, Part 2, Chapter 11
+
+id: gregory-ot-exo-28-b
+uses: lesson:exo:28
+scripture: Exodus 28
+source: leo
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: Book of Pastoral Rule
+translator: James Barmby
+start: The ruler should always be pure
+end: with the sword of consent.
+title: The Breastplate of Judgment and Purity of Heart
+locator: Book of Pastoral Rule, Part 2, Chapter 2
+
+id: gregory-ot-exo-29
+uses: lesson:exo:29
+scripture: Exodus 29
+source: leo
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: Book of Pastoral Rule
+translator: James Barmby
+start: The ruler should always be chief
+end: diverse beauty of the ephod.
+title: The Ephod and the Pattern of Holy Action
+locator: Book of Pastoral Rule, Part 2, Chapter 3
+
+id: newman-ot-exo-31
+uses: lesson:exo:31 lesson:exo
+tradition: anglo-catholic
+scripture: Exodus 31
+source: newman-2
+start: Our lesson, then, is this; that
+end: the Apostle of the Gentiles.
+title: The Danger of Accomplishments
+locator: Parochial and Plain Sermons, vol. 2, Sermon 30
+
+id: ambrose-ot-exo-32
+uses: lesson:exo:32
+scripture: Exodus 32
+source: ambrose-works
+start: 91. It is related as a
+end: the book of the living.
+title: Moses Seeking the Good of His People Above His Own
+locator: On the Duties of the Clergy, Book 3, Chapter 15
+
+id: nazianzen-ot-exo-33
+uses: lesson:exo:33 lesson:exo
+scripture: Exodus 33
+source: gregory-nazianzen
+start: II. Now when I go up
+end: lowly and earthward sinking composition.
+title: Ascending the Mount with Moses to Seek the Face of God
+locator: Oration 28, Second Theological Oration
+
+id: ephraim-ot-exo-34
+uses: lesson:exo:34 lesson:exo
+scripture: Exodus 34
+source: gregory-ephraim
+start: 17. Our Lord then told him
+end: had not believed in wonders.
+title: The Shining Face of Moses and the Glory of Christ
+locator: Homily on Our Lord
+
+id: gregory-ot-exo-34
+uses: lesson:exo:34
+scripture: Exodus 34
+source: leo
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: Book of Pastoral Rule
+translator: James Barmby
+start: But the preacher should know how
+end: to the light of truth.
+title: Veiling and Unfolding Deep Truths with Wisdom
+locator: Book of Pastoral Rule, Part 3, Chapter 39
+
+id: calvin-ot-exo-34
+uses: lesson:exo:34
+tradition: traditional
+scripture: Exodus 34
+source: calvin-ot
+file: calcom05.txt
+work: Harmony of the Law
+start: 1. And the Lord said unto Moses, Hew thee two tables of stone Although
+end: to the comprehension of men.
+title: On Exodus 34
+locator: On Exodus 34
+
+# --- Leviticus ---
+
+id: gregory-ot-lev-19
+uses: lesson:lev:19 lesson:lev
+scripture: Leviticus 19
+source: leo
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: Book of Pastoral Rule
+translator: James Barmby
+start: What means then its being enjoined
+end: not the light of discernment.
+title: Walking Sincerely Before God Without Guile
+locator: Book of Pastoral Rule, Part 3, Chapter 35
+
+id: calvin-ot-lev-19
+uses: lesson:lev:19 lesson:lev
+tradition: traditional
+scripture: Leviticus 19
+source: calvin-ot
+file: calcom04.txt
+work: Harmony of the Law
+start: 23. And when ye shall come.
+end: to the people of God.
+title: Ye shall not round the corners
+locator: On Leviticus 19
+
+id: ambrose-ot-lev-19-ac
+uses: lesson:lev:19
+tradition: anglo-catholic
+scripture: Leviticus 19
+source: ambrose-works
+start: Cheating and dishonest ways of making
+end: and the longed-for weapons perished!
+title: Honesty in Dealing and Sincerity in Duty
+locator: On the Duties of the Clergy, Book 3, Chapter 9
+
+id: pusey-ot-lev-20
+uses: lesson:lev:20 lesson:lev
+tradition: anglo-catholic
+scripture: Leviticus 20
+source: pusey-cathedral
+start: But then, you will say perhaps,
+end: 6. l Isa. liii, 11.
+fix: "4he travail => "the travail
+title: The Saintliness of Christians
+locator: Parochial and Cathedral Sermons, Sermon 12
+
+# --- Numbers ---
+
+id: henry-ot-num-11
+uses: lesson:num:11
+tradition: traditional
+scripture: Numbers 11
+source: matthew-henry
+file: mhc1.txt
+start: Here is, I. The people's sin.
+end: did, 1 Cor. x. 10.
+title: The Murmurings of the Israelites
+locator: On Numbers 11
+
+id: calvin-ot-num-14
+uses: lesson:num:14 lesson:num
+tradition: traditional
+scripture: Numbers 14
+source: calvin-ot
+file: calcom06.txt
+work: Harmony of the Law
+start: The denunciation of their final punishment
+end: were unable to do so.
+title: Then the Egyptians shall hear it
+locator: On Numbers 14
+
+id: calvin-ot-num-21
+uses: lesson:num:21
+tradition: traditional
+scripture: Numbers 21
+source: calvin-ot
+file: calcom06.txt
+work: Harmony of the Law
+start: 4. And they journeyed from mount Hor.
+end: the wound He had inflicted.
+title: On Numbers 21
+locator: On Numbers 21
+
+id: gregory-ot-num-22
+uses: lesson:num:22 lesson:num
+scripture: Numbers 22
+source: leo
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: Book of Pastoral Rule
+translator: James Barmby
+start: Those who bewail transgressions, yet forsake
+end: that he is not innocent?
+title: Turning Wholeheartedly from Sin, Unlike Balaam
+locator: Book of Pastoral Rule, Part 3, Chapter 30
+
+id: newman-ot-num-22
+uses: lesson:num:22 lesson:num
+tradition: anglo-catholic
+scripture: Numbers 22
+source: newman-4
+start: And here we see why he
+end: of these I shall conclude.
+title: Obedience Without Love: The Character of Balaam
+locator: Parochial and Plain Sermons, vol. 4, Sermon 2
+
+id: neale-ot-num-24
+uses: lesson:num:24
+tradition: anglo-catholic
+scripture: Numbers 24
+source: neale-sermons
+start: Those who have this grace feel
+end: ways, Thou King of Saints."
+title: How Goodly Are Thy Tents, O Jacob
+locator: Sackville College Sermons, vol. 4, Sermon 37
+
+id: newman-ot-num-32
+uses: lesson:num:32
+tradition: anglo-catholic
+scripture: Numbers 32
+source: newman-4
+start: Now, before proceeding to observe upon
+end: and whom they have blasphemed!
+fix: Yet He & is who => Yet He it is who
+title: Moral Consequences of Single Sins
+locator: Parochial and Plain Sermons, vol. 4, Sermon 3
+
+id: jerome-ot-num-33
+uses: lesson:num:33 lesson:num
+scripture: Numbers 33
+source: jerome-letters
+start: But why do I write to
+end: impose commands upon their conquerors.
+title: The Forty-Two Encampments of Israel in the Wilderness
+locator: Letter 78, To Fabiola
+
+# --- Deuteronomy ---
+
+id: jerome-ot-deu-1
+uses: lesson:deu:1 lesson:deu
+scripture: Deuteronomy 1
+source: jerome-letters
+start: 2. But why should I confine
+end: conveyed rather than sought information.
+title: The Whole Old Testament Points to Christ
+locator: Letter 53, To Paulinus
+
+id: calvin-ot-deu-4
+uses: lesson:deu:4 lesson:deu
+tradition: traditional
+scripture: Deuteronomy 4
+source: calvin-ot
+file: calcom03.txt
+work: Harmony of the Law
+start: 6. Keep therefore, and do them.
+end: imagined more just and right.
+title: Keep therefore, and do them
+locator: On Deuteronomy 4
+
+id: taylor-ot-deu-6
+uses: lesson:deu:6
+scripture: Deuteronomy 6
+source: taylor
+start: Love is the greatest thing that
+end: hope? but what he loves.
+title: Loving the Lord Our God with All Our Heart
+locator: Chapter 4, Section 3
+
+id: calvin-ot-deu-8
+uses: lesson:deu:8 lesson:deu
+tradition: traditional
+scripture: Deuteronomy 8
+source: calvin-ot
+file: calcom03.txt
+work: Harmony of the Law
+start: We ought., indeed, the more kindly
+end: benefits afforded us by God.
+title: Who fed thee in the wilderness
+locator: On Deuteronomy 8
+
+id: henry-ot-deu-10
+uses: lesson:deu:10
+tradition: traditional
+scripture: Deuteronomy 10
+source: matthew-henry
+file: mhc1.txt
+start: I. He gave them his law, gave
+end: may not be blotted out.
+title: God's Great Kindness to Israel
+locator: On Deuteronomy 10
+
+id: neale-ot-deu-13
+uses: lesson:deu:13
+tradition: anglo-catholic
+scripture: Deuteronomy 13
+source: neale-sermons
+start: And another reason why it is
+end: should now be in Heaven."
+title: God’s Judgment Upon Sinners
+locator: Sackville College Sermons, vol. 4, Sermon 6
+
+id: ambrose-ot-deu-15-ac
+uses: lesson:deu:15
+tradition: anglo-catholic
+scripture: Deuteronomy 15
+source: ambrose-works
+start: 46. How much better did he
+end: provisions in the hoped-for ships.
+title: Hospitality and Mercy Toward Strangers in Famine
+locator: On the Duties of the Clergy, Book 3, Chapter 7
+
+id: ambrose-ot-deu-18
+uses: lesson:deu:18 lesson:deu
+scripture: Deuteronomy 18
+source: ambrose-works
+start: 257. But what shall I say
+end: sober, and this needs temperance.
+title: The Portion of the Levites Is the Lord Himself
+locator: On the Duties of the Clergy, Book 1, Chapter 50
+
+id: calvin-ot-deu-18
+uses: lesson:deu:18
+tradition: traditional
+scripture: Deuteronomy 18
+source: calvin-ot
+file: calcom04.txt
+work: Harmony of the Law
+start: 1. The priests, the Levites, and
+end: their subsistence by hostile measures.
+title: The priests, the Levites, and all the tribe of Levi
+locator: On Deuteronomy 18
+
+id: gregory-ot-deu-19
+uses: lesson:deu:19
+scripture: Deuteronomy 19
+source: leo
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: Book of Pastoral Rule
+translator: James Barmby
+start: But meanwhile it is to be
+end: the shelter of his pardon.
+title: The City of Refuge and Measured Discipline
+locator: Book of Pastoral Rule, Part 2, Chapter 10
+
+id: gregory-ot-deu-25
+uses: lesson:deu:25 lesson:deu
+scripture: Deuteronomy 25
+source: leo
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: Book of Pastoral Rule
+translator: James Barmby
+start: The ruler should be a near
+end: distressed by those of others.
+title: Compassion for Every Neighbour and Contemplation of God
+locator: Book of Pastoral Rule, Part 2, Chapter 5
+
+id: gregory-ot-deu-25-ac
+uses: lesson:deu:25
+tradition: anglo-catholic
+scripture: Deuteronomy 25
+source: leo
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: Book of Pastoral Rule
+translator: James Barmby
+start: Of those who are able to
+end: that He might profit many?
+title: Using Virtuous Example for the Good of Others
+locator: Book of Pastoral Rule, Part 1, Chapter 5
+
+id: homilies-ot-deu-28
+uses: lesson:deu:28
+scripture: Deuteronomy 28
+source: homilies
+file: 2-04.json
+part: 1
+work: The Second Book of Homilies
+start: Good works are not all of
+end: us, and accepted of God.
+title: True Fasting Joined with Obedience and Mercy
+locator: Book 2, Homily 4, Part 1
+
+id: calvin-ot-deu-30
+uses: lesson:deu:30
+tradition: traditional
+scripture: Deuteronomy 30
+source: calvin-ot
+file: calcom05.txt
+work: Harmony of the Law
+start: 1. And it shall come to pass, when all these things are come.
+end: means with integrity of heart.
+title: On Deuteronomy 30
+locator: On Deuteronomy 30
+
+id: williams-ot-deu-31
+uses: lesson:deu:31 lesson:deu
+tradition: anglo-catholic
+scripture: Deuteronomy 31
+source: williams-ot
+start: Thus St. Paul also in recounting
+end: the meek, is in Him.
+fix: Arbiter and Eewarder, => Arbiter and Rewarder,
+fix: Him no more\" And 9 St. John i. 17. » 2 Cor. v. 16. of himself => Him no more." And of himself
+fix: God as weU as man => God as well as man
+fix: immeasuraHo distance => immeasurable distance
+fix: Joshua, or ** the Lord => Joshua, or "the Lord
+title: Joshua, Leader of the Lord’s People
+locator: Sermon 13, Joshua
+
+# --- Joshua ---
+
+id: ambrose-ot-jos-1
+uses: lesson:jos:1 lesson:jos
+scripture: Joshua 1
+source: ambrose-works
+start: 97. It is a very good
+end: of a good old age.
+title: Joshua and the Blessing of Holy Fellowship
+locator: On the Duties of the Clergy, Book 2, Chapter 20
+
+id: calvin-ot-jos-1
+uses: lesson:jos:1 lesson:jos
+tradition: traditional
+scripture: Joshua 1
+source: calvin-ot
+file: calcom07.txt
+work: Commentary on Joshua
+start: 1. Now, after, etc Here, first,
+end: hope, retrieved them from ruin.
+title: On Joshua 1
+locator: On Joshua 1
+
+id: pusey-ot-jos-3
+uses: lesson:jos:3
+tradition: anglo-catholic
+scripture: Joshua 3
+source: pusey
+file: a605396201puseuoft_djvu.txt
+start: But although Grace is ever around
+end: shall give thee light f."
+fix: forgiven theec," => forgiven thee,"
+fix: our Eedeemer, in => our Redeemer, in
+fix: seasons 'at which => seasons at which
+title: Prepare for Seasons of Grace
+locator: Parochial Sermons, vol. 1, Sermon 3
+
+id: keble-ot-jos-7
+uses: lesson:jos:7 lesson:jos
+tradition: anglo-catholic
+scripture: Joshua 7
+source: keble-lent
+start: Now I say, that this history
+end: to clear yourself of it?
+fix: Ifit be but onesingle => If it be but one single
+fix: train of mischicf => train of mischief
+title: Confession Before God: The Warning of Achan
+locator: Sermons for the Christian Year: Lent to Passiontide, Sermon 9
+
+id: ambrose-ot-jos-9
+uses: lesson:jos:9
+scripture: Joshua 9
+source: ambrose-works
+start: 66. In everything, therefore, good faith
+end: day in their hereditary service.
+title: Keeping Good Faith: Joshua and the Gibeonites
+locator: On the Duties of the Clergy, Book 3, Chapters 10–11
+
+id: calvin-ot-jos-24
+uses: lesson:jos:24
+tradition: traditional
+scripture: Joshua 24
+source: calvin-ot
+file: calcom07.txt
+work: Commentary on Joshua
+start: 2. Your fathers dwelt on the
+end: they wandered in the desert.
+title: On Joshua 24
+locator: On Joshua 24
+
+# --- Judges ---
+
+id: henry-ot-jdg-2
+uses: lesson:jdg:2
+tradition: traditional
+scripture: Judges 2
+source: matthew-henry
+file: mhc2.txt
+start: II. The persons to whom this
+end: will walk contrary to God.
+title: An Angel Rebukes the Israelites
+locator: On Judges 2
+
+id: ambrose-ot-jdg-4
+uses: lesson:jdg:4
+scripture: Judges 4
+source: ambrose-works
+start: 43. And in order that it
+end: conclusion is in the Church.
+title: Deborah, Mother and Prophetess in Israel
+locator: Concerning Widows, Chapter 8
+
+id: ambrose-ot-jdg-6
+uses: lesson:jdg:6 lesson:jdg
+scripture: Judges 6
+source: ambrose-works
+start: 2. And Gideon, moved by that
+end: lost their prophets and counsellors.
+title: The Dew Upon Gideon’s Fleece
+locator: On the Holy Spirit, Book 1, Prologue
+
+id: henry-ot-jdg-6
+uses: lesson:jdg:6 lesson:jdg
+tradition: traditional
+scripture: Judges 6
+source: matthew-henry
+file: mhc2.txt
+start: II. Israel's troubles repeated. This would
+end: the labour of our hands.
+title: The Inroads of the Midianites
+locator: On Judges 6
+
+id: henry-ot-jdg-7
+uses: lesson:jdg:7
+tradition: traditional
+scripture: Judges 7
+source: matthew-henry
+file: mhc2.txt
+start: 2. This method here taken of
+end: his feet, Job xviii. 11.
+title: Gideon's Three Hundred Men
+locator: On Judges 7
+
+id: ambrose-ot-jdg-11
+uses: lesson:jdg:11
+scripture: Judges 11
+source: ambrose-works
+start: 76. A man's disposition ought to
+end: he had been anxious for.
+title: Rash Oaths and the Lesson of Jephthah
+locator: On the Duties of the Clergy, Book 3, Chapter 12
+
+id: keble-ot-jdg-11
+uses: lesson:jdg:11
+tradition: anglo-catholic
+scripture: Judges 11
+source: keble-lent
+start: Even in that small portion of
+end: count our years by it.
+fix: carried him throughit. => carried him through it.
+fix: wisdom of the Kgyptians, => wisdom of the Egyptians,
+fix: will beso to all => will be so to all
+title: Perseverance in Our Vow to God
+locator: Sermons for the Christian Year: Lent to Passiontide, Sermon 33
+
+id: williams-ot-jdg-13
+uses: lesson:jdg:13 lesson:jdg
+tradition: anglo-catholic
+scripture: Judges 13
+source: williams-ot
+start: These Saints are set before us
+end: glory of Thy people Israel."
+fix: — ^but for what purpose % Not => — but for what purpose? Not
+fix: Prepare thyseK for => Prepare thyself for
+fix: of the PhiHstines forty => of the Philistines forty
+fix: as a!N"azarito to God => as a Nazarite to God
+title: Samson Raised Up for Israel
+locator: Sermon 14, Samson
+
+id: ambrose-ot-jdg-19
+uses: lesson:jdg:19
+scripture: Judges 19
+source: ambrose-works
+start: 110. What regard for virtue our
+end: they connived at the deceit.
+title: The Sin of Gibeah and the Zeal of Israel
+locator: On the Duties of the Clergy, Book 3, Chapter 19
+
+# --- Ruth ---
+
+id: ambrose-ot-rut-1
+uses: lesson:rut:1 lesson:rut
+scripture: Ruth 1
+source: ambrose-works
+start: 33. Does the widow Naomi seem
+end: and proofs of pious memory.
+title: Naomi and the Devoted Love of Ruth
+locator: Concerning Widows, Chapter 6
+
+id: henry-ot-rut-1
+uses: lesson:rut:1 lesson:rut
+tradition: traditional
+scripture: Ruth 1
+source: matthew-henry
+file: mhc2.txt
+start: II. An account of one particular
+end: go and sojourn among Moabites.
+title: Elimelech and Naomi; Death of Elimelech and His Sons
+locator: On Ruth 1
+
+id: henry-ot-rut-2
+uses: lesson:rut:2
+tradition: traditional
+scripture: Ruth 2
+source: matthew-henry
+file: mhc2.txt
+start: 2. Boaz was hereupon extremely civil
+end: the heart of a stranger.
+title: Ruth in the Field of Boaz
+locator: On Ruth 2
+
+id: jerome-ot-rut-2
+uses: lesson:rut:2 lesson:rut
+tradition: anglo-catholic
+scripture: Ruth 2
+source: jerome-letters
+start: Love to occupy your mind with
+end: learn docility from the ox.
+title: Humility, Industry, and Devotion in Youth
+locator: Letter 130, To Demetrias
+
+# --- 1 Samuel ---
+
+id: jerome-ot-1sa-1
+uses: lesson:1sa:1
+scripture: 1 Samuel 1
+source: jerome-letters
+start: The second class is composed of
+end: kept silence from good words."
+title: The Books of Samuel and Kings in the Sacred Canon
+locator: Preface to Samuel and Kings (Prologus Galeatus)
+
+id: henry-ot-1sa-1
+uses: lesson:1sa:1
+tradition: traditional
+scripture: 1 Samuel 1
+source: matthew-henry
+file: mhc2.txt
+start: We have here an account of the state
+end: of him that administers them.
+title: Parentage of Samuel; Elkanah, Hannah, and Peninnah
+locator: On 1 Samuel 1
+
+id: williams-ot-1sa-1
+uses: lesson:1sa:1 lesson:1sa
+tradition: anglo-catholic
+scripture: 1 Samuel 1
+source: williams-ot
+start: Samuel's life was all affliction. As
+end: that is done by prayer!
+fix: was ovenvhelmed in => was overwhelmed in
+fix: under tlie pressure => under the pressure
+fix: marked with afilictions => marked with afflictions
+fix: into the world*." Now tliis saving => into the world." Now this saving
+title: Samuel Asked of the Lord
+locator: Sermon 15, Samuel
+
+id: henry-ot-1sa-3
+uses: lesson:1sa:3 lesson:1sa
+tradition: traditional
+scripture: 1 Samuel 3
+source: matthew-henry
+file: mhc2.txt
+start: I. Eli had retired. Samuel had
+end: their convictions come to nothing.
+title: The Call of Samuel
+locator: On 1 Samuel 3
+
+id: henry-ot-1sa-12
+uses: lesson:1sa:12
+tradition: traditional
+scripture: 1 Samuel 12
+source: matthew-henry
+file: mhc2.txt
+start: Samuel, having sufficiently secured his own
+end: in effect cast him off.
+title: Samuel's Discourse to Israel
+locator: On 1 Samuel 12
+
+id: keble-ot-1sa-12
+uses: lesson:1sa:12
+tradition: anglo-catholic
+scripture: 1 Samuel 12
+source: keble-trinity
+file: sermonsforchrist0009kebl_djvu.txt
+start: “And Samuel said unto the people,
+end: might imagine at first thought.
+fix: Ir 1s, I believe => It is, I believe
+fix: begins repreaching us => begins reproaching us
+fix: as their _ wickedness => as their wickedness
+title: Danger of Despondency After Sin
+locator: Sermons for the Christian Year: Trinity, vol. 1, Sermon 11
+
+id: gregory-ot-1sa-15
+uses: lesson:1sa:15 lesson:1sa
+scripture: 1 Samuel 15
+source: leo
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: Book of Pastoral Rule
+translator: James Barmby
+start: So much, then, have we briefly
+end: called him back to pardon.
+title: Saul’s Pride and David’s Humility Under Rule
+locator: Book of Pastoral Rule, Part 1, Chapter 3
+
+id: henry-ot-1sa-15
+uses: lesson:1sa:15
+tradition: traditional
+scripture: 1 Samuel 15
+source: matthew-henry
+file: mhc2.txt
+start: Here, I. Samuel, in God's name,
+end: them to give him battle.
+title: The Amalekites Destroyed
+locator: On 1 Samuel 15
+
+id: henry-ot-1sa-16
+uses: lesson:1sa:16 lesson:1sa
+tradition: traditional
+scripture: 1 Samuel 16
+source: matthew-henry
+file: mhc2.txt
+start: II. He sends him to Bethlehem,
+end: must not be performed tumultuously.
+title: Samuel Goes to Bethlehem
+locator: On 1 Samuel 16
+
+id: henry-ot-1sa-17
+uses: lesson:1sa:17
+tradition: traditional
+scripture: 1 Samuel 17
+source: matthew-henry
+file: mhc2.txt
+start: 2. His armour. Art, as well
+end: their king's breach with Samuel.
+title: Goliath's Challenge to Israel
+locator: On 1 Samuel 17
+
+id: ambrose-ot-1sa-17-ac
+uses: lesson:1sa:17
+tradition: anglo-catholic
+scripture: 1 Samuel 17
+source: ambrose-works
+start: We must strengthen the mind against
+end: shall we not receive evil?"
+title: Arming the Soul Against Trial by Foresight
+locator: On the Duties of the Clergy, Book 1, Chapter 38
+
+id: keble-ot-1sa-17
+uses: lesson:1sa:17 lesson:1sa
+tradition: anglo-catholic
+scripture: 1 Samuel 17
+source: keble-trinity
+file: sermonsforchrist0009kebl_djvu.txt
+start: On the other hand, when instead
+end: loves, 1s not in them.
+fix: How isit possible => How is it possible
+fix: loves, 1s not in them => loves, is not in them
+title: The Man After God’s Own Heart
+locator: Sermons for the Christian Year: Trinity, vol. 1, Sermon 15
+
+id: ambrose-ot-1sa-24
+uses: lesson:1sa:24 lesson:1sa
+scripture: 1 Samuel 24
+source: ambrose-works
+start: 9. What then? Ought we to
+end: due measure in our words.
+title: Silence, Patience, and David’s Humility
+locator: On the Duties of the Clergy, Book 1, Chapters 2–5
+
+id: andrewes-ot-1sa-24
+uses: lesson:1sa:24
+tradition: anglo-catholic
+scripture: 1 Samuel 24
+source: andrewes-more
+file: worksninetysix04andruoft_djvu.txt
+start: Now, by the special providence of
+end: according to God's own heart.
+title: A Tender Conscience Toward God’s Anointed
+locator: Ninety-Six Sermons, vol. 4, Sermon 7 (1622)
+
+id: gregory-ot-1sa-26
+uses: lesson:1sa:26
+scripture: 1 Samuel 26
+source: leo
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: Book of Pastoral Rule
+translator: James Barmby
+start: Subjects are to be admonished that
+end: the Lord (Exod. xvi. 8).
+title: David Spares the Lord’s Anointed
+locator: Book of Pastoral Rule, Part 3, Chapter 4
+
+# --- 2 Samuel ---
+
+id: ambrose-ot-2sa-1
+uses: lesson:2sa:1
+scripture: 2 Samuel 1
+source: ambrose-works
+start: 136. It is a very great
+end: He loves to be seen?
+title: Mercy Freely Shown Even Amid Reproach
+locator: On the Duties of the Clergy, Book 2, Chapter 28
+
+id: henry-ot-2sa-7
+uses: lesson:2sa:7 lesson:2sa
+tradition: traditional
+scripture: 2 Samuel 7
+source: matthew-henry
+file: mhc2.txt
+start: II. David's thought of building a
+end: God soon rectified the mistake.
+title: David's Care of the Ark
+locator: On 2 Samuel 7
+
+id: williams-ot-2sa-7
+uses: lesson:2sa:7 lesson:2sa
+tradition: anglo-catholic
+scripture: 2 Samuel 7
+source: williams-ot
+start: To whom also He gave testimony,
+end: I will fear no evil."
+fix: so fuUy told => so fully told
+fix: from hini\" Here we might well inquu'e => from him." Here we might well inquire
+title: David, a Man After God’s Own Heart
+locator: Sermon 17, David
+
+id: gregory-ot-2sa-11
+uses: lesson:2sa:11
+scripture: 2 Samuel 11
+source: leo
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: Book of Pastoral Rule
+translator: James Barmby
+start: They are to be admonished to build
+end: by the act of consent.
+title: Penitence for Sins of Deed and Sins of Thought
+locator: Book of Pastoral Rule, Part 3, Chapter 29
+
+id: ambrose-ot-2sa-12
+uses: lesson:2sa:12 lesson:2sa
+scripture: 2 Samuel 12
+source: ambrose-works
+start: 1. The prophet David taught us
+end: for rain, famine for plenty.
+title: David and Solomon Teach Us to Take Counsel with Our Heart
+locator: On the Duties of the Clergy, Book 3, Chapter 1
+
+id: henry-ot-2sa-12
+uses: lesson:2sa:12 lesson:2sa
+tradition: traditional
+scripture: 2 Samuel 12
+source: matthew-henry
+file: mhc2.txt
+start: 1. He fetched a compass with
+end: himself as yet received mercy.
+title: Nathan's Parable; David's Repentance
+locator: On 2 Samuel 12
+
+id: ambrose-ot-2sa-15
+uses: lesson:2sa:15
+scripture: 2 Samuel 15
+source: ambrose-works
+start: What is useful is the same
+end: should mourn for his own.
+title: David’s Meekness and the Bond of Charity
+locator: On the Duties of the Clergy, Book 2, Chapters 6–7
+
+id: henry-ot-2sa-15
+uses: lesson:2sa:15
+tradition: traditional
+scripture: 2 Samuel 15
+source: matthew-henry
+file: mhc2.txt
+start: Absalom is no sooner restored to
+end: says, O that I were a judge in Israel!
+title: Absalom's Ambition
+locator: On 2 Samuel 15
+
+id: henry-ot-2sa-18
+uses: lesson:2sa:18
+tradition: traditional
+scripture: 2 Samuel 18
+source: matthew-henry
+file: mhc2.txt
+start: III. The charge he gave concerning
+end: victory in a civil war.
+title: Preparations for Battle
+locator: On 2 Samuel 18
+
+id: henry-ot-2sa-24
+uses: lesson:2sa:24
+tradition: traditional
+scripture: 2 Samuel 24
+source: matthew-henry
+file: mhc2.txt
+start: I. The orders which David gave
+end: they sin, the kingdom smarts.
+title: The People Numbered
+locator: On 2 Samuel 24
+
+id: keble-ot-2sa-24
+uses: lesson:2sa:24 lesson:2sa
+tradition: anglo-catholic
+scripture: 2 Samuel 24
+source: keble-trinity
+file: sermonsforchrist0009kebl_djvu.txt
+start: The afflictions then and troubles, which
+end: any foolish and vain excuses.
+fix: Weare no worse => We are no worse
+fix: in earnest ~ towards => in earnest towards
+fix: and howin the world => and how in the world
+title: How to Receive the Judgments of Almighty God
+locator: Sermons for the Christian Year: Trinity, vol. 1, Sermon 22
+
+# --- 1 Kings ---
+
+id: ambrose-ot-1ki-3
+uses: lesson:1ki:3 lesson:1ki
+scripture: 1 Kings 3
+source: ambrose-works
+start: 42. But if we have found
+end: and to judge with justice.
+title: The Wisdom of Solomon in Judgment and Counsel
+locator: On the Duties of the Clergy, Book 2, Chapters 8–10
+
+id: henry-ot-1ki-3
+uses: lesson:1ki:3 lesson:1ki
+tradition: traditional
+scripture: 1 Kings 3
+source: matthew-henry
+file: mhc2.txt
+start: I. Something that was unquestionably good,
+end: more severe than God is.
+title: Solomon Marries Pharaoh's Daughter
+locator: On 1 Kings 3
+
+id: williams-ot-1ki-3
+uses: lesson:1ki:3
+tradition: anglo-catholic
+scripture: 1 Kings 3
+source: williams-ot
+start: THEEE are three books in the
+end: sense is often given them.
+fix: THEEE are three books => There are three books
+fix: Proverbs, Ecclesiastcs, and => Proverbs, Ecclesiastes, and
+fix: good and eviP." => good and evil."
+fix: in Cant. Cant. 2 \ Kings iii. 9. ¶ O 2 => in Cant. Cant. ¶
+fix: My teloved is mine => My beloved is mine
+fix: flee away^" => flee away."
+fix: thou not*." => thou not."
+fix: in the!N^ew Testament => in the New Testament
+title: The Glory and Warning of Solomon
+locator: Sermon 18, Solomon
+
+id: henry-ot-1ki-8
+uses: lesson:1ki:8
+tradition: traditional
+scripture: 1 Kings 8
+source: matthew-henry
+file: mhc2.txt
+start: The temple, though richly beautified, yet
+end: them to carry it by.
+title: The Dedication of the Temple
+locator: On 1 Kings 8
+
+id: ambrose-ot-1ki-10
+uses: lesson:1ki:10
+scripture: 1 Kings 10
+source: ambrose-works
+start: The author praises Gratian's zeal for
+end: in the records of old.
+title: The Queen of the South and the True Solomon
+locator: Exposition of the Christian Faith, Book 1, Prologue
+
+id: henry-ot-1ki-17
+uses: lesson:1ki:17
+tradition: traditional
+scripture: 1 Kings 17
+source: matthew-henry
+file: mhc2.txt
+start: II. Her pathetic complaint to the
+end: encouragement of his suffering people.
+title: Elijah's First Prophecy; Elijah Fed by Ravens
+locator: On 1 Kings 17
+
+id: henry-ot-1ki-18
+uses: lesson:1ki:18 lesson:1ki
+tradition: traditional
+scripture: 1 Kings 18
+source: matthew-henry
+file: mhc2.txt
+start: 2. When Jezebel cut off God's
+end: teachers, Isa. xxx. 20, 21.
+title: The Character of Obadiah; Elijah's Interview with Obadiah
+locator: On 1 Kings 18
+
+id: aphrahat-ot-1ki-19
+uses: lesson:1ki:19 lesson:1ki
+scripture: 1 Kings 19
+source: gregory-ephraim
+author: Aphrahat
+authorNote: The Persian Sage, c. 280–345
+work: Demonstrations
+translator: John Gwynn
+start: 10. Moses also was persecuted, as
+end: Father for all the Gentiles.
+title: The Prophets and Righteous Persecuted for God’s Sake
+locator: Demonstration 21, Of Persecution
+
+id: henry-ot-1ki-19
+uses: lesson:1ki:19
+tradition: traditional
+scripture: 1 Kings 19
+source: matthew-henry
+file: mhc2.txt
+start: II. The visit God paid to
+end: death, and pleased with it.
+title: Elijah's Converse with God
+locator: On 1 Kings 19
+
+id: keble-ot-1ki-19
+uses: lesson:1ki:19 lesson:1ki
+tradition: anglo-catholic
+scripture: 1 Kings 19
+source: keble-trinity
+file: sermonsforchrist0009kebl_djvu.txt
+start: Bye and bye, as men grow
+end: cast out to the dogs.
+title: Zeal for God: Elijah in the Wilderness
+locator: Sermons for the Christian Year: Trinity, vol. 1, Sermon 36
+
+id: ambrose-ot-1ki-21
+uses: lesson:1ki:21
+scripture: 1 Kings 21
+source: ambrose-works
+start: 129. But man's habits have so
+end: only the danger of watching.
+title: The Peril of Covetousness in the Old Testament
+locator: On the Duties of the Clergy, Book 2, Chapter 26
+
+id: williams-ot-1ki-21
+uses: lesson:1ki:21
+scripture: 1 Kings 21
+source: williams-ot
+start: But now Ahab, by the mercies
+end: all that were before him*."
+fix: if I^aboth was slain => if Naboth was slain
+fix: before him*." => before him."
+title: Ahab and the Fruits of Covetousness
+locator: Sermon 20, Ahab
+
+# --- 2 Kings ---
+
+id: henry-ot-2ki-2
+uses: lesson:2ki:2 lesson:2ki
+tradition: traditional
+scripture: 2 Kings 2
+source: matthew-henry
+file: mhc2.txt
+start: III. That Elijah, before his departure,
+end: up hither, come and see.
+title: Elijah's Translation
+locator: On 2 Kings 2
+
+id: henry-ot-2ki-4
+uses: lesson:2ki:4
+tradition: traditional
+scripture: 2 Kings 4
+source: matthew-henry
+file: mhc2.txt
+start: II. He effectually relieves this poor
+end: from it? Zech. iv. 12.
+title: The Increase of the Widow's Oil
+locator: On 2 Kings 4
+
+id: ambrose-ot-2ki-4
+uses: lesson:2ki:4
+tradition: anglo-catholic
+scripture: 2 Kings 4
+source: ambrose-works
+start: 1. Since I have treated of
+end: are strangers in the world.
+title: Elijah and the Widow of Sarepta
+locator: Concerning Widows, Chapters 1–5
+
+id: ambrose-ot-2ki-5
+uses: lesson:2ki:5
+scripture: 2 Kings 5
+source: ambrose-works
+start: 86. What did Elisha follow but
+end: virtue, and virtue of usefulness.
+title: Virtue Above Advantage: The Example of Elisha
+locator: On the Duties of the Clergy, Book 3, Chapter 14
+
+id: henry-ot-2ki-5
+uses: lesson:2ki:5 lesson:2ki
+tradition: traditional
+scripture: 2 Kings 5
+source: matthew-henry
+file: mhc2.txt
+start: III. The application which the king
+end: thoughts than the king had.
+title: Naaman's Leprosy
+locator: On 2 Kings 5
+
+id: ambrose-ot-2ki-6
+uses: lesson:2ki:6 lesson:2ki
+scripture: 2 Kings 6
+source: ambrose-works
+start: 139. How great a thing justice
+end: if they are good, justice.
+title: Justice Observed Even Toward Enemies: Moses and Elisha
+locator: On the Duties of the Clergy, Book 1, Chapter 29
+
+id: ambrose-ot-2ki-7
+uses: lesson:2ki:7 lesson:2ki
+scripture: 2 Kings 7
+source: ambrose-works
+start: 117. Why need we wonder that
+end: or returned with great rejoicing.
+title: The Siege of Samaria and the Four Lepers
+locator: On the Duties of the Clergy, Book 3, Chapter 20
+
+id: henry-ot-2ki-19
+uses: lesson:2ki:19
+tradition: traditional
+scripture: 2 Kings 19
+source: matthew-henry
+file: mhc2.txt
+start: The contents of Rabshakeh's speech being
+end: our prayer for that remnant.
+title: Hezekiah's Sends to Isaiah
+locator: On 2 Kings 19
+
+id: keble-ot-2ki-19
+uses: lesson:2ki:19 lesson:2ki
+tradition: anglo-catholic
+scripture: 2 Kings 19
+source: keble-trinity
+file: sermonsforchrist0010kebl_djvu.txt
+start: But in order to have the
+end: these very anxieties of yours.
+title: Hezekiah a Pattern of Laying Our Troubles Before God
+locator: Sermons for the Christian Year: Trinity, vol. 2, Sermon 6
+
+id: williams-ot-2ki-22
+uses: lesson:2ki:22 lesson:2ki
+scripture: 2 Kings 22
+source: williams-ot
+start: And observe what was the praise
+end: covered with sorrow and shame.
+fix: Measuring himseK not => Measuring himself not
+fix: — ^not service => — not service
+fix: this of itseK without => this of itself without
+fix: importance for tliis; => importance for this;
+title: The Tender Heart of King Josiah
+locator: Sermon 23, Josiah
+
+id: henry-ot-2ki-22
+uses: lesson:2ki:22
+tradition: traditional
+scripture: 2 Kings 22
+source: matthew-henry
+file: mhc2.txt
+start: III. The answer he received from
+end: of, or break in upon.
+title: Josiah's Pious Reign; the Book of the Law Read
+locator: On 2 Kings 22
+
+# --- 1 Chronicles ---
+
+id: andrewes-ot-1ch-16
+uses: lesson:1ch:16 lesson:1ch
+scripture: 1 Chronicles 16
+source: andrewes-more
+file: worksninetysix04andruoft_djvu.txt
+start: And Nolite standeth first, beginneth the
+end: to save the other's life..
+fix: in the heart/ before => in the heart,' before
+fix: Ne tanyite is => Ne tangite is
+fix: itself, t0 whom'it => itself, to whom it
+fix: even in the '■ — battle => even in the battle
+title: Touch Not Mine Anointed
+locator: Ninety-Six Sermons, vol. 4, Sermon 3 (1610)
+
+# --- 2 Chronicles ---
+
+id: henry-ot-2ch-6
+uses: lesson:2ch:6
+tradition: traditional
+scripture: 2 Chronicles 6
+source: matthew-henry
+file: mhc2.txt
+start: Solomon had, in the foregoing verses,
+end: Lord of the whole earth.
+title: Solomon's Prayer to God
+locator: On 2 Chronicles 6
+
+id: henry-ot-2ch-20
+uses: lesson:2ch:20 lesson:2ch
+tradition: traditional
+scripture: 2 Chronicles 20
+source: matthew-henry
+file: mhc2.txt
+start: I. Never was army drawn out
+end: proved a recompence of it.
+title: Ammon or Moab Destroyed
+locator: On 2 Chronicles 20
+
+# --- Ezra ---
+
+id: jerome-ot-ezr-1
+uses: lesson:ezr:1 lesson:ezr
+scripture: Ezra 1
+source: jerome-letters
+start: I am compelled at every step
+end: sound learning, not of malice.
+title: Ezra and Nehemiah Rebuilding the House of God
+locator: Preface to Ezra and Nehemiah
+
+id: henry-ot-ezr-1
+uses: lesson:ezr:1
+tradition: traditional
+scripture: Ezra 1
+source: matthew-henry
+file: mhc2.txt
+start: 1. The preamble shows the causes
+end: should be well-doers for it.
+title: The Proclamation of Cyrus
+locator: On Ezra 1
+
+id: henry-ot-ezr-3
+uses: lesson:ezr:3 lesson:ezr
+tradition: traditional
+scripture: Ezra 3
+source: matthew-henry
+file: mhc2.txt
+start: Here is, I. A general assembly
+end: confidence in all our prayers.
+title: The Renewal of the Sacrifices
+locator: On Ezra 3
+
+id: jerome-ot-ezr-3
+uses: lesson:ezr:3
+tradition: anglo-catholic
+scripture: Ezra 3
+source: jerome-letters
+start: Laeta, the daughter-in-law of Paula, having
+end: obtain for himself Christian baptism?
+title: Pilgrimage of Faith Through the Holy Land of Scripture
+locator: Letter 108, To Eustochium
+
+# --- Nehemiah ---
+
+id: ambrose-ot-neh-1
+uses: lesson:neh:1 lesson:neh
+scripture: Nehemiah 1
+source: ambrose-works
+start: 98. Let us consider, again, that
+end: of the Lord shall appear."
+title: Nehemiah and the Sacred Fire Kept in Captivity
+locator: On the Duties of the Clergy, Book 3, Chapters 17–18
+
+id: henry-ot-neh-1
+uses: lesson:neh:1 lesson:neh
+tradition: traditional
+scripture: Nehemiah 1
+source: matthew-henry
+file: mhc2.txt
+start: II. Nehemiah's tender and compassionate enquiry
+end: way to prosper in them.
+title: Nehemiah's Distress
+locator: On Nehemiah 1
+
+id: ambrose-ot-neh-2
+uses: lesson:neh:2
+tradition: anglo-catholic
+scripture: Nehemiah 2
+source: ambrose-works
+start: 102. We form the congregation of
+end: of our Lord Jesus Christ."
+title: The Sacrifice of Nehemiah and the Renewal of Worship
+locator: On the Duties of the Clergy, Book 3, Chapter 18
+
+id: henry-ot-neh-4
+uses: lesson:neh:4
+tradition: traditional
+scripture: Nehemiah 4
+source: matthew-henry
+file: mhc2.txt
+start: Here is, I. The spiteful scornful
+end: it, Ps. lxxiv. 18, 22.
+title: The Opposition of Sanballat, &c
+locator: On Nehemiah 4
+
+id: henry-ot-neh-8
+uses: lesson:neh:8 lesson:neh
+tradition: traditional
+scripture: Nehemiah 8
+source: matthew-henry
+file: mhc2.txt
+start: We have here an account of a solemn
+end: such a guide as Ezra.
+title: The Explanation of the Law
+locator: On Nehemiah 8
+
+# --- Esther ---
+
+id: andrewes-ot-est-2
+uses: lesson:est:2
+scripture: Esther 2
+source: andrewes-more
+file: worksninetysix04andruoft_djvu.txt
+start: This is no law of the
+end: their ruin, that sought his.
+fix: qucesitum est => quaesitum est
+fix: Thevmain points => The main points
+fix: King's Vlsl0n* delivery => King's delivery
+title: Providence Watching Over the Kingdom
+locator: Ninety-Six Sermons, vol. 4, Sermon 6 (1616)
+
+id: ambrose-ot-est-4
+uses: lesson:est:4 lesson:est
+scripture: Esther 4
+source: ambrose-works
+start: Virtue must never be given up
+end: show sympathy for friendship's sake.
+title: The Courage of Esther and Faithfulness to Truth
+locator: On the Duties of the Clergy, Book 3, Chapters 21–22
+
+id: henry-ot-est-4
+uses: lesson:est:4 lesson:est
+tradition: traditional
+scripture: Esther 4
+source: matthew-henry
+file: mhc2.txt
+start: So strictly did the laws of
+end: to be averse to him.
+title: Great Mourning among the Jews
+locator: On Esther 4
+
+id: henry-ot-est-7
+uses: lesson:est:7
+tradition: traditional
+scripture: Esther 7
+source: matthew-henry
+file: mhc2.txt
+start: I. The king urged Esther, a
+end: Esther too truly have said.
+title: Haman Accused by Esther
+locator: On Esther 7
+
+# --- Job ---
+
+id: ambrose-ot-job-1
+uses: lesson:job:1 lesson:job
+scripture: Job 1
+source: ambrose-works
+start: 202. Fortitude of soul, then, is
+end: like himself can be placed?
+title: Holy Job Teaches Fortitude Against Adversity
+locator: On the Duties of the Clergy, Book 1, Chapter 39
+
+id: chrysostom-ot-job-1
+uses: lesson:job:1
+scripture: Job 1
+source: chrysostom-statues
+start: 12. When, therefore, we hear men
+end: Him after so many evils.
+title: Why the Righteous Are Tried Like Job
+locator: Homilies on the Statues, Homily 1
+
+id: henry-ot-job-1
+uses: lesson:job:1 lesson:job
+tradition: traditional
+scripture: Job 1
+source: matthew-henry
+file: mhc3.txt
+start: I. Satan among the sons of
+end: to be sober and vigilant.
+title: Satan before God; Satan Permitted to Afflict Job
+locator: On Job 1
+
+id: williams-ot-job-1
+uses: lesson:job:1
+tradition: anglo-catholic
+scripture: Job 1
+source: williams-ot
+start: And now we cannot but adore
+end: into the hands of Satan.
+fix: An^ in like manner did aU => And in like manner did all
+fix: to sufier poverty => to suffer poverty
+fix: spirit wlio can => spirit who can
+fix: against me*." => against me."
+fix: evils wero aggravated => evils were aggravated
+title: The Patience of Job
+locator: Sermon 28, Job
+
+id: chrysostom-ot-job-2
+uses: lesson:job:2
+scripture: Job 2
+source: chrysostom-statues
+start: 2. Perhaps ye have not yet
+end: which is full of pain.
+title: The Trials of Job Prove the Victory of Patience
+locator: On the Power of Demons, Homilies 2–3
+
+id: henry-ot-job-2
+uses: lesson:job:2
+tradition: traditional
+scripture: Job 2
+source: matthew-henry
+file: mhc3.txt
+start: II. The judge himself of counsel
+end: 2 Cor. xii. 7, 9.
+title: Satan Again Permitted to Afflict Job
+locator: On Job 2
+
+id: keble-ot-job-7
+uses: lesson:job:7
+tradition: anglo-catholic
+scripture: Job 7
+source: keble
+start: He should still visit us every
+end: be done by, or no.
+fix: great anda sore trial => great and a sore trial
+fix: Itis a hard fight => It is a hard fight
+fix: ‘‘* Blessed are => "Blessed are
+title: Our Lord’s Nearness to Us, Our Greatness and Trial
+locator: Sermons for the Christian Year: Christmas and Epiphany, Sermon 17
+
+id: newman-ot-job-13
+uses: lesson:job:13 lesson:job
+tradition: anglo-catholic
+scripture: Job 13
+source: newman-4
+start: But it may be said, that
+end: they are not forgiven here.
+fix: of inse curity, => of insecurity,
+title: Peace and Joy Amid Chastisement
+locator: Parochial and Plain Sermons, vol. 4, Sermon 8
+
+id: pusey-ot-job-13
+uses: lesson:job:13
+tradition: anglo-catholic
+scripture: Job 13
+source: pusey
+file: a605396201puseuoft_djvu.txt
+start: If we would hear, surely we
+end: like them, it lose Him.
+title: Joy Out of Suffering
+locator: Parochial Sermons, vol. 1, Sermon 7
+
+id: taylor-ot-job-14
+uses: lesson:job:14
+scripture: Job 14
+source: taylor
+start: 4. True repentance is a punishing
+end: guided, or corrected or encouraged.
+title: True Repentance and Turning Unto God
+locator: Chapter 4, Section 9
+
+id: henry-ot-job-14
+uses: lesson:job:14
+tradition: traditional
+scripture: Job 14
+source: matthew-henry
+file: mhc3.txt
+start: 2. A holy resolution patiently to
+end: crown it with endless glory.
+title: Brevity and Frailty of Human Life
+locator: On Job 14
+
+id: henry-ot-job-19
+uses: lesson:job:19 lesson:job
+tradition: traditional
+scripture: Job 19
+source: matthew-henry
+file: mhc3.txt
+start: II. How he aggravates their unkindness.
+end: if God be against us!
+title: The Reply of Job to Bildad
+locator: On Job 19
+
+id: ambrose-ot-job-28
+uses: lesson:job:28 lesson:job
+scripture: Job 28
+source: ambrose-works
+start: 51. Next comes the answer to
+end: comprehend it when He wished?
+title: Nothing Escapes the Providence of God
+locator: On the Duties of the Clergy, Book 1, Chapters 12–14
+
+id: henry-ot-job-28
+uses: lesson:job:28
+tradition: traditional
+scripture: Job 28
+source: matthew-henry
+file: mhc3.txt
+start: II. The wealth that is hidden
+end: heaven be much more so?
+title: Extent of Human Discoveries
+locator: On Job 28
+
+id: ambrose-ot-job-29-ac
+uses: lesson:job:29
+tradition: anglo-catholic
+scripture: Job 29
+source: ambrose-works
+start: Due measure must be observed in
+end: another's often neglects his own.
+title: Measure and Wisdom in Generous Mercy
+locator: On the Duties of the Clergy, Book 2, Chapter 16
+
+id: gregory-ot-job-31
+uses: lesson:job:31
+scripture: Job 31
+source: leo
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: Book of Pastoral Rule
+translator: James Barmby
+start: Let the humble, then, be told
+end: to the words of exhortation.
+title: Humility Under Honour and Meekness of Heart
+locator: Book of Pastoral Rule, Part 3, Chapter 17
+
+id: keble-ot-job-33
+uses: lesson:job:33
+tradition: anglo-catholic
+scripture: Job 33
+source: keble
+start: Ir is no very uncommon saying
+end: think of the old becoming young.
+fix: Ir is no very uncommon => It is no very uncommon
+title: Renewed as a Little Child
+locator: Sermons for the Christian Year: Christmas and Epiphany, Sermon 6
+
+id: cyril-ot-job-38
+uses: lesson:job:38 lesson:job
+scripture: Job 38
+source: gregory-nazianzen
+author: Saint Cyril of Jerusalem
+authorNote: Bishop of Jerusalem, c. 313–386
+work: Catechetical Lectures
+translator: Edwin Hamilton Gifford
+start: 3. Wouldest thou learn that to
+end: order of the Universe .
+title: Maker of Heaven and Earth, Known in His Works
+locator: Catechetical Lecture 9
+
+id: henry-ot-job-42
+uses: lesson:job:42 lesson:job
+tradition: traditional
+scripture: Job 42
+source: matthew-henry
+file: mhc3.txt
+start: I. He subscribes to the truth
+end: no competent judges of it.
+title: Job's Humble Confession
+locator: On Job 42
+
+# --- Proverbs ---
+
+id: chrysostom-ot-pro-1
+uses: lesson:pro:1
+scripture: Proverbs 1
+source: chrysostom-statues
+start: This Homily was delivered on the
+end: the philosophy we were meditating.
+title: Fear of God Rather Than Fear of Men
+locator: Homilies on the Statues, Homily 16
+
+id: henry-ot-pro-1
+uses: lesson:pro:1
+tradition: traditional
+scripture: Proverbs 1
+source: matthew-henry
+file: mhc3.txt
+start: I. Who wrote these wise sayings,
+end: both; so some distinguish them.
+title: The Design of the Proverbs
+locator: On Proverbs 1
+
+id: neale-ot-pro-1
+uses: lesson:pro:1 lesson:pro
+tradition: anglo-catholic
+scripture: Proverbs 1
+source: neale-sermons
+start: "Then," the labourer said, "listen to
+end: and glory for ever. Amen.
+title: The Fear of the Lord Is the Beginning of Wisdom
+locator: Sackville College Sermons, vol. 4, Sermon 41
+
+id: henry-ot-pro-3
+uses: lesson:pro:3 lesson:pro
+tradition: traditional
+scripture: Proverbs 3
+source: matthew-henry
+file: mhc3.txt
+start: 1. We must, (1.) Fix God's
+end: common effect of good understanding.
+title: Communion Conferred by Wisdom
+locator: On Proverbs 3
+
+id: ambrose-ot-pro-3-ac
+uses: lesson:pro:3
+tradition: anglo-catholic
+scripture: Proverbs 3
+source: ambrose-works
+start: The first source of duty is
+end: carry out what we wish.
+title: Prudence, the First Fountain of Duty
+locator: On the Duties of the Clergy, Book 1, Chapter 27
+
+id: taylor-ot-pro-4
+uses: lesson:pro:4
+scripture: Proverbs 4
+source: taylor
+start: 2. God is everywhere present by
+end: reality of a special presence.
+title: Walking Always in the Presence of God
+locator: Chapter 1, Section 3
+
+id: henry-ot-pro-4
+uses: lesson:pro:4
+tradition: traditional
+scripture: Proverbs 4
+source: matthew-henry
+file: mhc3.txt
+start: Solomon, having warned us not to
+end: hearts are kept or neglected.
+title: Parental Instructions
+locator: On Proverbs 4
+
+id: ambrose-ot-pro-8
+uses: lesson:pro:8 lesson:pro
+scripture: Proverbs 8
+source: ambrose-works
+start: 47. His Godhead, then, is not
+end: sufferings of the Holy War.
+title: Wisdom Before the Foundations of the World
+locator: Exposition of the Christian Faith, Book 3, Chapters 7–9
+
+id: athanasius-ot-pro-8-a
+uses: lesson:pro:8
+scripture: Proverbs 8
+source: athanasius
+start: 20. Let the Word then be
+end: to ask it of God.
+title: The Eternal Wisdom of God in the Proverbs
+locator: Discourse 2 Against the Arians, Chapters 16–19
+
+id: athanasius-ot-pro-8-b
+uses: lesson:pro:8
+scripture: Proverbs 8
+source: athanasius
+start: 78. Now the Only-begotten and very
+end: the framing of all things.
+title: Before the Hills Was Wisdom Brought Forth
+locator: Discourse 2 Against the Arians, Chapter 22
+
+id: henry-ot-pro-8
+uses: lesson:pro:8 lesson:pro
+tradition: traditional
+scripture: Proverbs 8
+source: matthew-henry
+file: mhc3.txt
+start: The will of God revealed to
+end: then the simple understand wisdom.
+title: The Invitation of Wisdom
+locator: On Proverbs 8
+
+id: gregory-ot-pro-10
+uses: lesson:pro:10
+scripture: Proverbs 10
+source: leo
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: Book of Pastoral Rule
+translator: James Barmby
+start: But, on the other hand, those who spend
+end: the sin of hurtful words.
+title: Guarding the Tongue in Silence and Speech
+locator: Book of Pastoral Rule, Part 3, Chapter 14
+
+id: ambrose-ot-pro-11
+uses: lesson:pro:11 lesson:pro
+scripture: Proverbs 11
+source: ambrose-works
+start: 160. It is also right that
+end: did they for my words."
+title: Generosity and the Witness of Solomon
+locator: On the Duties of the Clergy, Book 1, Chapters 31–32
+
+id: gregory-ot-pro-11
+uses: lesson:pro:11
+scripture: Proverbs 11
+source: leo
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: Book of Pastoral Rule
+translator: James Barmby
+start: For, having first mentioned bounty bestowed
+end: what they give to God.
+title: Mercy and Generous Almsgiving
+locator: Book of Pastoral Rule, Part 3, Chapter 21
+
+id: henry-ot-pro-15
+uses: lesson:pro:15
+tradition: traditional
+scripture: Proverbs 15
+source: matthew-henry
+file: mhc3.txt
+start: Here are two things to be
+end: with a grudging evil eye.
+title: The Proper Use of the Tongue
+locator: On Proverbs 15
+
+id: gregory-ot-pro-16
+uses: lesson:pro:16 lesson:pro
+scripture: Proverbs 16
+source: leo
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: Book of Pastoral Rule
+translator: James Barmby
+start: Further, through this vice of impatience
+end: shew of virtue before men.
+title: Patience Is Better Than the Mighty
+locator: Book of Pastoral Rule, Part 3, Chapter 9
+
+id: homilies-ot-pro-16
+uses: lesson:pro:16
+scripture: Proverbs 16
+source: homilies
+file: 2-17.json
+part: 4
+work: The Second Book of Homilies
+start: These strange encroachments (good Neighbors) should
+end: be all Honor everlasting. Amen.
+title: Walking Justly with Our Neighbour
+locator: Book 2, Homily 17, Part 4
+
+id: neale-ot-pro-17
+uses: lesson:pro:17
+tradition: anglo-catholic
+scripture: Proverbs 17
+source: neale-sermons
+start: "A brother is born for adversity."
+end: God shone out in him.
+fix: no wrorse off => no worse off
+fix: and to men/' That is => and to men.' That is
+fix: that wrhich is behind => that which is behind
+title: A Brother Born for Adversity
+locator: Sackville College Sermons, vol. 4, Sermon 30
+
+id: ambrose-ot-pro-19-ac
+uses: lesson:pro:19
+tradition: anglo-catholic
+scripture: Proverbs 19
+source: ambrose-works
+start: 69. There are many kinds of
+end: active becomes all that remains.
+title: Liberality Shown by Service and Counsel
+locator: On the Duties of the Clergy, Book 2, Chapter 15
+
+id: gregory-ot-pro-21
+uses: lesson:pro:21
+scripture: Proverbs 21
+source: leo
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: Book of Pastoral Rule
+translator: James Barmby
+start: He then is in no wise
+end: as it were, without steel.
+title: Diligence Against Sloth and Rashness
+locator: Book of Pastoral Rule, Part 3, Chapter 15
+
+id: henry-ot-pro-22
+uses: lesson:pro:22
+tradition: traditional
+scripture: Proverbs 22
+source: matthew-henry
+file: mhc3.txt
+start: This is designed to warn all
+end: to make them their friends.
+title: Miscellaneous Maxims
+locator: On Proverbs 22
+
+id: ambrose-ot-pro-22-ac
+uses: lesson:pro:22
+tradition: anglo-catholic
+scripture: Proverbs 22
+source: ambrose-works
+start: 103. Hospitality also serves to recommend
+end: money even on good works.
+title: Defending the Weak and Helping the Stranger
+locator: On the Duties of the Clergy, Book 2, Chapter 21
+
+id: gregory-ot-pro-23
+uses: lesson:pro:23
+scripture: Proverbs 23
+source: leo
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: Book of Pastoral Rule
+translator: James Barmby
+start: On the other hand, were it
+end: offered afterwards to his belly.
+title: Temperance and the Right Use of God’s Gifts
+locator: Book of Pastoral Rule, Part 3, Chapter 19
+
+id: keble-ot-pro-23
+uses: lesson:pro:23 lesson:pro
+tradition: anglo-catholic
+scripture: Proverbs 23
+source: keble-trinity
+file: sermonsforchrist0009kebl_djvu.txt
+start: And there is another thing which
+end: in them that do them!”
+fix: not of tnvy, => not of envy,
+fix: and _-worldly men => and worldly men
+fix: ‘‘* knowing => "knowing
+title: The Sin and Folly of Envying Sinners
+locator: Sermons for the Christian Year: Trinity, vol. 1, Sermon 6
+
+# --- Ecclesiastes ---
+
+id: chrysostom-ot-ecc-1
+uses: lesson:ecc:1 lesson:ecc
+scripture: Ecclesiastes 1
+source: chrysostom-statues
+start: 1. "Vanity of vanities, all is
+end: thee out of the net.
+title: Vanity of Vanities, All Is Vanity
+locator: Homily on Eutropius
+
+id: jerome-ot-ecc-1
+uses: lesson:ecc:1
+scripture: Ecclesiastes 1
+source: jerome-letters
+start: You urge me to revise the
+end: or more of the Gospels.
+title: The Preacher Calls Us from Passing Things to God
+locator: Preface to the Commentary on Ecclesiastes
+
+id: henry-ot-ecc-1
+uses: lesson:ecc:1 lesson:ecc
+tradition: traditional
+scripture: Ecclesiastes 1
+source: matthew-henry
+file: mhc3.txt
+start: Two things we are apt to
+end: better than we have had.
+title: The Vanity of the World
+locator: On Ecclesiastes 1
+
+id: henry-ot-ecc-3
+uses: lesson:ecc:3
+tradition: traditional
+scripture: Ecclesiastes 3
+source: matthew-henry
+file: mhc3.txt
+start: II. We must wait with patience
+end: gifts of his providential bounty.
+title: Mutability of Human Affairs
+locator: On Ecclesiastes 3
+
+id: newman-ot-ecc-3
+uses: lesson:ecc:3
+tradition: anglo-catholic
+scripture: Ecclesiastes 3
+source: newman-4
+start: On such a day, then, from
+end: and meditate upon its beauty!
+fix: sad asso ciations, => sad associations,
+fix: parallerfeeling => parallel feeling
+fix: the Chris tian has => the Christian has
+fix: irra tional nature => irrational nature
+title: Keeping Fast and Festival
+locator: Parochial and Plain Sermons, vol. 4, Sermon 23
+
+id: ambrose-ot-ecc-5-ac
+uses: lesson:ecc:5
+tradition: anglo-catholic
+scripture: Ecclesiastes 5
+source: ambrose-works
+start: We must guard against anger, before
+end: does not fire break forth?
+title: Guarding the Heart Against Anger
+locator: On the Duties of the Clergy, Book 1, Chapter 21
+
+id: chrysostom-ot-ecc-7
+uses: lesson:ecc:7
+scripture: Ecclesiastes 7
+source: chrysostom-statues
+start: 4. For this then let us
+end: the pleasures of this life.
+title: Sorrow Is Better Than Laughter
+locator: Homilies on the Statues, Homily 15
+
+id: newman-ot-ecc-7
+uses: lesson:ecc:7
+tradition: anglo-catholic
+scripture: Ecclesiastes 7
+source: newman-5
+start: The state in Eden seems, I
+end: world, and visited by Angels.
+fix: solitary state, buc might => solitary state, but might
+fix: before and atter Him => before and after Him
+title: The State of Innocence
+locator: Parochial and Plain Sermons, vol. 5, Sermon 8
+
+id: taylor-ot-ecc-9
+uses: lesson:ecc:9 lesson:ecc
+scripture: Ecclesiastes 9
+source: taylor
+start: God hath given to man a
+end: is either unprofitable or mischievous.
+title: Redeeming the Time and Walking Before God
+locator: Chapter 1, Sections 1–2
+
+id: newman-ot-ecc-9
+uses: lesson:ecc:9 lesson:ecc
+tradition: anglo-catholic
+scripture: Ecclesiastes 9
+source: newman-7
+start: But let us follow the course
+end: shall go into everlasting punishment."
+title: The Lapse of Time
+locator: Parochial and Plain Sermons, vol. 7, Sermon 1
+
+id: henry-ot-ecc-12
+uses: lesson:ecc:12 lesson:ecc
+tradition: traditional
+scripture: Ecclesiastes 12
+source: matthew-henry
+file: mhc3.txt
+start: Here is, I. A call to
+end: a better life in heaven.
+title: The Infirmities of Old Age; The Effects of Death
+locator: On Ecclesiastes 12
+
+id: pusey-ot-ecc-12
+uses: lesson:ecc:12
+tradition: anglo-catholic
+scripture: Ecclesiastes 12
+source: pusey-cathedral
+start: I fear that if many could
+end: road which leadeth to destruction."
+fix: at our Kedeemer's Feet => at our Redeemer's Feet
+title: Every Thought, Word, and Deed Shall Be Judged
+locator: Parochial and Cathedral Sermons, Sermon 24
+
+# --- Song of Solomon ---
+
+id: ambrose-ot-sng-1
+uses: lesson:sng:1 lesson:sng
+scripture: Song of Solomon 1
+source: ambrose-works
+start: 35. The Church, having put on
+end: quench, nor many rivers drown.
+title: The White Robes and the Bride of the Song of Songs
+locator: On the Mysteries, Chapters 7–8
+
+id: keble-ot-sng-1
+uses: lesson:sng:1 lesson:sng
+tradition: anglo-catholic
+scripture: Song of Solomon 1
+source: keble-ascension
+start: So the Bride in the Song
+end: only and wholly with Thee.”
+title: The King Hath Brought Me Into His Chambers
+locator: Sermons for the Christian Year: Ascension to Trinity, Sermon 8
+
+# --- Isaiah ---
+
+id: chrysostom-ot-isa-1
+uses: lesson:isa:1 lesson:isa
+scripture: Isaiah 1
+source: chrysostom-statues
+start: 14. But here, it is worthy
+end: and the wealth therein deposited.
+title: Turning from Wealth and Vanity to Charity
+locator: Homilies on the Statues, Homily 2
+
+id: calvin-ot-isa-1
+uses: lesson:isa:1 lesson:isa
+tradition: traditional
+scripture: Isaiah 1
+source: calvin-ot
+file: calcom13.txt
+work: Commentary on the Prophet Isaiah
+start: A similar charge the Lord might
+end: nature has prescribed to them?
+title: Wash You, Make You Clean: Isaiah’s Opening Call
+locator: On Isaiah 1
+
+id: calvin-ot-isa-2
+uses: lesson:isa:2
+tradition: traditional
+scripture: Isaiah 2
+source: calvin-ot
+file: calcom13.txt
+work: Commentary on the Prophet Isaiah
+start: 1. The word that Isaiah the son of Amoz saw This
+end: of keeping them in suspense.
+title: There were two purposes to be served by this prediction
+locator: On Isaiah 2
+
+id: ambrose-ot-isa-6
+uses: lesson:isa:6 lesson:isa
+scripture: Isaiah 6
+source: ambrose-works
+start: 159. Since, then, He has a
+end: whatever powers He Himself wills.
+title: Isaiah Sent by the Spirit and the Seraphim’s Song
+locator: On the Holy Spirit, Book 3, Chapters 21–22
+
+id: gregory-ot-isa-6
+uses: lesson:isa:6
+scripture: Isaiah 6
+source: leo
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: Book of Pastoral Rule
+translator: James Barmby
+start: Although sometimes some laudably desire the
+end: and he augments his burden.
+title: Isaiah’s Readiness and Jeremiah’s Reverent Fear
+locator: Book of Pastoral Rule, Part 1, Chapter 7
+
+id: jerome-ot-isa-6
+uses: lesson:isa:6
+scripture: Isaiah 6
+source: jerome-letters
+start: Perhaps the most famous of all
+end: the world at your feet.
+title: The Vision of the Lord High and Lifted Up
+locator: Letter 18, To Damasus
+
+id: calvin-ot-isa-6
+uses: lesson:isa:6 lesson:isa
+tradition: traditional
+scripture: Isaiah 6
+source: calvin-ot
+file: calcom13.txt
+work: Commentary on the Prophet Isaiah
+start: 1. In the year that king Uzziah died.
+end: at the commandment of God.
+title: In the year that king Uzziah died
+locator: On Isaiah 6
+
+id: newman-ot-isa-6
+uses: lesson:isa:6 lesson:isa
+tradition: anglo-catholic
+scripture: Isaiah 6
+source: newman-6
+start: VERY Lord’s day is a day
+end: Persons, One God, from everlasting.
+fix: VERY Lord’s day => Every Lord’s day
+fix: «These things have I => "These things have I
+fix: tribulation *.” => tribulation.”
+fix: in merey and in => in mercy and in
+title: Peace in Believing
+locator: Parochial and Plain Sermons, vol. 6, Sermon 25
+
+id: cyril-ot-isa-7
+uses: lesson:isa:7 lesson:isa
+scripture: Isaiah 7
+source: gregory-nazianzen
+author: Saint Cyril of Jerusalem
+authorNote: Bishop of Jerusalem, c. 313–386
+work: Catechetical Lectures
+translator: Edwin Hamilton Gifford
+start: 2. But the sons of the
+end: Adam knew his wife .
+title: Behold, a Virgin Shall Conceive and Bear a Son
+locator: Catechetical Lecture 12
+
+id: ambrose-ot-isa-9
+uses: lesson:isa:9
+scripture: Isaiah 9
+source: ambrose-works
+start: 54. This beginning did Isaiah see,
+end: the hills He begat Me."
+title: Unto Us a Child Is Born, the Mighty God
+locator: Exposition of the Christian Faith, Book 3, Chapter 8
+
+id: calvin-ot-isa-9
+uses: lesson:isa:9
+tradition: traditional
+scripture: Isaiah 9
+source: calvin-ot
+file: calcom13.txt
+work: Commentary on the Prophet Isaiah
+start: 1. Yet the darkness shall not
+end: which was inflicted by Shalmanezer.
+title: On Isaiah 9
+locator: On Isaiah 9
+
+id: nazianzen-ot-isa-9-ac
+uses: lesson:isa:9
+tradition: anglo-catholic
+scripture: Isaiah 9
+source: gregory-nazianzen
+start: "After an exordium which is full
+end: in respect of His Birth.
+title: The Light Shining Upon Them That Sat in Darkness
+locator: Oration 38, On the Theophany
+
+id: ambrose-ot-isa-11
+uses: lesson:isa:11
+scripture: Isaiah 11
+source: ambrose-works
+start: St. Ambrose declares his desire that
+end: the works of Thy Hands.
+title: The Seraph’s Live Coal Purifying the Prophet’s Lips
+locator: Exposition of the Christian Faith, Book 1, Chapter 20
+
+id: cyril-ot-isa-11
+uses: lesson:isa:11
+scripture: Isaiah 11
+source: gregory-nazianzen
+author: Saint Cyril of Jerusalem
+authorNote: Bishop of Jerusalem, c. 313–386
+work: Catechetical Lectures
+translator: Edwin Hamilton Gifford
+start: 4. He is called the Spirit,
+end: spoke the divine Scriptures .
+title: The Sevenfold Spirit Resting Upon the Branch
+locator: Catechetical Lecture 17
+
+id: calvin-ot-isa-11
+uses: lesson:isa:11
+tradition: traditional
+scripture: Isaiah 11
+source: calvin-ot
+file: calcom13.txt
+work: Commentary on the Prophet Isaiah
+start: 1. But there shall come forth
+end: were seen in his person.
+title: How low his beginning was, it is unnecessary to explain
+locator: On Isaiah 11
+
+id: neale-ot-isa-11
+uses: lesson:isa:11 lesson:isa
+tradition: anglo-catholic
+scripture: Isaiah 11
+source: neale-sermons
+start: Now why is our Lord called
+end: Thou hast conquered, O Galilean!"
+fix: side; tliey have had => side; they have had
+title: The Root of Jesse
+locator: Sackville College Sermons, vol. 4, Sermon 47
+
+id: chrysostom-ot-isa-12-ac
+uses: lesson:isa:12
+tradition: anglo-catholic
+scripture: Isaiah 12
+source: chrysostom-statues
+start: Thanksgiving to God for deliverance from
+end: which accordingly we have done.
+title: Giving Thanks to God for Deliverance
+locator: Homilies on the Statues, Homily 11
+
+id: henry-ot-isa-25
+uses: lesson:isa:25
+tradition: traditional
+scripture: Isaiah 25
+source: matthew-henry
+file: mhc4.txt
+start: If we suppose (as many do)
+end: dead in trespasses and sins.
+title: The Blessings of the Gospel
+locator: On Isaiah 25
+
+id: calvin-ot-isa-26
+uses: lesson:isa:26
+tradition: traditional
+scripture: Isaiah 26
+source: calvin-ot
+file: calcom14.txt
+work: Commentary on the Prophet Isaiah
+start: 1. In that day shall a
+end: is better than all bulwarks.
+title: In that day shall a song be sung
+locator: On Isaiah 26
+
+id: williams-ot-isa-26
+uses: lesson:isa:26
+tradition: anglo-catholic
+scripture: Isaiah 26
+source: williams-epistles
+file: sermonsonepistle01will_djvu.txt
+start: I!N" the Collect for this week
+end: the stumbling feet were strengthened.
+fix: I!N" the Collect => In the Collect
+fix: " His *' true religion; " => "His true religion;"
+fix: and why?"* because => and why?" because
+fix: very diiferent from => very different from
+fix: Epistle descrihes waxes => Epistle describes waxes
+fix: God Avill be found => God will be found
+title: Light and Safety in Love
+locator: Sermons on the Epistles and Gospels, vol. 1, Sermon 16
+
+id: neale-ot-isa-30
+uses: lesson:isa:30
+tradition: anglo-catholic
+scripture: Isaiah 30
+source: neale-sermons
+start: Now let me take you to
+end: not far from the Kingdom.
+title: A Song in the Night
+locator: Sackville College Sermons, vol. 4, Sermon 48
+
+id: keble-ot-isa-31
+uses: lesson:isa:31
+tradition: anglo-catholic
+scripture: Isaiah 31
+source: keble
+start: And further, God expects conversion also
+end: only, as of their Rock.
+fix: New Yeavr’s gift => New Year’s gift
+title: Turning Again to the Lord
+locator: Sermons for the Christian Year: Christmas and Epiphany, Sermon 23
+
+id: newman-ot-isa-33
+uses: lesson:isa:33 lesson:isa
+tradition: anglo-catholic
+scripture: Isaiah 33
+source: newman-5
+start: And such, too, are the feelings
+end: while we look on Him.
+title: Worship, a Preparation for Christ’s Coming
+locator: Parochial and Plain Sermons, vol. 5, Sermon 1
+
+id: calvin-ot-isa-35
+uses: lesson:isa:35
+tradition: traditional
+scripture: Isaiah 35
+source: calvin-ot
+file: calcom15.txt
+work: Commentary on the Prophet Isaiah
+start: This passage is explained in various ways. I
+end: us from day to day.
+title: On Isaiah 35
+locator: On Isaiah 35
+
+id: ambrose-ot-isa-40
+uses: lesson:isa:40
+scripture: Isaiah 40
+source: ambrose-works
+start: 32. But who can doubt that
+end: a lily of the valley."
+title: The Spirit Who Moves Upon the Waters of Creation
+locator: On the Holy Spirit, Book 2, Chapter 5
+
+id: chrysostom-ot-isa-40
+uses: lesson:isa:40 lesson:isa
+scripture: Isaiah 40
+source: chrysostom-statues
+start: 3. He then who calls the
+end: entered into the Virgin's womb.
+title: All Flesh Is Grass, but the Word of God Endureth
+locator: Homily 3 on the Power of Demons
+
+id: calvin-ot-isa-40
+uses: lesson:isa:40 lesson:isa
+tradition: traditional
+scripture: Isaiah 40
+source: calvin-ot
+file: calcom15.txt
+work: Commentary on the Prophet Isaiah
+start: 5 One shall say, I belong
+end: will be glorified ill Israel.
+title: Comfort Ye, Comfort Ye My People
+locator: On Isaiah 40
+
+id: calvin-ot-isa-42
+uses: lesson:isa:42
+tradition: traditional
+scripture: Isaiah 42
+source: calvin-ot
+file: calcom15.txt
+work: Commentary on the Prophet Isaiah
+start: "Though he was in the form
+end: in his favor. (Ephesians 2:12.)
+title: I will lean upon, him, or, I will uphold him
+locator: On Isaiah 42
+
+id: ambrose-ot-isa-43
+uses: lesson:isa:43
+scripture: Isaiah 43
+source: ambrose-works
+start: 40. But if they be not
+end: heart is turned within me."
+title: Isaiah’s Call to Confess Sin and Be Justified
+locator: Concerning Repentance, Book 2, Chapter 6
+
+id: henry-ot-isa-43
+uses: lesson:isa:43
+tradition: traditional
+scripture: Isaiah 43
+source: matthew-henry
+file: mhc4.txt
+start: I. God here takes to himself
+end: own God's hand in it?
+title: Promises to God's People
+locator: On Isaiah 43
+
+id: neale-ot-isa-43
+uses: lesson:isa:43 lesson:isa
+tradition: anglo-catholic
+scripture: Isaiah 43
+source: neale-sermons
+start: But there are other cases, and
+end: sacrifice to the great idol.
+title: Through the Waters and the Fire
+locator: Sackville College Sermons, vol. 4, Sermon 28
+
+id: cyril-ot-isa-45
+uses: lesson:isa:45 lesson:isa
+scripture: Isaiah 45
+source: gregory-nazianzen
+author: Saint Cyril of Jerusalem
+authorNote: Bishop of Jerusalem, c. 313–386
+work: Catechetical Lectures
+translator: Edwin Hamilton Gifford
+start: 2. Now though the mind is
+end: commanded thee, think thereupon .
+title: The Unity and Majesty of the One True God
+locator: Catechetical Lecture 6
+
+id: cyril-ot-isa-50-ac
+uses: lesson:isa:50
+tradition: anglo-catholic
+scripture: Isaiah 50
+source: gregory-nazianzen
+author: Saint Cyril of Jerusalem
+authorNote: Bishop of Jerusalem, c. 313–386
+work: Catechetical Lectures
+translator: Edwin Hamilton Gifford
+start: 23. Now let us recur to
+end: Wonderful then is this prophecy.
+title: I Gave My Back to the Smiters
+locator: Catechetical Lecture 13
+
+id: cyril-ot-isa-53
+uses: lesson:isa:53 lesson:isa
+scripture: Isaiah 53
+source: gregory-nazianzen
+author: Saint Cyril of Jerusalem
+authorNote: Bishop of Jerusalem, c. 313–386
+work: Catechetical Lectures
+translator: Edwin Hamilton Gifford
+start: 1. Every deed of Christ is
+end: and I, at His judgment."
+title: He Is Brought as a Lamb to the Slaughter
+locator: Catechetical Lecture 13
+
+id: calvin-ot-isa-53
+uses: lesson:isa:53 lesson:isa
+tradition: traditional
+scripture: Isaiah 53
+source: calvin-ot
+file: calcom16.txt
+work: Commentary on the Prophet Isaiah
+start: In a desert land; by which
+end: to the truth and reality.
+title: He hath no form nor comeliness
+locator: On Isaiah 53
+
+id: ambrose-ot-isa-53-ac
+uses: lesson:isa:53
+tradition: anglo-catholic
+scripture: Isaiah 53
+source: ambrose-works
+start: 2. So, since the death-day might
+end: be reserved for later treatment.
+title: Faith in the Resurrection of the Dead
+locator: On the Belief in the Resurrection, Book 2
+
+id: keble-ot-isa-53
+uses: lesson:isa:53
+tradition: anglo-catholic
+scripture: Isaiah 53
+source: keble-holyweek
+start: Such forgetfulness is but too likely:
+end: have passed it scornfully by.
+fix: by imaginmg how => by imagining how
+fix: raised the ery, => raised the cry,
+title: The Atonement of the Cross
+locator: Sermons for the Christian Year: Holy Week, Sermon 14
+
+id: newman-ot-isa-53-a
+uses: lesson:isa:53 lesson:isa
+tradition: anglo-catholic
+scripture: Isaiah 53
+source: newman-7
+start: Look into the history of the
+end: is of the world 1."
+title: Religion a Weariness to the Natural Man
+locator: Parochial and Plain Sermons, vol. 7, Sermon 2
+
+id: newman-ot-isa-53-b
+uses: lesson:isa:53
+tradition: anglo-catholic
+scripture: Isaiah 53
+source: newman-7
+start: Nay, and sin also warns us
+end: and mode of giving it?
+fix: in spitt of their => in spite of their
+title: The Crucifixion Foretold by Isaiah
+locator: Parochial and Plain Sermons, vol. 7, Sermon 10
+
+id: ambrose-ot-isa-55
+uses: lesson:isa:55
+scripture: Isaiah 55
+source: ambrose-works
+start: Each Person of the Trinity is
+end: fire God keeps His intention.
+title: The Light and Life of the Holy Spirit
+locator: On the Holy Spirit, Book 1, Chapters 14–15
+
+id: homilies-ot-isa-55
+uses: lesson:isa:55 lesson:isa
+scripture: Isaiah 55
+source: homilies
+file: 2-20.json
+part: 1
+work: The Second Book of Homilies
+start: I might here alledge very many
+end: how to turn to God.
+title: Turn Ye Unto Me with All Your Heart
+locator: Book 2, Homily 20, Part 1
+
+id: calvin-ot-isa-55
+uses: lesson:isa:55
+tradition: traditional
+scripture: Isaiah 55
+source: calvin-ot
+file: calcom16.txt
+work: Commentary on the Prophet Isaiah
+start: But I have no doubt that under
+end: the judgment of the flesh.
+title: On Isaiah 55
+locator: On Isaiah 55
+
+id: keble-ot-isa-55
+uses: lesson:isa:55 lesson:isa
+tradition: anglo-catholic
+scripture: Isaiah 55
+source: keble
+start: Thus in some measure it was,
+end: husbandman was doing something else.
+fix: gently and quictly taught => gently and quietly taught
+title: The Mystery of Christ’s Birth and Our New Birth
+locator: Sermons for the Christian Year: Christmas and Epiphany, Sermon 3
+
+id: neale-ot-isa-55
+uses: lesson:isa:55
+tradition: anglo-catholic
+scripture: Isaiah 55
+source: neale-sermons
+start: Our Lord is not speaking to
+end: by the way we went.
+fix: WThere they are => Where they are
+title: The Wicked Forsaking His Ways
+locator: Sackville College Sermons, vol. 4, Sermon 35
+
+id: chrysostom-ot-isa-58
+uses: lesson:isa:58
+scripture: Isaiah 58
+source: chrysostom-statues
+start: 8. I speak not, indeed, of
+end: supplicate Him who is provoked.
+title: True Fasting Is Abstinence from Sin and Malice
+locator: Homilies on the Statues, Homily 3
+
+id: leo-ot-isa-58
+uses: lesson:isa:58 lesson:isa
+scripture: Isaiah 58
+source: leo
+start: And so, when the Lord says,
+end: He increased when He gave.
+title: The Fast That the Lord Has Chosen
+locator: Sermon 12, On the Fast of the Tenth Month I
+
+id: taylor-ot-isa-58
+uses: lesson:isa:58
+scripture: Isaiah 58
+source: taylor
+start: 2. Fasting, when it is in
+end: prove the more effectual remedy.
+title: Fasting Joined with Alms and Prayer
+locator: Chapter 4, Section 5
+
+id: henry-ot-isa-58
+uses: lesson:isa:58
+tradition: traditional
+scripture: Isaiah 58
+source: matthew-henry
+file: mhc4.txt
+start: I. How the sabbath is to be sanctified (v.
+end: whose honour it is dedicated.
+title: The Sanctification of the Sabbath
+locator: On Isaiah 58
+
+id: calvin-ot-isa-60
+uses: lesson:isa:60
+tradition: traditional
+scripture: Isaiah 60
+source: calvin-ot
+file: calcom16.txt
+work: Commentary on the Prophet Isaiah
+start: To thy brightness. If one nation
+end: space throughout the whole world.
+title: Lift up thine eyes round about
+locator: On Isaiah 60
+
+id: nazianzen-ot-isa-60-ac
+uses: lesson:isa:60
+tradition: anglo-catholic
+scripture: Isaiah 60
+source: gregory-nazianzen
+start: I. Again My Jesus, and again
+end: honour effeminacy, and worship boldness.
+title: Arise and Be Enlightened by the True Light
+locator: Oration 39, On the Holy Lights
+
+id: newman-ot-isa-60-b
+uses: lesson:isa:60
+tradition: anglo-catholic
+scripture: Isaiah 60
+source: newman-6
+start: However, it may be objected that
+end: most appropriate attendant on godliness.
+fix: and of ~ all uncleanness.”? => and of all uncleanness.”
+fix: one who _ shows => one who shows
+title: Offerings for the Sanctuary
+locator: Parochial and Plain Sermons, vol. 6, Sermon 22
+
+id: ambrose-ot-isa-61
+uses: lesson:isa:61 lesson:isa
+scripture: Isaiah 61
+source: ambrose-works
+start: Not only were the prophets and
+end: over Itself but in Itself.
+title: The Spirit of the Lord Is Upon Me
+locator: On the Holy Spirit, Book 3, Chapter 1
+
+id: calvin-ot-isa-61
+uses: lesson:isa:61
+tradition: traditional
+scripture: Isaiah 61
+source: calvin-ot
+file: calcom16.txt
+work: Commentary on the Prophet Isaiah
+start: 2. To proclaim the year of
+end: inversion, a change of condition.
+title: To proclaim the year of the good-pleasure of Jehovah
+locator: On Isaiah 61
+
+id: chrysostom-ot-isa-61-ac
+uses: lesson:isa:61
+tradition: anglo-catholic
+scripture: Isaiah 61
+source: chrysostom-statues
+start: 3. For there is nothing whatever
+end: we need so much consolation."
+title: True Fasting and Rejoicing Alway in the Lord
+locator: Homilies on the Statues, Homily 18
+
+# --- Jeremiah ---
+
+id: gregory-ot-jer-1
+uses: lesson:jer:1 lesson:jer
+scripture: Jeremiah 1
+source: leo
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: Book of Pastoral Rule
+translator: James Barmby
+start: For hence it is that it is said to
+end: elevated to the topmost places.
+title: Rooting Out Evil and Planting Good Works
+locator: Book of Pastoral Rule, Part 3, Chapter 34
+
+id: calvin-ot-jer-1
+uses: lesson:jer:1 lesson:jer
+tradition: traditional
+scripture: Jeremiah 1
+source: calvin-ot
+file: calcom17.txt
+work: Commentary on the Prophet Jeremiah
+start: I Have said that the time,
+end: as well as a priest.
+title: What,” he says, “is your security
+locator: On Jeremiah 1
+
+id: keble-ot-jer-2
+uses: lesson:jer:2
+tradition: anglo-catholic
+scripture: Jeremiah 2
+source: keble-trinity
+file: sermonsforchrist0011kebl_djvu.txt
+start: SINcE every word of the Old
+end: you, saith the Lord God.”
+fix: SINcE every word => Since every word
+title: The Bitterness and Misery of Backsliding
+locator: Sermons for the Christian Year: Trinity, vol. 3, Sermon 33
+
+id: gregory-ot-jer-3
+uses: lesson:jer:3
+scripture: Jeremiah 3
+source: leo
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: Book of Pastoral Rule
+translator: James Barmby
+start: Those who have had experience of the
+end: not to call us still.
+title: Returning to the Lord After Transgression
+locator: Book of Pastoral Rule, Part 3, Chapter 28
+
+id: gregory-ot-jer-4
+uses: lesson:jer:4
+scripture: Jeremiah 4
+source: leo
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: Book of Pastoral Rule
+translator: James Barmby
+start: But, on the other hand, those who of
+end: companions, but princes, of evil-doers.
+title: Circumcision of the Heart Against Sudden Sin
+locator: Book of Pastoral Rule, Part 3, Chapter 32
+
+id: gregory-ot-jer-5
+uses: lesson:jer:5
+scripture: Jeremiah 5
+source: leo
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: Book of Pastoral Rule
+translator: James Barmby
+start: But, on the other hand, those whom not
+end: not consumed (Jer. vi. 29).
+title: Heeding the Rod of Divine Correction
+locator: Book of Pastoral Rule, Part 3, Chapter 13
+
+id: calvin-ot-jer-7
+uses: lesson:jer:7
+tradition: traditional
+scripture: Jeremiah 7
+source: calvin-ot
+file: calcom17.txt
+work: Commentary on the Prophet Jeremiah
+start: Now the object of his sermon
+end: they had a triple Temple.
+title: On Jeremiah 7
+locator: On Jeremiah 7
+
+id: andrewes-ot-jer-8
+uses: lesson:jer:8
+scripture: Jeremiah 8
+source: andrewes
+file: ninetysixsermons01andr_djvu.txt
+start: 3. Upon which He joineth issue,
+end: perpetual Of Repentance and Fasting.
+fix: Quare errjo? => Quare ergo?
+fix: return, poznitendo? => return, poenitendo?
+fix: rebellion,^he third => rebellion, the third
+fix: cn-or, nor sin, erunt vohis => error, nor sin, erunt vobis
+title: Turning Again Unto the Lord
+locator: Ninety-Six Sermons, vol. 1, Lent Sermon 6
+
+id: gregory-ot-jer-9
+uses: lesson:jer:9 lesson:jer
+scripture: Jeremiah 9
+source: leo
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: Book of Pastoral Rule
+translator: James Barmby
+start: But, on the other hand, the insincere
+end: the darkness of its self-defence.
+title: Simplicity Without Guile Before God
+locator: Book of Pastoral Rule, Part 3, Chapter 11
+
+id: chrysostom-ot-jer-10-ac
+uses: lesson:jer:10
+tradition: anglo-catholic
+scripture: Jeremiah 10
+source: chrysostom-statues
+start: A further thanksgiving to God for
+end: preoccupying their mind with fear.
+title: Remembering God’s Mercy After the Storm
+locator: Homilies on the Statues, Homily 13
+
+id: keble-ot-jer-13
+uses: lesson:jer:13
+tradition: anglo-catholic
+scripture: Jeremiah 13
+source: keble-trinity
+file: sermonsforchrist0011kebl_djvu.txt
+start: And for the like reason, my
+end: ‘ We have heard all.
+fix: disposed to © get rid => disposed to get rid
+title: Conversion and the Power of Grace
+locator: Sermons for the Christian Year: Trinity, vol. 3, Sermon 32
+
+id: calvin-ot-jer-17
+uses: lesson:jer:17 lesson:jer
+tradition: traditional
+scripture: Jeremiah 17
+source: calvin-ot
+file: calcom18.txt
+work: Commentary on the Prophet Jeremiah
+start: It is added, And from Jehovah
+end: think, unknown to us now.
+title: It is added, And from Jehovah turned away is his heart
+locator: On Jeremiah 17
+
+id: calvin-ot-jer-23
+uses: lesson:jer:23
+tradition: traditional
+scripture: Jeremiah 23
+source: calvin-ot
+file: calcom19.txt
+work: Commentary on the Prophet Jeremiah
+start: He afterwards adds, Thus saith Jehovah,
+end: the king and his counsellors.
+title: We hence see that they had wholly neglected their pastoral office
+locator: On Jeremiah 23
+
+id: keble-ot-jer-23
+uses: lesson:jer:23
+tradition: anglo-catholic
+scripture: Jeremiah 23
+source: keble-trinity
+file: sermonsforchrist0010kebl_djvu.txt
+start: My brethren, when all is said
+end: being saved, should So continue.
+title: The Lord Our Righteousness
+locator: Sermons for the Christian Year: Trinity, vol. 2, Sermon 40
+
+id: henry-ot-jer-29
+uses: lesson:jer:29
+tradition: traditional
+scripture: Jeremiah 29
+source: matthew-henry
+file: mhc4.txt
+start: Jeremiah, having given great encouragement to
+end: martyrs with glory and honour.
+title: The Doom of the False Prophets
+locator: On Jeremiah 29
+
+id: leo-ot-jer-31
+uses: lesson:jer:31 lesson:jer
+scripture: Jeremiah 31
+source: leo
+start: There is nothing, dearly-beloved, in which
+end: for ever and ever. Amen.
+title: The Law Written Upon the Heart
+locator: Sermon 91, On the Fast of the Seventh Month VI
+
+id: calvin-ot-jer-31
+uses: lesson:jer:31 lesson:jer
+tradition: traditional
+scripture: Jeremiah 31
+source: calvin-ot
+file: calcom20.txt
+work: Commentary on the Prophet Jeremiah
+start: He there shews that we are
+end: have been perpetual and manifold."
+title: On Jeremiah 31
+locator: On Jeremiah 31
+
+id: cyril-ot-jer-32
+uses: lesson:jer:32 lesson:jer
+scripture: Jeremiah 32
+source: gregory-nazianzen
+author: Saint Cyril of Jerusalem
+authorNote: Bishop of Jerusalem, c. 313–386
+work: Catechetical Lectures
+translator: Edwin Hamilton Gifford
+start: 1. By believing In One God
+end: from generation to generation .
+title: The Great and Mighty God, Lord of Great Counsel
+locator: Catechetical Lecture 8
+
+id: calvin-ot-jer-33
+uses: lesson:jer:33
+tradition: traditional
+scripture: Jeremiah 33
+source: calvin-ot
+file: calcom20.txt
+work: Commentary on the Prophet Jeremiah
+start: This prophecy refers to the same
+end: what purpose it was delivered.
+title: On Jeremiah 33
+locator: On Jeremiah 33
+
+id: calvin-ot-jer-36
+uses: lesson:jer:36
+tradition: traditional
+scripture: Jeremiah 36
+source: calvin-ot
+file: calcom20.txt
+work: Commentary on the Prophet Jeremiah
+start: The Prophet relates in this chapter
+end: his office as a teacher.
+title: Then the Prophet must have dictated to his servant Baruch
+locator: On Jeremiah 36
+
+id: keble-ot-jer-36
+uses: lesson:jer:36 lesson:jer
+tradition: anglo-catholic
+scripture: Jeremiah 36
+source: keble-trinity
+file: sermonsforchrist0010kebl_djvu.txt
+start: I suppose there are few chapters
+end: could not go to them.
+fix: athing itis. => a thing it is.
+fix: Whatif it should => What if it should
+fix: as 1t were, against, => as it were, against
+title: Jehoiakim a Warning Against Hardening the Heart
+locator: Sermons for the Christian Year: Trinity, vol. 2, Sermon 17
+
+# --- Lamentations ---
+
+id: calvin-ot-lam-1
+uses: lesson:lam:1
+tradition: traditional
+scripture: Lamentations 1
+source: calvin-ot
+file: calcom21.txt
+work: Commentary on Lamentations
+start: He confirms the former verse when
+end: them favors successively and continually.
+title: Hence they render it “exile,” or migration
+locator: On Lamentations 1
+
+id: ambrose-ot-lam-3
+uses: lesson:lam:3
+scripture: Lamentations 3
+source: ambrose-works
+start: The objection from the unchangeableness of
+end: when they belonged to Another.
+title: Bearing the Yoke in Youth and Returning to God
+locator: Concerning Repentance, Book 1, Chapter 6
+
+id: calvin-ot-lam-3
+uses: lesson:lam:3 lesson:lam
+tradition: traditional
+scripture: Lamentations 3
+source: calvin-ot
+file: calcom21.txt
+work: Commentary on Lamentations
+start: * chmr:1 * mh:1 * ':123456
+end: tvrh:1 * tmv:1 * ttym:1
+title: Great Is Thy Faithfulness Amid Affliction
+locator: On Lamentations 3
+
+id: cyril-ot-lam-4
+uses: lesson:lam:4 lesson:lam
+scripture: Lamentations 4
+source: gregory-nazianzen
+author: Saint Cyril of Jerusalem
+authorNote: Bishop of Jerusalem, c. 313–386
+work: Catechetical Lectures
+translator: Edwin Hamilton Gifford
+start: 5. Being then in the flesh
+end: Israel, but among the Gentiles.
+title: The Anointed of the Lord Foretold in Lamentations and Isaiah
+locator: Catechetical Lecture 13
+
+# --- Ezekiel ---
+
+id: calvin-ot-ezk-2
+uses: lesson:ezk:2
+tradition: traditional
+scripture: Ezekiel 2
+source: calvin-ot
+file: calcom22.txt
+work: Commentary on the Prophet Ezekiel
+start: The Prophet now more clearly explains
+end: the course of his calling.
+title: On Ezekiel 2
+locator: On Ezekiel 2
+
+id: gregory-ot-ezk-8
+uses: lesson:ezk:8
+scripture: Ezekiel 8
+source: leo
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: Book of Pastoral Rule
+translator: James Barmby
+start: Some hidden things, however, ought to
+end: lies hidden within is disclosed.
+title: Discerning Hidden Faults Within the Wall
+locator: Book of Pastoral Rule, Part 2, Chapter 10
+
+id: gregory-ot-ezk-13
+uses: lesson:ezk:13
+scripture: Ezekiel 13
+source: leo
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: Book of Pastoral Rule
+translator: James Barmby
+start: Meanwhile it is also necessary for
+end: men, but truth through him.
+title: Speaking Truth Rather Than Flattery
+locator: Book of Pastoral Rule, Part 2, Chapter 8
+
+id: keble-ot-ezk-14
+uses: lesson:ezk:14 lesson:ezk
+tradition: anglo-catholic
+scripture: Ezekiel 14
+source: keble-trinity
+file: sermonsforchrist0011kebl_djvu.txt
+start: But the occasion of this day
+end: be against all the world.
+fix: Sucha storm is => Such a storm is
+title: The Mystery of Almighty God’s Providential Dealings
+locator: Sermons for the Christian Year: Trinity, vol. 3, Sermon 11
+
+id: cyril-ot-ezk-18
+uses: lesson:ezk:18 lesson:ezk
+scripture: Ezekiel 18
+source: gregory-nazianzen
+author: Saint Cyril of Jerusalem
+authorNote: Bishop of Jerusalem, c. 313–386
+work: Catechetical Lectures
+translator: Edwin Hamilton Gifford
+start: 5. What then? some one will
+end: is ushered in by repentance.
+title: God Wills Not the Death of a Sinner
+locator: Catechetical Lecture 2
+
+id: calvin-ot-ezk-18
+uses: lesson:ezk:18 lesson:ezk
+tradition: traditional
+scripture: Ezekiel 18
+source: calvin-ot
+file: calcom23.txt
+work: Commentary on the Prophet Ezekiel
+start: Though guiltless of your fathers' crimes,
+end: cannot exist without this attribute.
+title: On Ezekiel 18
+locator: On Ezekiel 18
+
+id: gregory-ot-ezk-33
+uses: lesson:ezk:33 lesson:ezk
+scripture: Ezekiel 33
+source: leo
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: Book of Pastoral Rule
+translator: James Barmby
+start: But since often, when preaching is
+end: glory in their chief performances.
+title: The Watchman’s Voice and the Work of Preaching
+locator: Book of Pastoral Rule, Part 3, Chapter 40
+
+id: henry-ot-ezk-33
+uses: lesson:ezk:33
+tradition: traditional
+scripture: Ezekiel 33
+source: matthew-henry
+file: mhc4.txt
+start: 2. His business as a watchman
+end: of those that hear them.
+title: The Watchman's Office; The Prophet a Watchman to Israel
+locator: On Ezekiel 33
+
+id: williams-ot-ezk-33
+uses: lesson:ezk:33
+tradition: anglo-catholic
+scripture: Ezekiel 33
+source: williams-ot
+start: Perhaps we may conclude from Scripture,
+end: is now no turning hack.
+fix: deceiAdng themselves as weU as => deceiving themselves as well as
+fix: eternal life % it was => eternal life; it was
+fix: they wiU get into => they will get into
+fix: every one Bhall know => every one shall know
+fix: sword that » Prov. iv. 23. shall => sword that shall
+fix: the hypocrite *: then => the hypocrite: then
+title: Ezekiel, the Watchman of Israel
+locator: Sermon 25, Ezekiel
+
+id: aphrahat-ot-ezk-34
+uses: lesson:ezk:34 lesson:ezk
+scripture: Ezekiel 34
+source: gregory-ephraim
+author: Aphrahat
+authorNote: The Persian Sage, c. 280–345
+work: Demonstrations
+translator: John Gwynn
+start: 4. The good shepherd giveth himself
+end: the good pastors and leaders.
+title: The True Shepherds of the Flock of Israel
+locator: Demonstration 10, Of Pastors
+
+id: henry-ot-ezk-34
+uses: lesson:ezk:34 lesson:ezk
+tradition: traditional
+scripture: Ezekiel 34
+source: matthew-henry
+file: mhc4.txt
+start: II. How much concerned God is
+end: fed in a good pasture.
+title: The Shepherds Reproved
+locator: On Ezekiel 34
+
+id: gregory-ot-ezk-34-ac
+uses: lesson:ezk:34
+tradition: anglo-catholic
+scripture: Ezekiel 34
+source: leo
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: Book of Pastoral Rule
+translator: James Barmby
+start: There are some also who investigate
+end: him in more tolerable degree.
+title: Tending the Flock with True Knowledge
+locator: Book of Pastoral Rule, Part 1, Chapter 2
+
+id: nazianzen-ot-ezk-36
+uses: lesson:ezk:36
+scripture: Ezekiel 36
+source: gregory-nazianzen
+start: I. Yesterday we kept high Festival
+end: we cannot worthily do so.
+title: Washed with Clean Water and Renewed in Spirit
+locator: Oration 40, On Holy Baptism
+
+id: aphrahat-ot-ezk-37
+uses: lesson:ezk:37
+scripture: Ezekiel 37
+source: gregory-ephraim
+author: Aphrahat
+authorNote: The Persian Sage, c. 280–345
+work: Demonstrations
+translator: John Gwynn
+start: 2. Whosoever reflects thus is foolish,
+end: according to its earthly nature.
+title: The Dry Bones Live Again by the Word of the Lord
+locator: Demonstration 8, Of the Resurrection of the Dead
+
+id: cyril-ot-ezk-37
+uses: lesson:ezk:37 lesson:ezk
+scripture: Ezekiel 37
+source: gregory-nazianzen
+author: Saint Cyril of Jerusalem
+authorNote: Bishop of Jerusalem, c. 313–386
+work: Catechetical Lectures
+translator: Edwin Hamilton Gifford
+start: 5. But if according to thee
+end: there no resurrection be granted?
+title: The Valley of Dry Bones and the Resurrection of the Flesh
+locator: Catechetical Lecture 18
+
+id: henry-ot-ezk-37
+uses: lesson:ezk:37 lesson:ezk
+tradition: traditional
+scripture: Ezekiel 37
+source: matthew-henry
+file: mhc4.txt
+start: III. It is here promised that they
+end: have the comfort of it."
+title: The Vision of the Dry Bones
+locator: On Ezekiel 37
+
+id: ambrose-ot-ezk-38
+uses: lesson:ezk:38
+scripture: Ezekiel 38
+source: ambrose-works
+start: St. Ambrose assures Gratian of victory,
+end: the banners of Thy faith.
+title: Trusting in the Lord of Hosts for Deliverance
+locator: Exposition of the Christian Faith, Book 2, Chapter 16
+
+id: gregory-ot-ezk-44-ac
+uses: lesson:ezk:44
+tradition: anglo-catholic
+scripture: Ezekiel 44
+source: leo
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: Book of Pastoral Rule
+translator: James Barmby
+start: Further, there is nothing to hinder
+end: not to veil the eyes.
+title: Keeping Outward Care in Due Measure
+locator: Book of Pastoral Rule, Part 2, Chapter 7
+
+id: ambrose-ot-ezk-47
+uses: lesson:ezk:47
+scripture: Ezekiel 47
+source: ambrose-works
+start: 153. And this, again, is not
+end: and also of one power.
+title: The River Flowing from the Temple of God
+locator: On the Holy Spirit, Book 3, Chapter 20
+
+# --- Daniel ---
+
+id: jerome-ot-dan-1
+uses: lesson:dan:1
+scripture: Daniel 1
+source: jerome-letters
+start: The Septuagint version of Daniel the
+end: moved by love or hatred.
+title: The Witness of Daniel the Prophet
+locator: Preface to the Book of Daniel
+
+id: calvin-ot-dan-2
+uses: lesson:dan:2 lesson:dan
+tradition: traditional
+scripture: Daniel 2
+source: calvin-ot
+file: calcom24.txt
+work: Commentary on the Prophet Daniel
+start: The king's exception now follows: --
+end: substance -- the rest to-morrow.
+title: If there were any colorable pretext I might admit what
+locator: On Daniel 2
+
+id: newman-ot-dan-2
+uses: lesson:dan:2 lesson:dan
+tradition: anglo-catholic
+scripture: Daniel 2
+source: newman-2
+start: T\OUBTLESS, could we see the course
+end: history of the Gospel Dispensation.
+fix: T\OUBTLESS, could => Doubtless, could
+fix: of His Word/'1 even => of His Word,' even
+fix: brake them* to pieces => brake them to pieces
+title: The Kingdom of the Saints
+locator: Parochial and Plain Sermons, vol. 2, Sermon 20
+
+id: chrysostom-ot-dan-3
+uses: lesson:dan:3 lesson:dan
+scripture: Daniel 3
+source: chrysostom-statues
+start: 9. I have not referred to
+end: and not instruments of sin.
+title: Job and the Three Children in the Fiery Furnace
+locator: Homilies on the Statues, Homily 4
+
+id: keble-ot-dan-3
+uses: lesson:dan:3 lesson:dan
+tradition: anglo-catholic
+scripture: Daniel 3
+source: keble-trinity
+file: sermonsforchrist0010kebl_djvu.txt
+start: So it is: God’s all-seeing eye
+end: the likeness of a beast.
+fix: sight therecf to => sight thereof to
+title: The Secret of True Courage
+locator: Sermons for the Christian Year: Trinity, vol. 2, Sermon 24
+
+id: aphrahat-ot-dan-7
+uses: lesson:dan:7
+scripture: Daniel 7
+source: gregory-ephraim
+author: Aphrahat
+authorNote: The Persian Sage, c. 280–345
+work: Demonstrations
+translator: John Gwynn
+start: 4. Now Nebuchadnezzar said:--I will ascend
+end: six hundred and forty-eight years.
+title: The Kingdoms of the Earth and the Kingdom of the Most High
+locator: Demonstration 5, Of Wars
+
+id: cyril-ot-dan-7
+uses: lesson:dan:7 lesson:dan
+scripture: Daniel 7
+source: gregory-nazianzen
+author: Saint Cyril of Jerusalem
+authorNote: Bishop of Jerusalem, c. 313–386
+work: Catechetical Lectures
+translator: Edwin Hamilton Gifford
+start: 10. The true Christ, the Only-begotten
+end: power by means of sorcery.
+title: The Son of Man Coming in the Clouds of Heaven
+locator: Catechetical Lecture 15
+
+id: calvin-ot-dan-7
+uses: lesson:dan:7
+tradition: traditional
+scripture: Daniel 7
+source: calvin-ot
+file: calcom25.txt
+work: Commentary on the Prophet Daniel
+start: Before the Medes and Persians transferred
+end: as cannot deceive the pious.
+title: He repeats again, He saw in his vision during the night
+locator: On Daniel 7
+
+id: calvin-ot-dan-9
+uses: lesson:dan:9 lesson:dan
+tradition: traditional
+scripture: Daniel 9
+source: calvin-ot
+file: calcom25.txt
+work: Commentary on the Prophet Daniel
+start: We began to say yesterday, that
+end: I now use greater brevity.
+title: Daniel is here set before us as an example of this
+locator: On Daniel 9
+
+id: williams-ot-dan-10
+uses: lesson:dan:10 lesson:dan
+scripture: Daniel 10
+source: williams-ot
+start: In both too there was the
+end: Spirit of Him that wrote.
+fix: thirsty ^" => thirsty."
+fix: was answei-ed; in => was answered; in
+fix: was heard*. For => was heard. For
+fix: senators wisdom^." => senators wisdom."
+title: Daniel, a Man Greatly Beloved
+locator: Sermon 26, Daniel
+
+id: cyril-ot-dan-12-ac
+uses: lesson:dan:12
+tradition: anglo-catholic
+scripture: Daniel 12
+source: gregory-nazianzen
+author: Saint Cyril of Jerusalem
+authorNote: Bishop of Jerusalem, c. 313–386
+work: Catechetical Lectures
+translator: Edwin Hamilton Gifford
+start: 18. Guard thyself then, O man;
+end: power and great glory .
+title: The Everlasting Kingdom of the Son of Man
+locator: Catechetical Lecture 15
+
+# --- Hosea ---
+
+id: gregory-ot-hos-2-ac
+uses: lesson:hos:2
+tradition: anglo-catholic
+scripture: Hosea 2
+source: leo
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: Book of Pastoral Rule
+translator: James Barmby
+start: (Admonition 25.) Differently to be admonished
+end: from the words of life.
+title: Humility in Sacred Learning
+locator: Book of Pastoral Rule, Part 3, Chapter 24
+
+id: keble-ot-hos-2
+uses: lesson:hos:2
+tradition: anglo-catholic
+scripture: Hosea 2
+source: keble-trinity
+file: sermonsforchrist0011kebl_djvu.txt
+start: Some of us can remember another
+end: and division in the Church.
+title: The Cause of God’s Visitations and His Mercy
+locator: Sermons for the Christian Year: Trinity, vol. 3, Sermon 9
+
+id: gregory-ot-hos-4
+uses: lesson:hos:4
+scripture: Hosea 4
+source: leo
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: Book of Pastoral Rule
+translator: James Barmby
+start: By the subjects, then, inferior matters
+end: in the dignity of holiness.
+title: Like People, Like Priest: Keeping Watch Over the Soul
+locator: Book of Pastoral Rule, Part 2, Chapter 7
+
+id: basil-ot-hos-6
+uses: lesson:hos:6
+scripture: Hosea 6
+source: basil
+start: 3. Who would not grieve over
+end: man by whom they come.
+title: Sowing in Righteousness and Reaping in Mercy
+locator: Letter 42, To Chilo
+
+id: calvin-ot-hos-6
+uses: lesson:hos:6 lesson:hos
+tradition: traditional
+scripture: Hosea 6
+source: calvin-ot
+file: calcom26.txt
+work: Commentary on the Twelve Minor Prophets
+start: To what end is the day
+end: without advantage on the unbelieving.
+title: To what end is the day of the Lord to you
+locator: On Hosea 6
+
+id: gregory-ot-hos-8
+uses: lesson:hos:8 lesson:hos
+scripture: Hosea 8
+source: leo
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: Book of Pastoral Rule
+translator: James Barmby
+start: No one presumes to teach an
+end: the burden of their sins.
+title: Approaching Sacred Office with Fear and Learning
+locator: Book of Pastoral Rule, Part 1, Chapter 1
+
+id: nazianzen-ot-hos-10
+uses: lesson:hos:10
+scripture: Hosea 10
+source: gregory-nazianzen
+start: 56. Why should I enter into
+end: down mercy by our humiliation.
+title: Hosea and Micah Calling the Shepherds to Faithfulness
+locator: Oration 2, Apologia for His Flight
+
+id: newman-ot-hos-13
+uses: lesson:hos:13 lesson:hos
+tradition: anglo-catholic
+scripture: Hosea 13
+source: newman-3
+start: The immediate occasion of his rejection
+end: like the nations around them.
+title: The Character of Saul
+locator: Parochial and Plain Sermons, vol. 3, Sermon 3
+
+id: calvin-ot-hos-14
+uses: lesson:hos:14
+tradition: traditional
+scripture: Hosea 14
+source: calvin-ot
+file: calcom26.txt
+work: Commentary on the Twelve Minor Prophets
+start: Here the Prophet exhorts the Israelites
+end: to what the law teaches.
+title: The Prophet seems in this case to contradict himself
+locator: On Hosea 14
+
+# --- Joel ---
+
+id: cyril-ot-jol-2
+uses: lesson:jol:2 lesson:jol
+scripture: Joel 2
+source: gregory-nazianzen
+author: Saint Cyril of Jerusalem
+authorNote: Bishop of Jerusalem, c. 313–386
+work: Catechetical Lectures
+translator: Edwin Hamilton Gifford
+start: 3. There is One Only Holy
+end: offends against the Holy Ghost?
+title: One Holy Ghost Who Spake in the Prophets
+locator: Catechetical Lecture 16
+
+id: calvin-ot-jol-2
+uses: lesson:jol:2 lesson:jol
+tradition: traditional
+scripture: Joel 2
+source: calvin-ot
+file: calcom27.txt
+work: Commentary on the Twelve Minor Prophets
+start: This chapter contains serious exhortations, mixed
+end: minds wholly stupid and indifferent.
+title: The Prophet begins with an exhortation
+locator: On Joel 2
+
+id: williams-ot-jol-2
+uses: lesson:jol:2 lesson:jol
+tradition: anglo-catholic
+scripture: Joel 2
+source: williams-epistles
+file: sermonsonepistle01will_djvu.txt
+start: Surely we have need. "When the
+end: of anger than the sinner?
+fix: presence of God % My tears => presence of God: My tears
+fix: Lord my God."^ But => Lord my God." But
+fix: their sins."^ And => their sins." And
+title: The Call to Repentance
+locator: Sermons on the Epistles and Gospels, vol. 1, Sermon 21
+
+# --- Amos ---
+
+id: nazianzen-ot-amo-4
+uses: lesson:amo:4 lesson:amo
+scripture: Amos 4
+source: gregory-nazianzen
+start: 4. Do not thou, therefore, restrain
+end: by our insensibility to this.
+title: Returning to the Lord Under the Rod of Chastisement
+locator: Oration 16, On the Plague of Hail
+
+id: calvin-ot-amo-5
+uses: lesson:amo:5 lesson:amo
+tradition: traditional
+scripture: Amos 5
+source: calvin-ot
+file: calcom27.txt
+work: Commentary on the Twelve Minor Prophets
+start: Come not then to Gilgal, for
+end: be none to quench it.
+title: Why does God deal so strictly with us
+locator: On Amos 5
+
+id: keble-ot-amo-5
+uses: lesson:amo:5 lesson:amo
+tradition: anglo-catholic
+scripture: Amos 5
+source: keble-lent
+start: One thing for example, which goes
+end: with the powers of darkness.
+fix: Kvery-body knows => Everybody knows
+fix: most lkely is => most likely is
+fix: at all, inany way => at all, in any way
+fix: holden ofit. => holden of it.
+title: Preparing to Meet the Day of the Lord
+locator: Sermons for the Christian Year: Lent to Passiontide, Sermon 20
+
+id: gregory-ot-amo-7
+uses: lesson:amo:7 lesson:amo
+scripture: Amos 7
+source: leo
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: Book of Pastoral Rule
+translator: James Barmby
+start: But, on the other hand, those who understand
+end: court human praises through it.
+title: Humble Learning in the Sacred Scriptures
+locator: Book of Pastoral Rule, Part 3, Chapter 24
+
+id: calvin-ot-amo-8
+uses: lesson:amo:8
+tradition: traditional
+scripture: Amos 8
+source: calvin-ot
+file: calcom27.txt
+work: Commentary on the Twelve Minor Prophets
+start: The Prophet goes on here with the same subject;
+end: defer to the next Lecture.
+title: Other matters we shall defer to the next Lecture
+locator: On Amos 8
+
+# --- Obadiah ---
+
+id: jerome-ot-oba-1
+uses: lesson:oba:1 lesson:oba
+scripture: Obadiah 1
+source: jerome-letters
+start: 8. Genesis, we shall be told, needs
+end: the one hundred and twenty believers.
+title: Every Book of the Old Testament Speaks of Christ
+locator: Letter 53, To Paulinus
+
+id: calvin-ot-oba-1
+uses: lesson:oba:1 lesson:oba
+tradition: traditional
+scripture: Obadiah 1
+source: calvin-ot
+file: calcom27.txt
+work: Commentary on the Twelve Minor Prophets
+start: Hosea. 1:2, Take to thee a
+end: been retained in all translations.
+title: The reason for what is commanded is given in both instances
+locator: On Obadiah 1
+
+id: athanasius-ot-oba-1
+uses: lesson:oba:1
+tradition: anglo-catholic
+scripture: Obadiah 1
+source: athanasius
+start: 63. But if they refer these
+end: in behalf of their irreligion.
+title: The Kingdom Shall Be the Lord’s
+locator: Discourse 2 Against the Arians
+
+# --- Jonah ---
+
+id: chrysostom-ot-jon-1
+uses: lesson:jon:1
+scripture: Jonah 1
+source: chrysostom-statues
+start: 1. We have spent many days
+end: by the fear of punishment!
+title: Jonah’s Flight and the Sovereign Hand of God
+locator: Homilies on the Statues, Homily 6
+
+id: calvin-ot-jon-2
+uses: lesson:jon:2 lesson:jon
+tradition: traditional
+scripture: Jonah 2
+source: calvin-ot
+file: calcom28.txt
+work: Commentary on the Twelve Minor Prophets
+start: This is a change worthy of
+end: no escape open to him.
+title: We must fight, and indeed strenuously, that we may conquer
+locator: On Jonah 2
+
+id: chrysostom-ot-jon-3
+uses: lesson:jon:3 lesson:jon
+scripture: Jonah 3
+source: chrysostom-statues
+start: 1. The discourse concerning the three
+end: combatants more illustrious and vigorous?
+title: Nineveh’s Repentance and the Mercy of God
+locator: Homilies on the Statues, Homily 5
+
+id: homilies-ot-jon-3
+uses: lesson:jon:3
+scripture: Jonah 3
+source: homilies
+file: 2-04.json
+part: 2
+work: The Second Book of Homilies
+start: IN the former Homily (beloved) was
+end: a burthen that is prescribed?
+title: The Fast of Nineveh and God’s Compassion
+locator: Book 2, Homily 4, Part 2
+
+id: keble-ot-jon-3
+uses: lesson:jon:3 lesson:jon
+tradition: anglo-catholic
+scripture: Jonah 3
+source: keble-lent
+start: You will say, ‘‘How is it
+end: this the worst of persecution?
+fix: ‘‘°They hatch => "They hatch
+title: The Repentance of Nineveh
+locator: Sermons for the Christian Year: Lent to Passiontide, Sermon 28
+
+# --- Micah ---
+
+id: calvin-ot-mic-4
+uses: lesson:mic:4
+tradition: traditional
+scripture: Micah 4
+source: calvin-ot
+file: calcom28.txt
+work: Commentary on the Twelve Minor Prophets
+start: Here Micah begins his address to
+end: be for a long time.
+title: Let them therefore have what they have deserved
+locator: On Micah 4
+
+id: cyril-ot-mic-5
+uses: lesson:mic:5
+tradition: anglo-catholic
+scripture: Micah 5
+source: gregory-nazianzen
+author: Saint Cyril of Jerusalem
+authorNote: Bishop of Jerusalem, c. 313–386
+work: Catechetical Lectures
+translator: Edwin Hamilton Gifford
+start: But when this the greatest of
+end: was not known by men.
+title: Born in Bethlehem, Whose Goings Forth Are from of Old
+locator: Catechetical Lecture 12
+
+id: calvin-ot-mic-6
+uses: lesson:mic:6 lesson:mic
+tradition: traditional
+scripture: Micah 6
+source: calvin-ot
+file: calcom28.txt
+work: Commentary on the Twelve Minor Prophets
+start: Remember, he says, what Balak devised,
+end: their wickedness by his goodness.
+title: Balaam then was a Prophet
+locator: On Micah 6
+
+id: newman-ot-mic-7
+uses: lesson:mic:7 lesson:mic
+tradition: anglo-catholic
+scripture: Micah 7
+source: newman-4
+start: "Rejoice not against me, O mine
+end: soon as we forget it.
+fix: They con clude in => They conclude in
+fix: in. one snape or other => in one shape or other
+fix: had lost ^ an opportunity => had lost an opportunity
+title: Chastisement Amid Mercy
+locator: Parochial and Plain Sermons, vol. 4, Sermon 7
+
+# --- Nahum ---
+
+id: nazianzen-ot-nam-1
+uses: lesson:nam:1 lesson:nam
+scripture: Nahum 1
+source: gregory-nazianzen
+start: 14. Come then, all of you,
+end: heavily than your present plague.
+title: The Lord Is Good, a Stronghold in the Day of Trouble
+locator: Oration 16, On the Plague of Hail
+
+id: calvin-ot-nam-1
+uses: lesson:nam:1 lesson:nam
+tradition: traditional
+scripture: Nahum 1
+source: calvin-ot
+file: calcom28.txt
+work: Commentary on the Twelve Minor Prophets
+start: The Prophet goes on with the same subject;
+end: all be brought to mind.
+title: Can God divest himself of his kindness
+locator: On Nahum 1
+
+# --- Habakkuk ---
+
+id: hooker-ot-hab-1
+uses: lesson:hab:1 lesson:hab
+scripture: Habakkuk 1
+source: hooker
+start: For better manifestation of the prophet's
+end: we are now to declare.
+title: The Wicked Compasseth About the Righteous
+locator: Sections 1–5
+
+id: hooker-ot-hab-2
+uses: lesson:hab:2
+scripture: Habakkuk 2
+source: hooker
+start: We have already showed that there
+end: but only in Christ Jesus.
+title: The Just Shall Live by His Faith
+locator: Sections 6–12
+
+id: nazianzen-ot-hab-2
+uses: lesson:hab:2
+scripture: Habakkuk 2
+source: gregory-nazianzen
+start: 60. What of Habakkuk? He utters
+end: ministrations owing to their wickedness.
+title: Habakkuk and Malachi on the Covenant of Levi
+locator: Oration 2, Apologia for His Flight
+
+id: calvin-ot-hab-2
+uses: lesson:hab:2 lesson:hab
+tradition: traditional
+scripture: Habakkuk 2
+source: calvin-ot
+file: calcom29.txt
+work: Commentary on the Twelve Minor Prophets
+start: We have seen in the first
+end: doctrine to our own use.
+title: On Habakkuk 2
+locator: On Habakkuk 2
+
+id: calvin-ot-hab-3
+uses: lesson:hab:3
+tradition: traditional
+scripture: Habakkuk 3
+source: calvin-ot
+file: calcom29.txt
+work: Commentary on the Twelve Minor Prophets
+start: There is no doubt but that the Prophet dictated
+end: there is some other business.
+title: There is some difficulty connected with the word sgynvt, sheginut
+locator: On Habakkuk 3
+
+# --- Zephaniah ---
+
+id: chrysostom-ot-zep-1
+uses: lesson:zep:1
+scripture: Zephaniah 1
+source: chrysostom-statues
+start: 10. But when He did not
+end: to Babylon," signifying his captivity.
+title: Guarding Against Rash Oaths and Honoring God’s Name
+locator: Homilies on the Statues, Homily 19
+
+id: calvin-ot-zep-3
+uses: lesson:zep:3 lesson:zep
+tradition: traditional
+scripture: Zephaniah 3
+source: calvin-ot
+file: calcom29.txt
+work: Commentary on the Twelve Minor Prophets
+start: The Prophet speaks here again against
+end: sent to them by God.
+title: On Zephaniah 3
+locator: On Zephaniah 3
+
+id: keble-ot-zep-3
+uses: lesson:zep:3 lesson:zep
+tradition: anglo-catholic
+scripture: Zephaniah 3
+source: keble-ascension
+start: Ir is very clear from the
+end: face of all the earth.”
+fix: Ir is very clear => It is very clear
+fix: ‘‘*to see what => "to see what
+fix: perfections. ® Gen. it, 19. ¶ But => perfections. ¶ But
+fix: irrecon-cileably => irreconcileably
+fix: ‘“°The Lord came => "The Lord came
+title: The Universal Language of One Heart
+locator: Sermons for the Christian Year: Ascension to Trinity, Sermon 32
+
+# --- Haggai ---
+
+id: nazianzen-ot-hag-2
+uses: lesson:hag:2 lesson:hag
+scripture: Haggai 2
+source: gregory-nazianzen
+start: 10. But in the case of
+end: to Whom are all things."
+title: Building the House of the Lord First
+locator: Oration 2, Apologia for His Flight
+
+id: calvin-ot-hag-2
+uses: lesson:hag:2 lesson:hag
+tradition: traditional
+scripture: Haggai 2
+source: calvin-ot
+file: calcom29.txt
+work: Commentary on the Twelve Minor Prophets
+start: The Prophet now states another reason
+end: sent to encourage them again.
+title: On Haggai 2
+locator: On Haggai 2
+
+id: cyril-ot-hag-2
+uses: lesson:hag:2
+tradition: anglo-catholic
+scripture: Haggai 2
+source: gregory-nazianzen
+author: Saint Cyril of Jerusalem
+authorNote: Bishop of Jerusalem, c. 313–386
+work: Catechetical Lectures
+translator: Edwin Hamilton Gifford
+start: 25. This Spirit descended upon the
+end: full of the Holy Ghost.
+title: My Spirit Remaineth Among You, Fear Ye Not
+locator: Catechetical Lecture 16
+
+# --- Zechariah ---
+
+id: basil-ot-zec-2
+uses: lesson:zec:2
+scripture: Zechariah 2
+source: basil
+start: 5. They have already inserted these
+end: than the instruction of salvation.
+title: The Lord Protects His People as the Apple of His Eye
+locator: Letter 243, To the Bishops of Italy and Gaul
+
+id: calvin-ot-zec-3
+uses: lesson:zec:3
+tradition: traditional
+scripture: Zechariah 3
+source: calvin-ot
+file: calcom30.txt
+work: Commentary on the Twelve Minor Prophets
+start: We have said at the beginning
+end: to exercise his priestly office.
+title: He says that Joshua was shown to him
+locator: On Zechariah 3
+
+id: cyril-ot-zec-9
+uses: lesson:zec:9 lesson:zec
+scripture: Zechariah 9
+source: gregory-nazianzen
+author: Saint Cyril of Jerusalem
+authorNote: Bishop of Jerusalem, c. 313–386
+work: Catechetical Lectures
+translator: Edwin Hamilton Gifford
+start: 9. Afterwards Solomon hearing his father
+end: exceedingly fear and quake .
+title: Thy King Cometh Unto Thee, Just and Having Salvation
+locator: Catechetical Lecture 12
+
+id: calvin-ot-zec-9
+uses: lesson:zec:9 lesson:zec
+tradition: traditional
+scripture: Zechariah 9
+source: calvin-ot
+file: calcom30.txt
+work: Commentary on the Twelve Minor Prophets
+start: Zechariah goes on with the same subject:
+end: thus circumvented all their neighbors.
+title: Damascus was the metropolis of the Syrian empire
+locator: On Zechariah 9
+
+id: augustine-ot-zec-11
+uses: lesson:zec:11
+scripture: Zechariah 11
+source: augustine-sermons
+start: 30. How, then, is the matter
+end: which characterizes the holy prophets.
+title: The Agreement of Jeremiah and Zechariah in Prophecy
+locator: Harmony of the Gospels, Book 3, Chapter 7
+
+id: nazianzen-ot-zec-11
+uses: lesson:zec:11 lesson:zec
+scripture: Zechariah 11
+source: gregory-nazianzen
+start: 62. Whenever I remember Zechariah, I
+end: things, as bad shepherds ought.
+title: Zechariah’s Warning to Careless Shepherds
+locator: Oration 2, Apologia for His Flight
+
+id: calvin-ot-zec-12
+uses: lesson:zec:12
+tradition: traditional
+scripture: Zechariah 12
+source: calvin-ot
+file: calcom30.txt
+work: Commentary on the Twelve Minor Prophets
+start: The inscription seems not to agree
+end: shall proceed to the words.
+title: What then does Zechariah teach us in this chapter
+locator: On Zechariah 12
+
+# --- Malachi ---
+
+id: gregory-ot-mal-2
+uses: lesson:mal:2 lesson:mal
+scripture: Malachi 2
+source: leo
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: Book of Pastoral Rule
+translator: James Barmby
+start: The ruler should be discreet in
+end: not how to observe opportunity.
+title: The Priest’s Lips Should Keep Knowledge
+locator: Book of Pastoral Rule, Part 2, Chapter 4
+
+id: athanasius-ot-mal-3
+uses: lesson:mal:3
+scripture: Malachi 3
+source: athanasius
+start: 60. And that creature and offspring
+end: due course from the dead.
+title: I Am the Lord, I Change Not
+locator: Discourse 2 Against the Arians, Chapter 20
+
+id: cyril-ot-mal-3
+uses: lesson:mal:3
+scripture: Malachi 3
+source: gregory-nazianzen
+author: Saint Cyril of Jerusalem
+authorNote: Bishop of Jerusalem, c. 313–386
+work: Catechetical Lectures
+translator: Edwin Hamilton Gifford
+start: 2. And concerning these two comings,
+end: precious as the Master's words.
+title: The Day of the Lord Foretold by Malachi
+locator: Catechetical Lecture 15
+
+id: calvin-ot-mal-3
+uses: lesson:mal:3 lesson:mal
+tradition: traditional
+scripture: Malachi 3
+source: calvin-ot
+file: calcom30.txt
+work: Commentary on the Twelve Minor Prophets
+start: God then does here gloriously triumph
+end: Cod and to rule it.
+title: On Malachi 3
+locator: On Malachi 3
+
+id: keble-ot-mal-3
+uses: lesson:mal:3 lesson:mal
+tradition: anglo-catholic
+scripture: Malachi 3
+source: keble-advent
+start: I have mentioned by way of
+end: have not persevered in them?
+fix: were hjrpocrites in => were hypocrites in
+title: Returning Unto God
+locator: Sermons for the Christian Year: Advent to Christmas Eve, Sermon 24
+
+id: calvin-ot-mal-4
+uses: lesson:mal:4
+tradition: traditional
+scripture: Malachi 4
+source: calvin-ot
+file: calcom30.txt
+work: Commentary on the Twelve Minor Prophets
+start: Christ then daily illuminates us by
+end: are evident before our eyes.
+title: He adds, And healing in its wings
+locator: On Malachi 4
+
+# --- Tobit ---
+
+id: augustine-ot-tob-4
+uses: lesson:tob:4 lesson:tob
+scripture: Tobit 4
+source: augustine-sermons
+start: 14. For how are our eyes
+end: him to dwell in heaven.
+title: Tobit’s Faith, Charity, and Sight of the True Light
+locator: Sermon 88 (NPNF 1-06)
+
+id: homilies-ot-tob-12
+uses: lesson:tob:12 lesson:tob
+scripture: Tobit 12
+source: homilies
+file: 2-11.json
+part: 1
+work: The Second Book of Homilies
+start: AMongst the manifold Duties that Almighty
+end: he had made unto them.
+title: Mercy and Alms-Doing Pleasing Unto God
+locator: Book 2, Homily 11, Part 1
+
+# --- Judith ---
+
+id: ambrose-ot-jdt-8
+uses: lesson:jdt:8 lesson:jdt
+scripture: Judith 8
+source: ambrose-works
+start: 37. But bravery also is usually
+end: of an enemy are overcome.
+title: The Faith and Fortitude of Judith
+locator: Concerning Widows, Chapter 7
+
+# --- Wisdom ---
+
+id: basil-ot-wis-1
+uses: lesson:wis:1
+scripture: Wisdom 1
+source: basil
+start: 72. There is the famous Irenæus,
+end: verified from the actual works.
+title: The Spirit of the Lord Filleth the World
+locator: On the Holy Spirit, Chapter 26
+
+id: gregory-ot-wis-1
+uses: lesson:wis:1 lesson:wis
+scripture: Wisdom 1
+source: leo
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: Book of Pastoral Rule
+translator: James Barmby
+start: The sick are to be admonished to consider how great health
+end: not hence without a scourge?
+title: The Discipline of Health and Sickness
+locator: Book of Pastoral Rule, Part 3, Chapter 12
+
+id: gregory-ot-wis-1-b
+uses: lesson:wis:1
+scripture: Wisdom 1
+source: leo
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: Book of Pastoral Rule
+translator: James Barmby
+start: Let the insincere hear what is
+end: by the sentence of righteousness.
+title: The Holy Spirit of Discipline Flees Deceit
+locator: Book of Pastoral Rule, Part 3, Chapter 11
+
+id: gregory-ot-wis-2
+uses: lesson:wis:2 lesson:wis
+scripture: Wisdom 2
+source: leo
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: Book of Pastoral Rule
+translator: James Barmby
+start: The envious are to be admonished how
+end: even strong things utterly perish.
+title: Putting Away Envy Through Charity
+locator: Book of Pastoral Rule, Part 3, Chapter 10
+
+id: taylor-ot-wis-2
+uses: lesson:wis:2 lesson:wis
+scripture: Wisdom 2
+source: taylor
+start: 4. Propound to thyself (if thou
+end: is made to some men.
+title: Christian Sobriety and Temperance
+locator: Chapter 2, Sections 1–2
+
+id: homilies-ot-wis-3
+uses: lesson:wis:3 lesson:wis
+scripture: Wisdom 3
+source: homilies
+file: 1-09.json
+part: 1
+work: The First Book of Homilies
+start: IT is not to be marvelled,
+end: Pleasures of this present Life.
+title: The Souls of the Righteous Are in the Hand of God
+locator: Book 1, Homily 9, Part 1
+
+id: taylor-ot-wis-3
+uses: lesson:wis:3
+scripture: Wisdom 3
+source: taylor
+start: 1. Apply your mind to the
+end: to be satisfied without it.
+title: The Hope of the Righteous Is Full of Immortality
+locator: Chapter 4, Section 2
+
+id: ambrose-ot-wis-6
+uses: lesson:wis:6
+scripture: Wisdom 6
+source: ambrose-works
+start: What is seemly should always shine
+end: can no longer be retained.
+title: The Beauty of Creation and Seemliness of Life
+locator: On the Duties of the Clergy, Book 1, Chapters 45–47
+
+id: athanasius-ot-wis-7
+uses: lesson:wis:7 lesson:wis
+scripture: Wisdom 7
+source: athanasius
+start: And Dionysius accordingly acted as he
+end: body by the Word Himself.
+title: Wisdom, the Brightness of the Everlasting Light
+locator: On the Opinion of Dionysius
+
+id: homilies-ot-wis-7
+uses: lesson:wis:7
+scripture: Wisdom 7
+source: homilies
+file: 2-17.json
+part: 3
+work: The Second Book of Homilies
+start: Let the misery and short transitory
+end: ever, World without end. Amen.
+title: Seeking True Wisdom from Above
+locator: Book 2, Homily 17, Part 3
+
+id: neale-ot-wis-8
+uses: lesson:wis:8 lesson:wis
+tradition: anglo-catholic
+scripture: Wisdom 8
+source: neale-sermons
+start: So it is with us. We
+end: that is set before us.
+title: Christ Our True Wisdom
+locator: Sackville College Sermons, vol. 4, Sermon 45
+
+id: augustine-ot-wis-13
+uses: lesson:wis:13 lesson:wis
+scripture: Wisdom 13
+source: augustine-sermons
+start: 2. These men does the Book
+end: glorified Him not as God."
+title: Knowing the Maker Through the Beauty of His Works
+locator: Sermon 91 (NPNF 1-06)
+
+id: homilies-ot-wis-13
+uses: lesson:wis:13
+scripture: Wisdom 13
+source: homilies
+file: 2-17.json
+part: 1
+work: The Second Book of Homilies
+start: This Experience was perceived to be
+end: us, and easie unto us.
+title: Every Good Gift Comes from the Creator of All
+locator: Book 2, Homily 17, Part 1
+
+# --- Ecclesiasticus ---
+
+id: taylor-ot-sir-3
+uses: lesson:sir:3
+scripture: Ecclesiasticus 3
+source: taylor
+start: 3. Our beauty is in colour
+end: foolish than to be proud.
+title: The Grace and Practice of Christian Humility
+locator: Chapter 2, Section 4
+
+id: taylor-ot-sir-4
+uses: lesson:sir:4
+scripture: Ecclesiasticus 4
+source: taylor
+start: 1. Let no man do alms
+end: gives twice that relieves speedily.
+title: Mercy and Alms-Doing Toward the Poor
+locator: Chapter 4, Section 8
+
+id: gregory-ot-sir-7
+uses: lesson:sir:7
+scripture: Ecclesiasticus 7
+source: leo
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: Book of Pastoral Rule
+translator: James Barmby
+start: (Admonition 31.) Differently to be admonished
+end: after tears repeats his sin.
+title: Turning Cleanly from Repeated Sin
+locator: Book of Pastoral Rule, Part 3, Chapter 30
+
+id: gregory-ot-sir-10
+uses: lesson:sir:10 lesson:sir
+scripture: Ecclesiasticus 10
+source: leo
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: Book of Pastoral Rule
+translator: James Barmby
+start: Let these, therefore, when they keep
+end: the utmost of his power.
+title: Using Our Gifts in the Service of Others
+locator: Book of Pastoral Rule, Part 3, Chapter 25
+
+id: gregory-ot-sir-12
+uses: lesson:sir:12 lesson:sir
+scripture: Ecclesiasticus 12
+source: leo
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: Book of Pastoral Rule
+translator: James Barmby
+start: (Admonition 21.) Differently to be admonished
+end: with sinners (Tobit iv. 17).
+title: Giving Liberally and Wisely to the Needy
+locator: Book of Pastoral Rule, Part 3, Chapter 20
+
+id: taylor-ot-sir-18
+uses: lesson:sir:18
+scripture: Ecclesiasticus 18
+source: taylor
+start: 4. Abstain from wanton and dissolute
+end: perish by little and little."
+title: Christian Modesty and Self-Control
+locator: Chapter 2, Section 5
+
+id: gregory-ot-sir-19
+uses: lesson:sir:19
+scripture: Ecclesiasticus 19
+source: leo
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: Book of Pastoral Rule
+translator: James Barmby
+start: But, on the other hand, those who keep
+end: and wide in human judgment.
+title: He Who Despises Little Things Falls Little by Little
+locator: Book of Pastoral Rule, Part 3, Chapter 33
+
+id: pusey-ot-sir-19
+uses: lesson:sir:19 lesson:sir
+tradition: anglo-catholic
+scripture: Ecclesiasticus 19
+source: pusey-cathedral
+start: WE see this to be true
+end: His All-Perfect Wisdom and Goodness.
+title: The Peril of Little Sins
+locator: Parochial and Cathedral Sermons, Sermon 9
+
+id: gregory-ot-sir-20
+uses: lesson:sir:20
+scripture: Ecclesiasticus 20
+source: leo
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: Book of Pastoral Rule
+translator: James Barmby
+start: But, on the other hand, those whom imperfection
+end: was admonishing in his adolescence.
+title: Speaking the Word in Due Season
+locator: Book of Pastoral Rule, Part 3, Chapter 25
+
+id: ambrose-ot-sir-29
+uses: lesson:sir:29
+scripture: Ecclesiasticus 29
+source: ambrose-works
+start: 53. But we are satisfied with
+end: comprehend it when He wished?
+title: God Sees Every Secret Deed and Rewards Mercy
+locator: On the Duties of the Clergy, Book 1, Chapters 14–15
+
+id: taylor-ot-sir-31
+uses: lesson:sir:31
+scripture: Ecclesiasticus 31
+source: taylor
+start: The evils and sad consequents of
+end: in the person of Lot.
+title: Modesty and Temperance in Eating and Drinking
+locator: Chapter 2, Section 2
+
+id: gregory-ot-sir-32
+uses: lesson:sir:32 lesson:sir
+scripture: Ecclesiasticus 32
+source: leo
+author: Saint Gregory the Great
+authorNote: Bishop of Rome, c. 540–604
+work: Book of Pastoral Rule
+translator: James Barmby
+start: Supreme rule, then, is ordered well,
+end: constrain them to reverential awe.
+title: Be Not Lifted Up: Humility in Authority
+locator: Book of Pastoral Rule, Part 2, Chapter 6
+
+id: homilies-ot-sir-38
+uses: lesson:sir:38
+scripture: Ecclesiasticus 38
+source: homilies
+file: 2-19.json
+part: 1
+work: The Second Book of Homilies
+start: Bodily Labor is not required of
+end: his sight, Adultery and Murder.
+title: Diligence in Our Calling Against Idleness
+locator: Book 2, Homily 19
+
+# --- Baruch ---
+
+id: athanasius-ot-bar-3
+uses: lesson:bar:3 lesson:bar
+scripture: Baruch 3
+source: athanasius
+start: 18. But this is not so:
+end: not ever proper to Him?
+title: The Fountain of Wisdom and Life
+locator: Discourse 2 Against the Arians, Chapter 15
+
+id: basil-ot-bar-3
+uses: lesson:bar:3
+scripture: Baruch 3
+source: basil
+start: Now are we to call these
+end: a lower place of honour.
+title: He Conversed with Men Upon the Earth
+locator: On the Holy Spirit, Chapter 19
+
+id: cyril-ot-bar-3
+uses: lesson:bar:3 lesson:bar
+scripture: Baruch 3
+source: gregory-nazianzen
+author: Saint Cyril of Jerusalem
+authorNote: Bishop of Jerusalem, c. 313–386
+work: Catechetical Lectures
+translator: Edwin Hamilton Gifford
+start: 34. For after the death of
+end: for ever and ever. Amen.
+title: This Is Our God, Who Appeared Upon Earth
+locator: Catechetical Lecture 11
+
+# --- 1 Maccabees ---
+
+id: rawlinson-ot-1ma-1
+uses: lesson:1ma:1 lesson:1ma
+scripture: 1 Maccabees 1
+source: wace-apocrypha
+file: holybibleaccordi02wace_djvu.txt
+author: George Rawlinson
+authorNote: Canon of Canterbury, 1812–1902
+work: The Speaker’s Commentary: First Book of the Maccabees
+start: The style of the Book is
+end: the eulogium on Judas (chap.
+fix: "■ Upon this => "Upon this
+fix: chap. ii. 7-13;^ but => chap. ii. 7–13; but
+title: The Plan, Style, and Fidelity of First Maccabees
+locator: Introduction to 1 Maccabees, Sections 1–2
+
+id: ambrose-ot-1ma-3
+uses: lesson:1ma:3 lesson:1ma
+scripture: 1 Maccabees 3
+source: ambrose-works
+start: After praising Judas' and Jonathan's loftiness
+end: the crown in worthy company."
+title: The Courage of Judas Maccabeus and the Fathers of Old
+locator: On the Duties of the Clergy, Book 1, Chapters 40–41

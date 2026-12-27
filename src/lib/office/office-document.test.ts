@@ -692,22 +692,55 @@ test("on every day of the year, both offices keep their order", () => {
   }
 });
 
+function readingBlock(
+  date: Date,
+  id: OfficeId,
+  settings: Partial<Settings> = {},
+): Extract<Block, { kind: "reading" }> | undefined {
+  const doc = officeDocument(
+    date,
+    id,
+    { ...sanitizeSettings({}), hymns: false, ...settings },
+    FIRST_CHOICES,
+  );
+  for (const b of doc.blocks) {
+    if (b.kind === "reading") return b;
+    if (b.kind === "section") {
+      const inner = b.blocks.find((x): x is Extract<Block, { kind: "reading" }> => x.kind === "reading");
+      if (inner) return inner;
+    }
+  }
+  return undefined;
+}
+
 test("the Reading, when it is asked for, comes after the Creed in the full office and is omitted in the shorter", () => {
   assert.ok(!outline(FERIA, "mp").includes("#reading"), "it is off unless asked for");
-  const full = outline(on(2026, 11, 29), "mp", { officeReading: "both", compactOffice: false });
-  const reading = between(full, "  I BELIEVE", "¶ And after that");
-  if (reading.length) {
-    assert.deepEqual(reading.slice(0, 2), ["#reading", "overline: A Reading"]);
-    assert.match(reading[2]!, /^Reading: [\w-]+ \(gospel\)$/);
-    assert.equal(reading.length, 3);
-  }
-  for (const id of ["mp", "ep"] as const) {
-    assert.ok(
-      !outline(on(2026, 11, 29), id, { officeReading: "both", compactOffice: true }).includes("#reading"),
-      `shorter ${id} omits A Reading`,
-    );
+  assert.ok(!outline(FERIA, "ep").includes("#reading"), "it is off at EP unless asked for");
+  assert.equal(readingBlock(on(2026, 12, 25), "mp", { officeReading: "off" }), undefined);
+
+  const fullMp = outline(on(2026, 11, 29), "mp", { officeReading: "both", compactOffice: false });
+  assert.deepEqual(between(fullMp, "  I BELIEVE", "¶ And after that"), [
+    "#reading",
+    "overline: A Reading",
+    "Reading: ambrose-advent-1 (gospel)",
+  ]);
+  const fullEp = outline(on(2026, 11, 29), "ep", { officeReading: "both", compactOffice: false });
+  assert.deepEqual(between(fullEp, "  I BELIEVE", "¶ And after that"), [
+    "#reading",
+    "overline: A Reading",
+    "Reading: chrysostom-ep-advent-1 (ep)",
+  ]);
+
+  for (const date of [on(2026, 11, 29), on(2026, 12, 24), on(2026, 12, 25), FERIA]) {
+    for (const id of ["mp", "ep"] as const) {
+      assert.ok(
+        !outline(date, id, { officeReading: "both", compactOffice: true }).includes("#reading"),
+        `shorter ${id} on ${date.toDateString()} omits A Reading`,
+      );
+    }
   }
   assert.ok(!outline(on(2026, 11, 29), "ep", { officeReading: "mp" }).includes("#reading"));
+  assert.ok(!outline(on(2026, 11, 29), "mp", { officeReading: "ep" }).includes("#reading"));
 
   // Reading tradition changes Sundays and holy days that have two homilies, and leaves shared days alone.
   const annTrad = between(
@@ -735,4 +768,74 @@ test("the Reading, when it is asked for, comes after the Creed in the full offic
   );
   assert.equal(advTrad[2], "Reading: ambrose-advent-1 (gospel)");
   assert.equal(advAc[2], "Reading: ambrose-advent-1 (gospel)");
+});
+
+test("officeDocument emits accurate reading why and connection on Christmas, Christmas Eve, St. Stephen, and weekdays", () => {
+  // Christmas Eve EP (weekday 2026 & Advent IV Sunday 2028)
+  for (const date of [on(2026, 12, 24), on(2028, 12, 24)]) {
+    const tr = readingBlock(date, "ep", { officeReading: "both", readingTradition: "traditional" });
+    const ac = readingBlock(date, "ep", { officeReading: "both", readingTradition: "anglo-catholic" });
+    assert.deepEqual(tr, {
+      kind: "reading",
+      id: "calvin-eve-christmas",
+      why: "eve",
+      connection: "For the Eve of Christmas",
+    });
+    assert.deepEqual(ac, {
+      kind: "reading",
+      id: "keble-eve-christmas",
+      why: "eve",
+      connection: "For the Eve of Christmas",
+    });
+  }
+
+  // Christmas Day MP & EP
+  const xmasMp = readingBlock(on(2026, 12, 25), "mp", { officeReading: "both", readingTradition: "traditional" });
+  const xmasEpTrad = readingBlock(on(2026, 12, 25), "ep", { officeReading: "both", readingTradition: "traditional" });
+  const xmasEpAc = readingBlock(on(2026, 12, 25), "ep", { officeReading: "both", readingTradition: "anglo-catholic" });
+  assert.deepEqual(xmasMp, {
+    kind: "reading",
+    id: "leo-christmas",
+    why: "gospel",
+    connection: "For Christmas Day",
+  });
+  assert.deepEqual(xmasEpTrad, {
+    kind: "reading",
+    id: "homilies-ep-christmas",
+    why: "ep",
+    connection: "For Christmas Day · Evening",
+  });
+  assert.deepEqual(xmasEpAc, {
+    kind: "reading",
+    id: "chrysostom-ep-christmas",
+    why: "ep",
+    connection: "For Christmas Day · Evening",
+  });
+
+  // St. Stephen EP uses St. Stephen's proper evening reading, not a psalm fallback.
+  const stephenEp = readingBlock(on(2026, 12, 26), "ep", { officeReading: "both", readingTradition: "traditional" });
+  assert.deepEqual(stephenEp, {
+    kind: "reading",
+    id: "chrysostom-ep-stephen",
+    why: "ep",
+    connection: "For St. Stephen’s Day · Evening",
+  });
+  assert.deepEqual(
+    between(outline(on(2026, 12, 26), "ep", { officeReading: "both" }), "  I BELIEVE", "¶ And after that"),
+    ["#reading", "overline: A Reading", "Reading: chrysostom-ep-stephen (ep)"],
+  );
+
+  // Weekday offices emit lesson or psalm readings with matching connections.
+  const feriaPs = readingBlock(FERIA, "mp", { officeReading: "both", readingTradition: "traditional" });
+  assert.ok(feriaPs && feriaPs.id.length > 0);
+  assert.equal(feriaPs.why, "psalm");
+  assert.match(feriaPs.connection ?? "", /^On Psalm (9|10|11)$/);
+  assert.ok(outline(FERIA, "mp", { officeReading: "both" }).includes("#reading"));
+
+  const adventMon = on(2026, 12, 7);
+  const feriaLesson = readingBlock(adventMon, "mp", { officeReading: "both", readingTradition: "traditional" });
+  assert.ok(feriaLesson && feriaLesson.id.length > 0);
+  assert.equal(feriaLesson.why, "lesson");
+  assert.match(feriaLesson.connection ?? "", /^On the (First|Second) Lesson · .+/);
+  assert.ok(outline(adventMon, "mp", { officeReading: "both" }).includes("#reading"));
 });
