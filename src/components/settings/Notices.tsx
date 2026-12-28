@@ -12,7 +12,7 @@ export function Notices({ onNavigate }: { onNavigate?: () => void }) {
       <Link
         to="/guide"
         onClick={onNavigate}
-        className="mt-2 flex min-h-11 w-full items-center justify-center rounded-[var(--radius-md)] bg-paper-deep px-3 font-ui text-sm text-ink transition-colors duration-150 hover:bg-paper-deep/80"
+        className="mt-2 flex min-h-11 w-full items-center justify-center rounded-[var(--radius-md)] bg-paper-deep px-3 font-ui text-sm text-ink transition-colors duration-150 hover:bg-paper-deep/80 md:border md:border-rule/50 md:bg-paper-deep/50 md:hover:border-rule/75 md:hover:bg-paper-deep/80"
       >
         Open the first-time guide
       </Link>

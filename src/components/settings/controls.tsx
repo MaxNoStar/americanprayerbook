@@ -21,7 +21,12 @@ export function Section({
   children: ReactNode;
 }) {
   return (
-    <section className={cn(first ? "pt-2" : "mt-6 border-t border-rule/70 pt-5", className)}>
+    <section
+      className={cn(
+        first ? "pt-2" : "mt-6 border-t border-rule/70 pt-5 md:border-rule/40",
+        className,
+      )}
+    >
       <p className="kicker mb-1">{title}</p>
       {children}
     </section>
@@ -70,7 +75,7 @@ export function Check({
   return (
     <label
       className={cn(
-        "flex min-h-11 cursor-pointer items-center gap-3 font-ui text-sm text-ink",
+        "flex min-h-11 cursor-pointer items-center gap-3 font-ui text-sm text-ink transition-colors duration-150 md:-mx-2 md:rounded-[var(--radius-sm)] md:px-2 md:hover:bg-paper-deep/40",
         className,
       )}
     >
@@ -131,7 +136,7 @@ export function Disclosure({
   return (
     <div
       className={cn(
-        "mt-2 rounded-[var(--radius-md)] border border-rule/80 bg-paper-deep/45",
+        "mt-2 rounded-[var(--radius-md)] border border-rule/80 bg-paper-deep/45 md:border-rule/45 md:bg-paper-deep/35",
         className,
       )}
     >
@@ -140,7 +145,10 @@ export function Disclosure({
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen((was) => !was)}
-        className="flex min-h-11 w-full items-center gap-3 px-3.5 py-2.5 text-left"
+        className={cn(
+          "flex min-h-11 w-full items-center gap-3 px-3.5 py-2.5 text-left transition-colors duration-150 md:rounded-[var(--radius-md)] md:hover:bg-paper-deep/50",
+          open && "md:rounded-b-none",
+        )}
       >
         {leading ? <span className="shrink-0">{leading}</span> : null}
         <span className="min-w-0 flex-1">
@@ -165,7 +173,7 @@ export function Disclosure({
         />
       </button>
       {open ? (
-        <div id={id} className="border-t border-rule/60 px-3.5 pb-3.5 pt-2">
+        <div id={id} className="border-t border-rule/60 px-3.5 pb-3.5 pt-2 md:border-rule/35">
           {children}
         </div>
       ) : null}

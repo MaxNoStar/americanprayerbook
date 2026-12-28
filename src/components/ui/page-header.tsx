@@ -9,6 +9,7 @@ export function PageHeader({
   kicker,
   title,
   titleClassName,
+  containerClassName,
   actions,
   sticky = true,
   hideInPrint = false,
@@ -19,6 +20,8 @@ export function PageHeader({
   kicker: string;
   title: string;
   titleClassName?: string;
+  /** Overrides the inner title/actions container width and padding (default `max-w-3xl`). */
+  containerClassName?: string;
   /** Buttons beside the title. */
   actions?: ReactNode;
   /** False where the page below it scrolls by itself, or where the header may scroll away. */
@@ -39,19 +42,35 @@ export function PageHeader({
     <header
       ref={headerRef}
       className={cn(
-        "z-30 border-b border-rule/80 print:static print:mb-6 print:border-rule/60 print:bg-transparent print:backdrop-blur-none",
-        sticky ? "sticky top-0 bg-paper/90 backdrop-blur-sm" : "shrink-0 bg-paper",
+        "hairline-b z-30 border-b border-rule/80 md:border-b-0 print:static print:mb-6 print:border-b print:border-rule/60 print:bg-transparent print:backdrop-blur-none",
+        sticky
+          ? "sticky top-0 bg-paper/90 backdrop-blur-sm md:bg-paper/82 md:backdrop-blur-md"
+          : "shrink-0 bg-paper md:bg-transparent",
         hideInPrint && "print:hidden",
       )}
     >
-      <div className="mx-auto max-w-3xl px-4 py-3 flex items-center gap-2 print:max-w-none print:px-0 print:pt-0">
+      <div
+        className={cn(
+          "mx-auto flex max-w-3xl items-center gap-2 px-4 py-3 md:py-4 print:max-w-none print:px-0 print:pt-0",
+          containerClassName,
+        )}
+      >
         <div className="flex-1 min-w-0">
           <p className="font-ui text-xs tracking-widest uppercase text-rubric">{kicker}</p>
-          <h1 className={cn("font-display text-xl text-ink leading-tight", titleClassName)}>
+          <h1
+            className={cn(
+              "font-display text-xl leading-tight text-ink md:text-2xl md:font-medium md:tracking-tight",
+              titleClassName,
+            )}
+          >
             {title}
           </h1>
         </div>
-        {actions ? <div className="shrink-0 print:hidden">{actions}</div> : null}
+        {actions ? (
+          <div className="shrink-0 print:hidden md:inline-flex md:items-center md:gap-0.5 md:rounded-full md:border md:border-rule/45 md:bg-paper/82 md:px-1 md:py-0.5 md:shadow-[var(--shadow-border)] md:backdrop-blur-md">
+            {actions}
+          </div>
+        ) : null}
       </div>
       {children ? (
         controlsId ? (

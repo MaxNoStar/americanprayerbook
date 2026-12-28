@@ -2,11 +2,11 @@ import type { LoadedVerse } from "@/lib/office/bible";
 
 const LOOKS = {
   /** A chapter or a lesson, to be read. */
-  reading: { verse: "print-verse-flow", number: "verse-num" },
+  reading: { verse: "print-verse-flow", number: "verse-num tabular-nums" },
   /** A lesson in the office. */
-  lesson: { verse: "my-3 print-verse-flow", number: "mr-2 font-ui text-sm text-rubric" },
+  lesson: { verse: "my-3 print-verse-flow", number: "mr-2 font-ui text-sm tabular-nums text-rubric" },
   /** A psalm in the office. */
-  psalm: { verse: "my-2 print-atomic", number: "mr-2 font-ui text-sm text-rubric" },
+  psalm: { verse: "my-2 print-atomic", number: "mr-2 font-ui text-sm tabular-nums text-rubric" },
 } as const;
 
 /** Verses, each with its number. A lesson may be of more than one book or chapter. */

@@ -1,7 +1,8 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { BookOpen, BookText, CircleDot, Lamp, Music, ScrollText } from "lucide-react";
 import { useOfficeStore } from "@/lib/office/settings";
 import { useUiStore } from "@/lib/ui-store";
+import { cn } from "@/lib/utils";
 
 const NAV = [
   { to: "/office", label: "Office", icon: BookOpen },
@@ -12,6 +13,18 @@ const NAV = [
   { to: "/guide", label: "Guide", icon: Lamp },
 ] as const;
 
+function isNavActive(to: (typeof NAV)[number]["to"], routeId: string): boolean {
+  if (to === "/articles") {
+    return (
+      routeId.startsWith("/articles") ||
+      routeId.startsWith("/homilies") ||
+      routeId.startsWith("/confessions") ||
+      routeId.startsWith("/readings")
+    );
+  }
+  return routeId.startsWith(to);
+}
+
 /**
  * A tab bar on a phone, a left rail on a laptop. The app was built mobile-only,
  * so on a wide screen it was a phone column stranded in empty parchment with a
@@ -20,41 +33,45 @@ const NAV = [
 export function AppNav() {
   const rsvpOpen = useUiStore((s) => s.rsvpTarget !== null);
   const prayerBook = useOfficeStore((s) => s.prayerBook);
+  const routeId = useRouterState({ select: (s) => s.matches.at(-1)?.routeId ?? "" });
   if (rsvpOpen) return null;
 
   return (
     <nav
       aria-label="Sections"
-      className="app-tabbar fixed inset-x-0 bottom-0 z-40 border-t border-rule/80 bg-paper
-                 md:inset-y-0 md:left-0 md:right-auto md:w-56 md:border-r md:border-t-0
+      className="app-tabbar hairline-r fixed inset-x-0 bottom-0 z-40 border-t border-rule/80 bg-paper
+                 md:inset-y-0 md:left-0 md:right-auto md:w-56 md:border-r-0 md:border-t-0 md:bg-transparent
                  print:hidden"
     >
       <div className="mx-auto grid max-w-3xl grid-cols-6 md:mx-0 md:max-w-none md:grid-cols-1 md:gap-1 md:p-3 md:pt-6">
-        <p className="hidden md:mb-4 md:block md:px-3">
-          <span className="kicker block">The Daily Office</span>
-          <span className="font-display text-lg text-ink">{prayerBook}</span>
-        </p>
-        {NAV.map(({ to, label, icon: Icon }) => (
-          <Link
-            key={to}
-            to={to}
-            activeOptions={{ exact: false }}
-            className="flex min-h-14 flex-col items-center justify-center gap-1 font-ui text-[0.65rem] tracking-wide text-muted
-                       md:min-h-11 md:flex-row md:justify-start md:gap-3 md:rounded-[var(--radius-md)] md:px-3 md:text-sm
-                       md:hover:bg-paper-deep"
-            activeProps={{
-              className: "text-rubric md:bg-paper-deep",
-              "aria-current": "page",
-            }}
-          >
-            {({ isActive }) => (
-              <>
-                <Icon className="size-5 shrink-0" strokeWidth={isActive ? 2.2 : 1.7} />
-                {label}
-              </>
-            )}
-          </Link>
-        ))}
+        <div className="hidden md:mb-4 md:block md:px-3">
+          <p>
+            <span className="kicker block">The Daily Office</span>
+            <span className="font-display text-xl tracking-tight text-ink">{prayerBook}</span>
+          </p>
+          <span className="mt-2.5 hidden h-px w-8 bg-rule/55 md:block" aria-hidden="true" />
+        </div>
+        {NAV.map(({ to, label, icon: Icon }) => {
+          const active = isNavActive(to, routeId);
+          return (
+            <Link
+              key={to}
+              to={to}
+              activeOptions={{ exact: false }}
+              aria-current={active ? "page" : undefined}
+              className={cn(
+                "flex min-h-14 flex-col items-center justify-center gap-1 font-ui text-[0.65rem] tracking-wide transition-colors duration-150",
+                "md:min-h-11 md:flex-row md:justify-start md:gap-3 md:rounded-full md:border md:px-3 md:text-sm",
+                active
+                  ? "text-rubric md:border-rule/45 md:bg-paper/80 md:font-medium md:shadow-[var(--shadow-border)] md:backdrop-blur-sm"
+                  : "text-muted md:border-transparent md:hover:bg-paper-deep/45 md:hover:text-ink",
+              )}
+            >
+              <Icon className="size-5 shrink-0" strokeWidth={active ? 2.2 : 1.7} />
+              {label}
+            </Link>
+          );
+        })}
       </div>
     </nav>
   );

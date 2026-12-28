@@ -135,7 +135,7 @@ export function ScriptureSettings() {
             <button
               type="button"
               onClick={() => patch(restoreTablesPatch(settings))}
-              className="min-h-11 w-full rounded-[var(--radius-md)] border border-rule bg-paper px-3.5 font-ui text-sm text-ink transition-colors duration-150 hover:bg-paper-deep"
+              className="min-h-11 w-full rounded-[var(--radius-md)] border border-rule bg-paper px-3.5 font-ui text-sm text-ink transition-colors duration-150 hover:bg-paper-deep md:border-rule/50 md:bg-paper/75 md:hover:border-rule/75 md:hover:bg-paper-deep/65"
             >
               {is1662 ? "Restore 1662 tables" : "Restore 1928 tables"}
             </button>

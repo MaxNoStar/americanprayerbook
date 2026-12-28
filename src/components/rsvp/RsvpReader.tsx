@@ -165,10 +165,12 @@ function RsvpReader({ target, onClose }: { target: RsvpTarget; onClose: () => vo
           }}
           onCloseAutoFocus={restore}
         >
-          <header className="shrink-0 px-4 py-3 flex items-center gap-2">
+          <header className="shrink-0 px-4 py-3 flex items-center gap-2 md:mx-auto md:w-full md:max-w-3xl md:px-6 md:pt-5">
             <div className="flex-1 min-w-0">
               <p className="font-ui text-xs tracking-widest uppercase opacity-70">{subtitle}</p>
-              <Dialog.Title className="font-display text-lg leading-tight truncate">{title}</Dialog.Title>
+              <Dialog.Title className="font-display text-lg leading-tight truncate md:text-xl md:font-medium md:tracking-tight">
+                {title}
+              </Dialog.Title>
             </div>
             <button type="button" className="rsvp-icon-btn" onClick={onClose} aria-label="Close RSVP">
               <X className="size-5" />
@@ -200,11 +202,13 @@ function RsvpReader({ target, onClose }: { target: RsvpTarget; onClose: () => vo
             </p>
           </button>
 
-          <footer className="shrink-0 px-4 pb-6 pt-1 flex flex-col gap-3">
+          <footer className="shrink-0 px-4 pb-6 pt-1 flex flex-col gap-3 md:mx-auto md:w-full md:max-w-xl md:px-6 md:pb-8">
             <div className="rsvp-scrub-wrap">
               <div className="flex items-baseline justify-between font-ui text-xs opacity-70 mb-0.5">
                 <span>{place || "—"}</span>
-                <span>{words.length ? `${safeIndex + 1} / ${words.length}` : "0 / 0"}</span>
+                <span className="tabular-nums">
+                  {words.length ? `${safeIndex + 1} / ${words.length}` : "0 / 0"}
+                </span>
               </div>
               <input
                 type="range"
@@ -278,33 +282,39 @@ function RsvpReader({ target, onClose }: { target: RsvpTarget; onClose: () => vo
               </button>
             </div>
 
-            <div className="rsvp-well" role="group" aria-label="Reading speed">
-              {SPEEDS.map((n) => (
-                <button
-                  key={n}
-                  type="button"
-                  onClick={() => patch({ rsvpWpm: n })}
-                  className={cn("rsvp-chip", wpm === n && "rsvp-chip-on")}
-                  aria-pressed={wpm === n}
-                >
-                  {n}
-                </button>
-              ))}
-            </div>
-            <p className="text-center font-ui text-xs opacity-70">{wpm} words a minute</p>
+            <div className="flex flex-col gap-3 md:grid md:grid-cols-[1.15fr_1fr] md:items-start md:gap-3">
+              <div className="flex flex-col gap-3 md:gap-1.5">
+                <div className="rsvp-well" role="group" aria-label="Reading speed">
+                  {SPEEDS.map((n) => (
+                    <button
+                      key={n}
+                      type="button"
+                      onClick={() => patch({ rsvpWpm: n })}
+                      className={cn("rsvp-chip tabular-nums", wpm === n && "rsvp-chip-on")}
+                      aria-pressed={wpm === n}
+                    >
+                      {n}
+                    </button>
+                  ))}
+                </div>
+                <p className="text-center font-ui text-xs tabular-nums opacity-70">
+                  {wpm} words a minute
+                </p>
+              </div>
 
-            <div className="rsvp-well" role="group" aria-label="Reading theme">
-              {THEMES.map((t) => (
-                <button
-                  key={t.id}
-                  type="button"
-                  onClick={() => patch({ rsvpTheme: t.id })}
-                  className={cn("rsvp-chip", theme === t.id && "rsvp-chip-on")}
-                  aria-pressed={theme === t.id}
-                >
-                  {t.label}
-                </button>
-              ))}
+              <div className="rsvp-well" role="group" aria-label="Reading theme">
+                {THEMES.map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => patch({ rsvpTheme: t.id })}
+                    className={cn("rsvp-chip", theme === t.id && "rsvp-chip-on")}
+                    aria-pressed={theme === t.id}
+                  >
+                    {t.label}
+                  </button>
+                ))}
+              </div>
             </div>
           </footer>
         </Dialog.Content>

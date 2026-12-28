@@ -77,7 +77,7 @@ export function OfflineSection({ offline }: { offline: ReturnType<typeof useOffl
                 type="button"
                 onClick={download}
                 disabled={downloading || ready}
-                className="min-h-11 flex-1 rounded-[var(--radius-md)] bg-paper-deep px-3 font-ui text-sm text-ink disabled:opacity-50"
+                className="min-h-11 flex-1 rounded-[var(--radius-md)] bg-paper-deep px-3 font-ui text-sm text-ink transition-colors duration-150 disabled:pointer-events-none disabled:opacity-50 md:border md:border-rule/50 md:bg-paper-deep/50 md:hover:border-rule/75 md:hover:bg-paper-deep/80"
               >
                 {ready ? "Everything is saved" : "Save everything for offline"}
               </button>
@@ -85,7 +85,7 @@ export function OfflineSection({ offline }: { offline: ReturnType<typeof useOffl
                 <button
                   type="button"
                   onClick={clear}
-                  className="min-h-11 rounded-[var(--radius-md)] px-3 font-ui text-sm text-muted"
+                  className="min-h-11 rounded-[var(--radius-md)] px-3 font-ui text-sm text-muted transition-colors duration-150 md:border md:border-transparent md:hover:border-rule/45 md:hover:bg-paper-deep/50 md:hover:text-ink"
                 >
                   Clear
                 </button>

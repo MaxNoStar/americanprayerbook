@@ -32,13 +32,16 @@ export function ListEditor({
       {items.length ? (
         <ul className="flex flex-col gap-1">
           {items.map((item, i) => (
-            <li key={item} className="flex items-center gap-2 rounded-[var(--radius-sm)] bg-paper-deep pl-3 text-sm">
+            <li
+              key={item}
+              className="flex items-center gap-2 rounded-[var(--radius-sm)] bg-paper-deep pl-3 text-sm md:border md:border-rule/45 md:bg-paper-deep/50"
+            >
               <span className="min-w-0 flex-1 break-words py-2">{item}</span>
               <button
                 type="button"
                 aria-label={`Remove ${item}`}
                 onClick={() => onChange(items.filter((_, j) => j !== i))}
-                className="min-h-10 min-w-10 text-muted"
+                className="min-h-10 min-w-10 rounded-[var(--radius-sm)] text-muted transition-colors duration-150 md:hover:bg-paper-deep/70 md:hover:text-ink"
               >
                 <X className="mx-auto size-4" />
               </button>
@@ -61,12 +64,12 @@ export function ListEditor({
           disabled={full}
           placeholder={full ? "The list is full" : placeholder}
           onChange={(e) => setDraft(e.target.value)}
-          className="min-h-10 min-w-0 flex-1 rounded-[var(--radius-sm)] border border-rule bg-paper px-3 text-sm text-ink placeholder:text-muted"
+          className="min-h-10 min-w-0 flex-1 rounded-[var(--radius-sm)] border border-rule bg-paper px-3 text-sm text-ink placeholder:text-muted transition-colors duration-150 md:border-rule/50 md:bg-paper/75 md:hover:border-rule/75"
         />
         <button
           type="submit"
           disabled={full || !draft.trim()}
-          className="min-h-10 rounded-[var(--radius-sm)] bg-paper-deep px-4 text-sm text-ink disabled:opacity-50"
+          className="min-h-10 rounded-[var(--radius-sm)] bg-paper-deep px-4 text-sm text-ink transition-colors duration-150 disabled:pointer-events-none disabled:opacity-50 md:border md:border-rule/50 md:bg-paper-deep/50 md:hover:border-rule/75 md:hover:bg-paper-deep/80"
         >
           Add
         </button>
