@@ -4,7 +4,7 @@ import type { useOffline } from "@/lib/office/use-offline";
 import { Section } from "./controls";
 
 const BUTTON =
-  "mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-[var(--radius-md)] px-3 font-ui text-sm transition-[background-color,border-color,color,opacity] duration-150 disabled:pointer-events-none disabled:opacity-50";
+  "mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-full px-4 font-ui text-sm transition-[background-color,border-color,color,opacity,transform] duration-150 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50";
 
 /**
  * Which version this is, and a way to get the next one. Pinned to an iPhone's
@@ -45,7 +45,7 @@ export function UpdatesSection({ offline }: { offline: ReturnType<typeof useOffl
                 <button
                   type="button"
                   onClick={update}
-                  className={`${BUTTON} bg-rubric text-accent-fg md:hover:opacity-90`}
+                  className={`${BUTTON} bg-rubric text-accent-fg hover:opacity-90`}
                 >
                   <RefreshCw className="size-4" aria-hidden />
                   Reload with the new version
@@ -57,7 +57,7 @@ export function UpdatesSection({ offline }: { offline: ReturnType<typeof useOffl
                   type="button"
                   onClick={() => void checkNow()}
                   disabled={check === "checking"}
-                  className={`${BUTTON} bg-paper-deep text-ink md:border md:border-rule/50 md:bg-paper-deep/50 md:hover:border-rule/75 md:hover:bg-paper-deep/80`}
+                  className={`${BUTTON} border border-rule/40 bg-paper-deep/50 text-ink hover:border-rule/75 hover:bg-paper-deep/80 md:border-rule/50`}
                 >
                   <RefreshCw
                     className={`size-4 ${check === "checking" ? "animate-spin" : ""}`}

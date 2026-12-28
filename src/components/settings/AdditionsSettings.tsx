@@ -52,7 +52,7 @@ export function AdditionsSettings() {
       >
         <Choice name="officeReading" ariaLabel="A Reading" options={OFFICE_READINGS} />
         {officeReading !== "off" ? (
-          <div className="mt-2 ml-3 border-l-2 border-rule/80 pl-3.5 md:border-l md:border-rule/50">
+          <div className="mt-2 ml-3 border-l border-rule/40 pl-3.5 md:border-rule/50">
             <p className="font-ui text-xs font-medium text-ink">Reading tradition</p>
             <p className="mt-0.5 mb-2 text-xs leading-snug text-muted">
               Traditional blends the Fathers with the Reformers (including Luther and Calvin) and

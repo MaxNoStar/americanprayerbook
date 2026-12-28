@@ -136,7 +136,7 @@ export function PrayerBookSection() {
                   is1662 ? rubric1662Preset(lectionary1662) : rubric1928Preset(settings.psalter),
                 )
               }
-              className="min-h-11 w-full rounded-[var(--radius-md)] border border-rule bg-paper-deep/70 px-3.5 font-ui text-sm text-ink transition-colors duration-150 hover:bg-paper-deep md:border-rule/50 md:bg-paper-deep/50 md:hover:border-rule/75 md:hover:bg-paper-deep/80"
+              className="min-h-11 w-full rounded-full border border-rule/40 bg-paper-deep/50 px-4 font-ui text-sm text-ink transition-[background-color,border-color,transform] duration-150 hover:border-rule/75 hover:bg-paper-deep/80 active:scale-[0.98] md:border-rule/50"
             >
               {is1662 ? "Use strict 1662 rubrics" : "Use strict 1928 rubrics"}
             </button>

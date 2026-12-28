@@ -531,7 +531,12 @@ export function RosaryView({
         </div>
       ) : null}
 
-      <div className={cn("rosary-dock print:hidden", show3d && "rosary-dock-floating")}>
+      <div
+        className={cn(
+          "rosary-dock print:hidden",
+          show3d ? "rosary-dock-floating max-md:border-t-rule/45!" : "border-t-rule/45!",
+        )}
+      >
         <div
           className={cn(
             "mx-auto max-w-2xl px-4 h-full flex items-center gap-2",
@@ -541,8 +546,8 @@ export function RosaryView({
           <Button
             variant="ghost"
             className={cn(
-              "min-h-11 px-4 transition-all duration-150 active:scale-95",
-              show3d && "md:rounded-full md:px-3.5",
+              "min-h-11 rounded-full px-4 transition-all duration-150 active:scale-95",
+              show3d && "md:px-3.5",
             )}
             onClick={handlePrevStep}
             disabled={atStart}
@@ -563,20 +568,14 @@ export function RosaryView({
           </p>
           {atEnd ? (
             <Button
-              className={cn(
-                "min-h-11 px-4 transition-all duration-150 active:scale-95",
-                show3d && "md:rounded-full md:px-4",
-              )}
+              className="min-h-11 rounded-full px-4 transition-all duration-150 active:scale-95"
               onClick={handleRestart}
             >
               Begin again
             </Button>
           ) : (
             <Button
-              className={cn(
-                "min-h-11 px-4 transition-all duration-150 active:scale-95",
-                show3d && "md:rounded-full md:px-4",
-              )}
+              className="min-h-11 rounded-full px-4 transition-all duration-150 active:scale-95"
               onClick={handleAdvanceStep}
               aria-label="Next bead"
             >
@@ -636,20 +635,33 @@ function SetToggle({
   onChange: (v: RosarySet) => void;
 }) {
   return (
-    <div className={cn("grid gap-1 mt-1.5 sm:mt-2", sets.length === 3 ? "grid-cols-3" : "grid-cols-4")}>
-      {sets.map((id) => (
-        <button
-          key={id}
-          type="button"
-          onClick={() => onChange(id)}
-          className={cn(
-            "flex-1 min-h-10 sm:min-h-11 px-1.5 sm:px-2 text-[0.75rem] sm:text-xs rounded-[var(--radius-sm)] font-ui capitalize",
-            value === id ? "bg-ink text-paper" : "bg-paper-deep text-muted",
-          )}
-        >
-          {id}
-        </button>
-      ))}
+    <div
+      role="group"
+      aria-label="Mysteries"
+      className={cn(
+        "mt-1.5 grid gap-0.5 rounded-[var(--radius-md)] border border-rule/45 bg-paper-deep/60 p-0.5 sm:mt-2",
+        sets.length === 3 ? "grid-cols-3" : "grid-cols-4",
+      )}
+    >
+      {sets.map((id) => {
+        const active = value === id;
+        return (
+          <button
+            key={id}
+            type="button"
+            aria-pressed={active}
+            onClick={() => onChange(id)}
+            className={cn(
+              "min-h-11 rounded-[calc(var(--radius-md)-2px)] px-1 font-ui text-[0.72rem] capitalize transition-[background-color,color,box-shadow] duration-150 sm:px-2 sm:text-xs",
+              active
+                ? "bg-paper font-medium text-ink shadow-[var(--shadow-border)]"
+                : "text-muted hover:text-ink",
+            )}
+          >
+            {id}
+          </button>
+        );
+      })}
     </div>
   );
 }
@@ -716,12 +728,16 @@ function JumpMenu({
         onClick={onToggle}
         aria-expanded={open}
         aria-controls="rosary-jump"
-        aria-label={current ? `Go to, currently ${current.roman ? `${current.roman}. ${current.label}` : current.label}` : "Go to a part of the rosary"}
-        className="w-full min-h-10 sm:min-h-11 px-3 rounded-[var(--radius-sm)] font-ui text-sm text-left bg-paper-deep text-ink flex items-center gap-2"
+        aria-label={
+          current
+            ? `Go to, currently ${current.roman ? `${current.roman}. ${current.label}` : current.label}`
+            : "Go to a part of the rosary"
+        }
+        className="flex min-h-11 w-full items-center gap-2 rounded-[var(--radius-md)] border border-rule/45 bg-paper/75 px-3 text-left font-ui text-sm text-ink shadow-[var(--shadow-border)] transition-colors duration-150 hover:border-rule/75 hover:bg-paper-deep/55"
       >
         <span className="text-muted">Go to</span>
         <span className="flex-1 truncate">
-          {current?.roman ? `${current.roman}. ${current.label}` : current?.label ?? "…"}
+          {current?.roman ? `${current.roman}. ${current.label}` : (current?.label ?? "…")}
         </span>
         <ChevronDown
           aria-hidden="true"
@@ -735,7 +751,7 @@ function JumpMenu({
         <ul
           ref={menuRef}
           id="rosary-jump"
-          className="folio-scroll absolute inset-x-0 top-full z-30 mt-1.5 max-h-[60dvh] overflow-y-auto rounded-[var(--radius-md)] border border-rule/75 bg-paper p-1.5 shadow-[var(--shadow-float)]"
+          className="folio-scroll absolute inset-x-0 top-full z-30 mt-1.5 max-h-[60dvh] overflow-y-auto rounded-[var(--radius-md)] border border-rule/50 bg-paper p-1.5 shadow-[var(--shadow-float)]"
         >
           {landmarks.map((m) => {
             const active = m.id === activeId;

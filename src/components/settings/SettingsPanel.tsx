@@ -27,13 +27,11 @@ export function SettingsPanel() {
       <SideSheet open={open} onClose={close}>
         <SideSheetHeader
           title={
-            <h2 className="font-display text-xl text-ink md:font-medium md:tracking-tight">
-              Settings
-            </h2>
+            <h2 className="font-display text-xl font-medium tracking-tight text-ink">Settings</h2>
           }
           closeLabel="Close settings"
         />
-        <div className="folio-scroll flex-1 overflow-y-auto px-5 pb-10 md:px-6">
+        <div className="folio-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-10 md:px-6">
           <PrayerBookSection />
           <ScriptureSettings />
           <AdditionsSettings />

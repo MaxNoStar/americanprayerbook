@@ -17,7 +17,7 @@ import { useUiStore, type RsvpTarget } from "@/lib/ui-store";
 import { cn } from "@/lib/utils";
 
 const THEMES: { id: RsvpTheme; label: string }[] = [
-  { id: "parchment", label: "Parchment" },
+  { id: "parchment", label: "Page" },
   { id: "night", label: "Night" },
   { id: "lamp", label: "Lamp" },
 ];

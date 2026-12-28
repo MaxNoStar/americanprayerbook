@@ -201,24 +201,24 @@ export function RosaryPrayerModal({
       }}
     >
       <Dialog.Portal>
-        <Dialog.Overlay className="sheet-backdrop fixed inset-0 z-50 bg-ink/40 print:hidden" />
+        <Dialog.Overlay className="sheet-backdrop fixed inset-0 z-50 bg-ink/35 backdrop-blur-[2px] print:hidden" />
         <Dialog.Content
           aria-describedby={undefined}
           onOpenAutoFocus={() => {
             remember();
           }}
           onCloseAutoFocus={restore}
-          className="prayer-modal z-50 flex max-h-[82dvh] w-[calc(100%-2rem)] max-w-md flex-col rounded-[var(--radius-lg)] border border-rule bg-paper text-ink shadow-xl print:hidden"
+          className="prayer-modal z-50 flex max-h-[82dvh] w-[calc(100%-2rem)] max-w-md flex-col rounded-[var(--radius-lg)] border border-rule/45 bg-paper text-ink shadow-[var(--shadow-float)] print:hidden"
         >
-          <header className="flex shrink-0 items-center justify-between gap-3 border-b border-rule/80 px-5 py-3">
-            <Dialog.Title className="font-display text-lg leading-snug text-ink text-balance">
+          <header className="flex shrink-0 items-center justify-between gap-3 border-b border-rule/45 px-5 py-3">
+            <Dialog.Title className="font-display text-lg font-medium leading-snug tracking-tight text-ink text-balance">
               {current.mystery ? current.mystery.title : current.label}
             </Dialog.Title>
             <Dialog.Close asChild>
               <Button
                 variant="ghost"
                 size="icon"
-                className="min-h-11 min-w-11 shrink-0"
+                className="min-h-11 min-w-11 shrink-0 rounded-full"
                 aria-label="Close prayer"
               >
                 <X className="size-5" />
@@ -228,16 +228,19 @@ export function RosaryPrayerModal({
 
           <div
             ref={bodyRef}
-            className={cn("min-h-0 flex-1 overflow-y-auto px-5 py-5 office-prose", fs)}
+            className={cn(
+              "folio-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-5 office-prose",
+              fs,
+            )}
           >
             <MysteryCard current={current} />
             <PrayerCard current={current} showRubrics={showRubrics} spotProgress={spotProgress} />
           </div>
 
-          <footer className="flex shrink-0 items-center gap-2 border-t border-rule/80 px-4 py-2.5">
+          <footer className="flex shrink-0 items-center gap-2 border-t border-rule/45 px-4 py-2.5">
             <Button
               variant="ghost"
-              className="min-h-11 px-3 transition-all duration-150 active:scale-95"
+              className="min-h-11 rounded-full px-3 transition-all duration-150 active:scale-95"
               onClick={onPrev}
               disabled={atStart}
               aria-label="Previous bead"
@@ -252,14 +255,14 @@ export function RosaryPrayerModal({
             </p>
             {atEnd ? (
               <Button
-                className="min-h-11 px-3 transition-all duration-150 active:scale-95"
+                className="min-h-11 rounded-full px-3 transition-all duration-150 active:scale-95"
                 onClick={onRestart}
               >
                 Begin again
               </Button>
             ) : (
               <Button
-                className="min-h-11 px-3 transition-all duration-150 active:scale-95"
+                className="min-h-11 rounded-full px-3 transition-all duration-150 active:scale-95"
                 onClick={onNext}
                 aria-label="Next bead"
               >
