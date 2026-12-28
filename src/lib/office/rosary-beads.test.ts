@@ -27,6 +27,7 @@ import {
 } from "./rosary-beads.ts";
 import type {
   DesktopFramingMetrics,
+  DesktopSpreadLayout,
   RosaryBounds,
   RosaryCameraFraming,
   RosaryModel,
@@ -547,7 +548,31 @@ type DesktopViewportScenario = {
   metrics: DesktopFramingMetrics;
 };
 
-const DESKTOP_SCENARIOS: readonly DesktopViewportScenario[] = [
+const SPREAD_SCENARIOS: readonly DesktopViewportScenario[] = [
+  {
+    name: "800x768 (1024x768)",
+    viewWidth: 800,
+    viewHeight: 768,
+    metrics: {
+      overviewTop: 72,
+      overviewBottom: 76,
+      overviewSideFolio: true,
+      zoomTop: 262,
+      zoomBottom: 76,
+    },
+  },
+  {
+    name: "1056x720 (1280x720)",
+    viewWidth: 1056,
+    viewHeight: 720,
+    metrics: {
+      overviewTop: 72,
+      overviewBottom: 76,
+      overviewSideFolio: true,
+      zoomTop: 262,
+      zoomBottom: 76,
+    },
+  },
   {
     name: "1056x800 (1280x800)",
     viewWidth: 1056,
@@ -555,7 +580,7 @@ const DESKTOP_SCENARIOS: readonly DesktopViewportScenario[] = [
     metrics: {
       overviewTop: 72,
       overviewBottom: 76,
-      overviewRight: 384,
+      overviewSideFolio: true,
       zoomTop: 262,
       zoomBottom: 76,
     },
@@ -567,7 +592,19 @@ const DESKTOP_SCENARIOS: readonly DesktopViewportScenario[] = [
     metrics: {
       overviewTop: 72,
       overviewBottom: 76,
-      overviewRight: 384,
+      overviewSideFolio: true,
+      zoomTop: 262,
+      zoomBottom: 76,
+    },
+  },
+  {
+    name: "1504x1117 (1728x1117)",
+    viewWidth: 1504,
+    viewHeight: 1117,
+    metrics: {
+      overviewTop: 72,
+      overviewBottom: 76,
+      overviewSideFolio: true,
       zoomTop: 262,
       zoomBottom: 76,
     },
@@ -579,23 +616,14 @@ const DESKTOP_SCENARIOS: readonly DesktopViewportScenario[] = [
     metrics: {
       overviewTop: 72,
       overviewBottom: 76,
-      overviewRight: 400,
+      overviewSideFolio: true,
       zoomTop: 262,
       zoomBottom: 76,
     },
   },
-  {
-    name: "800x768 (1024x768)",
-    viewWidth: 800,
-    viewHeight: 768,
-    metrics: {
-      overviewTop: 72,
-      overviewBottom: 76,
-      overviewRight: 360,
-      zoomTop: 262,
-      zoomBottom: 76,
-    },
-  },
+];
+
+const TABLET_SCENARIOS: readonly DesktopViewportScenario[] = [
   {
     name: "544x1024 (768x1024 < lg)",
     viewWidth: 544,
@@ -603,11 +631,28 @@ const DESKTOP_SCENARIOS: readonly DesktopViewportScenario[] = [
     metrics: {
       overviewTop: 72,
       overviewBottom: 76,
-      overviewRight: 0,
+      overviewSideFolio: false,
       zoomTop: 262,
       zoomBottom: 76,
     },
   },
+  {
+    name: "736x768 (960x768 < lg)",
+    viewWidth: 736,
+    viewHeight: 768,
+    metrics: {
+      overviewTop: 72,
+      overviewBottom: 76,
+      overviewSideFolio: false,
+      zoomTop: 262,
+      zoomBottom: 76,
+    },
+  },
+];
+
+const DESKTOP_SCENARIOS: readonly DesktopViewportScenario[] = [
+  ...SPREAD_SCENARIOS,
+  ...TABLET_SCENARIOS,
 ];
 
 const MODELS: readonly RosaryModel[] = ["anglican", "five-decade"];
@@ -617,6 +662,15 @@ function assertNoNegativeZero(value: number, label: string): void {
   assert.equal(Object.is(value, -0), false, `${label} must not be -0`);
 }
 
+function assertSpreadFinite(spread: DesktopSpreadLayout, label: string): void {
+  assertNoNegativeZero(spread.folioLeft, `${label}.folioLeft`);
+  assertNoNegativeZero(spread.folioWidth, `${label}.folioWidth`);
+  assertNoNegativeZero(spread.gutter, `${label}.gutter`);
+  assertNoNegativeZero(spread.spineLeft, `${label}.spineLeft`);
+  assertNoNegativeZero(spread.outerMargin, `${label}.outerMargin`);
+  assertNoNegativeZero(spread.rosaryWidth, `${label}.rosaryWidth`);
+}
+
 function assertFramingFinite(framing: RosaryCameraFraming, label: string): void {
   assertNoNegativeZero(framing.fitWidth, `${label}.fitWidth`);
   assertNoNegativeZero(framing.fitHeight, `${label}.fitHeight`);
@@ -624,6 +678,9 @@ function assertFramingFinite(framing: RosaryCameraFraming, label: string): void 
   assertNoNegativeZero(framing.overviewNdcY, `${label}.overviewNdcY`);
   assertNoNegativeZero(framing.zoomNdcX, `${label}.zoomNdcX`);
   assertNoNegativeZero(framing.zoomNdcY, `${label}.zoomNdcY`);
+  if (framing.spread !== null) {
+    assertSpreadFinite(framing.spread, `${label}.spread`);
+  }
 }
 
 /** Mirrors RosaryCanvas desktop camera fitting (`fov = 32 deg`, `margin = 1.09`) for projection checks. */
@@ -646,11 +703,26 @@ function desktopVisibleWorldSize(
   return { visW: visH * aspect, visH };
 }
 
-test("rosaryDesktopFraming computes overview safe area, card clearance, and zoomed top-band NDC across viewports", () => {
-  for (const scenario of DESKTOP_SCENARIOS) {
+test("rosaryDesktopFraming computes illuminated book-spread symmetry, invariants, and safe fallbacks", () => {
+  for (const scenario of SPREAD_SCENARIOS) {
     const { name, viewWidth, viewHeight, metrics } = scenario;
+    const angFraming = rosaryDesktopFraming(viewWidth, viewHeight, metrics, "anglican");
+    const fiveFraming = rosaryDesktopFraming(viewWidth, viewHeight, metrics, "five-decade");
+
+    // Horizontal rosary center NDC is invariant between Anglican and Five-Decade forms
+    // because symmetric spread centering yields (viewW - gutter - folioWidth) * 0.5.
+    assert.equal(
+      angFraming.overviewNdcX,
+      fiveFraming.overviewNdcX,
+      `${name} overviewNdcX invariant across Anglican vs Five-Decade`,
+    );
+    assert.equal(angFraming.fitWidth, fiveFraming.fitWidth, `${name} fitWidth shared`);
+    assert.equal(angFraming.fitHeight, fiveFraming.fitHeight, `${name} fitHeight shared`);
+    assert.equal(angFraming.overviewNdcY, fiveFraming.overviewNdcY, `${name} overviewNdcY shared`);
+
     for (const model of MODELS) {
-      const framing = rosaryDesktopFraming(viewWidth, viewHeight, metrics, model);
+      const layout = rosaryLayout(model);
+      const framing = model === "anglican" ? angFraming : fiveFraming;
 
       assert.ok(framing.fitWidth >= 200, `${name}/${model} fitWidth >= 200`);
       assert.ok(framing.fitHeight >= 200, `${name}/${model} fitHeight >= 200`);
@@ -663,10 +735,17 @@ test("rosaryDesktopFraming computes overview safe area, card clearance, and zoom
         framing.zoomNdcY >= -0.36 && framing.zoomNdcY <= 0.05,
         `${name}/${model} zoomNdcY clamped`,
       );
+      assert.ok(framing.overviewNdcX < 0, `${name}/${model} rosary shifts onto verso (left) page`);
       assertFramingFinite(framing, `${name}/${model} framing`);
 
-      // Overview safe dimensions and NDC must be strictly invariant to zoomTop/zoomBottom
-      // so base camera distance never shifts on overview <-> zoom transitions.
+      const spread = framing.spread;
+      assert.ok(spread !== null, `${name}/${model} produces book-spread layout`);
+      assert.ok(spread.folioWidth >= 320 && spread.folioWidth <= 432, `${name}/${model} folioWidth bounds`);
+      assert.ok(spread.gutter >= 44 && spread.gutter <= 88, `${name}/${model} gutter bounds`);
+      assert.ok(spread.rosaryWidth > 0, `${name}/${model} positive projected rosaryWidth`);
+
+      // Overview safe dimensions, NDC, and spread geometry must be strictly invariant to
+      // zoomTop/zoomBottom so base camera distance never shifts on overview <-> zoom transitions.
       const altZoom = rosaryDesktopFraming(
         viewWidth,
         viewHeight,
@@ -677,15 +756,60 @@ test("rosaryDesktopFraming computes overview safe area, card clearance, and zoom
       assert.equal(altZoom.fitHeight, framing.fitHeight, `${name}/${model} fitHeight ignores zoom insets`);
       assert.equal(altZoom.overviewNdcX, framing.overviewNdcX, `${name}/${model} overviewNdcX ignores zoom insets`);
       assert.equal(altZoom.overviewNdcY, framing.overviewNdcY, `${name}/${model} overviewNdcY ignores zoom insets`);
+      assert.deepEqual(altZoom.spread, spread, `${name}/${model} spread ignores zoom insets`);
 
-      // When right card is hidden (overviewRight === 0), overview stays dead-center horizontally.
+      // Verify exact 1x projection matches spread.rosaryWidth, outerMargin, spine, and folio symmetry.
+      const { visW: visW1, visH: visH1 } = desktopVisibleWorldSize(
+        layout.bounds,
+        viewWidth,
+        viewHeight,
+        framing,
+        1,
+      );
+      const ov = rosaryZoomCameraTarget(layout, 0, 1, 1, visH1, {
+        visibleWidthAtZoom: visW1,
+        overviewNdcX: framing.overviewNdcX,
+        overviewNdcY: framing.overviewNdcY,
+        zoomNdcX: framing.zoomNdcX,
+        zoomNdcY: framing.zoomNdcY,
+      });
+      const rosaryLeft = ((layout.bounds.minX - ov.x) / (visW1 * 0.5) + 1) * 0.5 * viewWidth;
+      const rosaryRight = ((layout.bounds.maxX - ov.x) / (visW1 * 0.5) + 1) * 0.5 * viewWidth;
+      assert.ok(
+        Math.abs(rosaryRight - rosaryLeft - spread.rosaryWidth) < 1e-6,
+        `${name}/${model} spread.rosaryWidth matches exact 1x projection`,
+      );
+      assert.ok(
+        Math.abs(rosaryLeft - spread.outerMargin) < 1e-6,
+        `${name}/${model} spread.outerMargin matches projected rosary left edge`,
+      );
+
+      const leftMargin = rosaryLeft;
+      const rightMargin = viewWidth - (spread.folioLeft + spread.folioWidth);
+      const spreadMidpoint = (rosaryLeft + spread.folioLeft + spread.folioWidth) * 0.5;
+      assert.ok(
+        Math.abs(leftMargin - rightMargin) <= 1.5,
+        `${name}/${model} outer margins balanced (L=${leftMargin.toFixed(2)}, R=${rightMargin.toFixed(2)})`,
+      );
+      assert.ok(
+        Math.abs(spreadMidpoint - viewWidth * 0.5) <= 1.0,
+        `${name}/${model} spread midpoint (${spreadMidpoint.toFixed(2)}) matches viewWidth/2 (${viewWidth * 0.5})`,
+      );
+      assert.ok(leftMargin >= 24 - 1e-6 && rightMargin >= 24 - 1e-6, `${name}/${model} clears 24px outerPad`);
+      assert.ok(
+        rosaryRight < spread.spineLeft && spread.spineLeft < spread.folioLeft,
+        `${name}/${model} spineLeft (${spread.spineLeft}) strictly between rosaryRight (${rosaryRight.toFixed(1)}) and folioLeft (${spread.folioLeft})`,
+      );
+
+      // Hidden text (overviewSideFolio: false) keeps overview dead-center with spread: null.
       const hidden = rosaryDesktopFraming(
         viewWidth,
         viewHeight,
-        { ...metrics, overviewRight: 0, zoomTop: metrics.overviewTop },
+        { ...metrics, overviewSideFolio: false, overviewRight: 384, zoomTop: metrics.overviewTop },
         model,
       );
-      assert.ok(Object.is(hidden.overviewNdcX, 0), `${name}/${model} hidden card keeps overview dead-center`);
+      assert.equal(hidden.spread, null, `${name}/${model} hidden text has null spread`);
+      assert.ok(Object.is(hidden.overviewNdcX, 0), `${name}/${model} hidden text keeps overview dead-center`);
       assert.equal(hidden.fitWidth, Math.max(200, viewWidth - 32), `${name}/${model} hidden fitWidth`);
       assert.ok(
         Math.abs(hidden.zoomNdcY) < 0.05,
@@ -702,67 +826,98 @@ test("rosaryDesktopFraming computes overview safe area, card clearance, and zoom
     }
   }
 
-  // Wide desktop (1696x1080) clears the right card naturally -> dead-center for both models.
-  const wide = DESKTOP_SCENARIOS[2]!;
-  for (const model of MODELS) {
-    const f = rosaryDesktopFraming(wide.viewWidth, wide.viewHeight, wide.metrics, model);
-    assert.ok(Object.is(f.overviewNdcX, 0), `1696x1080 ${model} stays dead-center`);
-  }
-
-  // Medium desktop (1216x900): narrower five-decade stays dead-center, wider Anglican nudges gently left.
-  const medium = DESKTOP_SCENARIOS[1]!;
-  const medFive = rosaryDesktopFraming(medium.viewWidth, medium.viewHeight, medium.metrics, "five-decade");
-  const medAng = rosaryDesktopFraming(medium.viewWidth, medium.viewHeight, medium.metrics, "anglican");
-  assert.ok(Object.is(medFive.overviewNdcX, 0), "1216x900 five-decade stays dead-center");
-  assert.ok(medAng.overviewNdcX < 0, "1216x900 anglican nudges left to clear right card");
-
-  // Compact desktop viewports (1056x800 and 800x768) nudge leftward so estimated rosary clears
-  // the right card by >= 24px while staying inside the open stage.
-  for (const scenario of [DESKTOP_SCENARIOS[0]!, DESKTOP_SCENARIOS[3]!] as const) {
-    const { name, viewWidth, viewHeight, metrics } = scenario;
+  // Tablet (< lg) viewports with overviewSideFolio: false stay dead-center with spread: null.
+  for (const tablet of TABLET_SCENARIOS) {
     for (const model of MODELS) {
-      const f = rosaryDesktopFraming(viewWidth, viewHeight, metrics, model);
-      assert.ok(f.overviewNdcX < 0, `${name}/${model} shifts left to clear right card`);
-      const { bounds } = rosaryLayout(model);
-      const rosaryPxW = Math.min(f.fitWidth, (f.fitHeight / 1.09) * (bounds.width / bounds.height));
-      const centerPx = (f.overviewNdcX + 1) * 0.5 * viewWidth;
-      assert.ok(
-        centerPx + rosaryPxW * 0.5 <= viewWidth - metrics.overviewRight - 24 + 1e-9,
-        `${name}/${model} clears right card by >= 24px`,
-      );
-      assert.ok(
-        centerPx >= 16 + f.fitWidth * 0.5 - 1e-9 && centerPx < viewWidth * 0.5,
-        `${name}/${model} center stays inside open stage`,
-      );
+      const f = rosaryDesktopFraming(tablet.viewWidth, tablet.viewHeight, tablet.metrics, model);
+      assertFramingFinite(f, `${tablet.name}/${model}`);
+      assert.equal(f.spread, null);
+      assert.equal(f.fitWidth, tablet.viewWidth - 32);
+      assert.equal(f.fitHeight, tablet.viewHeight - tablet.metrics.overviewTop - tablet.metrics.overviewBottom);
+      assert.ok(Object.is(f.overviewNdcX, 0));
     }
   }
 
-  // Portrait tablet (544x1024, < lg) has no side card -> dead-center with full open fitWidth.
-  const tablet = DESKTOP_SCENARIOS[4]!;
-  for (const model of MODELS) {
-    const f = rosaryDesktopFraming(tablet.viewWidth, tablet.viewHeight, tablet.metrics, model);
-    assert.equal(f.fitWidth, 512);
-    assert.equal(f.fitHeight, 876);
-    assert.ok(Object.is(f.overviewNdcX, 0));
+  // Narrow viewport (< 680px) with overviewSideFolio: true gracefully disables spread.
+  for (const narrowW of [600, 679]) {
+    for (const model of MODELS) {
+      const narrow = rosaryDesktopFraming(
+        narrowW,
+        768,
+        { overviewTop: 72, overviewBottom: 76, overviewSideFolio: true, zoomTop: 262, zoomBottom: 76 },
+        model,
+      );
+      assertFramingFinite(narrow, `narrow-${narrowW}/${model}`);
+      assert.equal(narrow.spread, null, `viewW=${narrowW} disables side-folio spread`);
+      assert.ok(Object.is(narrow.overviewNdcX, 0), `viewW=${narrowW} stays horizontally centered`);
+      assert.equal(narrow.fitWidth, Math.max(200, narrowW - 32));
+    }
   }
 
-  // Very wide card on compact 800x768 clamps leftward nudge cleanly at the open-stage midpoint.
-  const tight = rosaryDesktopFraming(
+  // Exact lower spread threshold (viewW = 680) activates a clean, balanced spread.
+  for (const model of MODELS) {
+    const minSpread = rosaryDesktopFraming(
+      680,
+      768,
+      { overviewTop: 72, overviewBottom: 76, overviewSideFolio: true, zoomTop: 262, zoomBottom: 76 },
+      model,
+    );
+    assertFramingFinite(minSpread, `min-spread-680/${model}`);
+    const spread = minSpread.spread;
+    assert.ok(spread !== null);
+    assert.equal(spread.folioWidth, 320);
+    assert.equal(spread.gutter, 44);
+    const rightMargin = 680 - (spread.folioLeft + spread.folioWidth);
+    assert.ok(Math.abs(spread.outerMargin - rightMargin) <= 1.5);
+    const rosaryRight = spread.outerMargin + spread.rosaryWidth;
+    assert.ok(rosaryRight < spread.spineLeft && spread.spineLeft < spread.folioLeft);
+  }
+
+  // Legacy overviewRight fallback (when overviewSideFolio is omitted) remains intact with spread: null.
+  const legacyWide = rosaryDesktopFraming(
+    1696,
+    1080,
+    { overviewTop: 72, overviewBottom: 76, overviewRight: 400, zoomTop: 262, zoomBottom: 76 },
+    "anglican",
+  );
+  assert.equal(legacyWide.spread, null);
+  assert.ok(Object.is(legacyWide.overviewNdcX, 0));
+
+  const legacyMedFive = rosaryDesktopFraming(
+    1216,
+    900,
+    { overviewTop: 72, overviewBottom: 76, overviewRight: 384, zoomTop: 262, zoomBottom: 76 },
+    "five-decade",
+  );
+  const legacyMedAng = rosaryDesktopFraming(
+    1216,
+    900,
+    { overviewTop: 72, overviewBottom: 76, overviewRight: 384, zoomTop: 262, zoomBottom: 76 },
+    "anglican",
+  );
+  assert.equal(legacyMedFive.spread, null);
+  assert.equal(legacyMedAng.spread, null);
+  assert.ok(Object.is(legacyMedFive.overviewNdcX, 0));
+  assert.ok(legacyMedAng.overviewNdcX < 0);
+
+  const legacyTight = rosaryDesktopFraming(
     800,
     768,
     { overviewTop: 72, overviewBottom: 76, overviewRight: 440, zoomTop: 262, zoomBottom: 76 },
     "anglican",
   );
-  const tightCenterPx = (tight.overviewNdcX + 1) * 0.5 * 800;
-  assert.ok(Math.abs(tightCenterPx - (16 + tight.fitWidth * 0.5)) < 1e-9);
+  assert.equal(legacyTight.spread, null);
+  const legacyTightCenterPx = (legacyTight.overviewNdcX + 1) * 0.5 * 800;
+  assert.ok(Math.abs(legacyTightCenterPx - (16 + legacyTight.fitWidth * 0.5)) < 1e-9);
 
   // Symmetric insets normalize to exact +0; extreme insets clamp; invalid inputs stay finite and safe.
   const symmetric = rosaryDesktopFraming(
     1200,
     800,
-    { overviewTop: 80, overviewBottom: 80, overviewRight: 0, zoomTop: 80, zoomBottom: 80 },
+    { overviewTop: 80, overviewBottom: 80, overviewSideFolio: false, zoomTop: 80, zoomBottom: 80 },
     "anglican",
   );
+  assert.equal(symmetric.spread, null);
   assert.ok(Object.is(symmetric.overviewNdcX, 0));
   assert.ok(Object.is(symmetric.overviewNdcY, 0));
   assert.ok(Object.is(symmetric.zoomNdcX, 0));
@@ -771,7 +926,7 @@ test("rosaryDesktopFraming computes overview safe area, card clearance, and zoom
   const extremeTop = rosaryDesktopFraming(
     1056,
     600,
-    { overviewTop: 320, overviewBottom: 20, overviewRight: 0, zoomTop: 420, zoomBottom: 60 },
+    { overviewTop: 320, overviewBottom: 20, overviewSideFolio: false, zoomTop: 420, zoomBottom: 60 },
     "five-decade",
   );
   assert.equal(extremeTop.overviewNdcY, -0.45);
@@ -780,7 +935,7 @@ test("rosaryDesktopFraming computes overview safe area, card clearance, and zoom
   const extremeBottom = rosaryDesktopFraming(
     1056,
     600,
-    { overviewTop: 10, overviewBottom: 300, overviewRight: 0, zoomTop: 0, zoomBottom: 120 },
+    { overviewTop: 10, overviewBottom: 300, overviewSideFolio: false, zoomTop: 0, zoomBottom: 120 },
     "five-decade",
   );
   assert.equal(extremeBottom.overviewNdcY, 0.25);
@@ -792,6 +947,7 @@ test("rosaryDesktopFraming computes overview safe area, card clearance, and zoom
     {
       overviewTop: -20,
       overviewBottom: Number.NaN,
+      overviewSideFolio: true,
       overviewRight: -10,
       zoomTop: Number.POSITIVE_INFINITY,
       zoomBottom: -5,
@@ -800,7 +956,23 @@ test("rosaryDesktopFraming computes overview safe area, card clearance, and zoom
   );
   assert.equal(degenerate.fitWidth, 200);
   assert.equal(degenerate.fitHeight, 200);
+  assert.equal(degenerate.spread, null);
   assertFramingFinite(degenerate, "degenerate");
+
+  const degenerateSpread = rosaryDesktopFraming(
+    1216,
+    900,
+    {
+      overviewTop: -20,
+      overviewBottom: Number.NaN,
+      overviewSideFolio: true,
+      zoomTop: Number.POSITIVE_INFINITY,
+      zoomBottom: -5,
+    },
+    "five-decade",
+  );
+  assert.ok(degenerateSpread.spread !== null);
+  assertFramingFinite(degenerateSpread, "degenerateSpread");
 });
 
 test("tablet (< lg) 1x overview with a tall top-band card clears the upper rosary crown and bottom dock", () => {
@@ -832,7 +1004,7 @@ test("tablet (< lg) 1x overview with a tall top-band card clears the upper rosar
     const metrics: DesktopFramingMetrics = {
       overviewTop: tc.overviewTop,
       overviewBottom: tc.overviewBottom,
-      overviewRight: 0,
+      overviewSideFolio: false,
       zoomTop: tc.overviewTop,
       zoomBottom: tc.overviewBottom,
     };
@@ -840,6 +1012,7 @@ test("tablet (< lg) 1x overview with a tall top-band card clears the upper rosar
       const layout = rosaryLayout(model);
       const df = rosaryDesktopFraming(tc.viewWidth, tc.viewHeight, metrics, model);
       assertFramingFinite(df, `${tc.name}/${model}`);
+      assert.equal(df.spread, null, `${tc.name}/${model} has no side-folio spread`);
       assert.ok(Object.is(df.overviewNdcX, 0), `${tc.name}/${model} stays horizontally centered`);
       assert.ok(
         df.overviewNdcY < -0.25 && df.overviewNdcY >= -0.45,
@@ -889,7 +1062,8 @@ test("extended rosaryZoomCameraTarget and clampRosaryCameraTarget center and kee
       const df = rosaryDesktopFraming(viewWidth, viewHeight, metrics, model);
 
       // At 1x overview, camera shifts the rosary origin to (overviewNdcX, overviewNdcY)
-      // regardless of active bead, keeping all four bounds clear of chrome and right card.
+      // regardless of active bead, keeping all four bounds clear of chrome and side folio,
+      // and leaving the overview camera target strictly unclipped.
       const { visW: visW1, visH: visH1 } = desktopVisibleWorldSize(
         layout.bounds,
         viewWidth,
@@ -904,9 +1078,18 @@ test("extended rosaryZoomCameraTarget and clampRosaryCameraTarget center and kee
         zoomNdcX: df.zoomNdcX,
         zoomNdcY: df.zoomNdcY,
       };
+      const extraPad1 = {
+        x: Math.max(Math.abs(df.overviewNdcX), Math.abs(df.zoomNdcX)) * visW1 * 0.5,
+        y: Math.max(Math.abs(df.overviewNdcY), Math.abs(df.zoomNdcY)) * visH1 * 0.5,
+      };
       const ovA = rosaryZoomCameraTarget(layout, 0, 1, 1, visH1, framingAt1);
       const ovB = rosaryZoomCameraTarget(layout, 12, 13, 1, visH1, framingAt1);
       assert.deepEqual(ovA, ovB, `${name}/${model} overview target independent of active bead`);
+      assert.deepEqual(
+        clampRosaryCameraTarget(layout, ovA.x, ovA.y, extraPad1),
+        ovA,
+        `${name}/${model} 1x overview camera target not clipped`,
+      );
       assertNoNegativeZero(ovA.x, `${name}/${model} ovA.x`);
       assertNoNegativeZero(ovA.y, `${name}/${model} ovA.y`);
 
@@ -920,10 +1103,29 @@ test("extended rosaryZoomCameraTarget and clampRosaryCameraTarget center and kee
         bottomPx <= viewHeight - metrics.overviewBottom,
         `${name}/${model} 1x bottom (${bottomPx.toFixed(1)}px) clears bottom dock`,
       );
-      if (metrics.overviewRight > 0) {
+      if (df.spread) {
         assert.ok(
-          rightPx <= viewWidth - metrics.overviewRight - 24,
-          `${name}/${model} 1x right edge (${rightPx.toFixed(1)}px) clears card by >= 24px`,
+          leftPx >= 24 - 1e-6,
+          `${name}/${model} 1x spread left edge (${leftPx.toFixed(1)}px) clears 24px outerPad`,
+        );
+        assert.ok(
+          rightPx < df.spread.spineLeft && df.spread.spineLeft < df.spread.folioLeft,
+          `${name}/${model} 1x spread right edge (${rightPx.toFixed(1)}px) < spine (${df.spread.spineLeft}) < folio (${df.spread.folioLeft})`,
+        );
+      }
+
+      // Every node projects strictly inside the viewport safe bounds at 1x overview.
+      for (let i = 0; i < layout.nodes.length; i++) {
+        const node = layout.nodes[i]!;
+        const nx = ((node.x - ovA.x) / (visW1 * 0.5) + 1) * 0.5 * viewWidth;
+        const ny = (1 - (node.y - ovA.y) / (visH1 * 0.5)) * 0.5 * viewHeight;
+        assert.ok(
+          nx > 0 && nx < (df.spread ? df.spread.folioLeft : viewWidth),
+          `${name}/${model} 1x node ${i} x=${nx.toFixed(1)}px unclipped`,
+        );
+        assert.ok(
+          ny > metrics.overviewTop && ny < viewHeight - metrics.overviewBottom,
+          `${name}/${model} 1x node ${i} y=${ny.toFixed(1)}px unclipped`,
         );
       }
 

@@ -1,8 +1,10 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
+  BookOpen,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  EyeOff,
   Printer,
   RotateCcw,
   ZoomIn,
@@ -92,7 +94,6 @@ export function RosaryView({
   const [textHidden, setTextHidden] = useState(false);
   const [desktopTopBarH, setDesktopTopBarH] = useState(104);
   const [desktopCardMetrics, setDesktopCardMetrics] = useState<DesktopCardMetrics>(() => ({
-    rightWidth: 356,
     topBandHeight: 190,
     isWideDesktop:
       typeof window !== "undefined" && typeof window.matchMedia === "function"
@@ -167,15 +168,13 @@ export function RosaryView({
     return {
       overviewTop: desktopTopBarH + 8 + (desktopCardMetrics.isWideDesktop ? 0 : topBand),
       overviewBottom: dockClearance,
-      overviewRight:
-        textHidden || !desktopCardMetrics.isWideDesktop ? 0 : desktopCardMetrics.rightWidth,
+      overviewSideFolio: !textHidden && desktopCardMetrics.isWideDesktop,
       zoomTop: desktopTopBarH + 8 + topBand,
       zoomBottom: dockClearance,
     };
   }, [
     desktopTopBarH,
     desktopCardMetrics.isWideDesktop,
-    desktopCardMetrics.rightWidth,
     desktopCardMetrics.topBandHeight,
     textHidden,
   ]);
@@ -303,18 +302,12 @@ export function RosaryView({
 
   const handleDesktopCardMetrics = useCallback((patch: Partial<DesktopCardMetrics>) => {
     setDesktopCardMetrics((prev) => {
-      const nextRight = patch.rightWidth ?? prev.rightWidth;
       const nextTop = patch.topBandHeight ?? prev.topBandHeight;
       const nextWide = patch.isWideDesktop ?? prev.isWideDesktop;
-      if (
-        nextRight === prev.rightWidth &&
-        nextTop === prev.topBandHeight &&
-        nextWide === prev.isWideDesktop
-      ) {
+      if (nextTop === prev.topBandHeight && nextWide === prev.isWideDesktop) {
         return prev;
       }
       return {
-        rightWidth: nextRight,
         topBandHeight: nextTop,
         isWideDesktop: nextWide,
       };
@@ -475,8 +468,6 @@ export function RosaryView({
             zoomed={zoomed}
             textHidden={textHidden}
             topBarHeight={desktopTopBarH}
-            onHide={() => setTextHidden(true)}
-            onShow={() => setTextHidden(false)}
             onMetricsChange={handleDesktopCardMetrics}
           />
         </main>
@@ -595,6 +586,23 @@ export function RosaryView({
                   <ZoomIn className="size-4 text-rubric" aria-hidden="true" />
                 )}
                 <span>{zoomed ? "Full view" : "Zoom in"}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setTextHidden((h) => !h)}
+                aria-pressed={!textHidden}
+                aria-label={textHidden ? "Show prayer text" : "Hide prayer text"}
+                title={textHidden ? "Show prayer text" : "Hide prayer text"}
+                className="hidden md:inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 font-ui text-xs font-medium text-ink-soft transition-colors duration-150 hover:bg-paper-deep/70 hover:text-ink active:scale-95"
+              >
+                {textHidden ? (
+                  <BookOpen className="size-4 text-rubric" aria-hidden="true" />
+                ) : (
+                  <EyeOff className="size-4 text-muted" aria-hidden="true" />
+                )}
+                <span className="hidden lg:inline">
+                  {textHidden ? "Show prayer" : "Hide prayer"}
+                </span>
               </button>
             </>
           ) : null}

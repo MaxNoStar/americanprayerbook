@@ -847,12 +847,29 @@ export type DesktopFramingMetrics = {
   overviewTop: number;
   /** Floating bottom pill dock height + margin in px at 1x overview. */
   overviewBottom: number;
-  /** Floating right card width + margin in px when visible at 1x overview (0 when hidden or < lg). */
-  overviewRight: number;
+  /** True when the desktop illuminated side-folio text column is visible at 1x overview. */
+  overviewSideFolio?: boolean;
+  /** Legacy fallback: floating right card width + margin in px when `overviewSideFolio` is omitted. */
+  overviewRight?: number;
   /** Total top clearance in px when zoomed (top chrome + top reading band). */
   zoomTop: number;
   /** Floating bottom pill dock clearance in px when zoomed. */
   zoomBottom: number;
+};
+
+export type DesktopSpreadLayout = {
+  /** Left offset in px of the recto (right) prayer folio within the canvas stage. */
+  folioLeft: number;
+  /** Width in px of the prayer folio column. */
+  folioWidth: number;
+  /** Center gutter in px separating the 3D rosary from the prayer folio. */
+  gutter: number;
+  /** Left offset in px of the delicate vertical spine rule inside the gutter. */
+  spineLeft: number;
+  /** Outer left margin in px beside the projected 1x rosary. */
+  outerMargin: number;
+  /** Exact projected 1x rosary width in px matching `RosaryCanvas.computeBaseCamZ()`. */
+  rosaryWidth: number;
 };
 
 export type RosaryCameraFraming = {
@@ -862,6 +879,7 @@ export type RosaryCameraFraming = {
   overviewNdcY: number;
   zoomNdcX: number;
   zoomNdcY: number;
+  spread: DesktopSpreadLayout | null;
 };
 
 export type RosaryZoomTargetFraming = {
@@ -881,9 +899,10 @@ function finiteOr(value: number | undefined, fallback: number): number {
 }
 
 /**
- * Computes safe-area camera fitting dimensions and NDC framing targets for the full-bleed
- * desktop rosary canvas. Overview dimensions depend strictly on overview chrome metrics so
- * base camera distance remains constant when transitioning between overview and zoom.
+ * Computes safe-area camera fitting dimensions, NDC framing targets, and illuminated book-spread
+ * geometry for the full-bleed desktop rosary canvas. Overview dimensions and spread layout depend
+ * strictly on overview chrome metrics so base camera distance remains constant across overview
+ * and zoom transitions.
  */
 export function rosaryDesktopFraming(
   viewWidth: number,
@@ -895,21 +914,68 @@ export function rosaryDesktopFraming(
   const viewH = Number.isFinite(viewHeight) ? Math.max(1, viewHeight) : 1;
   const overviewTop = finiteNonNeg(metrics.overviewTop);
   const overviewBottom = finiteNonNeg(metrics.overviewBottom);
-  const overviewRight = finiteNonNeg(metrics.overviewRight);
+  const overviewRight = finiteNonNeg(metrics.overviewRight ?? 0);
   const zoomTop = finiteNonNeg(metrics.zoomTop);
   const zoomBottom = finiteNonNeg(metrics.zoomBottom);
 
-  const edgePad = 16;
-  const rightPad = overviewRight > 0 ? overviewRight + 16 : edgePad;
-  const fitWidth = Math.max(200, viewW - edgePad - rightPad);
   const fitHeight = Math.max(200, viewH - overviewTop - overviewBottom);
-
   const overviewCenterY = (overviewTop + (viewH - overviewBottom)) * 0.5;
   const rawOverviewNdcY = 1 - (overviewCenterY / viewH) * 2;
   const overviewNdcY = Math.max(-0.45, Math.min(0.25, rawOverviewNdcY)) || 0;
 
+  let fitWidth: number;
   let overviewNdcX = 0;
-  if (overviewRight > 0) {
+  let spread: DesktopSpreadLayout | null = null;
+
+  if (metrics.overviewSideFolio === true && viewW >= 680) {
+    const folioWidth = Math.max(320, Math.min(432, Math.round(viewW * 0.34)));
+    const gutter = Math.max(44, Math.min(88, Math.round(viewW * 0.055)));
+    const outerPad = 24;
+    fitWidth = Math.max(200, viewW - outerPad * 2 - gutter - folioWidth);
+
+    // Exact projected 1x rosary width matching RosaryCanvas.computeBaseCamZ()
+    // (fov = 32 deg, margin = 1.09, baseCamZ = max(distY, distX) + 0.4).
+    const { bounds } = rosaryLayout(model);
+    const aspect = viewW / viewH;
+    const halfTanV = Math.tan((32 * Math.PI) / 360);
+    const halfTanH = halfTanV * aspect;
+    const heightRatio = Math.max(0.25, fitHeight / viewH);
+    const widthRatio = Math.max(0.25, fitWidth / viewW);
+    const distY = (bounds.height * 1.09) / (2 * halfTanV * heightRatio);
+    const distX = (bounds.width * 1.09) / (2 * halfTanH * widthRatio);
+    const baseCamZ = Math.max(distY, distX) + 0.4;
+    const visW1 = 2 * baseCamZ * halfTanV * aspect;
+    const rosaryWidth = visW1 > 0 ? (bounds.width / visW1) * viewW : 0;
+
+    // Symmetrically center [rosaryWidth + gutter + folioWidth] within viewW.
+    const idealRosaryCenterX = (viewW - gutter - folioWidth) * 0.5;
+    const minRosaryCenterX = outerPad + rosaryWidth * 0.5;
+    const maxRosaryCenterX = viewW - outerPad - folioWidth - gutter - rosaryWidth * 0.5;
+    const rosaryCenterX =
+      minRosaryCenterX <= maxRosaryCenterX
+        ? Math.max(minRosaryCenterX, Math.min(maxRosaryCenterX, idealRosaryCenterX))
+        : idealRosaryCenterX;
+    overviewNdcX = (rosaryCenterX / viewW) * 2 - 1 || 0;
+
+    const rawFolioLeft = Math.round(rosaryCenterX + rosaryWidth * 0.5 + gutter);
+    const folioLeft =
+      Math.min(Math.max(outerPad, viewW - outerPad - folioWidth), rawFolioLeft) || 0;
+    const spineLeft = Math.round(folioLeft - gutter * 0.45) || 0;
+    const outerMargin = Math.max(0, rosaryCenterX - rosaryWidth * 0.5) || 0;
+
+    spread = {
+      folioLeft,
+      folioWidth: folioWidth || 0,
+      gutter: gutter || 0,
+      spineLeft,
+      outerMargin,
+      rosaryWidth: rosaryWidth || 0,
+    };
+  } else if (metrics.overviewSideFolio === undefined && overviewRight > 0) {
+    const edgePad = 16;
+    const rightPad = overviewRight + 16;
+    fitWidth = Math.max(200, viewW - edgePad - rightPad);
+
     const { bounds } = rosaryLayout(model);
     const aspectRatio = bounds.height > 0 ? bounds.width / bounds.height : 1;
     const rosaryPxW = Math.min(fitWidth, (fitHeight / 1.09) * aspectRatio);
@@ -921,6 +987,9 @@ export function rosaryDesktopFraming(
       const clampedCenterX = Math.max(minCenterX, Math.min(maxCenterX, desiredCenterX));
       overviewNdcX = (clampedCenterX / viewW) * 2 - 1 || 0;
     }
+  } else {
+    fitWidth = Math.max(200, viewW - 32);
+    overviewNdcX = 0;
   }
 
   const zoomSafeH = Math.max(120, viewH - zoomTop - zoomBottom);
@@ -929,12 +998,13 @@ export function rosaryDesktopFraming(
   const zoomNdcY = Math.max(-0.36, Math.min(0.05, rawZoomNdcY)) || 0;
 
   return {
-    fitWidth,
-    fitHeight,
-    overviewNdcX,
+    fitWidth: fitWidth || 0,
+    fitHeight: fitHeight || 0,
+    overviewNdcX: overviewNdcX || 0,
     overviewNdcY,
     zoomNdcX: 0,
     zoomNdcY,
+    spread,
   };
 }
 

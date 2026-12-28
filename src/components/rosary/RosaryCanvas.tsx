@@ -694,6 +694,7 @@ function sameDesktopFraming(
   return (
     a.overviewTop === b.overviewTop &&
     a.overviewBottom === b.overviewBottom &&
+    a.overviewSideFolio === b.overviewSideFolio &&
     a.overviewRight === b.overviewRight &&
     a.zoomTop === b.zoomTop &&
     a.zoomBottom === b.zoomBottom
@@ -1162,7 +1163,11 @@ export default function RosaryCanvas({
     };
 
     const syncReportedZoom = (force = false) => {
-      const nextZoomed = targetZoom > 1.08;
+      const nextZoomed = force
+        ? targetZoom > 1.08
+        : reportedZoomed
+          ? targetZoom > 1.06
+          : targetZoom > 1.1;
       if (force || nextZoomed !== reportedZoomed) {
         reportedZoomed = nextZoomed;
         stateRef.current.onZoomChange?.(reportedZoomed);
@@ -1943,7 +1948,7 @@ export default function RosaryCanvas({
       panOffsetY = 0;
       targetRotX = 0;
       targetRotY = 0;
-      syncReportedZoom();
+      syncReportedZoom(true);
       canvas.style.cursor = targetZoom > 1.08 ? "grab" : "";
     };
 

@@ -1,14 +1,24 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { BookOpen, ChevronDown, EyeOff, RotateCcw } from "lucide-react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { ChevronDown, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CollapsibleControls, RollupButton } from "@/components/ui/page-header";
 import { PrintButton } from "@/components/ui/print-button";
 import { SettingsButton } from "@/components/settings/SettingsButton";
 import type { RosaryLandmark, RosaryStep } from "@/data/rosary";
-import type { RosarySpotProgress } from "@/lib/office/rosary-beads";
+import {
+  rosaryDesktopFraming,
+  rosaryModelFor,
+  type RosarySpotProgress,
+} from "@/lib/office/rosary-beads";
 import type { RosaryKind, RosarySet } from "@/lib/office/types";
 import { cn } from "@/lib/utils";
-import { IntroNote, MysteryCard, PrayerCard } from "./RosaryPrayerModal";
+import {
+  compactRubric,
+  IntroNote,
+  MysteryCard,
+  mysteryOrdinal,
+  PrayerCard,
+} from "./RosaryPrayerModal";
 
 const DESKTOP_KINDS: readonly { id: RosaryKind; label: string }[] = [
   { id: "anglican", label: "Anglican" },
@@ -19,7 +29,6 @@ const DESKTOP_KINDS: readonly { id: RosaryKind; label: string }[] = [
 const DESKTOP_SETS: readonly RosarySet[] = ["joyful", "sorrowful", "glorious", "luminous"];
 
 export type DesktopCardMetrics = {
-  rightWidth: number;
   topBandHeight: number;
   isWideDesktop: boolean;
 };
@@ -293,6 +302,31 @@ function DesktopJumpMenu({
   );
 }
 
+function SpotDots({ progress }: { progress?: RosarySpotProgress }) {
+  if (!progress || progress.total <= 1) return null;
+  return (
+    <span
+      className="inline-flex items-center gap-1"
+      aria-label={`Prayer ${progress.index} of ${progress.total} here`}
+    >
+      {Array.from({ length: progress.total }, (_, i) => (
+        <span
+          key={i}
+          aria-hidden="true"
+          className={cn(
+            "size-1.5 rounded-full transition-colors duration-150",
+            i + 1 === progress.index
+              ? "bg-rubric"
+              : i + 1 < progress.index
+                ? "bg-ink-soft/70"
+                : "bg-rule",
+          )}
+        />
+      ))}
+    </span>
+  );
+}
+
 export type RosaryDesktopPrayerCardProps = {
   kind: RosaryKind;
   current: RosaryStep;
@@ -304,8 +338,6 @@ export type RosaryDesktopPrayerCardProps = {
   zoomed: boolean;
   textHidden: boolean;
   topBarHeight: number;
-  onHide: () => void;
-  onShow: () => void;
   onMetricsChange: (patch: Partial<DesktopCardMetrics>) => void;
 };
 
@@ -320,8 +352,6 @@ export function RosaryDesktopPrayerCard({
   zoomed,
   textHidden,
   topBarHeight,
-  onHide,
-  onShow,
   onMetricsChange,
 }: RosaryDesktopPrayerCardProps) {
   const [isWideDesktop, setIsWideDesktop] = useState(() =>
@@ -329,10 +359,21 @@ export function RosaryDesktopPrayerCard({
       ? window.matchMedia("(min-width: 1024px)").matches
       : true,
   );
-  const cardRef = useRef<HTMLDivElement | null>(null);
-  const scrollRef = useRef<HTMLDivElement | null>(null);
+  const [stageSize, setStageSize] = useState<{ width: number; height: number }>(() =>
+    typeof window !== "undefined"
+      ? {
+          width: Math.max(320, window.innerWidth - 224),
+          height: Math.max(320, window.innerHeight),
+        }
+      : { width: 1056, height: 800 },
+  );
+  const [folioFade, setFolioFade] = useState({ top: false, bottom: false });
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const folioScrollRef = useRef<HTMLDivElement | null>(null);
+  const folioContentRef = useRef<HTMLDivElement | null>(null);
+  const topBandRef = useRef<HTMLDivElement | null>(null);
+  const topBandScrollRef = useRef<HTMLDivElement | null>(null);
   const lastWideRef = useRef<boolean | null>(null);
-  const lastRightWidthRef = useRef(-1);
   const lastTopBandHeightRef = useRef(-1);
 
   useEffect(() => {
@@ -344,7 +385,52 @@ export function RosaryDesktopPrayerCard({
     return () => mq.removeEventListener("change", onChange);
   }, []);
 
-  const isTopBand = zoomed || !isWideDesktop;
+  useLayoutEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+
+    const measure = () => {
+      const rect = el.getBoundingClientRect();
+      const width = Math.round(rect.width);
+      const height = Math.round(rect.height);
+      if (width <= 0 || height <= 0) return;
+      setStageSize((prev) =>
+        Math.abs(prev.width - width) >= 2 || Math.abs(prev.height - height) >= 2
+          ? { width, height }
+          : prev,
+      );
+    };
+
+    measure();
+    if (typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  const spread = useMemo(
+    () =>
+      rosaryDesktopFraming(
+        stageSize.width,
+        stageSize.height,
+        {
+          overviewTop: topBarHeight + 8,
+          overviewBottom: 78,
+          overviewSideFolio: true,
+          zoomTop: topBarHeight + 8,
+          zoomBottom: 78,
+        },
+        rosaryModelFor(kind),
+      ).spread,
+    [kind, stageSize.height, stageSize.width, topBarHeight],
+  );
+
+  const hasSpread = spread !== null;
+  const useSpread = isWideDesktop && hasSpread;
+  const showFolio = useSpread && !zoomed && !textHidden;
+  const showTopBand = (!useSpread || zoomed) && !textHidden;
+  const rubricText = showRubrics ? compactRubric(current) : undefined;
+
   const rightCenterOffset = Math.round((topBarHeight - 70) / 2);
   const rightTopStyle =
     rightCenterOffset === 0
@@ -353,11 +439,46 @@ export function RosaryDesktopPrayerCard({
         ? `calc(50% + ${rightCenterOffset}px)`
         : `calc(50% - ${Math.abs(rightCenterOffset)}px)`;
 
-  useEffect(() => {
-    if (!textHidden && scrollRef.current) {
-      scrollRef.current.scrollTop = 0;
+  const updateFolioFade = useCallback(() => {
+    const el = folioScrollRef.current;
+    if (!el) {
+      setFolioFade((prev) => (prev.top || prev.bottom ? { top: false, bottom: false } : prev));
+      return;
     }
-  }, [step, isTopBand, textHidden]);
+    const top = el.scrollTop > 4;
+    const bottom = el.scrollTop + el.clientHeight < el.scrollHeight - 4;
+    setFolioFade((prev) => (prev.top === top && prev.bottom === bottom ? prev : { top, bottom }));
+  }, []);
+
+  useLayoutEffect(() => {
+    if (!showFolio) return;
+    if (folioScrollRef.current) {
+      folioScrollRef.current.scrollTop = 0;
+    }
+    updateFolioFade();
+  }, [step, current, kind, showFolio, updateFolioFade]);
+
+  useLayoutEffect(() => {
+    updateFolioFade();
+  }, [fs, showRubrics, stageSize.width, stageSize.height, topBarHeight, hasSpread, updateFolioFade]);
+
+  useLayoutEffect(() => {
+    const scrollEl = folioScrollRef.current;
+    if (!scrollEl || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(updateFolioFade);
+    ro.observe(scrollEl);
+    if (folioContentRef.current) {
+      ro.observe(folioContentRef.current);
+    }
+    return () => ro.disconnect();
+  }, [hasSpread, updateFolioFade]);
+
+  useLayoutEffect(() => {
+    if (!showTopBand) return;
+    if (topBandScrollRef.current) {
+      topBandScrollRef.current.scrollTop = 0;
+    }
+  }, [step, current, kind, showTopBand]);
 
   useLayoutEffect(() => {
     const emitPatch = (patch: Partial<DesktopCardMetrics>) => {
@@ -367,15 +488,6 @@ export function RosaryDesktopPrayerCard({
       if (patch.isWideDesktop !== undefined && patch.isWideDesktop !== lastWideRef.current) {
         lastWideRef.current = patch.isWideDesktop;
         next.isWideDesktop = patch.isWideDesktop;
-        changed = true;
-      }
-      if (
-        patch.rightWidth !== undefined &&
-        (lastRightWidthRef.current < 0 ||
-          Math.abs(patch.rightWidth - lastRightWidthRef.current) >= 2)
-      ) {
-        lastRightWidthRef.current = patch.rightWidth;
-        next.rightWidth = patch.rightWidth;
         changed = true;
       }
       if (
@@ -393,28 +505,19 @@ export function RosaryDesktopPrayerCard({
       }
     };
 
-    if (textHidden) {
-      emitPatch({ isWideDesktop });
-      return;
-    }
-
-    const el = cardRef.current;
+    const el = topBandRef.current;
     if (!el) {
-      emitPatch({ isWideDesktop });
+      emitPatch({ isWideDesktop: useSpread });
       return;
     }
 
     const measure = () => {
       const rect = el.getBoundingClientRect();
       if (rect.width <= 0 || rect.height <= 0) {
-        emitPatch({ isWideDesktop });
+        emitPatch({ isWideDesktop: useSpread });
         return;
       }
-      if (isTopBand) {
-        emitPatch({ isWideDesktop, topBandHeight: Math.ceil(rect.height) + 12 });
-      } else {
-        emitPatch({ isWideDesktop, rightWidth: Math.ceil(rect.width) + 20 });
-      }
+      emitPatch({ isWideDesktop: useSpread, topBandHeight: Math.ceil(rect.height) + 12 });
     };
 
     measure();
@@ -422,68 +525,148 @@ export function RosaryDesktopPrayerCard({
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [textHidden, isTopBand, isWideDesktop, onMetricsChange]);
+  }, [useSpread, onMetricsChange]);
 
   return (
-    <div className="pointer-events-none absolute inset-0 hidden md:block print:hidden">
-      {textHidden ? (
-        <>
-          <button
-            type="button"
-            onClick={onShow}
-            aria-label="Show prayer card"
-            className="pointer-events-auto absolute right-5 bottom-[4.75rem] lg:bottom-4 z-20 inline-flex min-h-11 items-center gap-1.5 rounded-full border border-rule/50 bg-paper/85 px-3.5 font-ui text-xs font-medium text-ink-soft shadow-[var(--shadow-border)] backdrop-blur-md transition-colors hover:text-ink print:hidden"
-          >
-            <BookOpen className="size-4 text-rubric" aria-hidden="true" />
-            <span>Show prayer</span>
-          </button>
-          <div className="sr-only" aria-live="polite" aria-atomic="true">
-            {current.mystery ? `${current.mystery.title}. ` : ""}
-            {current.label}. {current.prayer}
-            {current.response ? ` ${current.response}` : ""}
-          </div>
-        </>
-      ) : (
+    <div
+      ref={stageRef}
+      className="pointer-events-none absolute inset-0 hidden md:block print:hidden"
+    >
+      <div className="sr-only" aria-live="polite" aria-atomic="true">
+        {current.mystery
+          ? `${current.decade ? `${mysteryOrdinal(current.decade)} Mystery, ` : ""}${current.mystery.title}. `
+          : ""}
+        {current.label}. {rubricText ? `${rubricText} ` : ""}
+        {current.prayer}
+        {current.response ? ` ${current.response}` : ""}
+      </div>
+
+      {spread !== null ? (
         <div
-          ref={cardRef}
-          style={isTopBand ? { top: `${topBarHeight + 8}px` } : { top: rightTopStyle }}
-          className={cn(
-            "pointer-events-auto absolute z-10 overflow-hidden rounded-[var(--radius-lg)] border border-rule/45 bg-paper/82 backdrop-blur-md shadow-[var(--shadow-border)] print:hidden",
-            isTopBand
-              ? "left-1/2 -translate-x-1/2 w-[min(36rem,calc(100%-2.5rem))]"
-              : "right-5 -translate-y-1/2 w-[21rem] xl:w-[23rem]",
-          )}
+          className="rosary-desktop-surface rosary-desktop-folio absolute z-10 -translate-y-1/2 print:hidden"
+          data-active={showFolio ? "true" : "false"}
+          aria-hidden={!showFolio}
+          inert={!showFolio || undefined}
+          style={{
+            left: `${spread.folioLeft}px`,
+            width: `${spread.folioWidth}px`,
+            top: rightTopStyle,
+          }}
         >
-          <button
-            type="button"
-            onClick={onHide}
-            aria-label="Hide prayer card"
-            title="Hide prayer text"
-            className="absolute top-1.5 right-1.5 z-10 size-11 inline-flex items-center justify-center rounded-full text-muted transition-colors hover:bg-paper-deep/60 hover:text-ink"
-          >
-            <EyeOff className="size-4" aria-hidden="true" />
-          </button>
           <div
-            ref={scrollRef}
-            style={
-              isTopBand ? undefined : { maxHeight: `calc(100dvh - ${topBarHeight + 94}px)` }
-            }
-            className={cn(
-              "overflow-y-auto office-prose",
-              fs,
-              isTopBand ? "max-h-[30dvh] px-11 py-3.5" : "px-6 pt-9 pb-5",
-            )}
+            className="rosary-folio-spine pointer-events-none absolute inset-y-2 w-px"
+            style={{ left: `${spread.spineLeft - spread.folioLeft}px` }}
+            aria-hidden="true"
+          />
+          <div className="rosary-desktop-surface-body">
+            <div
+              ref={folioScrollRef}
+              onScroll={updateFolioFade}
+              style={{ maxHeight: `calc(100dvh - ${topBarHeight + 94}px)` }}
+              className={cn(
+                "rosary-folio-scroll overflow-y-auto pr-1.5 office-prose text-left",
+                fs,
+              )}
+              data-fade-top={folioFade.top ? "true" : undefined}
+              data-fade-bottom={folioFade.bottom ? "true" : undefined}
+            >
+              <div ref={folioContentRef}>
+                {current.mystery ? (
+                  <div>
+                    <p className="font-ui text-xs tracking-wide text-muted">
+                      {current.decade ? (
+                        <>
+                          <span className="tracking-[0.14em] uppercase text-rubric">
+                            {mysteryOrdinal(current.decade)} Mystery
+                          </span>
+                          <span className="mx-1.5 text-rule" aria-hidden="true">
+                            ·
+                          </span>
+                        </>
+                      ) : null}
+                      <span>Fruit: {current.mystery.fruit}</span>
+                    </p>
+                    <h2 className="mt-1 font-display text-[1.5rem] xl:text-[1.65rem] leading-tight tracking-tight text-ink text-balance">
+                      {current.mystery.title}
+                    </h2>
+                    <p className="mt-2 text-ink-soft italic text-[0.94em] leading-relaxed">
+                      {current.mystery.verse}{" "}
+                      <span className="not-italic font-ui text-xs text-muted whitespace-nowrap">
+                        {current.mystery.ref}
+                      </span>
+                    </p>
+                    <div className="my-4 h-px w-10 bg-rule/55" aria-hidden="true" />
+                  </div>
+                ) : null}
+
+                <section key={`${kind}:${current.id}:${step}`} className="rosary-step-pop">
+                  <div className="mb-2 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                    <p className="font-ui text-xs tracking-[0.14em] uppercase text-rubric">
+                      {current.label}
+                    </p>
+                    <SpotDots progress={spotProgress} />
+                    {rubricText && rubricText.length <= 20 ? (
+                      <>
+                        <span className="text-rule" aria-hidden="true">
+                          ·
+                        </span>
+                        <span className="rubric">{rubricText}</span>
+                      </>
+                    ) : null}
+                  </div>
+                  {rubricText && rubricText.length > 20 ? (
+                    <p className="rubric mb-3 text-left">{rubricText}</p>
+                  ) : null}
+                  <div className="space-y-3 text-left leading-[1.62]">
+                    {current.prayer.split("\n\n").map((paragraph, i) => (
+                      <p key={i}>{paragraph}</p>
+                    ))}
+                  </div>
+                  {current.response ? (
+                    <p className="mt-2.5 italic text-ink-soft text-left">{current.response}</p>
+                  ) : null}
+                </section>
+
+                <IntroNote
+                  atStart={atStart}
+                  kind={kind}
+                  className="mt-4 pt-3.5 border-t border-rule/35 text-left leading-relaxed"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : null}
+
+      <div
+        ref={topBandRef}
+        style={{ top: `${topBarHeight + 8}px` }}
+        data-active={showTopBand ? "true" : "false"}
+        aria-hidden={!showTopBand}
+        inert={!showTopBand || undefined}
+        className="rosary-desktop-surface rosary-desktop-topband absolute left-1/2 -translate-x-1/2 z-10 w-[min(36rem,calc(100%-2.5rem))] print:hidden"
+      >
+        <div className="rosary-desktop-surface-body overflow-hidden rounded-[var(--radius-lg)] border border-rule/45 bg-paper/82 backdrop-blur-md shadow-[var(--shadow-border)]">
+          <div
+            ref={topBandScrollRef}
+            className={cn("max-h-[30dvh] overflow-y-auto office-prose px-6 py-3.5", fs)}
           >
-            <IntroNote atStart={atStart} kind={kind} className={isTopBand ? "mb-2.5" : "mb-4"} />
-            <MysteryCard current={current} compact={isTopBand} />
+            <MysteryCard current={current} compact />
             <PrayerCard
               current={current}
               showRubrics={showRubrics}
               spotProgress={spotProgress}
+              compactRubric
+              live={false}
+            />
+            <IntroNote
+              atStart={atStart}
+              kind={kind}
+              className="mt-3 pt-2.5 border-t border-rule/35"
             />
           </div>
         </div>
-      )}
+      </div>
     </div>
   );
 }

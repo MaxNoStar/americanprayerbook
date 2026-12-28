@@ -246,12 +246,90 @@
   }
 }
 
+.rosary-folio-spine {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    color-mix(in srgb, var(--color-rule) 70%, transparent) 16%,
+    color-mix(in srgb, var(--color-rule) 70%, transparent) 84%,
+    transparent 100%
+  );
+}
+.rosary-desktop-surface {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 150ms cubic-bezier(0.4, 0, 1, 1) 0ms,
+    visibility 0ms linear 150ms;
+}
+.rosary-desktop-surface-body {
+  transition: transform 150ms cubic-bezier(0.4, 0, 1, 1) 0ms;
+}
+.rosary-desktop-folio .rosary-desktop-surface-body {
+  transform: translate3d(10px, 0, 0);
+}
+.rosary-desktop-topband .rosary-desktop-surface-body {
+  transform: translate3d(0, -8px, 0);
+}
+.rosary-desktop-surface[data-active="true"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    opacity 240ms cubic-bezier(0.22, 1, 0.36, 1) 110ms,
+    visibility 0ms linear 0ms;
+}
+.rosary-desktop-surface[data-active="true"] .rosary-desktop-surface-body {
+  transform: translate3d(0, 0, 0);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1) 110ms;
+}
+.rosary-folio-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-rule) 65%, transparent) transparent;
+}
+.rosary-folio-scroll[data-fade-top="true"] {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22px, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 22px, #000 100%);
+}
+.rosary-folio-scroll[data-fade-bottom="true"] {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0,
+    #000 calc(100% - 22px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0,
+    #000 calc(100% - 22px),
+    transparent 100%
+  );
+}
+.rosary-folio-scroll[data-fade-top="true"][data-fade-bottom="true"] {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 22px,
+    #000 calc(100% - 22px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 22px,
+    #000 calc(100% - 22px),
+    transparent 100%
+  );
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
   }
   html {
     scroll-behavior: auto;
@@ -642,6 +720,7 @@
   .app-tabbar,
   .rsvp-overlay,
   .rosary-dock,
+  .rosary-desktop-surface,
   .sheet,
   .sheet-backdrop,
   .prayer-modal,

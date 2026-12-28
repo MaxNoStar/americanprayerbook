@@ -8,8 +8,22 @@ import type { RosarySpotProgress } from "@/lib/office/rosary-beads";
 import type { RosaryKind } from "@/lib/office/types";
 import { cn } from "@/lib/utils";
 
-function ordinal(n: number): string {
+// eslint-disable-next-line react-refresh/only-export-components
+export function mysteryOrdinal(n: number): string {
   return ["", "First", "Second", "Third", "Fourth", "Fifth"][n] ?? String(n);
+}
+
+/** Strips a leading mystery title when the mystery is already shown above the prayer. */
+// eslint-disable-next-line react-refresh/only-export-components
+export function compactRubric(step: RosaryStep): string | undefined {
+  if (!step.rubric) return undefined;
+  if (step.mystery) {
+    const prefix = `${step.mystery.title} · `;
+    if (step.rubric.startsWith(prefix)) {
+      return step.rubric.slice(prefix.length);
+    }
+  }
+  return step.rubric;
 }
 
 export function IntroNote({
@@ -48,7 +62,7 @@ export function MysteryCard({
           {current.decade ? (
             <>
               <span className="tracking-widest uppercase text-rubric">
-                {ordinal(current.decade)} Mystery
+                {mysteryOrdinal(current.decade)} Mystery
               </span>
               <span className="mx-1.5 text-rule" aria-hidden="true">
                 ·
@@ -72,7 +86,7 @@ export function MysteryCard({
   return (
     <div className="mb-6 text-center">
       <p className="font-ui text-xs tracking-widest uppercase text-rubric mb-1">
-        {current.decade ? `${ordinal(current.decade)} Mystery` : ""}
+        {current.decade ? `${mysteryOrdinal(current.decade)} Mystery` : ""}
       </p>
       <h2 className="font-display text-2xl text-balance">{current.mystery.title}</h2>
       <p className="mt-1 font-ui text-xs tracking-wide text-muted">
@@ -88,15 +102,20 @@ export function PrayerCard({
   current,
   showRubrics,
   spotProgress,
+  compactRubric: useCompactRubric = false,
+  live = true,
   className,
 }: {
   current: RosaryStep;
   showRubrics: boolean;
   spotProgress?: RosarySpotProgress;
+  compactRubric?: boolean;
+  live?: boolean;
   className?: string;
 }) {
+  const rubricText = useCompactRubric ? compactRubric(current) : current.rubric;
   return (
-    <section className={className} aria-live="polite">
+    <section className={className} aria-live={live ? "polite" : undefined}>
       <div className="mb-2 flex items-center justify-center gap-2">
         <p className="font-ui text-xs tracking-[0.14em] uppercase text-rubric text-center">
           {current.label}
@@ -123,8 +142,8 @@ export function PrayerCard({
           </span>
         ) : null}
       </div>
-      {current.rubric && showRubrics ? (
-        <p className="rubric mb-4 text-center">{current.rubric}</p>
+      {rubricText && showRubrics ? (
+        <p className="rubric mb-4 text-center">{rubricText}</p>
       ) : null}
       <div className={cn("space-y-3", current.prayer.length > 200 ? "text-left" : "text-center")}>
         {current.prayer.split("\n\n").map((paragraph, i) => (

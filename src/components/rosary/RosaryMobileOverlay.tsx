@@ -2,24 +2,9 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { RosaryStep } from "@/data/rosary";
 import type { RosaryOverlayRect, RosarySpotProgress } from "@/lib/office/rosary-beads";
 import { cn } from "@/lib/utils";
+import { compactRubric, mysteryOrdinal } from "./RosaryPrayerModal";
 
 export type LoopRect = RosaryOverlayRect;
-
-function ordinal(n: number): string {
-  return ["", "First", "Second", "Third", "Fourth", "Fifth"][n] ?? String(n);
-}
-
-/** Strips a leading mystery title when the mystery is already shown above the prayer. */
-function compactRubric(step: RosaryStep): string | undefined {
-  if (!step.rubric) return undefined;
-  if (step.mystery) {
-    const prefix = `${step.mystery.title} · `;
-    if (step.rubric.startsWith(prefix)) {
-      return step.rubric.slice(prefix.length);
-    }
-  }
-  return step.rubric;
-}
 
 function SpotDots({
   progress,
@@ -183,7 +168,7 @@ export function RosaryMobileOverlay({
     <>
       <div className="sr-only md:hidden" aria-live="polite" aria-atomic="true">
         {current.mystery && current.decade
-          ? `${ordinal(current.decade)} Mystery, ${current.mystery.title}. `
+          ? `${mysteryOrdinal(current.decade)} Mystery, ${current.mystery.title}. `
           : ""}
         {current.label}. {showRubrics && current.rubric ? `${current.rubric} ` : ""}
         {current.prayer}
@@ -292,7 +277,7 @@ export function RosaryMobileOverlay({
                 <>
                   {!compact && current.decade ? (
                     <span className="shrink-0 font-ui text-[0.625rem] uppercase tracking-[0.13em] leading-tight text-muted">
-                      {ordinal(current.decade)} Mystery
+                      {mysteryOrdinal(current.decade)} Mystery
                     </span>
                   ) : null}
                   <span
