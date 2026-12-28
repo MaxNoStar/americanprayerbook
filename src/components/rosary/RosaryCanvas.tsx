@@ -567,10 +567,11 @@ function buildModelObjects(
     } else {
       beadMesh = new THREE.Mesh(getSphereGeo(node.radius), beadMat);
       // Deterministic per-bead orientation keeping UV poles tucked inside the metallic caps.
+      beadMesh.rotation.order = "YXZ";
       beadMesh.rotation.set(
-        (seededRand(node.index * 13 + 1) - 0.5) * 0.65,
+        (seededRand(node.index * 13 + 1) - 0.5) * 0.5,
         seededRand(node.index * 29 + 5) * Math.PI * 2,
-        (seededRand(node.index * 43 + 9) - 0.5) * 0.65,
+        (seededRand(node.index * 43 + 9) - 0.5) * 0.5,
       );
       nodeGroup.add(beadMesh);
 
@@ -606,7 +607,9 @@ function buildModelObjects(
           ? 0.3
           : node.kind === "small"
             ? 0.15
-            : Math.max(0.175, node.radius * 1.55);
+            : node.kind === "week"
+              ? 0.185
+              : Math.max(0.175, node.radius * 1.55);
     const hitGeo = new THREE.SphereGeometry(hitRadius, 12, 8);
     disposables.push(hitGeo);
     const hitMesh = new THREE.Mesh(hitGeo, hitMat);
@@ -1393,6 +1396,8 @@ export default function RosaryCanvas({
     const tmpMat = new THREE.Matrix4();
     const tmpTarget = new THREE.Vector3();
     const tmpTan = new THREE.Vector3();
+    const tmpBasisX = new THREE.Vector3();
+    const tmpBasisZ = new THREE.Vector3();
     const chainTmpA = new THREE.Vector3();
     const chainTmpB = new THREE.Vector3();
     const liveTargetPos = new THREE.Vector3();
@@ -1421,6 +1426,13 @@ export default function RosaryCanvas({
         } else {
           out.set(0.105, 0.198, 0).applyQuaternion(vis.group.quaternion).add(p);
         }
+        return out;
+      }
+      if (node.kind === "cruciform" && node.index === 2 && otherIdx === 1) {
+        out
+          .set(node.radius * 0.99 * vis.group.scale.x, 0, 0)
+          .applyQuaternion(vis.group.quaternion)
+          .add(p);
         return out;
       }
       out.copy(q).sub(p);
@@ -2251,7 +2263,16 @@ export default function RosaryCanvas({
           tmpTan.copy(currentModel.pos[nbrs[2]!]!).sub(currentModel.pos[nbrs[1]!]!);
           if (tmpTan.lengthSq() > 1e-6) {
             tmpTan.normalize();
-            vis.group.quaternion.setFromUnitVectors(UP, tmpTan);
+            tmpBasisX.copy(currentModel.pos[nbrs[0]!]!).sub(currentModel.pos[i]!);
+            tmpBasisX.addScaledVector(tmpTan, -tmpBasisX.dot(tmpTan));
+            if (tmpBasisX.lengthSq() > 1e-6) {
+              tmpBasisX.normalize();
+              tmpBasisZ.crossVectors(tmpBasisX, tmpTan).normalize();
+              tmpMat.makeBasis(tmpBasisX, tmpTan, tmpBasisZ);
+              vis.group.quaternion.setFromRotationMatrix(tmpMat);
+            } else {
+              vis.group.quaternion.setFromUnitVectors(UP, tmpTan);
+            }
           }
         } else if (nbrs.length === 2) {
           tmpTan.copy(currentModel.pos[nbrs[1]!]!).sub(currentModel.pos[nbrs[0]!]!);

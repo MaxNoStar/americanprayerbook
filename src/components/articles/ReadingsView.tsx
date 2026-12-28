@@ -320,7 +320,7 @@ export function ReadingsView({
         <div className="relative md:order-2 md:min-w-[13rem] md:flex-1 lg:w-72 lg:flex-none">
           <Search
             aria-hidden="true"
-            className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted"
+            className="pointer-events-none absolute left-3.5 top-1/2 z-10 size-4 -translate-y-1/2 text-muted"
           />
           <input
             type="search"
@@ -335,7 +335,7 @@ export function ReadingsView({
               type="button"
               onClick={() => setQuery("")}
               aria-label="Clear search"
-              className="absolute right-0 top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-[var(--radius-md)] md:rounded-full text-muted hover:text-ink"
+              className="absolute right-0 top-1/2 z-10 flex size-11 -translate-y-1/2 items-center justify-center rounded-[var(--radius-md)] md:rounded-full text-muted hover:text-ink"
             >
               <X aria-hidden="true" className="size-4" />
             </button>

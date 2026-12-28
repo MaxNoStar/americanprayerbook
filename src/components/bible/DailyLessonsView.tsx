@@ -94,7 +94,7 @@ function LessonCard({
   const lesson = useLesson(reference, translation);
   const verses = lesson.state === "ready" ? lesson.value : [];
   return (
-    <section id={id} className="my-6 scroll-mt-[calc(var(--page-header-h,8rem)+1rem)]">
+    <section id={id} className="my-6 scroll-mt-[calc(var(--page-header-h,8rem)+1rem)]!">
       <div className="print-keep-next">
         <h3 className="font-display text-center text-lg tracking-wide mb-1">{heading}</h3>
         <p className="text-center text-sm text-muted font-ui mb-3">{reference || "—"}</p>

@@ -12,6 +12,7 @@ import { roman } from "@/lib/office/homilies";
 import { useFontSizeClass } from "@/lib/office/use-font-size";
 import type { ArticlesPane } from "@/lib/office/types";
 import { triggerPagePrint } from "@/lib/print";
+import { overlayOpen } from "@/lib/ui-store";
 import { useHeaderRollup } from "@/lib/use-header-rollup";
 import { cn } from "@/lib/utils";
 
@@ -94,7 +95,7 @@ export function ArticlesView({
         }
       >
         <div className="mx-auto max-w-3xl px-4 pb-3 md:max-w-[44rem] md:px-8 md:pb-3.5">
-          <div className="md:inline-flex md:max-w-full md:flex-wrap md:items-center md:gap-1.5 md:rounded-[var(--radius-md)] md:border md:border-rule/45 md:bg-paper/82 md:p-1 md:shadow-[var(--shadow-border)] md:backdrop-blur-md">
+          <div className="md:relative md:inline-flex md:max-w-full md:flex-wrap md:items-center md:gap-1.5 md:rounded-[var(--radius-md)] md:border md:border-rule/45 md:bg-paper/82 md:p-1 md:shadow-[var(--shadow-border)] md:backdrop-blur-md">
             <div className="grid grid-cols-4 gap-2 md:flex md:items-center md:gap-0.5 md:rounded-[calc(var(--radius-md)-2px)] md:bg-paper-deep/75 md:p-0.5">
               <PaneLink id="articles" to="/articles" active={pane === "articles"} />
               <PaneLink id="homilies" to="/homilies" active={onHomilies} />
@@ -239,6 +240,7 @@ function ArticleJumpMenu({
       }
     };
     const onKeyDown = (e: KeyboardEvent) => {
+      if (overlayOpen()) return;
       if (e.key === "Escape") {
         e.preventDefault();
         setOpen(false);
@@ -256,7 +258,7 @@ function ArticleJumpMenu({
   const label = active !== null ? `Article ${roman(active)}` : "Article I–XXXIX";
 
   return (
-    <div ref={wrapRef} className="hidden md:relative md:block">
+    <div ref={wrapRef} className="hidden md:block">
       <button
         ref={triggerRef}
         type="button"
