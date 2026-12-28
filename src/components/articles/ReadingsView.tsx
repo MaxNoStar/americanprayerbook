@@ -294,19 +294,16 @@ export function ReadingsView({
                 aria-pressed={active}
                 onClick={() => setCategory(tab.id)}
                 className={cn(
-                  "min-h-11 rounded-full px-3.5 py-2 font-ui text-xs sm:text-sm transition-colors duration-150 md:border md:backdrop-blur-xs",
+                  "min-h-11 rounded-full border px-3.5 py-2 font-ui text-xs sm:text-sm transition-colors duration-150 md:backdrop-blur-xs",
                   active
-                    ? "bg-ink text-paper md:border-rubric/45 md:bg-paper md:text-ink md:shadow-[var(--shadow-border)] md:font-medium"
-                    : "bg-paper-deep text-ink-soft hover:text-ink md:border-rule/40 md:bg-paper/65 md:text-ink-soft md:hover:bg-paper-deep/55 md:hover:text-ink",
+                    ? "border-rubric/45 bg-paper font-medium text-ink shadow-[var(--shadow-border)]"
+                    : "border-rule/45 bg-paper-deep/55 text-muted hover:text-ink md:border-rule/40 md:bg-paper/65 md:text-ink-soft md:hover:bg-paper-deep/55 md:hover:text-ink",
                 )}
               >
                 {tab.label}
                 {count !== null ? (
                   <span
-                    className={cn(
-                      "ml-1.5 tabular-nums",
-                      active ? "opacity-75 md:opacity-100 md:text-rubric" : "text-muted",
-                    )}
+                    className={cn("ml-1.5 tabular-nums", active ? "text-rubric" : "text-muted")}
                   >
                     {count.toLocaleString("en-US")}
                   </span>
@@ -327,14 +324,14 @@ export function ReadingsView({
             onChange={(e) => setQuery(e.target.value)}
             aria-label="Search readings"
             placeholder="Search by day, author, book, or title…"
-            className="min-h-11 w-full rounded-[var(--radius-md)] border border-rule bg-paper-deep/70 py-2 pl-10 pr-11 font-ui text-sm text-ink placeholder:text-muted transition-colors duration-150 md:rounded-full md:border-rule/45 md:bg-paper/75 md:backdrop-blur-xs md:hover:border-rule/70 [&::-webkit-search-cancel-button]:appearance-none"
+            className="min-h-11 w-full rounded-full border border-rule/45 bg-paper/75 py-2 pl-10 pr-11 font-ui text-sm text-ink placeholder:text-muted transition-colors duration-150 hover:border-rule/70 md:backdrop-blur-xs [&::-webkit-search-cancel-button]:appearance-none"
           />
           {query ? (
             <button
               type="button"
               onClick={() => setQuery("")}
               aria-label="Clear search"
-              className="absolute right-0 top-1/2 z-10 flex size-11 -translate-y-1/2 items-center justify-center rounded-[var(--radius-md)] md:rounded-full text-muted hover:text-ink"
+              className="absolute right-0 top-1/2 z-10 flex size-11 -translate-y-1/2 items-center justify-center rounded-full text-muted hover:text-ink"
             >
               <X aria-hidden="true" className="size-4" />
             </button>
@@ -354,7 +351,7 @@ export function ReadingsView({
               key={section.id}
               className={cn(
                 "mb-12",
-                index > 0 && "hairline-t md:mt-12 md:pt-10 print:mt-0 print:pt-0",
+                index > 0 && "hairline-t mt-10 pt-8 md:mt-12 md:pt-10 print:mt-0 print:pt-0",
               )}
             >
               <div className="mb-1 flex items-baseline justify-between gap-2">
@@ -403,7 +400,7 @@ export function ReadingsView({
                   <button
                     type="button"
                     onClick={() => setCategory("all")}
-                    className="min-h-11 rounded-[var(--radius-md)] bg-paper-deep px-4 font-ui text-sm text-ink transition-colors md:rounded-full md:border md:border-rule/45 md:bg-paper/75 md:hover:bg-paper-deep/60"
+                    className="min-h-11 rounded-full border border-rule/45 bg-paper/75 px-4 font-ui text-sm text-ink transition-colors hover:bg-paper-deep/60"
                   >
                     Show all categories ({counts.all.toLocaleString("en-US")})
                   </button>
@@ -412,7 +409,7 @@ export function ReadingsView({
                   <button
                     type="button"
                     onClick={() => setQuery("")}
-                    className="min-h-11 rounded-[var(--radius-md)] bg-paper-deep px-4 font-ui text-sm text-ink transition-colors md:rounded-full md:border md:border-rule/45 md:bg-paper/75 md:hover:bg-paper-deep/60"
+                    className="min-h-11 rounded-full border border-rule/45 bg-paper/75 px-4 font-ui text-sm text-ink transition-colors hover:bg-paper-deep/60"
                   >
                     Clear search
                   </button>
@@ -436,15 +433,15 @@ function ReadingList({
   onOpen: (id: string) => void;
 }) {
   return (
-    <ul className="space-y-1 md:space-y-0 md:divide-y md:divide-rule/30">
+    <ul className="divide-y divide-rule/35 md:divide-rule/30">
       {items.map(({ reading: r, label }) => {
         const tag = filter === "all" ? readingTraditionLabel(r.tradition) : null;
         return (
-          <li key={r.id} className="md:py-0.5">
+          <li key={r.id} className="py-0.5">
             <button
               type="button"
               onClick={() => onOpen(r.id)}
-              className="block w-full text-left min-h-11 px-3 py-2 rounded-[var(--radius-md)] hover:bg-paper-deep transition-colors duration-150 md:w-[calc(100%+1.5rem)] md:-mx-3 md:px-3 md:py-3 md:hover:bg-paper-deep/45"
+              className="-mx-3 block min-h-11 w-[calc(100%+1.5rem)] rounded-[var(--radius-md)] px-3 py-3 text-left transition-colors duration-150 hover:bg-paper-deep/45"
             >
               <span className="block font-ui text-xs tracking-[0.14em] uppercase text-rubric">{label}</span>
               <span className="font-display text-lg leading-snug">{r.title}</span>

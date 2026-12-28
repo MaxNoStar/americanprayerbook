@@ -52,11 +52,11 @@ export function DocumentReader<D extends ReadDocument>({
       <div className="flex items-center gap-2 mb-6 print:hidden">
         <Button
           variant="ghost"
-          className="min-h-11 px-2 transition-colors md:-ml-3 md:rounded-full md:px-3 md:hover:bg-paper-deep/55"
+          className="-ml-3 min-h-11 rounded-full px-3 transition-colors hover:bg-paper-deep/55"
           onClick={onBack}
           aria-label={back.name}
         >
-          <ChevronLeft aria-hidden="true" className="size-5 md:size-4" />
+          <ChevronLeft aria-hidden="true" className="size-4" />
           {back.label}
         </Button>
       </div>
@@ -80,12 +80,9 @@ export function DocumentReader<D extends ReadDocument>({
             >
               {doc.title}
             </h2>
-            {source ? <p className="rubric text-center mb-8 md:mb-6">{source(doc)}</p> : null}
+            {source ? <p className="rubric text-center mb-6">{source(doc)}</p> : null}
           </div>
-          <div
-            aria-hidden="true"
-            className="hidden md:block mx-auto mb-8 h-px w-10 bg-rule/55 print:hidden"
-          />
+          <div aria-hidden="true" className="mx-auto mb-8 h-px w-10 bg-rule/55 print:hidden" />
           {doc.parts.length > 1 ? <PartLinks doc={doc} partId={partId} /> : null}
           {doc.parts.map((part, index) => (
             <Part
@@ -113,7 +110,7 @@ function partNumber(doc: ReadDocument, part: DocumentPart): string {
 function PartLinks({ doc, partId }: { doc: ReadDocument; partId: string }) {
   return (
     <nav
-      className="folio-scroll sticky top-[var(--page-header-h,7.5rem)] z-20 -mx-5 px-5 py-2 mb-8 bg-paper/90 backdrop-blur-sm border-b border-rule/60 overflow-x-auto md:top-[calc(var(--page-header-h,6rem)+0.5rem)] md:mx-auto md:w-fit md:max-w-full md:rounded-full md:border md:border-rule/45 md:border-b md:bg-paper/82 md:px-2 md:py-1 md:backdrop-blur-md md:shadow-[var(--shadow-border)] print:hidden"
+      className="folio-scroll sticky top-[calc(var(--page-header-h,7.5rem)+0.5rem)] z-20 mx-auto mb-8 w-fit max-w-full overflow-x-auto rounded-full border border-rule/45 bg-paper/88 px-2 py-1 backdrop-blur-md shadow-[var(--shadow-border)] md:top-[calc(var(--page-header-h,6rem)+0.5rem)] md:bg-paper/82 print:hidden"
       aria-label="Parts"
     >
       <div className="flex gap-1 min-w-min">
@@ -121,7 +118,7 @@ function PartLinks({ doc, partId }: { doc: ReadDocument; partId: string }) {
           <a
             key={part.n}
             href={`#${partId}-${part.n}`}
-            className="min-h-11 min-w-11 shrink-0 rounded-[var(--radius-sm)] font-ui text-xs flex items-center justify-center text-ink-soft hover:bg-paper-deep transition-colors duration-150 md:rounded-full md:hover:bg-paper-deep/65 md:hover:text-ink"
+            className="flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full font-ui text-xs text-ink-soft transition-colors duration-150 hover:bg-paper-deep/65 hover:text-ink"
           >
             {partNumber(doc, part)}
           </a>
@@ -159,8 +156,8 @@ function Part({
     <section
       id={`${partId}-${part.n}`}
       className={cn(
-        "mb-12 scroll-mt-[calc(var(--page-header-h,7.5rem)+3.75rem)] md:scroll-mt-[calc(var(--page-header-h,6rem)+4.25rem)]!",
-        oneOfMany && index > 0 && "hairline-t md:pt-10 print:pt-0",
+        "mb-12 scroll-mt-[calc(var(--page-header-h,7.5rem)+4.25rem)]! md:scroll-mt-[calc(var(--page-header-h,6rem)+4.25rem)]!",
+        oneOfMany && index > 0 && "hairline-t pt-8 md:pt-10 print:pt-0",
       )}
     >
       {oneOfMany ? (
@@ -174,20 +171,12 @@ function Part({
             </h3>
           </div>
           <div className="mb-4 shrink-0 md:mb-0 print:hidden">
-            <RsvpLaunch
-              className="w-full md:w-auto"
-              disabled={!verses.length}
-              onClick={handleOpenRsvp}
-            />
+            <RsvpLaunch className="w-auto" disabled={!verses.length} onClick={handleOpenRsvp} />
           </div>
         </div>
       ) : (
-        <div className="mb-4 md:mb-6 md:flex md:justify-center print:hidden">
-          <RsvpLaunch
-            className="w-full md:w-auto"
-            disabled={!verses.length}
-            onClick={handleOpenRsvp}
-          />
+        <div className="mb-6 flex justify-center print:hidden">
+          <RsvpLaunch className="w-auto" disabled={!verses.length} onClick={handleOpenRsvp} />
         </div>
       )}
       {part.paragraphs.map((p, i) => (

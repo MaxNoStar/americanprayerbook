@@ -56,13 +56,13 @@ export function ConfessionsView({
       ) : catalog.state === "failed" ? (
         <Notice failed>The confessions could not be loaded. They may not be saved for offline use yet.</Notice>
       ) : (
-        <ul className="space-y-1 md:space-y-0 md:divide-y md:divide-rule/30">
+        <ul className="divide-y divide-rule/35 md:divide-rule/30">
           {catalog.value.map((c) => (
-            <li key={c.id} className="md:py-0.5">
+            <li key={c.id} className="py-0.5">
               <button
                 type="button"
                 onClick={() => onOpen(c.id)}
-                className="block w-full text-left min-h-11 px-3 py-2 rounded-[var(--radius-md)] hover:bg-paper-deep transition-colors md:w-[calc(100%+1.5rem)] md:-mx-3 md:px-3 md:py-3 md:hover:bg-paper-deep/45"
+                className="-mx-3 block min-h-11 w-[calc(100%+1.5rem)] rounded-[var(--radius-md)] px-3 py-3 text-left transition-colors hover:bg-paper-deep/45"
               >
                 <span className="block font-ui text-xs tracking-[0.14em] uppercase text-rubric">
                   {c.kicker}

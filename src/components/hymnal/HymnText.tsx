@@ -21,14 +21,11 @@ export function HymnText({
           {hymn.n}. {hymn.title}
         </h3>
         {hymn.tune || hymn.author ? (
-          <p className="mb-4 mt-1 text-center text-sm text-muted md:mb-0 print:mb-4">
+          <p className="mt-1 text-center text-sm text-muted print:mb-4">
             {[hymn.tune, hymn.author].filter(Boolean).join(" · ")}
           </p>
         ) : null}
-        <div
-          className="mx-auto mb-6 mt-3 hidden h-px w-10 bg-rule/50 md:block print:hidden"
-          aria-hidden="true"
-        />
+        <div className="mx-auto mb-6 mt-3 h-px w-10 bg-rule/50 print:hidden" aria-hidden="true" />
       </div>
       <div className="mx-auto max-w-md">
         {hymn.verses.map((verse, i) => (

@@ -40,28 +40,28 @@ export function GuideView({ onBegin }: { onBegin: () => void }) {
 
         <nav
           aria-label="Guide sections"
-          className="hidden md:mt-6 md:flex md:flex-wrap md:gap-1.5 print:hidden"
+          className="mt-6 flex flex-wrap gap-2 md:gap-1.5 print:hidden"
         >
           {GUIDE_SECTIONS.map((section, i) => (
             <a
               key={section.title}
               href={`#guide-${i}`}
-              className="rounded-full border border-rule/45 bg-paper/70 px-3 py-1.5 font-ui text-xs text-ink-soft backdrop-blur-xs transition-colors hover:bg-paper-deep/55 hover:text-ink"
+              className="inline-flex min-h-11 items-center rounded-full border border-rule/45 bg-paper/75 px-3.5 py-2 font-ui text-xs text-ink-soft transition-colors hover:bg-paper-deep/55 hover:text-ink md:min-h-0 md:bg-paper/70 md:px-3 md:py-1.5 md:backdrop-blur-xs"
             >
               {section.title}
             </a>
           ))}
         </nav>
 
-        <div className="mt-8 hidden h-px w-10 bg-rule/55 md:block print:hidden" aria-hidden="true" />
+        <div className="mt-8 h-px w-10 bg-rule/55 print:hidden" aria-hidden="true" />
 
         {GUIDE_SECTIONS.map((section, i) => (
           <section
             key={section.title}
             id={`guide-${i}`}
             className={cn(
-              "mt-10 scroll-mt-6",
-              i === 0 ? "md:mt-8 print:mt-10" : "hairline-t md:mt-10 md:pt-8 print:pt-0",
+              "scroll-mt-6",
+              i === 0 ? "mt-8 print:mt-10" : "hairline-t mt-10 pt-8 print:pt-0",
             )}
           >
             <h2 className="mb-3 font-display text-2xl text-ink text-balance print-keep-next">
@@ -75,11 +75,11 @@ export function GuideView({ onBegin }: { onBegin: () => void }) {
           </section>
         ))}
 
-        <div className="hairline-t mt-12 border-t border-rule/80 pt-8 text-center md:mt-12 md:border-t-0 md:pt-10 print:hidden">
+        <div className="hairline-t mt-12 pt-8 text-center md:pt-10 print:hidden">
           <p className="rubric mb-4">When you are ready, begin the office for this day.</p>
           <Button
             variant="primary"
-            className="min-h-12 px-6 font-ui md:rounded-full md:px-7"
+            className="min-h-12 rounded-full px-6 font-ui md:px-7"
             onClick={onBegin}
           >
             <Sunrise className="size-4" />

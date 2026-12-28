@@ -79,7 +79,7 @@ export function HymnalView({
       />
       <main
         className={cn(
-          "office-prose mx-auto max-w-3xl px-4 pb-28 pt-4 md:max-w-[44rem] md:px-8 md:pt-8 print:pb-0 print:pt-0",
+          "office-prose mx-auto max-w-3xl px-5 pb-28 pt-4 md:max-w-[44rem] md:px-8 md:pt-8 print:pb-0 print:pt-0",
           fs,
         )}
       >
@@ -88,7 +88,7 @@ export function HymnalView({
             <button
               type="button"
               onClick={() => onOpen(null)}
-              className="inline-flex min-h-11 items-center gap-1.5 font-ui text-sm text-rubric transition-colors md:-ml-3 md:rounded-full md:px-3 md:hover:bg-paper-deep/55 print:hidden"
+              className="-ml-3 inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 font-ui text-sm text-rubric transition-colors hover:bg-paper-deep/55 print:hidden"
             >
               <ChevronLeft className="size-4" aria-hidden="true" />
               Back to the list
@@ -98,7 +98,7 @@ export function HymnalView({
         ) : (
           <>
             {morning && evening ? (
-              <div className="mb-6 grid gap-2 md:grid-cols-2 md:gap-0 md:overflow-hidden md:rounded-[var(--radius-lg)] md:border md:border-rule/45 md:bg-paper/60">
+              <div className="mb-6 grid overflow-hidden rounded-[var(--radius-lg)] border border-rule/45 bg-paper/65 divide-y divide-rule/35 md:grid-cols-2 md:divide-y-0 md:bg-paper/60">
                 <Appointed
                   office="mp"
                   label="Morning Prayer"
@@ -133,14 +133,14 @@ export function HymnalView({
                   onChange={(e) => setQuery(e.target.value)}
                   aria-label="Search the hymnal"
                   placeholder="Search the first line, or a name"
-                  className="min-h-11 w-full rounded-[var(--radius-md)] border border-rule bg-paper-deep py-2 pl-10 pr-11 font-ui text-sm text-ink placeholder:text-muted transition-colors [&::-webkit-search-cancel-button]:appearance-none md:rounded-full md:border-rule/45 md:bg-paper/75 md:hover:border-rule/75 md:focus:border-rule"
+                  className="min-h-11 w-full rounded-full border border-rule/45 bg-paper/75 py-2 pl-10 pr-11 font-ui text-sm text-ink placeholder:text-muted transition-colors hover:border-rule/75 focus:border-rule [&::-webkit-search-cancel-button]:appearance-none"
                 />
                 {query ? (
                   <button
                     type="button"
                     onClick={() => setQuery("")}
                     aria-label="Clear search"
-                    className="absolute right-0 top-1/2 z-10 flex size-11 -translate-y-1/2 items-center justify-center rounded-[var(--radius-md)] text-muted transition-colors hover:text-ink md:rounded-full"
+                    className="absolute right-0 top-1/2 z-10 flex size-11 -translate-y-1/2 items-center justify-center rounded-full text-muted transition-colors hover:text-ink"
                   >
                     <X className="size-4" />
                   </button>
@@ -148,13 +148,13 @@ export function HymnalView({
               </div>
               {q ? null : <HymnalSectionMenu section={section} onSelect={setSection} />}
             </div>
-            <ul className="divide-y divide-rule/70 md:divide-rule/30">
+            <ul className="divide-y divide-rule/35 md:divide-rule/30">
               {listed.map((h) => (
                 <li key={h.n}>
                   <button
                     type="button"
                     onClick={() => onOpen(h.n)}
-                    className="flex min-h-11 w-full items-baseline gap-3 py-3 text-left transition-colors md:-mx-3 md:w-[calc(100%+1.5rem)] md:rounded-[var(--radius-md)] md:px-3 md:hover:bg-paper-deep/45"
+                    className="-mx-3 flex min-h-11 w-[calc(100%+1.5rem)] items-baseline gap-3 rounded-[var(--radius-md)] px-3 py-3 text-left transition-colors hover:bg-paper-deep/45"
                   >
                     <span className="w-10 shrink-0 font-ui text-xs tabular-nums text-rubric">
                       {h.n}
@@ -201,15 +201,15 @@ function Appointed({
       type="button"
       onClick={() => onOpen(n)}
       className={cn(
-        "rounded-[var(--radius-md)] border border-rule bg-paper-deep/70 px-3 py-2 text-left transition-colors md:flex md:flex-col md:justify-start md:rounded-none md:border-0 md:bg-transparent md:px-5 md:py-4 md:hover:bg-paper-deep/45 md:focus-visible:-outline-offset-2",
+        "flex min-h-11 w-full flex-col justify-start rounded-none bg-transparent px-4 py-3 text-left transition-colors hover:bg-paper-deep/45 focus-visible:-outline-offset-2 md:px-5 md:py-4",
         className,
       )}
     >
-      <span className="block font-ui text-[0.65rem] uppercase tracking-[0.14em] text-rubric md:flex md:items-center md:gap-1.5">
-        <Icon className="hidden size-3.5 shrink-0 opacity-80 md:inline" aria-hidden="true" />
+      <span className="flex items-center gap-1.5 font-ui text-[0.65rem] uppercase tracking-[0.14em] text-rubric">
+        <Icon className="size-3.5 shrink-0 opacity-80" aria-hidden="true" />
         <span>{label}</span>
       </span>
-      <span className="font-display text-lg leading-tight md:mt-1 md:block">
+      <span className="mt-1 block font-display text-lg leading-tight">
         <span className="tabular-nums">{n}.</span> {title}
       </span>
     </button>
@@ -321,8 +321,8 @@ function HymnalSectionMenu({
         aria-controls="hymnal-section-menu"
         aria-label={`Hymnal section, currently ${section}`}
         className={cn(
-          "flex min-h-11 w-full items-center justify-between gap-2 rounded-[var(--radius-md)] border border-rule bg-paper px-3 py-2 font-ui text-sm text-left text-ink transition-colors duration-150 hover:bg-paper-deep/55 md:border-rule/45 md:bg-paper/75 md:hover:border-rule/75 md:hover:bg-paper-deep/55",
-          open && "border-rule/75 bg-paper-deep/55 md:border-rule/75 md:bg-paper-deep/55",
+          "flex min-h-11 w-full items-center justify-between gap-2 rounded-[var(--radius-md)] border border-rule/45 bg-paper/75 px-3 py-2 font-ui text-sm text-left text-ink transition-colors duration-150 hover:border-rule/75 hover:bg-paper-deep/55",
+          open && "border-rule/75 bg-paper-deep/55",
         )}
       >
         <span className="truncate">{section}</span>

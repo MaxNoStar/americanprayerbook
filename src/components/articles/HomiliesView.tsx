@@ -61,19 +61,21 @@ export function HomiliesView({
               key={book.book}
               className={cn(
                 "mb-12",
-                index > 0 && "hairline-t md:mt-12 md:pt-10 print:mt-0 print:pt-0",
+                index > 0 && "hairline-t mt-10 pt-8 md:mt-12 md:pt-10 print:mt-0 print:pt-0",
               )}
             >
-              <p className="font-ui text-xs tracking-[0.14em] uppercase text-rubric mb-1">{book.kicker}</p>
+              <p className="font-ui text-xs tracking-[0.14em] uppercase text-rubric mb-1">
+                {book.kicker}
+              </p>
               <h2 className="font-display text-2xl text-balance mb-2">{book.title}</h2>
               <p className="rubric mb-5">{book.blurb}</p>
-              <ul className="space-y-1 md:space-y-0 md:divide-y md:divide-rule/30">
+              <ul className="divide-y divide-rule/35 md:divide-rule/30">
                 {items.map((h) => (
-                  <li key={h.id} className="md:py-0.5">
+                  <li key={h.id} className="py-0.5">
                     <button
                       type="button"
                       onClick={() => onOpen(h.id)}
-                      className="block w-full text-left min-h-11 px-3 py-2 rounded-[var(--radius-md)] hover:bg-paper-deep transition-colors md:flex md:w-[calc(100%+1.5rem)] md:-mx-3 md:items-baseline md:justify-between md:gap-4 md:px-3 md:py-3 md:hover:bg-paper-deep/45"
+                      className="-mx-3 block min-h-11 w-[calc(100%+1.5rem)] rounded-[var(--radius-md)] px-3 py-3 text-left transition-colors hover:bg-paper-deep/45 md:flex md:items-baseline md:justify-between md:gap-4"
                     >
                       <span className="md:flex md:min-w-0 md:items-baseline md:gap-2">
                         <span className="font-ui text-xs tracking-[0.14em] uppercase text-rubric mr-2 md:mr-0 md:w-12 md:shrink-0 md:tabular-nums">
