@@ -1,16 +1,26 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ChevronDown, ChevronLeft, ChevronRight, RotateCcw, ZoomIn, ZoomOut } from "lucide-react";
+import {
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  Printer,
+  RotateCcw,
+  ZoomIn,
+  ZoomOut,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageHeader, RollupButton } from "@/components/ui/page-header";
 import { Segmented, type SegmentedOption } from "@/components/ui/segmented";
 import { SettingsButton } from "@/components/settings/SettingsButton";
 import { RosaryMobileOverlay, type LoopRect } from "./RosaryMobileOverlay";
 import { MysteryCard, PrayerCard, RosaryPrayerModal } from "./RosaryPrayerModal";
+import { RosaryPrintSheet } from "./RosaryPrintSheet";
 import {
   activeLandmarkId,
   anglicanSteps,
   decadeLandmarks,
   fiveDecadeSteps,
+  MYSTERY_SETS,
   trentSteps,
   type RosaryLandmark,
   type RosaryStep,
@@ -20,6 +30,7 @@ import { loadSavedRosaryStep, saveRosaryStep } from "@/lib/office/rosary-progres
 import { useOfficeStore } from "@/lib/office/settings";
 import { useFontSizeClass } from "@/lib/office/use-font-size";
 import type { RosaryKind, RosarySet } from "@/lib/office/types";
+import { triggerPagePrint } from "@/lib/print";
 import { overlayOpen } from "@/lib/ui-store";
 import { useHeaderRollup } from "@/lib/use-header-rollup";
 import { cn } from "@/lib/utils";
@@ -227,6 +238,7 @@ export function RosaryView({
               : "The Pre-Trent Rosary"
         }
         sticky={false}
+        hideInPrint
         rolledUp={rolledUp}
         controlsId="rosary-controls"
         actions={
@@ -269,11 +281,25 @@ export function RosaryView({
               />
             </>
           ) : null}
+          <Button
+            variant="outline"
+            className="mt-2 min-h-11 w-full font-ui text-sm"
+            onClick={() =>
+              void triggerPagePrint(
+                kind === "anglican"
+                  ? "The Anglican Rosary"
+                  : `${kind === "trent" ? "The Rosary of Trent" : "The Pre-Trent Rosary"} — ${MYSTERY_SETS[set].name}`,
+              )
+            }
+          >
+            <Printer className="size-4" />
+            Print prayer sheet
+          </Button>
         </div>
       </PageHeader>
 
       {show3d ? (
-        <main className="flex-1 min-h-0 flex flex-col md:flex-row overflow-hidden">
+        <main className="flex-1 min-h-0 flex flex-col md:flex-row overflow-hidden print:hidden">
           <div className="relative h-full w-full flex-1 min-h-0 md:flex-none md:h-full md:w-[54%] md:shrink-0 md:border-r md:border-rule/50">
             <Suspense fallback={<div className="h-full w-full" aria-hidden />}>
               <RosaryCanvas
@@ -330,7 +356,12 @@ export function RosaryView({
           </div>
         </main>
       ) : (
-        <main className={cn("flex-1 min-h-0 overflow-y-auto office-prose mx-auto w-full max-w-2xl px-5 py-6", fs)}>
+        <main
+          className={cn(
+            "flex-1 min-h-0 overflow-y-auto office-prose mx-auto w-full max-w-2xl px-5 py-6 print:hidden",
+            fs,
+          )}
+        >
           <IntroNote atStart={atStart} kind={kind} className="mb-8" />
           <MysteryCard current={current} />
 
@@ -344,23 +375,33 @@ export function RosaryView({
         </main>
       )}
 
+      <RosaryPrintSheet
+        kind={kind}
+        set={set}
+        steps={steps}
+        showRubrics={showRubrics}
+        fontClass={fs}
+      />
+
       {show3d ? (
-        <RosaryPrayerModal
-          open={modalOpen}
-          onClose={() => setModalOpen(false)}
-          current={current}
-          step={step}
-          totalSteps={steps.length}
-          fs={fs}
-          showRubrics={showRubrics}
-          spotProgress={spotProgress}
-          onPrev={handlePrevStep}
-          onNext={handleAdvanceStep}
-          onRestart={handleRestart}
-        />
+        <div className="print:hidden">
+          <RosaryPrayerModal
+            open={modalOpen}
+            onClose={() => setModalOpen(false)}
+            current={current}
+            step={step}
+            totalSteps={steps.length}
+            fs={fs}
+            showRubrics={showRubrics}
+            spotProgress={spotProgress}
+            onPrev={handlePrevStep}
+            onNext={handleAdvanceStep}
+            onRestart={handleRestart}
+          />
+        </div>
       ) : null}
 
-      <div className="rosary-dock">
+      <div className="rosary-dock print:hidden">
         <div className="mx-auto max-w-2xl px-4 h-full flex items-center gap-2">
           <Button
             variant="ghost"

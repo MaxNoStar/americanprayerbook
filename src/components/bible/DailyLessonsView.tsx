@@ -36,10 +36,12 @@ function LessonCard({
   const verses = lesson.state === "ready" ? lesson.value : [];
   return (
     <section className="my-6">
-      <h3 className="font-display text-center text-lg tracking-wide mb-1">{heading}</h3>
-      <p className="text-center text-sm text-muted font-ui mb-3">{reference || "—"}</p>
+      <div className="print-keep-next">
+        <h3 className="font-display text-center text-lg tracking-wide mb-1">{heading}</h3>
+        <p className="text-center text-sm text-muted font-ui mb-3">{reference || "—"}</p>
+      </div>
       {verses.length ? (
-        <div className="flex justify-center mb-4">
+        <div className="flex justify-center mb-4 print:hidden">
           <RsvpLaunch onClick={() => onRsvp(verses)} />
         </div>
       ) : null}
@@ -122,20 +124,27 @@ export function DailyLessonsView({ date }: { date: Date }) {
   const fs = useFontSizeClass();
 
   return (
-    <main className={cn("office-prose mx-auto max-w-2xl px-5 py-8 pb-32", fs)}>
-      <p className="text-center font-ui text-xs tracking-widest uppercase text-rubric mb-2">
-        Appointed this day
-      </p>
-      <h2 className="font-display text-center text-2xl tracking-tight mb-2">Daily lessons</h2>
-      <p className="text-center font-ui text-xs text-muted mb-8">
-        {LECTIONARY_LABEL[store.lectionary]} · {TRANSLATION_LABEL[store.translation]}
-      </p>
+    <main className={cn("office-prose mx-auto max-w-2xl px-5 py-8 pb-32 print:py-0 print:pb-0", fs)}>
+      <div className="print-keep-next">
+        <p className="text-center font-ui text-xs tracking-widest uppercase text-rubric mb-2">
+          Appointed this day
+        </p>
+        <h2 className="font-display text-center text-2xl tracking-tight mb-2">Daily lessons</h2>
+        <p className="hidden print:block text-center font-display text-base text-ink mb-1">
+          {longDate(date)} · {mp.calendar.sundayName}
+        </p>
+        <p className="text-center font-ui text-xs text-muted mb-8 print:mb-6">
+          {LECTIONARY_LABEL[store.lectionary]} · {TRANSLATION_LABEL[store.translation]}
+        </p>
+      </div>
 
       <section className="mb-10">
-        <p className="flex items-center justify-center gap-2 font-ui text-xs tracking-widest uppercase text-rubric mb-4">
-          <Sunrise className="size-4" />
-          Morning Prayer
-        </p>
+        <div className="print-keep-next">
+          <p className="flex items-center justify-center gap-2 font-ui text-xs tracking-widest uppercase text-rubric mb-4">
+            <Sunrise className="size-4" />
+            Morning Prayer
+          </p>
+        </div>
         <LessonCard
           heading="The First Lesson"
           reference={mp.first}
@@ -155,10 +164,12 @@ export function DailyLessonsView({ date }: { date: Date }) {
       </section>
 
       <section>
-        <p className="flex items-center justify-center gap-2 font-ui text-xs tracking-widest uppercase text-rubric mb-4">
-          <Sunset className="size-4" />
-          Evening Prayer
-        </p>
+        <div className="print-keep-next">
+          <p className="flex items-center justify-center gap-2 font-ui text-xs tracking-widest uppercase text-rubric mb-4">
+            <Sunset className="size-4" />
+            Evening Prayer
+          </p>
+        </div>
         <LessonCard
           heading="The First Lesson"
           reference={ep.first}

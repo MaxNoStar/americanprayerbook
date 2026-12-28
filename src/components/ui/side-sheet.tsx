@@ -30,7 +30,7 @@ export function SideSheet({
       }}
     >
       <Dialog.Portal>
-        <Dialog.Overlay className="sheet-backdrop fixed inset-0 z-50 bg-ink/30" />
+        <Dialog.Overlay className="sheet-backdrop fixed inset-0 z-50 bg-ink/30 print:hidden" />
         <Dialog.Content
           aria-describedby={undefined}
           onOpenAutoFocus={(e) => {
@@ -38,7 +38,7 @@ export function SideSheet({
             onOpenAutoFocus?.(e);
           }}
           onCloseAutoFocus={restore}
-          className="sheet fixed top-0 right-0 z-50 flex h-full w-full max-w-md flex-col bg-paper text-ink shadow-[var(--shadow-border)]"
+          className="sheet fixed top-0 right-0 z-50 flex h-full w-full max-w-md flex-col bg-paper text-ink shadow-[var(--shadow-border)] print:hidden"
         >
           {children}
         </Dialog.Content>

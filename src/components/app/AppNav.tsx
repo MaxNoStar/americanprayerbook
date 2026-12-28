@@ -26,7 +26,8 @@ export function AppNav() {
     <nav
       aria-label="Sections"
       className="app-tabbar fixed inset-x-0 bottom-0 z-40 border-t border-rule/80 bg-paper
-                 md:inset-y-0 md:left-0 md:right-auto md:w-56 md:border-r md:border-t-0"
+                 md:inset-y-0 md:left-0 md:right-auto md:w-56 md:border-r md:border-t-0
+                 print:hidden"
     >
       <div className="mx-auto grid max-w-3xl grid-cols-6 md:mx-0 md:max-w-none md:grid-cols-1 md:gap-1 md:p-3 md:pt-6">
         <p className="hidden md:mb-4 md:block md:px-3">

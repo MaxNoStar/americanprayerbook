@@ -17,7 +17,7 @@ export function RsvpLaunch({
   return (
     <Button
       variant="outline"
-      className={cn("min-h-11", className)}
+      className={cn("min-h-11 print:hidden", className)}
       disabled={disabled}
       onClick={onClick}
       aria-label={label}

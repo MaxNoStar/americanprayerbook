@@ -38,7 +38,7 @@ export function HomiliesView({
   }
 
   return (
-    <main className={cn("office-prose mx-auto max-w-2xl px-5 py-10 pb-32", fontClass)}>
+    <main className={cn("office-prose mx-auto max-w-2xl px-5 py-10 pb-32 print:py-0 print:pb-0", fontClass)}>
       <p className="text-center font-ui text-xs tracking-widest uppercase text-rubric mb-3">
         Certain Sermons appointed to be read
       </p>

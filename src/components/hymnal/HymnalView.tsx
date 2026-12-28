@@ -1,11 +1,13 @@
 import { useMemo, useState } from "react";
 import { PageHeader } from "@/components/ui/page-header";
+import { PrintButton } from "@/components/ui/print-button";
 import { hymnFor, HYMNAL_SECTIONS, HYMNS } from "@/data/hymnal";
 import { devotionalOn } from "@/data/sanctorale";
 import { liturgicalDay } from "@/lib/office/calendar";
 import { useOfficeStore } from "@/lib/office/settings";
 import { useFontSizeClass } from "@/lib/office/use-font-size";
 import { useSetting } from "@/lib/office/use-setting";
+import { triggerPagePrint } from "@/lib/print";
 import { HymnText } from "./HymnText";
 
 export function HymnalView({
@@ -46,19 +48,27 @@ export function HymnalView({
   const fs = useFontSizeClass();
 
   return (
-    <div className="min-h-dvh">
+    <div className="min-h-dvh print:min-h-0">
       <PageHeader
         kicker="Protestant Episcopal Church"
         title="The Hymnal, 1916"
         titleClassName="text-2xl leading-tight"
+        actions={
+          opened ? (
+            <PrintButton
+              label={`Print Hymn ${opened.n}`}
+              onClick={() => void triggerPagePrint(`Hymn ${opened.n} — ${opened.title}`)}
+            />
+          ) : undefined
+        }
       />
-      <main className={`office-prose mx-auto max-w-3xl px-4 pb-28 pt-4 ${fs}`}>
+      <main className={`office-prose mx-auto max-w-3xl px-4 pb-28 pt-4 print:pb-0 print:pt-0 ${fs}`}>
         {opened ? (
           <>
             <button
               type="button"
               onClick={() => onOpen(null)}
-              className="font-ui text-sm text-rubric"
+              className="font-ui text-sm text-rubric print:hidden"
             >
               Back to the list
             </button>
@@ -83,14 +93,14 @@ export function HymnalView({
               onChange={(e) => setQuery(e.target.value)}
               aria-label="Search the hymnal"
               placeholder="Search the first line, or a name"
-              className="mb-3 w-full rounded-[var(--radius-md)] border border-rule bg-paper-deep px-3 py-2 font-ui text-sm"
+              className="mb-3 w-full rounded-[var(--radius-md)] border border-rule bg-paper-deep px-3 py-2 font-ui text-sm print:hidden"
             />
             {q ? null : (
               <select
                 value={section}
                 onChange={(e) => setSection(e.target.value)}
                 aria-label="Hymnal section"
-                className="mb-3 w-full rounded-[var(--radius-md)] border border-rule bg-paper px-3 py-2 font-ui text-sm"
+                className="mb-3 w-full rounded-[var(--radius-md)] border border-rule bg-paper px-3 py-2 font-ui text-sm print:hidden"
               >
                 {HYMNAL_SECTIONS.map((name) => (
                   <option key={name} value={name}>

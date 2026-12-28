@@ -11,6 +11,7 @@ export function PageHeader({
   titleClassName,
   actions,
   sticky = true,
+  hideInPrint = false,
   rolledUp = false,
   controlsId,
   children,
@@ -22,6 +23,8 @@ export function PageHeader({
   actions?: ReactNode;
   /** False where the page below it scrolls by itself, or where the header may scroll away. */
   sticky?: boolean;
+  /** True where the page body renders its own print masthead. */
+  hideInPrint?: boolean;
   /** When `controlsId` is given, rolls up `children` beneath the title row. */
   rolledUp?: boolean;
   /** Identifies the collapsible option rows for `RollupButton`. */
@@ -36,18 +39,19 @@ export function PageHeader({
     <header
       ref={headerRef}
       className={cn(
-        "z-30 border-b border-rule/80",
+        "z-30 border-b border-rule/80 print:static print:mb-6 print:border-rule/60 print:bg-transparent print:backdrop-blur-none",
         sticky ? "sticky top-0 bg-paper/90 backdrop-blur-sm" : "shrink-0 bg-paper",
+        hideInPrint && "print:hidden",
       )}
     >
-      <div className="mx-auto max-w-3xl px-4 py-3 flex items-center gap-2">
+      <div className="mx-auto max-w-3xl px-4 py-3 flex items-center gap-2 print:max-w-none print:px-0 print:pt-0">
         <div className="flex-1 min-w-0">
           <p className="font-ui text-xs tracking-widest uppercase text-rubric">{kicker}</p>
           <h1 className={cn("font-display text-xl text-ink leading-tight", titleClassName)}>
             {title}
           </h1>
         </div>
-        {actions}
+        {actions ? <div className="shrink-0 print:hidden">{actions}</div> : null}
       </div>
       {children ? (
         controlsId ? (
@@ -55,7 +59,7 @@ export function PageHeader({
             {children}
           </CollapsibleControls>
         ) : (
-          children
+          <div className="print:hidden">{children}</div>
         )
       ) : null}
     </header>
@@ -79,7 +83,7 @@ export function RollupButton({
     <Button
       variant="ghost"
       size="icon"
-      className={className}
+      className={cn("print:hidden", className)}
       onClick={onToggle}
       aria-expanded={!rolledUp}
       aria-controls={controlsId}
@@ -132,7 +136,7 @@ export function CollapsibleControls({
         }
       }}
       className={cn(
-        "grid grid-cols-1 transition-[grid-template-rows,opacity] duration-200 ease-out",
+        "grid grid-cols-1 transition-[grid-template-rows,opacity] duration-200 ease-out print:hidden",
         rolledUp
           ? "grid-rows-[0fr] opacity-0 pointer-events-none"
           : "grid-rows-[1fr] opacity-100",

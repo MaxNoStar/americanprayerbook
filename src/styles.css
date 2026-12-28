@@ -556,3 +556,248 @@
 .rsvp-icon-btn:disabled {
   opacity: 0.35;
 }
+
+.office-print-document {
+  display: none;
+}
+
+@page {
+  margin: 0.72in 0.78in;
+}
+
+@page bcp-compact {
+  margin: 0.52in 0.52in;
+}
+
+@media print {
+  :root,
+  :root:not([data-theme="light"]),
+  :root[data-theme="dark"],
+  :root[data-theme="light"] {
+    --color-paper: #ffffff;
+    --color-paper-deep: #f5f5f5;
+    --color-surface: #ffffff;
+    --color-ink: #111111;
+    --color-ink-soft: #262626;
+    --color-rubric: #8b1e2d;
+    --color-muted: #525252;
+    --color-rule: #b8b8b8;
+    --color-accent: #8b1e2d;
+    --color-accent-fg: #ffffff;
+    --shadow-border: none;
+  }
+
+  :root[data-print-ink="bw"] {
+    --color-rubric: #111111;
+    --color-ink-soft: #1f1f1f;
+    --color-muted: #404040;
+    --color-accent: #111111;
+  }
+
+  :root .paper-bg,
+  :root:not([data-theme="light"]) .paper-bg,
+  :root[data-theme="dark"] .paper-bg,
+  :root[data-theme="light"] .paper-bg {
+    background-color: #ffffff !important;
+    background-image: none !important;
+  }
+
+  .rubric,
+  .kicker,
+  .verse-num,
+  .text-rubric {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: var(--color-ink) !important;
+    overflow: visible !important;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+
+  .app-tabbar,
+  .rsvp-overlay,
+  .rosary-dock,
+  .sheet,
+  .sheet-backdrop,
+  .prayer-modal,
+  [data-radix-portal],
+  [role="dialog"] {
+    display: none !important;
+  }
+
+  .rosary-page {
+    height: auto !important;
+    display: block !important;
+    padding-bottom: 0 !important;
+  }
+
+  .office-prose {
+    font-size: 11pt;
+    line-height: 1.5;
+    text-wrap: auto;
+    max-width: none !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  .office-prose.fs-sm {
+    font-size: 10pt;
+  }
+
+  .office-prose.fs-lg {
+    font-size: 12pt;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  p {
+    text-wrap: auto;
+  }
+
+  .drop::first-letter {
+    float: none !important;
+    font-size: 1.45em;
+    line-height: 1;
+    padding: 0;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  .verse-num {
+    line-height: 0;
+  }
+
+  section[id],
+  .office-prose section[id] {
+    scroll-margin-top: 0;
+  }
+
+  .print-keep-next {
+    break-after: avoid;
+    page-break-after: avoid;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-keep-prev {
+    break-before: avoid;
+    page-break-before: avoid;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-atomic {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+  }
+
+  .print-prose-flow {
+    orphans: 3;
+    widows: 3;
+    break-inside: auto;
+  }
+
+  .print-verse-flow {
+    orphans: 2;
+    widows: 2;
+  }
+
+  .print-page-break {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  :root[data-print-job="active"] .office-screen-shell {
+    display: none !important;
+  }
+
+  :root[data-print-job="active"] .office-print-document {
+    display: block !important;
+  }
+
+  .office-print-entry {
+    display: block;
+  }
+
+  .office-print-masthead {
+    break-after: avoid;
+    page-break-after: avoid;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  :root[data-print-layout="compact"] .office-print-document {
+    page: bcp-compact;
+  }
+
+  :root[data-print-layout="compact"] .office-print-document .office-prose,
+  :root[data-print-layout="compact"] .office-print-document.office-prose {
+    font-size: 9.75pt;
+    line-height: 1.38;
+  }
+
+  :root[data-print-layout="compact"] .office-print-body .my-8 {
+    margin-block: 0.9rem;
+  }
+
+  :root[data-print-layout="compact"] .office-print-body .my-6 {
+    margin-block: 0.65rem;
+  }
+
+  :root[data-print-layout="compact"] .office-print-body .my-4 {
+    margin-block: 0.45rem;
+  }
+
+  :root[data-print-layout="compact"] .office-print-body .mt-10 {
+    margin-top: 1rem;
+  }
+
+  :root[data-print-layout="two-column"] .office-print-document {
+    page: bcp-compact;
+  }
+
+  :root[data-print-layout="two-column"] .office-print-document .office-prose,
+  :root[data-print-layout="two-column"] .office-print-document.office-prose {
+    font-size: 9.25pt;
+    line-height: 1.36;
+  }
+
+  :root[data-print-layout="two-column"] .office-print-body {
+    column-count: 2;
+    column-gap: 0.32in;
+    column-rule: 0.5pt solid #d4d4d4;
+  }
+
+  :root[data-print-layout="two-column"] .office-print-masthead {
+    column-span: all;
+  }
+
+  :root[data-print-layout="two-column"] .office-print-body .my-8 {
+    margin-block: 0.75rem;
+  }
+
+  :root[data-print-layout="two-column"] .office-print-body .my-6 {
+    margin-block: 0.55rem;
+  }
+
+  :root[data-print-layout="two-column"] .office-print-body .my-4 {
+    margin-block: 0.38rem;
+  }
+
+  :root[data-print-layout="two-column"] .office-print-body .mt-10 {
+    margin-top: 0.85rem;
+  }
+
+  :root[data-print-layout="two-column"] .office-print-body .mb-6 {
+    margin-bottom: 0.55rem;
+  }
+}

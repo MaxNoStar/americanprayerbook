@@ -123,6 +123,7 @@ once saved the whole library works offline.
 | **The Rosary** | Three forms (Anglican, Pre-Trent and Trent) with the Joyful, Sorrowful, Glorious and Luminous mysteries, prayed with interactive three-dimensional beads or the classic flat layout. |
 | **The library** | The Thirty-nine Articles, the 33 Homilies, six confessions of the Reformation, and 1,376 Readings for the office. |
 | **The reader** | Any passage shown one word at a time, in parchment, night or lamplight colors. |
+| **Printing** | Any page prints cleanly on white paper or saves as a PDF; on the Office page, print one office, a full day, or a multi-day range in standard, compact, or two-column Prayer Book layout. |
 | **Offline** | Every text may be saved on the device and prayed with no connection at all. |
 | **Private** | No account, no analytics and no cookie. The settings and prayer lists stay in the browser. |
 
@@ -269,6 +270,17 @@ lists untouched. Everything stays in your browser alone.
 
 Wiki: [Settings](https://github.com/MaxNoStar/americanprayerbook/wiki/Settings)
 
+### Printing and PDF
+
+Every page prints cleanly on white paper without navigation menus, dark
+backgrounds, or split headings, and can be saved as a PDF from your browser's
+print dialog. Tap the printer icon on the Office page to print the current
+office, both Morning and Evening Prayer for the day, or a multi-day range (up
+to fourteen days) in standard, compact, or two-column Prayer Book layout, with
+red rubrics or in black and white. The Bible, Hymnal, Articles, Guide, and
+Rosary each print cleanly as well, with the Rosary laying out a complete
+printable prayer sheet.
+
 ### Offline and updates
 
 Once you open the app, the offices, psalter, kalendar, and hymnal stay saved on
@@ -352,13 +364,14 @@ work, because browsers block modules, `fetch` and service workers on the
 | `npm run lint` | Lints with ESLint |
 | `npm test` | The liturgical logic: the calendar, the lectionaries, the psalter, the office |
 | `npm run test:offline` | Visits a served build once, cuts the network, and checks that every tab still renders |
+| `npm run test:print` | Emulates print media across the app, tests two-column multi-office PDF output, and checks dark-mode print overrides |
 | `npm run test:update` | Serves a run of builds as GitHub Pages would, and checks that an update keeps the settings and the saved texts |
 | `npm run screenshots` | Redraws every picture in `docs/screenshots/` from a served build |
 
-The two smoke tests and the screenshots drive a real browser, which must be
-fetched once with `npx playwright install chromium`. `test:offline` and
-`screenshots` expect `npm run serve` to be running; `test:update` serves the
-build itself.
+The smoke tests and the screenshots drive a real browser, which must be
+fetched once with `npx playwright install chromium`. `test:offline`,
+`test:print`, and `screenshots` expect `npm run serve` to be running;
+`test:update` serves the build itself.
 
 **Hosting.** `npm run build` produces static files that any host will serve.
 The build writes `404.html` as a copy of `index.html`, so that a deep link such

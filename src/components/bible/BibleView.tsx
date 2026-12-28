@@ -5,6 +5,7 @@ import { SettingsButton } from "@/components/settings/SettingsButton";
 import { RsvpLaunch } from "@/components/rsvp/RsvpLaunch";
 import { Notice } from "@/components/ui/notice";
 import { PageHeader, RollupButton } from "@/components/ui/page-header";
+import { PrintButton } from "@/components/ui/print-button";
 import { Segmented, type SegmentedOption } from "@/components/ui/segmented";
 import { VerseList } from "@/components/ui/verse-list";
 import { DailyLessonToolbar, DailyLessonsView } from "@/components/bible/DailyLessonsView";
@@ -21,6 +22,7 @@ import { longDate } from "@/lib/office/calendar";
 import { useOfficeStore } from "@/lib/office/settings";
 import { useFontSizeClass } from "@/lib/office/use-font-size";
 import type { BiblePane, Translation } from "@/lib/office/types";
+import { triggerPagePrint } from "@/lib/print";
 import { overlayOpen, useUiStore } from "@/lib/ui-store";
 import { useHeaderRollup } from "@/lib/use-header-rollup";
 import { useLoaded } from "@/lib/use-loaded";
@@ -134,7 +136,7 @@ export function BibleView({
   }
 
   return (
-    <div className="min-h-dvh">
+    <div className="min-h-dvh print:min-h-0">
       <PageHeader
         kicker={rolledUp ? `Holy Scripture · ${translation.toUpperCase()}` : "Holy Scripture"}
         title={
@@ -145,10 +147,22 @@ export function BibleView({
             : TRANSLATION_LABEL[translation]
         }
         titleClassName={rolledUp ? "truncate" : undefined}
+        hideInPrint
         rolledUp={rolledUp}
         controlsId="bible-controls"
         actions={
           <div className="flex shrink-0 items-center">
+            <PrintButton
+              label={pane === "browse" ? "Print this chapter" : "Print today’s lessons"}
+              disabled={pane === "browse" && loaded.state === "loading"}
+              onClick={() =>
+                void triggerPagePrint(
+                  pane === "browse"
+                    ? `${place.book.name} ${place.chapter} (${translation.toUpperCase()})`
+                    : `Daily Lessons — ${longDate(lessonsDate)}`,
+                )
+              }
+            />
             <RollupButton
               rolledUp={rolledUp}
               onToggle={toggleRollup}
@@ -244,11 +258,18 @@ export function BibleView({
       {pane === "lessons" ? (
         <DailyLessonsView date={lessonsDate} />
       ) : (
-        <main className={cn("office-prose mx-auto max-w-2xl px-5 py-8 pb-32", fs)}>
-          <p className="text-center font-ui text-xs tracking-widest uppercase text-rubric mb-2">
-            {place.book.name}
-          </p>
-          <h2 className="font-display text-center text-3xl tracking-tight mb-8">Chapter {place.chapter}</h2>
+        <main className={cn("office-prose mx-auto max-w-2xl px-5 py-8 pb-32 print:py-0 print:pb-0", fs)}>
+          <div className="print-keep-next">
+            <p className="text-center font-ui text-xs tracking-widest uppercase text-rubric mb-2">
+              {place.book.name}
+            </p>
+            <h2 className="font-display text-center text-3xl tracking-tight mb-8 print:mb-1">
+              Chapter {place.chapter}
+            </h2>
+            <p className="hidden print:block text-center font-ui text-xs text-muted mb-6">
+              {TRANSLATION_LABEL[translation]}
+            </p>
+          </div>
 
           {manifest.state === "failed" ? (
             <Notice failed>This translation could not be loaded. It may not be saved for offline use yet.</Notice>
@@ -262,7 +283,7 @@ export function BibleView({
             <VerseList look="reading" verses={verses} />
           )}
 
-          <div className="mt-10 pt-6 border-t border-rule/80 flex gap-2">
+          <div className="mt-10 pt-6 border-t border-rule/80 flex gap-2 print:hidden">
             <Button
               variant="outline"
               className="flex-1"

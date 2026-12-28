@@ -16,7 +16,7 @@ function Shell() {
   useTheme();
   useCloseOnLeaving();
   return (
-    <div className="paper-bg min-h-dvh text-ink md:pl-56">
+    <div className="paper-bg min-h-dvh text-ink md:pl-56 print:pl-0 print:min-h-0">
       <Outlet />
       <AppNav />
       <SettingsPanel />

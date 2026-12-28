@@ -256,7 +256,7 @@ export function ReadingsView({
   const activeSection = category === "all" ? null : (SECTIONS.find((s) => s.id === category) ?? null);
 
   return (
-    <main className={cn("office-prose mx-auto max-w-2xl px-5 py-10 pb-32", fontClass)}>
+    <main className={cn("office-prose mx-auto max-w-2xl px-5 py-10 pb-32 print:py-0 print:pb-0", fontClass)}>
       <p className="text-center font-ui text-xs tracking-widest uppercase text-rubric mb-3">
         From the Fathers, the Reformers, and the English divines
       </p>
@@ -264,14 +264,14 @@ export function ReadingsView({
         Read after the Creed whenever A Reading is turned on in Settings. Every passage comes from a
         public-domain edition or translation published before 1931.
       </p>
-      <div className="mb-4 flex justify-center">
+      <div className="mb-4 flex justify-center print:hidden">
         <Segmented look="panel" value={filter} onChange={setFilter} options={FILTER_OPTIONS} />
       </div>
 
       <div
         role="group"
         aria-label="Reading categories"
-        className="mb-4 flex flex-wrap justify-center gap-1.5"
+        className="mb-4 flex flex-wrap justify-center gap-1.5 print:hidden"
       >
         {CATEGORY_TABS.map((tab) => {
           const active = category === tab.id;
@@ -298,7 +298,7 @@ export function ReadingsView({
         })}
       </div>
 
-      <div className="relative mb-8">
+      <div className="relative mb-8 print:hidden">
         <Search
           aria-hidden="true"
           className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted"
@@ -374,7 +374,7 @@ export function ReadingsView({
                   ? `No readings match “${trimmedQuery}”${activeSection ? ` in ${activeSection.tabLabel}` : ""}.`
                   : `No readings in ${activeSection?.tabLabel ?? "this category"} yet.`}
               </p>
-              <div className="mt-4 flex flex-wrap justify-center gap-2">
+              <div className="mt-4 flex flex-wrap justify-center gap-2 print:hidden">
                 {category !== "all" && counts.all > 0 ? (
                   <button
                     type="button"

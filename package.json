@@ -1,7 +1,7 @@
 {
   "name": "american-daily-office",
   "private": true,
-  "version": "1.2.0",
+  "version": "1.3.0",
   "type": "module",
   "sideEffects": false,
   "description": "Morning and Evening Prayer from the 1928 American and 1662 Books of Common Prayer, in a web app that keeps working offline.",
@@ -18,6 +18,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "test:offline": "node scripts/offline-smoke.mjs",
+    "test:print": "node scripts/print-smoke.mjs",
     "test:update": "node scripts/update-smoke.mjs",
     "screenshots": "node scripts/screenshots.mjs"
   },

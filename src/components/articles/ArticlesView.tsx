@@ -5,10 +5,12 @@ import { ConfessionsView } from "@/components/articles/ConfessionsView";
 import { ReadingsView } from "@/components/articles/ReadingsView";
 import { SettingsButton } from "@/components/settings/SettingsButton";
 import { PageHeader, RollupButton } from "@/components/ui/page-header";
+import { PrintButton } from "@/components/ui/print-button";
 import { ARTICLES, ARTICLES_PREFACE } from "@/data/articles";
 import { roman } from "@/lib/office/homilies";
 import { useFontSizeClass } from "@/lib/office/use-font-size";
 import type { ArticlesPane } from "@/lib/office/types";
+import { triggerPagePrint } from "@/lib/print";
 import { useHeaderRollup } from "@/lib/use-header-rollup";
 import { cn } from "@/lib/utils";
 
@@ -52,16 +54,34 @@ export function ArticlesView({
       : onReadings
         ? "Readings for the Office"
         : "Articles of Religion";
+  const hasOpenItem = Boolean(homilyId || confessionId || readingId);
+  const canPrint = pane === "articles" || hasOpenItem;
+  const printLabel = onHomilies
+    ? "Print this homily"
+    : onConfessions
+      ? "Print this confession"
+      : onReadings
+        ? "Print this reading"
+        : "Print the Articles of Religion";
 
   return (
-    <div className="min-h-dvh">
+    <div className="min-h-dvh print:min-h-0">
       <PageHeader
         kicker="1928 Book of Common Prayer"
         title={heading}
+        hideInPrint={hasOpenItem}
         rolledUp={rolledUp}
         controlsId="articles-controls"
         actions={
           <div className="flex shrink-0 items-center">
+            {canPrint ? (
+              <PrintButton
+                label={printLabel}
+                onClick={() =>
+                  void triggerPagePrint(pane === "articles" ? "Articles of Religion" : heading)
+                }
+              />
+            ) : null}
             <RollupButton
               rolledUp={rolledUp}
               onToggle={toggleRollup}
@@ -109,11 +129,13 @@ export function ArticlesView({
       ) : onReadings ? (
         <ReadingsView fontClass={fs} readingId={readingId ?? null} onOpen={onOpenReading ?? noop} />
       ) : (
-        <main className={cn("office-prose mx-auto max-w-2xl px-5 py-10 pb-32", fs)}>
-          <p className="text-center font-ui text-xs tracking-widest uppercase text-rubric mb-3">
-            Established 12 September 1801
-          </p>
-          <p className="rubric text-center mb-10">{ARTICLES_PREFACE}</p>
+        <main className={cn("office-prose mx-auto max-w-2xl px-5 py-10 pb-32 print:py-0 print:pb-0", fs)}>
+          <div className="print-keep-next">
+            <p className="text-center font-ui text-xs tracking-widest uppercase text-rubric mb-3">
+              Established 12 September 1801
+            </p>
+            <p className="rubric text-center mb-10">{ARTICLES_PREFACE}</p>
+          </div>
 
           {ARTICLES.map((article) => (
             <article
@@ -121,18 +143,22 @@ export function ArticlesView({
               id={`article-${article.n}`}
               className="mb-12 scroll-mt-[calc(var(--page-header-h,9rem)+0.75rem)]"
             >
-              <p className="font-ui text-xs tracking-[0.14em] uppercase text-rubric mb-1">
-                Article {roman(article.n)}
-              </p>
-              <h2 className="font-display text-2xl text-balance mb-4">{article.title}</h2>
-              {article.note && !article.paragraphs.length ? <p className="italic text-ink-soft">{article.note}</p> : null}
+              <div className="print-keep-next">
+                <p className="font-ui text-xs tracking-[0.14em] uppercase text-rubric mb-1">
+                  Article {roman(article.n)}
+                </p>
+                <h2 className="font-display text-2xl text-balance mb-4">{article.title}</h2>
+              </div>
+              {article.note && !article.paragraphs.length ? (
+                <p className="italic text-ink-soft print-prose-flow">{article.note}</p>
+              ) : null}
               {article.paragraphs.map((p, i) => (
-                <p key={i} className={cn("mb-4", i === 0 ? "drop" : "")}>
+                <p key={i} className={cn("mb-4 print-prose-flow", i === 0 ? "drop" : "")}>
                   {p}
                 </p>
               ))}
               {article.note && article.paragraphs.length ? (
-                <p className="rubric mt-4">{article.note}</p>
+                <p className="rubric mt-4 print-keep-prev">{article.note}</p>
               ) : null}
             </article>
           ))}

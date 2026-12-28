@@ -25,11 +25,11 @@ export function UpdatePrompt({ offline }: { offline: ReturnType<typeof useOfflin
       }}
     >
       <Dialog.Portal>
-        <Dialog.Overlay className="sheet-backdrop fixed inset-0 z-50 bg-ink/30" />
+        <Dialog.Overlay className="sheet-backdrop fixed inset-0 z-50 bg-ink/30 print:hidden" />
         <Dialog.Content
           onOpenAutoFocus={remember}
           onCloseAutoFocus={restore}
-          className="fixed top-1/2 left-1/2 z-50 w-[calc(100%-2.5rem)] max-w-sm -translate-x-1/2 -translate-y-1/2 rounded-[var(--radius-md)] bg-paper p-6 text-ink shadow-[var(--shadow-border)]"
+          className="fixed top-1/2 left-1/2 z-50 w-[calc(100%-2.5rem)] max-w-sm -translate-x-1/2 -translate-y-1/2 rounded-[var(--radius-md)] bg-paper p-6 text-ink shadow-[var(--shadow-border)] print:hidden"
         >
           <Dialog.Title className="font-display text-xl">A new version is ready</Dialog.Title>
           <Dialog.Description className="mt-3 font-ui text-sm leading-relaxed">

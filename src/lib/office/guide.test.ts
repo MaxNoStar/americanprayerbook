@@ -77,6 +77,10 @@ test("the guide says what is collected, whose book this is, and where the texts 
   assert.match(device, /Nothing is collected/);
   assert.match(device, /no analytics/);
   assert.match(device, /GitHub Pages, which hosts the site, logs visitors’ IP addresses/);
+  assert.match(device, /printer icon/);
+  assert.match(device, /white paper/);
+  assert.match(device, /two-column/i);
+  assert.match(device, /save as a PDF/i);
   const about = body("About this book");
   assert.match(about, /1928 and 1662 Books of Common Prayer/);
   assert.match(about, /Reformed to Anglo-Catholic/);

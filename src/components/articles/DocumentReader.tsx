@@ -43,8 +43,8 @@ export function DocumentReader<D extends ReadDocument>({
 }) {
   const doc = loaded.state === "ready" ? loaded.value : null;
   return (
-    <main className={cn("office-prose mx-auto max-w-2xl px-5 py-8 pb-32", fontClass)}>
-      <div className="flex items-center gap-2 mb-6">
+    <main className={cn("office-prose mx-auto max-w-2xl px-5 py-8 pb-32 print:py-0 print:pb-0", fontClass)}>
+      <div className="flex items-center gap-2 mb-6 print:hidden">
         <Button variant="ghost" className="min-h-11 px-2" onClick={onBack} aria-label={back.name}>
           <ChevronLeft className="size-5" />
           {back.label}
@@ -58,23 +58,27 @@ export function DocumentReader<D extends ReadDocument>({
         <Notice failed>{notices.missing}</Notice>
       ) : (
         <>
-          <p className="text-center font-ui text-xs tracking-widest uppercase text-rubric mb-2">
-            {kicker(doc)}
-          </p>
-          <h2
-            className={cn(
-              "font-display text-center text-3xl tracking-tight text-balance",
-              source ? "mb-3" : "mb-6",
-            )}
-          >
-            {doc.title}
-          </h2>
-          {source ? <p className="rubric text-center mb-8">{source(doc)}</p> : null}
+          <div className="print-keep-next">
+            <p className="text-center font-ui text-xs tracking-widest uppercase text-rubric mb-2">
+              {kicker(doc)}
+            </p>
+            <h2
+              className={cn(
+                "font-display text-center text-3xl tracking-tight text-balance",
+                source ? "mb-3" : "mb-6",
+              )}
+            >
+              {doc.title}
+            </h2>
+            {source ? <p className="rubric text-center mb-8">{source(doc)}</p> : null}
+          </div>
           {doc.parts.length > 1 ? <PartLinks doc={doc} partId={partId} /> : null}
           {doc.parts.map((part) => (
             <Part key={part.n} doc={doc} part={part} partId={partId} keepLines={keepLines} />
           ))}
-          {footer ? <p className="font-ui text-xs leading-snug text-muted">{footer(doc)}</p> : null}
+          {footer ? (
+            <p className="font-ui text-xs leading-snug text-muted print-keep-prev">{footer(doc)}</p>
+          ) : null}
         </>
       )}
     </main>
@@ -88,7 +92,7 @@ function partNumber(doc: ReadDocument, part: DocumentPart): string {
 function PartLinks({ doc, partId }: { doc: ReadDocument; partId: string }) {
   return (
     <nav
-      className="sticky top-[var(--page-header-h,7.5rem)] z-20 -mx-5 px-5 py-2 mb-8 bg-paper/90 backdrop-blur-sm border-b border-rule/60 overflow-x-auto"
+      className="sticky top-[var(--page-header-h,7.5rem)] z-20 -mx-5 px-5 py-2 mb-8 bg-paper/90 backdrop-blur-sm border-b border-rule/60 overflow-x-auto print:hidden"
       aria-label="Parts"
     >
       <div className="flex gap-1 min-w-min">
@@ -126,15 +130,15 @@ function Part({
       id={`${partId}-${part.n}`}
       className="mb-12 scroll-mt-[calc(var(--page-header-h,7.5rem)+3.75rem)]"
     >
-      <div className="mb-4">
-        {oneOfMany ? (
-          <>
-            <p className="font-ui text-xs tracking-[0.14em] uppercase text-rubric mb-1">
-              Part {partNumber(doc, part)}
-            </p>
-            <h3 className="font-display text-xl text-balance mb-3">{part.title}</h3>
-          </>
-        ) : null}
+      {oneOfMany ? (
+        <div className="print-keep-next">
+          <p className="font-ui text-xs tracking-[0.14em] uppercase text-rubric mb-1">
+            Part {partNumber(doc, part)}
+          </p>
+          <h3 className="font-display text-xl text-balance mb-3">{part.title}</h3>
+        </div>
+      ) : null}
+      <div className="mb-4 print:hidden">
         <RsvpLaunch
           className="w-full"
           disabled={!verses.length}
@@ -149,7 +153,14 @@ function Part({
         />
       </div>
       {part.paragraphs.map((p, i) => (
-        <p key={i} className={cn("mb-4", keepLines && "whitespace-pre-wrap", i === 0 ? "drop" : "")}>
+        <p
+          key={i}
+          className={cn(
+            "mb-4 print-prose-flow",
+            keepLines && "whitespace-pre-wrap",
+            i === 0 ? "drop" : "",
+          )}
+        >
           {p}
         </p>
       ))}
