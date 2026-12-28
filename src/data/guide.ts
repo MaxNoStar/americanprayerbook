@@ -50,7 +50,7 @@ export const GUIDE_SECTIONS: GuideSection[] = [
     title: "The Rosary",
     body: [
       "You can pray three forms here: the thirty-three-bead Anglican rosary (with the Trisagion on the cruciforms and the Jesus Prayer on the weeks), the Pre-Trent rosary with the older Hail Mary ending at the Holy Name, and the Rosary of Trent with the full Hail Mary, the Fatima prayer, Hail, holy Queen, and the prayer to Saint Michael. Both five-decade forms include the Joyful, Sorrowful, Glorious, and Luminous mysteries.",
-      "By default, the beads render in 3D so you can tap or drag your way through each decade, or jump straight to any mystery. The app remembers your place on this device so you can pray a rosary in parts throughout the day, and Settings lets you customize the bead color, finish, and metal, or switch to the classic flat layout.",
+      "By default, the beads render in 3D so you can tap or drag your way through each decade, jump straight to any mystery, zoom in on the beads (with the zoom button, scroll wheel, or a pinch), or hide the prayer text for quiet contemplation. The app remembers your place on this device so you can pray a rosary in parts throughout the day, and Settings lets you customize the bead color, finish, and metal, or switch to the classic flat layout.",
     ],
   },
   {

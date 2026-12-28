@@ -13,8 +13,14 @@ import { PageHeader, RollupButton } from "@/components/ui/page-header";
 import { Segmented, type SegmentedOption } from "@/components/ui/segmented";
 import { SettingsButton } from "@/components/settings/SettingsButton";
 import { RosaryMobileOverlay, type LoopRect } from "./RosaryMobileOverlay";
-import { MysteryCard, PrayerCard, RosaryPrayerModal } from "./RosaryPrayerModal";
+import {
+  RosaryDesktopPrayerCard,
+  RosaryDesktopTopBar,
+  type DesktopCardMetrics,
+} from "./RosaryDesktopOverlay";
+import { IntroNote, MysteryCard, PrayerCard, RosaryPrayerModal } from "./RosaryPrayerModal";
 import { RosaryPrintSheet } from "./RosaryPrintSheet";
+import type { RosaryZoomCommand } from "./RosaryCanvas";
 import {
   activeLandmarkId,
   anglicanSteps,
@@ -25,7 +31,7 @@ import {
   type RosaryLandmark,
   type RosaryStep,
 } from "@/data/rosary";
-import { stepSpotProgress } from "@/lib/office/rosary-beads";
+import { stepSpotProgress, type DesktopFramingMetrics } from "@/lib/office/rosary-beads";
 import { loadSavedRosaryStep, saveRosaryStep } from "@/lib/office/rosary-progress";
 import { useOfficeStore } from "@/lib/office/settings";
 import { useFontSizeClass } from "@/lib/office/use-font-size";
@@ -75,13 +81,24 @@ export function RosaryView({
   );
 
   const [jumpOpen, setJumpOpen] = useState(false);
+  const [desktopJumpOpen, setDesktopJumpOpen] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
   const [rolledUp, toggleRollup] = useHeaderRollup("rosary");
   const [step, setStep] = useState(() => loadSavedRosaryStep(kind, set, steps.length));
   const [webglFailed, setWebglFailed] = useState(false);
   const [loopRect, setLoopRect] = useState<LoopRect | null>(null);
-  const [mobileZoomed, setMobileZoomed] = useState(false);
-  const [zoomRequestId, setZoomRequestId] = useState(0);
+  const [zoomed, setZoomed] = useState(false);
+  const [zoomCommand, setZoomCommand] = useState<RosaryZoomCommand | undefined>(undefined);
+  const [textHidden, setTextHidden] = useState(false);
+  const [desktopTopBarH, setDesktopTopBarH] = useState(104);
+  const [desktopCardMetrics, setDesktopCardMetrics] = useState<DesktopCardMetrics>(() => ({
+    rightWidth: 356,
+    topBandHeight: 190,
+    isWideDesktop:
+      typeof window !== "undefined" && typeof window.matchMedia === "function"
+        ? window.matchMedia("(min-width: 1024px)").matches
+        : true,
+  }));
   const stepRef = useRef(step);
   const mountedKeyRef = useRef(`${kind}:${set}`);
 
@@ -97,8 +114,20 @@ export function RosaryView({
     stepRef.current = restored;
     setStep(restored);
     setJumpOpen(false);
+    setDesktopJumpOpen(false);
     setModalOpen(false);
   }, [kind, set, steps.length]);
+
+  useEffect(() => {
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") return;
+    const mq = window.matchMedia("(min-width: 768px)");
+    const onChange = () => {
+      setJumpOpen(false);
+      setDesktopJumpOpen(false);
+    };
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
 
   const commitStep = useCallback(
     (next: number) => {
@@ -111,28 +140,13 @@ export function RosaryView({
     [kind, set, steps.length],
   );
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      const tag = (e.target as HTMLElement | null)?.tagName;
-      if (tag === "SELECT" || tag === "INPUT" || tag === "TEXTAREA") return;
-      // A dialog owns the keyboard while it is open.
-      if (modalOpen || jumpOpen || overlayOpen()) return;
-      if (e.key === "ArrowRight" || e.key === " ") {
-        e.preventDefault();
-        commitStep(stepRef.current + 1);
-      }
-      if (e.key === "ArrowLeft") {
-        e.preventDefault();
-        commitStep(stepRef.current - 1);
-      }
-      if (e.key === "Home") {
-        e.preventDefault();
-        commitStep(0);
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [commitStep, jumpOpen, modalOpen]);
+  const dispatchZoom = useCallback((cmd: RosaryZoomCommand["kind"]) => {
+    setZoomCommand((prev) => ({ id: (prev?.id ?? 0) + 1, kind: cmd }));
+    if (cmd === "toggle") setZoomed((z) => !z);
+    else if (cmd === "in") setZoomed(true);
+    else if (cmd === "reset") setZoomed(false);
+    triggerBeadHaptic("small");
+  }, []);
 
   const current = steps[step] ?? steps[0]!;
   const spotProgress = useMemo(() => stepSpotProgress(kind, steps, step), [kind, steps, step]);
@@ -147,10 +161,70 @@ export function RosaryView({
   const activeMark = landmarks.length ? activeLandmarkId(step, landmarks) : "";
   const show3d = rosaryView === "beads" && !webglFailed;
 
+  const desktopFraming = useMemo<DesktopFramingMetrics>(() => {
+    const dockClearance = 78;
+    const topBand = textHidden ? 0 : desktopCardMetrics.topBandHeight;
+    return {
+      overviewTop: desktopTopBarH + 8 + (desktopCardMetrics.isWideDesktop ? 0 : topBand),
+      overviewBottom: dockClearance,
+      overviewRight:
+        textHidden || !desktopCardMetrics.isWideDesktop ? 0 : desktopCardMetrics.rightWidth,
+      zoomTop: desktopTopBarH + 8 + topBand,
+      zoomBottom: dockClearance,
+    };
+  }, [
+    desktopTopBarH,
+    desktopCardMetrics.isWideDesktop,
+    desktopCardMetrics.rightWidth,
+    desktopCardMetrics.topBandHeight,
+    textHidden,
+  ]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === "SELECT" || tag === "INPUT" || tag === "TEXTAREA") return;
+      // A dialog owns the keyboard while it is open.
+      if (modalOpen || jumpOpen || desktopJumpOpen || overlayOpen()) return;
+      if (e.key === "ArrowRight" || e.key === " ") {
+        e.preventDefault();
+        commitStep(stepRef.current + 1);
+      }
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        commitStep(stepRef.current - 1);
+      }
+      if (e.key === "Home") {
+        e.preventDefault();
+        commitStep(0);
+      }
+      if (show3d && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        if (e.key === "z" || e.key === "Z") {
+          e.preventDefault();
+          dispatchZoom("toggle");
+        } else if (e.key === "+" || e.key === "=") {
+          e.preventDefault();
+          dispatchZoom("in");
+        } else if (e.key === "-") {
+          e.preventDefault();
+          dispatchZoom("out");
+        } else if (e.key === "0") {
+          e.preventDefault();
+          dispatchZoom("reset");
+        }
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [commitStep, desktopJumpOpen, dispatchZoom, jumpOpen, modalOpen, show3d]);
+
   useEffect(() => {
     if (!show3d) {
       setModalOpen(false);
-      setMobileZoomed(false);
+      setZoomed(false);
+      setZoomCommand(undefined);
+      setDesktopJumpOpen(false);
+      setTextHidden(false);
     }
   }, [show3d]);
 
@@ -158,6 +232,7 @@ export function RosaryView({
     (index: number) => {
       const clamped = commitStep(index);
       setJumpOpen(false);
+      setDesktopJumpOpen(false);
       const dest = steps[clamped];
       if (dest) triggerBeadHaptic(dest.bead);
     },
@@ -184,9 +259,18 @@ export function RosaryView({
   const handleRestart = useCallback(() => {
     commitStep(0);
     setJumpOpen(false);
+    setDesktopJumpOpen(false);
     const dest = steps[0];
     if (dest) triggerBeadHaptic(dest.bead);
   }, [commitStep, steps]);
+
+  const handlePrint = useCallback(() => {
+    void triggerPagePrint(
+      kind === "anglican"
+        ? "The Anglican Rosary"
+        : `${kind === "trent" ? "The Rosary of Trent" : "The Pre-Trent Rosary"} — ${MYSTERY_SETS[set].name}`,
+    );
+  }, [kind, set]);
 
   const handleLoopRect = useCallback((next: LoopRect) => {
     setLoopRect((prev) =>
@@ -202,19 +286,40 @@ export function RosaryView({
   }, []);
 
   const handleToggleZoom = useCallback(() => {
-    setMobileZoomed((z) => !z);
-    setZoomRequestId((n) => n + 1);
-    triggerBeadHaptic("small");
-  }, []);
+    dispatchZoom("toggle");
+  }, [dispatchZoom]);
 
   const handleZoomChange = useCallback((next: boolean) => {
-    setMobileZoomed(next);
+    setZoomed(next);
   }, []);
 
   const handleToggleRollup = useCallback(() => {
-    if (!rolledUp) setJumpOpen(false);
+    if (!rolledUp) {
+      setJumpOpen(false);
+      setDesktopJumpOpen(false);
+    }
     toggleRollup();
   }, [rolledUp, toggleRollup]);
+
+  const handleDesktopCardMetrics = useCallback((patch: Partial<DesktopCardMetrics>) => {
+    setDesktopCardMetrics((prev) => {
+      const nextRight = patch.rightWidth ?? prev.rightWidth;
+      const nextTop = patch.topBandHeight ?? prev.topBandHeight;
+      const nextWide = patch.isWideDesktop ?? prev.isWideDesktop;
+      if (
+        nextRight === prev.rightWidth &&
+        nextTop === prev.topBandHeight &&
+        nextWide === prev.isWideDesktop
+      ) {
+        return prev;
+      }
+      return {
+        rightWidth: nextRight,
+        topBandHeight: nextTop,
+        isWideDesktop: nextWide,
+      };
+    });
+  }, []);
 
   const handleFallback = useCallback(() => {
     setWebglFailed(true);
@@ -222,85 +327,102 @@ export function RosaryView({
 
   return (
     <div className="rosary-page text-ink">
-      <PageHeader
-        kicker={
-          kind === "anglican"
-            ? "Thirty-three beads"
-            : rolledUp
-              ? `Five decades · ${set[0]!.toUpperCase()}${set.slice(1)}`
-              : "Five decades"
-        }
-        title={
-          kind === "anglican"
-            ? "The Anglican Rosary"
-            : kind === "trent"
-              ? "The Rosary of Trent"
-              : "The Pre-Trent Rosary"
-        }
-        sticky={false}
-        hideInPrint
-        rolledUp={rolledUp}
-        controlsId="rosary-controls"
-        actions={
-          <div className="flex shrink-0 items-center">
+      <div className={show3d ? "md:hidden shrink-0 print:hidden" : "shrink-0 print:hidden"}>
+        <PageHeader
+          kicker={
+            kind === "anglican"
+              ? "Thirty-three beads"
+              : rolledUp
+                ? `Five decades · ${set[0]!.toUpperCase()}${set.slice(1)}`
+                : "Five decades"
+          }
+          title={
+            kind === "anglican"
+              ? "The Anglican Rosary"
+              : kind === "trent"
+                ? "The Rosary of Trent"
+                : "The Pre-Trent Rosary"
+          }
+          sticky={false}
+          hideInPrint
+          rolledUp={rolledUp}
+          controlsId="rosary-controls"
+          actions={
+            <div className="flex shrink-0 items-center">
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={handleRestart}
+                disabled={atStart}
+                aria-label="Start the rosary from the beginning"
+                title="Start over"
+              >
+                <RotateCcw className="size-5" />
+              </Button>
+              <RollupButton
+                rolledUp={rolledUp}
+                onToggle={handleToggleRollup}
+                controlsId="rosary-controls"
+              />
+              <SettingsButton />
+            </div>
+          }
+        >
+          <div className="mx-auto max-w-3xl px-4 pb-2 md:pb-3">
+            <Segmented look="bar-small" value={kind} options={KINDS} onChange={onKindChange} />
+            {kind !== "anglican" ? (
+              <>
+                <SetToggle
+                  value={set}
+                  sets={["joyful", "sorrowful", "glorious", "luminous"]}
+                  onChange={onSetChange}
+                />
+                <JumpMenu
+                  open={jumpOpen}
+                  onToggle={() => setJumpOpen((v) => !v)}
+                  onClose={() => setJumpOpen(false)}
+                  landmarks={landmarks}
+                  activeId={activeMark}
+                  onJump={jumpTo}
+                />
+              </>
+            ) : null}
             <Button
-              variant="ghost"
-              size="icon"
-              onClick={handleRestart}
-              disabled={atStart}
-              aria-label="Start the rosary from the beginning"
-              title="Start over"
+              variant="outline"
+              className="mt-2 min-h-11 w-full font-ui text-sm"
+              onClick={handlePrint}
             >
-              <RotateCcw className="size-5" />
+              <Printer className="size-4" />
+              Print prayer sheet
             </Button>
-            <RollupButton
-              rolledUp={rolledUp}
-              onToggle={handleToggleRollup}
-              controlsId="rosary-controls"
-            />
-            <SettingsButton />
           </div>
-        }
-      >
-        <div className="mx-auto max-w-3xl px-4 pb-2 md:pb-3">
-          <Segmented look="bar-small" value={kind} options={KINDS} onChange={onKindChange} />
-          {kind !== "anglican" ? (
-            <>
-              <SetToggle
-                value={set}
-                sets={["joyful", "sorrowful", "glorious", "luminous"]}
-                onChange={onSetChange}
-              />
-              <JumpMenu
-                open={jumpOpen}
-                onToggle={() => setJumpOpen((v) => !v)}
-                onClose={() => setJumpOpen(false)}
-                landmarks={landmarks}
-                activeId={activeMark}
-                onJump={jumpTo}
-              />
-            </>
-          ) : null}
-          <Button
-            variant="outline"
-            className="mt-2 min-h-11 w-full font-ui text-sm"
-            onClick={() =>
-              void triggerPagePrint(
-                kind === "anglican"
-                  ? "The Anglican Rosary"
-                  : `${kind === "trent" ? "The Rosary of Trent" : "The Pre-Trent Rosary"} — ${MYSTERY_SETS[set].name}`,
-              )
-            }
-          >
-            <Printer className="size-4" />
-            Print prayer sheet
-          </Button>
-        </div>
-      </PageHeader>
+        </PageHeader>
+      </div>
 
       {show3d ? (
-        <main className="flex-1 min-h-0 flex flex-col md:flex-row overflow-hidden print:hidden">
-          <div className="relative h-full w-full flex-1 min-h-0 md:flex-none md:h-full md:w-[54%] md:shrink-0 md:border-r md:border-rule/50">
+        <RosaryDesktopTopBar
+          kind={kind}
+          set={set}
+          atStart={atStart}
+          rolledUp={rolledUp}
+          landmarks={landmarks}
+          activeMark={activeMark}
+          jumpOpen={desktopJumpOpen}
+          onKindChange={onKindChange}
+          onSetChange={onSetChange}
+          onJumpToggle={() => setDesktopJumpOpen((v) => !v)}
+          onJumpClose={() => setDesktopJumpOpen(false)}
+          onJump={jumpTo}
+          onRestart={handleRestart}
+          onPrint={handlePrint}
+          onToggleRollup={handleToggleRollup}
+          onHeightChange={setDesktopTopBarH}
+        />
+      ) : null}
+
+      {show3d ? (
+        <main className="relative flex-1 min-h-0 flex flex-col overflow-hidden print:hidden">
+          <div className="relative h-full w-full flex-1 min-h-0">
             <Suspense fallback={<div className="h-full w-full" aria-hidden />}>
               <RosaryCanvas
                 kind={kind}
@@ -309,8 +431,9 @@ export function RosaryView({
                 color={rosaryColor}
                 finish={rosaryFinish}
                 metal={rosaryMetal}
-                zoomed={mobileZoomed}
-                zoomRequestId={zoomRequestId}
+                zoomed={zoomed}
+                zoomCommand={zoomCommand}
+                desktopFraming={desktopFraming}
                 onSelectStep={jumpTo}
                 onAdvanceStep={handleAdvanceStep}
                 onLoopRect={handleLoopRect}
@@ -329,31 +452,33 @@ export function RosaryView({
             <button
               type="button"
               onClick={handleToggleZoom}
-              aria-pressed={mobileZoomed}
-              aria-label={mobileZoomed ? "Zoom out to the full rosary" : "Zoom in on the beads"}
+              aria-pressed={zoomed}
+              aria-label={zoomed ? "Zoom out to the full rosary" : "Zoom in on the beads"}
               className="md:hidden absolute bottom-3 right-3 z-10 inline-flex min-h-11 items-center gap-1.5 rounded-full border border-rule/80 bg-paper/90 px-3.5 font-ui text-xs font-medium text-ink-soft shadow-[var(--shadow-border)] backdrop-blur-[2px] transition-transform duration-150 hover:text-ink active:scale-95"
             >
-              {mobileZoomed ? (
+              {zoomed ? (
                 <ZoomOut className="size-4 text-rubric" />
               ) : (
                 <ZoomIn className="size-4 text-rubric" />
               )}
-              <span>{mobileZoomed ? "Full view" : "Zoom in"}</span>
+              <span>{zoomed ? "Full view" : "Zoom in"}</span>
             </button>
           </div>
-          <div className={cn("hidden md:block flex-1 min-h-0 md:w-[46%] overflow-y-auto office-prose", fs)}>
-            <div className="flex flex-col min-h-full mx-auto w-full max-w-xl px-5 py-5 md:px-8 md:py-8">
-              <div className="my-auto">
-                <IntroNote atStart={atStart} kind={kind} className="mb-6" />
-                <MysteryCard current={current} />
-                <PrayerCard
-                  current={current}
-                  showRubrics={showRubrics}
-                  spotProgress={spotProgress}
-                />
-              </div>
-            </div>
-          </div>
+          <RosaryDesktopPrayerCard
+            kind={kind}
+            current={current}
+            step={step}
+            atStart={atStart}
+            fs={fs}
+            showRubrics={showRubrics}
+            spotProgress={spotProgress}
+            zoomed={zoomed}
+            textHidden={textHidden}
+            topBarHeight={desktopTopBarH}
+            onHide={() => setTextHidden(true)}
+            onShow={() => setTextHidden(false)}
+            onMetricsChange={handleDesktopCardMetrics}
+          />
         </main>
       ) : (
         <main
@@ -401,11 +526,19 @@ export function RosaryView({
         </div>
       ) : null}
 
-      <div className="rosary-dock print:hidden">
-        <div className="mx-auto max-w-2xl px-4 h-full flex items-center gap-2">
+      <div className={cn("rosary-dock print:hidden", show3d && "rosary-dock-floating")}>
+        <div
+          className={cn(
+            "mx-auto max-w-2xl px-4 h-full flex items-center gap-2",
+            show3d && "md:max-w-none md:px-1.5 md:gap-1",
+          )}
+        >
           <Button
             variant="ghost"
-            className="min-h-11 px-4 transition-all duration-150 active:scale-95"
+            className={cn(
+              "min-h-11 px-4 transition-all duration-150 active:scale-95",
+              show3d && "md:rounded-full md:px-3.5",
+            )}
             onClick={handlePrevStep}
             disabled={atStart}
             aria-label="Previous bead"
@@ -413,21 +546,32 @@ export function RosaryView({
             <ChevronLeft className="size-5" />
             Prev
           </Button>
-          <p className="flex-1 text-center font-ui text-sm text-muted tabular-nums">
+          <p
+            className={cn(
+              "flex-1 text-center font-ui text-sm text-muted tabular-nums",
+              show3d && "md:flex-none md:px-2.5 md:whitespace-nowrap",
+            )}
+          >
             <span key={step} className="rosary-step-pop inline-block">
               {step + 1} of {steps.length}
             </span>
           </p>
           {atEnd ? (
             <Button
-              className="min-h-11 px-4 transition-all duration-150 active:scale-95"
+              className={cn(
+                "min-h-11 px-4 transition-all duration-150 active:scale-95",
+                show3d && "md:rounded-full md:px-4",
+              )}
               onClick={handleRestart}
             >
               Begin again
             </Button>
           ) : (
             <Button
-              className="min-h-11 px-4 transition-all duration-150 active:scale-95"
+              className={cn(
+                "min-h-11 px-4 transition-all duration-150 active:scale-95",
+                show3d && "md:rounded-full md:px-4",
+              )}
               onClick={handleAdvanceStep}
               aria-label="Next bead"
             >
@@ -435,6 +579,25 @@ export function RosaryView({
               <ChevronRight className="size-5" />
             </Button>
           )}
+          {show3d ? (
+            <>
+              <span className="hidden md:block h-5 w-px bg-rule/50 mx-1" aria-hidden="true" />
+              <button
+                type="button"
+                onClick={handleToggleZoom}
+                aria-pressed={zoomed}
+                aria-label={zoomed ? "Zoom out to the full rosary" : "Zoom in on the beads"}
+                className="hidden md:inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 font-ui text-xs font-medium text-ink-soft transition-colors duration-150 hover:bg-paper-deep/70 hover:text-ink active:scale-95"
+              >
+                {zoomed ? (
+                  <ZoomOut className="size-4 text-rubric" aria-hidden="true" />
+                ) : (
+                  <ZoomIn className="size-4 text-rubric" aria-hidden="true" />
+                )}
+                <span>{zoomed ? "Full view" : "Zoom in"}</span>
+              </button>
+            </>
+          ) : null}
         </div>
       </div>
     </div>
@@ -660,26 +823,5 @@ function AnglicanBeads({ steps, index }: { steps: RosaryStep[]; index: number })
               : `Week ${week}`}
       </p>
     </div>
-  );
-}
-
-function IntroNote({
-  atStart,
-  kind,
-  className,
-}: {
-  atStart: boolean;
-  kind: RosaryKind;
-  className?: string;
-}) {
-  if (!atStart) return null;
-  return (
-    <p className={cn("font-ui text-xs text-muted leading-snug text-center", className)}>
-      {kind === "anglican"
-        ? "Thirty-three beads: the Cross, an invitatory bead, four cruciforms for the Trisagion, and four weeks of seven for the Jesus Prayer."
-        : kind === "trent"
-          ? "Five decades with the full Tridentine Hail Mary, the Fatima prayer after each Glory be, Hail, holy Queen, and the Assumption and Coronation in the Glorious mysteries."
-          : "Five decades with the older Hail Mary ending at the Holy Name, and the Communion of Saints and the New Heaven and New Earth closing the Glorious mysteries."}
-    </p>
   );
 }

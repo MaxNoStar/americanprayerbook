@@ -133,6 +133,7 @@
   }
 }
 .rosary-page {
+  position: relative;
   height: 100dvh;
   display: flex;
   flex-direction: column;
@@ -143,6 +144,25 @@
   height: var(--spacing-rosary-bar);
   background-color: var(--color-paper);
   border-top: 1px solid color-mix(in srgb, var(--color-rule) 60%, transparent);
+}
+@media (min-width: 48rem) {
+  .rosary-dock.rosary-dock-floating {
+    position: absolute;
+    left: 50%;
+    bottom: 1rem;
+    transform: translateX(-50%);
+    z-index: 20;
+    height: auto;
+    width: max-content;
+    max-width: calc(100% - 2rem);
+    padding: 0.25rem;
+    border-radius: 9999px;
+    border: 1px solid color-mix(in srgb, var(--color-rule) 50%, transparent);
+    background-color: color-mix(in srgb, var(--color-paper) 84%, transparent);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    box-shadow: var(--shadow-border);
+  }
 }
 
 /* The side sheet. Opening and closing are named apart, because the dialog waits

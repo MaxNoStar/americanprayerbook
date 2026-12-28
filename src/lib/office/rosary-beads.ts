@@ -842,6 +842,102 @@ export type RosaryOverlayRect = ScreenRect & {
   zoomProgress: number;
 };
 
+export type DesktopFramingMetrics = {
+  /** Floating top chrome height in px at 1x overview. */
+  overviewTop: number;
+  /** Floating bottom pill dock height + margin in px at 1x overview. */
+  overviewBottom: number;
+  /** Floating right card width + margin in px when visible at 1x overview (0 when hidden or < lg). */
+  overviewRight: number;
+  /** Total top clearance in px when zoomed (top chrome + top reading band). */
+  zoomTop: number;
+  /** Floating bottom pill dock clearance in px when zoomed. */
+  zoomBottom: number;
+};
+
+export type RosaryCameraFraming = {
+  fitWidth: number;
+  fitHeight: number;
+  overviewNdcX: number;
+  overviewNdcY: number;
+  zoomNdcX: number;
+  zoomNdcY: number;
+};
+
+export type RosaryZoomTargetFraming = {
+  visibleWidthAtZoom?: number;
+  overviewNdcX?: number;
+  overviewNdcY?: number;
+  zoomNdcX?: number;
+  zoomNdcY?: number;
+};
+
+function finiteNonNeg(value: number): number {
+  return Number.isFinite(value) && value > 0 ? value : 0;
+}
+
+function finiteOr(value: number | undefined, fallback: number): number {
+  return value !== undefined && Number.isFinite(value) ? value || 0 : fallback;
+}
+
+/**
+ * Computes safe-area camera fitting dimensions and NDC framing targets for the full-bleed
+ * desktop rosary canvas. Overview dimensions depend strictly on overview chrome metrics so
+ * base camera distance remains constant when transitioning between overview and zoom.
+ */
+export function rosaryDesktopFraming(
+  viewWidth: number,
+  viewHeight: number,
+  metrics: DesktopFramingMetrics,
+  model: RosaryModel,
+): RosaryCameraFraming {
+  const viewW = Number.isFinite(viewWidth) ? Math.max(1, viewWidth) : 1;
+  const viewH = Number.isFinite(viewHeight) ? Math.max(1, viewHeight) : 1;
+  const overviewTop = finiteNonNeg(metrics.overviewTop);
+  const overviewBottom = finiteNonNeg(metrics.overviewBottom);
+  const overviewRight = finiteNonNeg(metrics.overviewRight);
+  const zoomTop = finiteNonNeg(metrics.zoomTop);
+  const zoomBottom = finiteNonNeg(metrics.zoomBottom);
+
+  const edgePad = 16;
+  const rightPad = overviewRight > 0 ? overviewRight + 16 : edgePad;
+  const fitWidth = Math.max(200, viewW - edgePad - rightPad);
+  const fitHeight = Math.max(200, viewH - overviewTop - overviewBottom);
+
+  const overviewCenterY = (overviewTop + (viewH - overviewBottom)) * 0.5;
+  const rawOverviewNdcY = 1 - (overviewCenterY / viewH) * 2;
+  const overviewNdcY = Math.max(-0.45, Math.min(0.25, rawOverviewNdcY)) || 0;
+
+  let overviewNdcX = 0;
+  if (overviewRight > 0) {
+    const { bounds } = rosaryLayout(model);
+    const aspectRatio = bounds.height > 0 ? bounds.width / bounds.height : 1;
+    const rosaryPxW = Math.min(fitWidth, (fitHeight / 1.09) * aspectRatio);
+    const clearRightEdge = viewW - overviewRight - 24;
+    if (viewW * 0.5 + rosaryPxW * 0.5 > clearRightEdge) {
+      const desiredCenterX = clearRightEdge - rosaryPxW * 0.5;
+      const maxCenterX = viewW * 0.5;
+      const minCenterX = Math.min(maxCenterX, edgePad + fitWidth * 0.5);
+      const clampedCenterX = Math.max(minCenterX, Math.min(maxCenterX, desiredCenterX));
+      overviewNdcX = (clampedCenterX / viewW) * 2 - 1 || 0;
+    }
+  }
+
+  const zoomSafeH = Math.max(120, viewH - zoomTop - zoomBottom);
+  const zoomCenterY = zoomTop + zoomSafeH * 0.5;
+  const rawZoomNdcY = 1 - (zoomCenterY / viewH) * 2;
+  const zoomNdcY = Math.max(-0.36, Math.min(0.05, rawZoomNdcY)) || 0;
+
+  return {
+    fitWidth,
+    fitHeight,
+    overviewNdcX,
+    overviewNdcY,
+    zoomNdcX: 0,
+    zoomNdcY,
+  };
+}
+
 /** Default one-handed close-up zoom per model, preserving comfortable bead size with airy spacing. */
 export function rosaryCloseupZoom(model: RosaryModel): number {
   return model === "anglican" ? 2.0 : 3.2;
@@ -878,19 +974,20 @@ export function clampRosaryCameraTarget(
   layout: RosaryLayout,
   x: number,
   y: number,
+  extraPad?: { x?: number; y?: number },
 ): { x: number; y: number } {
   const b = layout.bounds;
-  const padX = 0.9;
-  const padY = 1.4;
+  const padX = 0.9 + finiteNonNeg(extraPad?.x ?? 0);
+  const padY = 1.4 + finiteNonNeg(extraPad?.y ?? 0);
   return {
-    x: Math.max(b.minX - padX, Math.min(b.maxX + padX, x)),
-    y: Math.max(b.minY - padY, Math.min(b.maxY + padY, y)),
+    x: Math.max(b.minX - padX, Math.min(b.maxX + padX, x)) || 0,
+    y: Math.max(b.minY - padY, Math.min(b.maxY + padY, y)) || 0,
   };
 }
 
 /**
  * Computes the 3D camera center (x, y) for a given zoom factor so the active bead or chain
- * space glides smoothly from the full-rosary overview into the lower thumb zone as zoom increases.
+ * space glides smoothly from the full-rosary overview into the zoomed focus zone as zoom increases.
  */
 export function rosaryZoomCameraTarget(
   layout: RosaryLayout,
@@ -898,9 +995,17 @@ export function rosaryZoomCameraTarget(
   nextTarget: RosaryStepTarget | number,
   zoom: number,
   visibleHeightAtZoom: number,
+  framing?: RosaryZoomTargetFraming,
 ): { x: number; y: number } {
+  if (layout.nodes.length === 0) return { x: 0, y: 0 };
+
+  const halfVisH = finiteNonNeg(visibleHeightAtZoom) * 0.5;
+  const halfVisW = finiteNonNeg(framing?.visibleWidthAtZoom ?? 0) * 0.5;
+  const overviewCamX = -finiteOr(framing?.overviewNdcX, 0) * halfVisW || 0;
+  const overviewCamY = -finiteOr(framing?.overviewNdcY, 0) * halfVisH || 0;
+
   const t = rosaryZoomProgress(zoom);
-  if (t <= 0 || layout.nodes.length === 0) return { x: 0, y: 0 };
+  if (t <= 0) return { x: overviewCamX, y: overviewCamY };
 
   const active = stepTargetRestPosition(layout, activeTarget);
   const next = stepTargetRestPosition(layout, nextTarget);
@@ -911,13 +1016,14 @@ export function rosaryZoomCameraTarget(
   const focusX = active.x + (next.x - active.x) * lookAhead;
   const focusY = active.y + (next.y - active.y) * lookAhead;
 
-  const halfVisH = Math.max(0, visibleHeightAtZoom) * 0.5;
-  const targetX = focusX;
-  const targetY = focusY - ROSARY_ZOOM_ACTIVE_NDC_Y * halfVisH;
+  const zoomNdcX = finiteOr(framing?.zoomNdcX, 0);
+  const zoomNdcY = finiteOr(framing?.zoomNdcY, ROSARY_ZOOM_ACTIVE_NDC_Y);
+  const zoomCamX = focusX - zoomNdcX * halfVisW;
+  const zoomCamY = focusY - zoomNdcY * halfVisH;
 
   return {
-    x: targetX * t,
-    y: targetY * t,
+    x: overviewCamX + (zoomCamX - overviewCamX) * t || 0,
+    y: overviewCamY + (zoomCamY - overviewCamY) * t || 0,
   };
 }
 

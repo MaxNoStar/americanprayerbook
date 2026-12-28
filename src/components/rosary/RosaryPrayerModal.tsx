@@ -5,14 +5,70 @@ import { Button } from "@/components/ui/button";
 import { useReturnFocus } from "@/components/ui/use-return-focus";
 import type { RosaryStep } from "@/data/rosary";
 import type { RosarySpotProgress } from "@/lib/office/rosary-beads";
+import type { RosaryKind } from "@/lib/office/types";
 import { cn } from "@/lib/utils";
 
 function ordinal(n: number): string {
   return ["", "First", "Second", "Third", "Fourth", "Fifth"][n] ?? String(n);
 }
 
-export function MysteryCard({ current }: { current: RosaryStep }) {
+export function IntroNote({
+  atStart,
+  kind,
+  className,
+}: {
+  atStart: boolean;
+  kind: RosaryKind;
+  className?: string;
+}) {
+  if (!atStart) return null;
+  return (
+    <p className={cn("font-ui text-xs text-muted leading-snug text-center", className)}>
+      {kind === "anglican"
+        ? "Thirty-three beads: the Cross, an invitatory bead, four cruciforms for the Trisagion, and four weeks of seven for the Jesus Prayer."
+        : kind === "trent"
+          ? "Five decades with the full Tridentine Hail Mary, the Fatima prayer after each Glory be, Hail, holy Queen, and the Assumption and Coronation in the Glorious mysteries."
+          : "Five decades with the older Hail Mary ending at the Holy Name, and the Communion of Saints and the New Heaven and New Earth closing the Glorious mysteries."}
+    </p>
+  );
+}
+
+export function MysteryCard({
+  current,
+  compact = false,
+}: {
+  current: RosaryStep;
+  compact?: boolean;
+}) {
   if (!current.mystery) return null;
+  if (compact) {
+    return (
+      <div className="mb-3 text-center">
+        <p className="font-ui text-xs tracking-wide text-muted">
+          {current.decade ? (
+            <>
+              <span className="tracking-widest uppercase text-rubric">
+                {ordinal(current.decade)} Mystery
+              </span>
+              <span className="mx-1.5 text-rule" aria-hidden="true">
+                ·
+              </span>
+            </>
+          ) : null}
+          <span>Fruit: {current.mystery.fruit}</span>
+        </p>
+        <h2 className="mt-0.5 font-display text-xl leading-snug text-balance">
+          {current.mystery.title}
+        </h2>
+        <p className="mt-1.5 text-ink-soft italic text-[0.94em] leading-snug">
+          {current.mystery.verse}{" "}
+          <span className="not-italic font-ui text-xs text-muted whitespace-nowrap">
+            {current.mystery.ref}
+          </span>
+        </p>
+      </div>
+    );
+  }
   return (
     <div className="mb-6 text-center">
       <p className="font-ui text-xs tracking-widest uppercase text-rubric mb-1">

@@ -306,6 +306,16 @@ shot(["rosary-anglican", "rosary-anglican-dark", "rosary-pre-trent", "rosary-tre
   }
 });
 
+shot("rosary-pre-trent-zoom", async () => {
+  const page = await open("/rosary?form=five-decade&set=joyful");
+  await page.locator("canvas").waitFor({ timeout: 5000 }).catch(() => {});
+  for (let i = 0; i < 11; i++) await page.keyboard.press("ArrowRight");
+  await page.locator('button[aria-label="Zoom in on the beads"]:visible').click();
+  await page.waitForTimeout(800);
+  await view(page, "rosary-pre-trent-zoom");
+  await close(page);
+});
+
 // ---- Articles, Homilies, Confessions and Readings ----
 
 shot(["articles", "homily", "confession", "reading"], async () => {

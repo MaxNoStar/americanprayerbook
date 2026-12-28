@@ -8,20 +8,23 @@ import {
   clampRosaryCameraTarget,
   passedNodeIndices,
   rosaryCloseupZoom,
+  rosaryDesktopFraming,
   rosaryLayout,
   rosaryLoopBounds,
   rosaryModelFor,
   rosaryOverlayRect,
   rosaryZoomCameraTarget,
-  rosaryZoomProgress,
   sameStepTarget,
   selectNodeStep,
   stepTarget,
+  type DesktopFramingMetrics,
+  type RosaryCameraFraming,
   type RosaryLayout,
   type RosaryModel,
   type RosaryNode,
   type RosaryOverlayRect,
   type RosaryStepTarget,
+  type RosaryZoomTargetFraming,
   type ScreenRect,
 } from "@/lib/office/rosary-beads";
 import type {
@@ -50,6 +53,11 @@ if (typeof window !== "undefined") {
 
 export type LoopRect = RosaryOverlayRect;
 
+export type RosaryZoomCommand = {
+  id: number;
+  kind: "toggle" | "in" | "out" | "reset";
+};
+
 export type RosaryCanvasProps = {
   kind: RosaryKind;
   steps: readonly RosaryStep[];
@@ -59,6 +67,8 @@ export type RosaryCanvasProps = {
   metal: RosaryMetalId;
   zoomed?: boolean;
   zoomRequestId?: number;
+  zoomCommand?: RosaryZoomCommand;
+  desktopFraming?: DesktopFramingMetrics;
   onSelectStep: (stepIndex: number) => void;
   onAdvanceStep?: () => void;
   onLoopRect?: (rect: LoopRect) => void;
@@ -675,6 +685,21 @@ function haloRadiusFor(node: RosaryNode): number {
   }
 }
 
+function sameDesktopFraming(
+  a: DesktopFramingMetrics | undefined,
+  b: DesktopFramingMetrics | undefined,
+): boolean {
+  if (a === b) return true;
+  if (!a || !b) return false;
+  return (
+    a.overviewTop === b.overviewTop &&
+    a.overviewBottom === b.overviewBottom &&
+    a.overviewRight === b.overviewRight &&
+    a.zoomTop === b.zoomTop &&
+    a.zoomBottom === b.zoomBottom
+  );
+}
+
 export default function RosaryCanvas({
   kind,
   steps,
@@ -684,6 +709,8 @@ export default function RosaryCanvas({
   metal,
   zoomed = false,
   zoomRequestId = 0,
+  zoomCommand,
+  desktopFraming,
   onSelectStep,
   onAdvanceStep,
   onLoopRect,
@@ -711,12 +738,15 @@ export default function RosaryCanvas({
     metal,
     zoomed,
     zoomRequestId,
+    zoomCommand,
+    desktopFraming,
     onSelectStep,
     onAdvanceStep,
     onLoopRect,
     onZoomChange,
     onFallback,
     materialDirty: true,
+    framingDirty: false,
     stepNudgePending: false,
     stepNudgeStrength: 1,
     recenterPending: false,
@@ -735,6 +765,7 @@ export default function RosaryCanvas({
     const stepChanged = sameRosary && s.prevStepIndex !== stepIndex;
     const targetChanged = sameRosary && !sameStepTarget(s.prevActiveTarget, activeTarget);
     const appearanceChanged = s.color !== color || s.finish !== finish || s.metal !== metal;
+    const framingChanged = !sameDesktopFraming(s.desktopFraming, desktopFraming);
     s.kind = kind;
     s.steps = steps;
     s.stepIndex = stepIndex;
@@ -747,12 +778,15 @@ export default function RosaryCanvas({
     s.metal = metal;
     s.zoomed = zoomed;
     s.zoomRequestId = zoomRequestId;
+    s.zoomCommand = zoomCommand;
+    s.desktopFraming = desktopFraming;
     s.onSelectStep = onSelectStep;
     s.onAdvanceStep = onAdvanceStep;
     s.onLoopRect = onLoopRect;
     s.onZoomChange = onZoomChange;
     s.onFallback = onFallback;
     if (appearanceChanged) s.materialDirty = true;
+    if (framingChanged) s.framingDirty = true;
     if (stepChanged) {
       s.recenterPending = true;
       const fromTap = s.lastTappedTargetStep === stepIndex;
@@ -788,6 +822,8 @@ export default function RosaryCanvas({
     metal,
     zoomed,
     zoomRequestId,
+    zoomCommand,
+    desktopFraming,
     onSelectStep,
     onAdvanceStep,
     onLoopRect,
@@ -834,7 +870,7 @@ export default function RosaryCanvas({
     const envTarget = createStudioEnvironment(renderer);
     scene.environment = envTarget.texture;
 
-    const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 60);
+    const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 160);
     camera.position.set(0, 0, 14);
 
     // Three-point studio lighting balanced for both parchment and dark themes.
@@ -1045,6 +1081,7 @@ export default function RosaryCanvas({
     let viewWidth = Math.max(1, container.clientWidth);
     let viewHeight = Math.max(1, container.clientHeight);
     let baseCamZ = 14;
+    let targetBaseCamZ = 14;
     let overviewLoopRect: ScreenRect = { left: 0, top: 0, width: 0, height: 0 };
     let lastLoopRect: LoopRect | null = null;
     const projTmp = new THREE.Vector3();
@@ -1059,7 +1096,9 @@ export default function RosaryCanvas({
     let panOffsetX = 0;
     let panOffsetY = 0;
     let reportedZoomed = false;
-    let lastHandledZoomReq = stateRef.current.zoomRequestId;
+    let lastHandledZoomReq = 0;
+    let lastHandledZoomCmdId = 0;
+    let hasInitializedDesktopCam = false;
 
     const visibleHeightAt = (zFactor: number): number => {
       const zDist = baseCamZ / Math.max(ROSARY_MIN_ZOOM, zFactor);
@@ -1072,8 +1111,58 @@ export default function RosaryCanvas({
       return stepTarget(s.kind, s.steps, nextStep);
     };
 
+    const computeDesktopFraming = (): RosaryCameraFraming | null => {
+      const metrics = stateRef.current.desktopFraming;
+      if (isMobileViewport || !metrics) return null;
+      return rosaryDesktopFraming(viewWidth, viewHeight, metrics, currentModel.model);
+    };
+
+    const computeBaseCamZ = (df: RosaryCameraFraming | null): number => {
+      const bounds = currentModel.layout.bounds;
+      const aspect = viewWidth / Math.max(1, viewHeight);
+      const vFovRad = (camera.fov * Math.PI) / 180;
+      const halfTanV = Math.tan(vFovRad / 2);
+      const halfTanH = halfTanV * aspect;
+      if (!isMobileViewport && df) {
+        const margin = 1.09;
+        const heightRatio = Math.max(0.25, df.fitHeight / Math.max(1, viewHeight));
+        const widthRatio = Math.max(0.25, df.fitWidth / Math.max(1, viewWidth));
+        const distY = (bounds.height * margin) / (2 * halfTanV * heightRatio);
+        const distX = (bounds.width * margin) / (2 * halfTanH * widthRatio);
+        return Math.max(distY, distX) + 0.4;
+      }
+      const margin = aspect < 0.85 ? 1.04 : 1.09;
+      const distY = (bounds.height * margin) / (2 * halfTanV);
+      const distX = (bounds.width * margin) / (2 * halfTanH);
+      return Math.max(distY, distX) + 0.4;
+    };
+
+    const computeZoomFramingArgs = (
+      df: RosaryCameraFraming | null,
+      visW: number,
+      visH: number,
+    ): {
+      framing: RosaryZoomTargetFraming;
+      extraPad: { x: number; y: number };
+    } | null => {
+      if (isMobileViewport || !df) return null;
+      return {
+        framing: {
+          visibleWidthAtZoom: visW,
+          overviewNdcX: df.overviewNdcX,
+          overviewNdcY: df.overviewNdcY,
+          zoomNdcX: df.zoomNdcX,
+          zoomNdcY: df.zoomNdcY,
+        },
+        extraPad: {
+          x: Math.max(Math.abs(df.overviewNdcX), Math.abs(df.zoomNdcX)) * visW * 0.5,
+          y: Math.max(Math.abs(df.overviewNdcY), Math.abs(df.zoomNdcY)) * visH * 0.5,
+        },
+      };
+    };
+
     const syncReportedZoom = (force = false) => {
-      const nextZoomed = isMobileViewport && targetZoom > 1.08;
+      const nextZoomed = targetZoom > 1.08;
       if (force || nextZoomed !== reportedZoomed) {
         reportedZoomed = nextZoomed;
         stateRef.current.onZoomChange?.(reportedZoomed);
@@ -1088,14 +1177,10 @@ export default function RosaryCanvas({
     };
 
     const emitLoopRect = () => {
+      if (!isMobileViewport) return;
       const cb = stateRef.current.onLoopRect;
       if (!cb || viewWidth <= 1 || viewHeight <= 1) return;
-      const next = rosaryOverlayRect(
-        overviewLoopRect,
-        viewWidth,
-        viewHeight,
-        isMobileViewport ? zoom : ROSARY_MIN_ZOOM,
-      );
+      const next = rosaryOverlayRect(overviewLoopRect, viewWidth, viewHeight, zoom);
       if (
         !lastLoopRect ||
         lastLoopRect.left !== next.left ||
@@ -1144,37 +1229,88 @@ export default function RosaryCanvas({
 
     const fitCamera = () => {
       isMobileViewport = mobileQuery.matches;
-      const bounds = currentModel.layout.bounds;
       const aspect = viewWidth / Math.max(1, viewHeight);
       camera.aspect = aspect;
-      const vFovRad = (camera.fov * Math.PI) / 180;
-      const halfTanV = Math.tan(vFovRad / 2);
-      const halfTanH = halfTanV * aspect;
-      const margin = aspect < 0.85 ? 1.04 : 1.09;
-      const distY = (bounds.height * margin) / (2 * halfTanV);
-      const distX = (bounds.width * margin) / (2 * halfTanH);
-      baseCamZ = Math.max(distY, distX) + 0.4;
+      const df = computeDesktopFraming();
+      targetBaseCamZ = computeBaseCamZ(df);
+      baseCamZ = targetBaseCamZ;
+      stateRef.current.framingDirty = false;
 
-      // Project the overview inner-loop bounds from the 1x canonical camera pose.
+      // Project the overview inner-loop bounds from the 1x canonical camera pose (used on mobile).
       camera.position.set(0, 0, baseCamZ);
       camera.lookAt(0, 0, 0);
       camera.updateProjectionMatrix();
       camera.updateMatrixWorld(true);
       renderer.setSize(viewWidth, viewHeight, false);
-      computeOverviewLoopRect();
 
-      if (!isMobileViewport) {
-        zoom = ROSARY_MIN_ZOOM;
-        targetZoom = ROSARY_MIN_ZOOM;
-        camX = 0;
-        camY = 0;
-        panOffsetX = 0;
-        panOffsetY = 0;
-        syncReportedZoom();
-      } else {
-        applyCameraPose();
+      if (isMobileViewport) {
+        computeOverviewLoopRect();
       }
-      emitLoopRect();
+
+      const visH = visibleHeightAt(zoom);
+      const visW = visH * aspect;
+      const desktopArgs = computeZoomFramingArgs(df, visW, visH);
+
+      if (
+        !hasInitializedDesktopCam &&
+        !isMobileViewport &&
+        desktopArgs &&
+        viewWidth > 1 &&
+        viewHeight > 1
+      ) {
+        hasInitializedDesktopCam = true;
+        if (zoom <= 1.02) {
+          const initTarget = rosaryZoomCameraTarget(
+            currentModel.layout,
+            stateRef.current.activeTarget,
+            nextTargetForActive(),
+            zoom,
+            visH,
+            desktopArgs.framing,
+          );
+          camX = initTarget.x;
+          camY = initTarget.y;
+        }
+      }
+
+      if (panOffsetX !== 0 || panOffsetY !== 0) {
+        const effectiveZoom = Math.max(zoom, targetZoom);
+        const auto = desktopArgs
+          ? rosaryZoomCameraTarget(
+              currentModel.layout,
+              stateRef.current.activeTarget,
+              nextTargetForActive(),
+              effectiveZoom,
+              visH,
+              desktopArgs.framing,
+            )
+          : rosaryZoomCameraTarget(
+              currentModel.layout,
+              stateRef.current.activeTarget,
+              nextTargetForActive(),
+              effectiveZoom,
+              visH,
+            );
+        const clamped = desktopArgs
+          ? clampRosaryCameraTarget(
+              currentModel.layout,
+              auto.x + panOffsetX,
+              auto.y + panOffsetY,
+              desktopArgs.extraPad,
+            )
+          : clampRosaryCameraTarget(
+              currentModel.layout,
+              auto.x + panOffsetX,
+              auto.y + panOffsetY,
+            );
+        panOffsetX = clamped.x - auto.x;
+        panOffsetY = clamped.y - auto.y;
+      }
+
+      applyCameraPose();
+      if (isMobileViewport) {
+        emitLoopRect();
+      }
     };
     fitCamera();
 
@@ -1350,6 +1486,7 @@ export default function RosaryCanvas({
     let maxPointerMove = 0;
     let lastBgX = 0;
     let lastBgY = 0;
+    let lastTargetPointerDownAt = 0;
 
     let targetRotX = 0;
     let targetRotY = 0;
@@ -1365,20 +1502,33 @@ export default function RosaryCanvas({
     };
 
     const applyPanDelta = (dxPx: number, dyPx: number) => {
+      const effectiveZoom = Math.max(zoom, targetZoom);
       const visH = visibleHeightAt(zoom);
+      const visW = visH * (viewWidth / Math.max(1, viewHeight));
       const worldPerPx = visH / Math.max(1, viewHeight);
-      const auto = rosaryZoomCameraTarget(
-        currentModel.layout,
-        stateRef.current.activeTarget,
-        nextTargetForActive(),
-        Math.max(zoom, targetZoom),
-        visH,
-      );
-      const clamped = clampRosaryCameraTarget(
-        currentModel.layout,
-        auto.x + panOffsetX - dxPx * worldPerPx,
-        auto.y + panOffsetY + dyPx * worldPerPx,
-      );
+      const df = computeDesktopFraming();
+      const desktopArgs = computeZoomFramingArgs(df, visW, visH);
+      const auto = desktopArgs
+        ? rosaryZoomCameraTarget(
+            currentModel.layout,
+            stateRef.current.activeTarget,
+            nextTargetForActive(),
+            effectiveZoom,
+            visH,
+            desktopArgs.framing,
+          )
+        : rosaryZoomCameraTarget(
+            currentModel.layout,
+            stateRef.current.activeTarget,
+            nextTargetForActive(),
+            effectiveZoom,
+            visH,
+          );
+      const nextX = auto.x + panOffsetX - dxPx * worldPerPx;
+      const nextY = auto.y + panOffsetY + dyPx * worldPerPx;
+      const clamped = desktopArgs
+        ? clampRosaryCameraTarget(currentModel.layout, nextX, nextY, desktopArgs.extraPad)
+        : clampRosaryCameraTarget(currentModel.layout, nextX, nextY);
       panOffsetX = clamped.x - auto.x;
       panOffsetY = clamped.y - auto.y;
     };
@@ -1409,9 +1559,14 @@ export default function RosaryCanvas({
         if (typeof idx === "number") return { kind: "node", index: idx };
       }
 
-      if (pointerType !== "touch" && !coarsePointer && width >= 560) {
+      const isFineDesktopPointer = pointerType !== "touch" && !coarsePointer && width >= 560;
+      if (isFineDesktopPointer && zoom >= 1.35) {
         return null;
       }
+
+      const largeSnapRadius = isFineDesktopPointer ? 16 : 36;
+      const beadSnapRadius = isFineDesktopPointer ? 14 : 28;
+      const chainSnapRadius = isFineDesktopPointer ? 14 : 30;
 
       rosaryRoot.updateMatrixWorld();
       const pointerX = clientX - rect.left;
@@ -1426,7 +1581,9 @@ export default function RosaryCanvas({
         const dist = Math.hypot(sx - pointerX, sy - pointerY);
         const nodeKind = currentModel.nodes[i]!.node.kind;
         const snapRadius =
-          nodeKind === "cross" || nodeKind === "crucifix" || nodeKind === "medal" ? 36 : 28;
+          nodeKind === "cross" || nodeKind === "crucifix" || nodeKind === "medal"
+            ? largeSnapRadius
+            : beadSnapRadius;
         if (dist <= snapRadius && dist < bestDist) {
           bestDist = dist;
           bestTarget = { kind: "node", index: i };
@@ -1438,13 +1595,18 @@ export default function RosaryCanvas({
           const sx = (snapTmp.x + 1) * 0.5 * width;
           const sy = (1 - snapTmp.y) * 0.5 * height;
           const dist = Math.hypot(sx - pointerX, sy - pointerY);
-          if (dist <= 30 && dist < bestDist) {
+          if (dist <= chainSnapRadius && dist < bestDist) {
             bestDist = dist;
             bestTarget = { kind: "chain" };
           }
         }
       }
       return bestTarget;
+    };
+
+    const updateIdleCursor = (clientX: number, clientY: number, pointerType: string) => {
+      const hover = hitTestTarget(clientX, clientY, pointerType);
+      canvas.style.cursor = hover ? "pointer" : targetZoom > 1.08 ? "grab" : "";
     };
 
     const onPointerDown = (e: PointerEvent) => {
@@ -1455,7 +1617,7 @@ export default function RosaryCanvas({
         // Synthetic pointer events in tests may not support capture.
       }
 
-      if (isMobileViewport && activePointers.size >= 2) {
+      if (activePointers.size >= 2) {
         const pair = getTwoPointers();
         if (pair) {
           activePointerId = null;
@@ -1485,6 +1647,9 @@ export default function RosaryCanvas({
       maxPointerMove = 0;
 
       const hit = hitTestTarget(e.clientX, e.clientY, e.pointerType);
+      if (hit !== null) {
+        lastTargetPointerDownAt = performance.now();
+      }
       if (hit?.kind === "node") {
         grabbedNode = hit.index;
         pressedNode = hit.index;
@@ -1522,7 +1687,7 @@ export default function RosaryCanvas({
         pressedNode = -1;
         pressedChain = false;
         draggingBg = true;
-        panningBg = isMobileViewport && targetZoom > 1.08;
+        panningBg = targetZoom > 1.08;
         lastBgX = e.clientX;
         lastBgY = e.clientY;
         canvas.style.cursor = "grabbing";
@@ -1561,8 +1726,7 @@ export default function RosaryCanvas({
       if (pinchCooldown) return;
 
       if (activePointerId !== e.pointerId) {
-        const hover = hitTestTarget(e.clientX, e.clientY, e.pointerType);
-        canvas.style.cursor = hover?.kind === "node" ? "grab" : hover?.kind === "chain" ? "pointer" : "default";
+        updateIdleCursor(e.clientX, e.clientY, e.pointerType);
         return;
       }
 
@@ -1614,7 +1778,7 @@ export default function RosaryCanvas({
         if (panningBg) {
           applyPanDelta(dx, dy);
           if (!reducedMotion) {
-            const maxParallax = (7 * Math.PI) / 180;
+            const maxParallax = ((isMobileViewport ? 7 : 6) * Math.PI) / 180;
             targetRotY = Math.max(-maxParallax, Math.min(maxParallax, targetRotY + dx * 0.0018));
             targetRotX = Math.max(-maxParallax, Math.min(maxParallax, targetRotX + dy * 0.0018));
           }
@@ -1645,7 +1809,11 @@ export default function RosaryCanvas({
             panOffsetY = 0;
           }
           syncReportedZoom();
-          canvas.style.cursor = "default";
+          if (cancelled) {
+            canvas.style.cursor = targetZoom > 1.08 ? "grab" : "";
+          } else {
+            updateIdleCursor(e.clientX, e.clientY, e.pointerType);
+          }
         }
         return;
       }
@@ -1715,16 +1883,76 @@ export default function RosaryCanvas({
       pressedChain = false;
       draggingBg = false;
       panningBg = false;
-      canvas.style.cursor = "default";
+      if (cancelled) {
+        canvas.style.cursor = targetZoom > 1.08 ? "grab" : "";
+      } else {
+        updateIdleCursor(e.clientX, e.clientY, e.pointerType);
+      }
     };
 
     const onPointerUp = (e: PointerEvent) => finishPointer(e, false);
     const onPointerCancel = (e: PointerEvent) => finishPointer(e, true);
 
+    const onWheel = (e: WheelEvent) => {
+      if (e.deltaY === 0) {
+        if (e.ctrlKey) e.preventDefault();
+        return;
+      }
+      const rawDy =
+        e.deltaMode === 1
+          ? e.deltaY * 16
+          : e.deltaMode === 2
+            ? e.deltaY * viewHeight
+            : e.deltaY;
+      const dy = Math.max(-240, Math.min(240, rawDy));
+      const gain = e.ctrlKey ? 0.01 : 0.0022;
+      const factor = Math.exp(-dy * gain);
+      const prevZoom = targetZoom;
+      let nextZoom = Math.max(ROSARY_MIN_ZOOM, Math.min(ROSARY_MAX_ZOOM, targetZoom * factor));
+      if (dy > 0 && nextZoom < 1.06) {
+        nextZoom = ROSARY_MIN_ZOOM;
+      }
+      targetZoom = nextZoom;
+      if (targetZoom <= 1.02) {
+        panOffsetX = 0;
+        panOffsetY = 0;
+      }
+      if (targetZoom > 1.08) {
+        targetRotX = 0;
+        targetRotY = 0;
+      }
+      if (draggingBg) {
+        panningBg = targetZoom > 1.08;
+      }
+      e.preventDefault();
+      syncReportedZoom();
+      if (targetZoom !== prevZoom && activePointerId === null && !pinching) {
+        updateIdleCursor(e.clientX, e.clientY, "mouse");
+      }
+    };
+
+    const onDblClick = (e: MouseEvent) => {
+      if (
+        (lastTargetPointerDownAt > 0 && performance.now() - lastTargetPointerDownAt < 500) ||
+        hitTestTarget(e.clientX, e.clientY, "mouse") !== null
+      ) {
+        return;
+      }
+      targetZoom = targetZoom > 1.08 ? ROSARY_MIN_ZOOM : rosaryCloseupZoom(currentModel.model);
+      panOffsetX = 0;
+      panOffsetY = 0;
+      targetRotX = 0;
+      targetRotY = 0;
+      syncReportedZoom();
+      canvas.style.cursor = targetZoom > 1.08 ? "grab" : "";
+    };
+
     canvas.addEventListener("pointerdown", onPointerDown);
     canvas.addEventListener("pointermove", onPointerMove);
     canvas.addEventListener("pointerup", onPointerUp);
     canvas.addEventListener("pointercancel", onPointerCancel);
+    canvas.addEventListener("wheel", onWheel, { passive: false });
+    canvas.addEventListener("dblclick", onDblClick);
 
     let rafId = 0;
     let lastTime = performance.now();
@@ -1746,7 +1974,7 @@ export default function RosaryCanvas({
         fitCamera();
       }
 
-      if (!lastLoopRect && s.onLoopRect) {
+      if (isMobileViewport && !lastLoopRect && s.onLoopRect) {
         emitLoopRect();
       }
 
@@ -1766,7 +1994,7 @@ export default function RosaryCanvas({
         pressedChain = false;
         panOffsetX = 0;
         panOffsetY = 0;
-        if (isMobileViewport && targetZoom > 1.08) {
+        if (targetZoom > 1.08) {
           targetZoom = rosaryCloseupZoom(currentModel.model);
         }
         rippleActive = false;
@@ -1781,14 +2009,55 @@ export default function RosaryCanvas({
         haloRadius = initDef ? haloRadiusFor(initDef) : CHAIN_HALO_RADIUS;
       }
 
-      // Apply external mobile zoom button toggles and clear manual pan on step change.
-      if (s.zoomRequestId !== lastHandledZoomReq) {
+      if (s.framingDirty) {
+        s.framingDirty = false;
+        if (!isMobileViewport) {
+          targetBaseCamZ = computeBaseCamZ(computeDesktopFraming());
+        }
+      }
+
+      // Apply external zoom commands / legacy toggles and clear manual pan on step change.
+      if (s.zoomCommand && s.zoomCommand.id !== lastHandledZoomCmdId) {
+        lastHandledZoomCmdId = s.zoomCommand.id;
         lastHandledZoomReq = s.zoomRequestId;
-        if (isMobileViewport) {
-          targetZoom = s.zoomed ? rosaryCloseupZoom(currentModel.model) : ROSARY_MIN_ZOOM;
-          panOffsetX = 0;
-          panOffsetY = 0;
-          syncReportedZoom();
+        switch (s.zoomCommand.kind) {
+          case "toggle":
+            targetZoom =
+              targetZoom > 1.08 ? ROSARY_MIN_ZOOM : rosaryCloseupZoom(currentModel.model);
+            break;
+          case "in":
+            targetZoom =
+              targetZoom <= 1.08
+                ? Math.min(rosaryCloseupZoom(currentModel.model), 1.85)
+                : Math.min(ROSARY_MAX_ZOOM, targetZoom * 1.35);
+            break;
+          case "out": {
+            const next = targetZoom / 1.35;
+            targetZoom = next < 1.12 ? ROSARY_MIN_ZOOM : next;
+            break;
+          }
+          case "reset":
+            targetZoom = ROSARY_MIN_ZOOM;
+            break;
+        }
+        panOffsetX = 0;
+        panOffsetY = 0;
+        targetRotX = 0;
+        targetRotY = 0;
+        syncReportedZoom(true);
+        if (activePointerId === null && !pinching && canvas.style.cursor !== "pointer") {
+          canvas.style.cursor = targetZoom > 1.08 ? "grab" : "";
+        }
+      } else if (s.zoomRequestId !== lastHandledZoomReq) {
+        lastHandledZoomReq = s.zoomRequestId;
+        targetZoom = s.zoomed ? rosaryCloseupZoom(currentModel.model) : ROSARY_MIN_ZOOM;
+        panOffsetX = 0;
+        panOffsetY = 0;
+        targetRotX = 0;
+        targetRotY = 0;
+        syncReportedZoom(true);
+        if (activePointerId === null && !pinching && canvas.style.cursor !== "pointer") {
+          canvas.style.cursor = targetZoom > 1.08 ? "grab" : "";
         }
       }
       if (s.recenterPending) {
@@ -2103,38 +2372,69 @@ export default function RosaryCanvas({
         activeMat.emissiveIntensity = baseActiveEmissive + 0.34 * burstEase;
       }
 
-      // 6. Smooth mobile zoom, active-bead auto-follow, and overlay glide sync.
-      if (isMobileViewport) {
-        const zoomAlpha = reducedMotion ? 1 : 1 - Math.exp((pinching ? -28 : -9.5) * dt);
-        zoom += (targetZoom - zoom) * zoomAlpha;
-        if (Math.abs(targetZoom - zoom) < 0.001) zoom = targetZoom;
+      // 6. Smooth zoom, desktop framing distance, active-bead auto-follow, and mobile overlay sync.
+      const zoomAlpha = reducedMotion ? 1 : 1 - Math.exp((pinching ? -28 : -9.5) * dt);
+      zoom += (targetZoom - zoom) * zoomAlpha;
+      if (Math.abs(targetZoom - zoom) < 0.001) zoom = targetZoom;
 
-        const visH = visibleHeightAt(zoom);
-        const autoTarget = rosaryZoomCameraTarget(
-          currentModel.layout,
-          s.activeTarget,
-          nextStepTarget,
-          zoom,
-          visH,
-        );
-        const zp = rosaryZoomProgress(zoom);
-        const desired =
-          zp > 0
+      if (!isMobileViewport) {
+        baseCamZ += (targetBaseCamZ - baseCamZ) * zoomAlpha;
+        if (Math.abs(targetBaseCamZ - baseCamZ) < 0.002) baseCamZ = targetBaseCamZ;
+      }
+
+      if (targetZoom <= 1.02) {
+        panOffsetX = 0;
+        panOffsetY = 0;
+      }
+
+      const df = computeDesktopFraming();
+      const visH = visibleHeightAt(zoom);
+      const visW = visH * (viewWidth / Math.max(1, viewHeight));
+      const desktopArgs = computeZoomFramingArgs(df, visW, visH);
+
+      const autoTarget = desktopArgs
+        ? rosaryZoomCameraTarget(
+            currentModel.layout,
+            s.activeTarget,
+            nextStepTarget,
+            zoom,
+            visH,
+            desktopArgs.framing,
+          )
+        : rosaryZoomCameraTarget(
+            currentModel.layout,
+            s.activeTarget,
+            nextStepTarget,
+            zoom,
+            visH,
+          );
+
+      const panWeight = zoom > 1.02 ? Math.min(1, (zoom - 1) / 0.14) : 0;
+      const desired =
+        panWeight > 0
+          ? desktopArgs
             ? clampRosaryCameraTarget(
                 currentModel.layout,
-                autoTarget.x + panOffsetX * zp,
-                autoTarget.y + panOffsetY * zp,
+                autoTarget.x + panOffsetX * panWeight,
+                autoTarget.y + panOffsetY * panWeight,
+                desktopArgs.extraPad,
               )
-            : { x: 0, y: 0 };
+            : clampRosaryCameraTarget(
+                currentModel.layout,
+                autoTarget.x + panOffsetX * panWeight,
+                autoTarget.y + panOffsetY * panWeight,
+              )
+          : autoTarget;
 
-        const directPan = pinching || panningBg;
-        const followAlpha = reducedMotion ? 1 : 1 - Math.exp((directPan ? -26 : -7.5) * dt);
-        camX += (desired.x - camX) * followAlpha;
-        camY += (desired.y - camY) * followAlpha;
-        if (Math.abs(desired.x - camX) < 0.0005) camX = desired.x;
-        if (Math.abs(desired.y - camY) < 0.0005) camY = desired.y;
+      const directPan = pinching || panningBg;
+      const followAlpha = reducedMotion ? 1 : 1 - Math.exp((directPan ? -26 : -7.5) * dt);
+      camX += (desired.x - camX) * followAlpha;
+      camY += (desired.y - camY) * followAlpha;
+      if (Math.abs(desired.x - camX) < 0.0005) camX = desired.x;
+      if (Math.abs(desired.y - camY) < 0.0005) camY = desired.y;
 
-        applyCameraPose();
+      applyCameraPose();
+      if (isMobileViewport) {
         emitLoopRect();
       }
 
@@ -2157,6 +2457,8 @@ export default function RosaryCanvas({
       canvas.removeEventListener("pointermove", onPointerMove);
       canvas.removeEventListener("pointerup", onPointerUp);
       canvas.removeEventListener("pointercancel", onPointerCancel);
+      canvas.removeEventListener("wheel", onWheel);
+      canvas.removeEventListener("dblclick", onDblClick);
 
       disposeModelObjects(currentModel, rosaryRoot);
       chainHitGeo.dispose();
