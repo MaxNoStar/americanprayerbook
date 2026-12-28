@@ -28,4 +28,4 @@ export type ConfessionMeta = {
 };
 
 export const CONFESSIONS_PREFACE =
-  "Six historic Reformation confessions in public-domain English, kept here to read alongside the Articles of Religion.";
+  "Six historic Reformation confessions, kept here to read alongside the Articles of Religion.";

@@ -38,7 +38,7 @@ export function Notices({ onNavigate }: { onNavigate?: () => void }) {
       </p>
       <p className="mt-3 text-xs text-muted leading-relaxed">
         Set in EB Garamond and Source Sans 3 under the SIL Open Font License. The code is
-        MIT-licensed and all texts are in the public domain.{" "}
+        MIT-licensed.{" "}
         <a
           href={asset("third-party-licenses.txt")}
           target="_blank"

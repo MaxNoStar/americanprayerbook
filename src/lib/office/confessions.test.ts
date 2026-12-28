@@ -1,7 +1,11 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import type { Confession, ConfessionMeta } from "../../data/confessions.ts";
+import {
+  CONFESSIONS_PREFACE,
+  type Confession,
+  type ConfessionMeta,
+} from "../../data/confessions.ts";
 import { documentToVerses } from "./homilies.ts";
 import { tokenizeVerses } from "./rsvp.ts";
 
@@ -93,4 +97,16 @@ test("confession RSVP units keep the part number", () => {
   assert.ok(verses.every((v) => v.book === "scots" && v.chapter === 1));
   const words = tokenizeVerses(verses);
   assert.ok(words.length > 20);
+});
+
+test("confession metadata omits public-domain wording and stays in sync", () => {
+  assert.doesNotMatch(CONFESSIONS_PREFACE, /public[\s-]domain/i);
+  const catalog = loadManifest();
+  for (const entry of catalog) {
+    assert.doesNotMatch(entry.blurb, /public[\s-]domain/i);
+    const doc = loadConfessionFile(entry.id);
+    assert.equal(doc.blurb, entry.blurb);
+    assert.doesNotMatch(doc.blurb, /public[\s-]domain/i);
+    assert.doesNotMatch(doc.source, /public[\s-]domain/i);
+  }
 });

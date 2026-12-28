@@ -266,8 +266,7 @@ export function ReadingsView({
         From the Fathers, the Reformers, and the English divines
       </p>
       <p className="rubric text-center mb-6">
-        Read after the Creed whenever A Reading is turned on in Settings. Every passage comes from a
-        public-domain edition or translation published before 1931.
+        Read after the Creed whenever A Reading is turned on in Settings.
       </p>
       <div className="mb-8 flex flex-col gap-4 md:flex-row md:flex-wrap md:items-center md:justify-between md:gap-3 print:hidden">
         <div className="flex justify-center md:order-1 md:shrink-0 md:justify-start">

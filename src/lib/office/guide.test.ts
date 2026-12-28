@@ -87,8 +87,11 @@ test("the guide says what is collected, whose book this is, and where the texts 
   assert.match(about, /not an official publication of any church or denomination/);
   assert.match(about, /as is, without warranty/);
   assert.match(about, /public domain in the United States/);
-  assert.match(about, /Schaff/);
-  assert.match(about, /published before 1931/);
+  const earlier = [GUIDE_INTRO.lead, ...GUIDE_SECTIONS.slice(0, -1).flatMap((s) => s.body)].join(
+    " ",
+  );
+  assert.doesNotMatch(earlier, /public[\s-]domain/i);
+  assert.equal(about.match(/public[\s-]domain/gi)?.length, 1);
   // No one church is named as the book's own.
   assert.doesNotMatch(about, /Episcopal|ECUSA|Anglican Church|ACNA/);
 });

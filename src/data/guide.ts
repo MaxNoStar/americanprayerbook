@@ -75,8 +75,7 @@ export const GUIDE_SECTIONS: GuideSection[] = [
     title: "About this book",
     body: [
       "I built this app so Anglicans across the whole tradition, from Reformed to Anglo-Catholic, could share one reliable companion to the 1928 and 1662 Books of Common Prayer. This is an independent book of devotion, not an official publication of any church or denomination. It is offered freely and as is, without warranty of any kind.",
-      "Every prayer, scripture, hymn, confession, and reading here is in the public domain in the United States: the 1928 and 1662 Books of Common Prayer, the 1928 Coverdale Psalter, the lectionary tables, the King James Version and World English Bible, the Hymnal of 1916, the Books of Homilies, and the Reformation confessions (including the Augsburg Confession in the 1921 Triglotta and the Heidelberg Catechism in Philip Schaff’s 1877 translation).",
-      "The Readings likewise come from editions and translations published before 1931, including the Nicene and Post-Nicene Fathers edited by Philip Schaff, D. G. Hubert’s Sundays and Festivals with the Fathers of the Church (1901), Calvin Translation Society editions, John Nicholas Lenker’s edition of Luther’s Church Postil, the Library of Anglo-Catholic Theology, and nineteenth- and early twentieth-century printings of Latimer, Keble, Newman, Pusey, Neale, Horne, Littledale, and Wesley, transcribed from the Christian Classics Ethereal Library and the Internet Archive.",
+      "Every prayer, scripture, hymn, confession, and reading in this app comes from historic editions and translations in the public domain in the United States.",
     ],
   },
 ];

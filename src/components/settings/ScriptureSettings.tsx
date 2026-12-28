@@ -79,7 +79,7 @@ export function ScriptureSettings() {
     <Section title="Scripture & tables">
       <Row
         label="Bible"
-        hint="Used in both the Daily Office and the Bible tab. Both translations are in the public domain and include the Apocrypha."
+        hint="Used in both the Daily Office and the Bible tab. Both translations include the Apocrypha."
       >
         <Choice name="translation" ariaLabel="Bible" options={TRANSLATIONS} />
       </Row>

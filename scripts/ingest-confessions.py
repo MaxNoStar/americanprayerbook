@@ -71,7 +71,7 @@ def augsburg() -> dict:
         "title": "The Augsburg Confession",
         "year": 1530,
         "kicker": "Lutheran · 1530",
-        "blurb": "Presented to the Emperor Charles V at the Diet of Augsburg. The English is that of the Triglotta of 1921, edited by Bente and Dau, and is in the public domain.",
+        "blurb": "Presented to the Emperor Charles V at the Diet of Augsburg. The English is that of the Triglotta of 1921, edited by Bente and Dau.",
         "source": "Triglot Concordia, St. Louis, 1921 (Bente/Dau).",
         "parts": parts,
     }
@@ -93,7 +93,7 @@ def scots() -> dict:
         "year": 1560,
         "kicker": "Church of Scotland · 1560",
         "blurb": "The confession of the Scottish Reformation, drawn up chiefly by John Knox and five other ministers of the same Christian name.",
-        "source": "Scots Confession, 1560. Public domain.",
+        "source": "Scots Confession, 1560.",
         "parts": parts,
     }
 
@@ -139,7 +139,7 @@ def dort() -> dict:
         "year": 1619,
         "kicker": "Dutch Reformed · 1619",
         "blurb": "The five heads of doctrine of the Synod of Dort, with the rejection of errors under each head.",
-        "source": "Canons of the Synod of Dort, 1619. Public domain.",
+        "source": "Canons of the Synod of Dort, 1619.",
         "parts": parts,
     }
 
@@ -164,7 +164,7 @@ def westminster() -> dict:
         "year": 1647,
         "kicker": "Westminster Assembly · 1647",
         "blurb": "Thirty-three chapters advised by the Assembly of Divines at Westminster, in the original English of 1647.",
-        "source": "Humble Advice of the Assembly of Divines, 1647. Public domain.",
+        "source": "Humble Advice of the Assembly of Divines, 1647.",
         "parts": parts,
     }
 
@@ -190,7 +190,7 @@ def westminster_shorter() -> dict:
         "year": 1647,
         "kicker": "Westminster Assembly · 1647",
         "blurb": "One hundred seven questions, from “What is the chief end of man?” through the Lord’s Prayer.",
-        "source": "Shorter Catechism of the Westminster Assembly, 1647. Public domain.",
+        "source": "Shorter Catechism of the Westminster Assembly, 1647.",
         "parts": parts,
     }
 
