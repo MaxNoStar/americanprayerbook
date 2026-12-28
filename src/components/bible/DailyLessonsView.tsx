@@ -32,25 +32,30 @@ function shortDate(d: Date): string {
   });
 }
 
-/** Mobile full-width bar segmented control that compacts into a desktop capsule well. */
+/** Recessed segmented control well shared across the Bible header toolbar. */
 export function ToolbarSegmented<T extends string>({
   value,
   options,
   onChange,
   ariaLabel,
-  uppercaseDesktop = false,
+  uppercase = false,
+  className,
 }: {
   value: T;
   options: readonly SegmentedOption<T>[];
   onChange: (value: T) => void;
   ariaLabel: string;
-  uppercaseDesktop?: boolean;
+  uppercase?: boolean;
+  className?: string;
 }) {
   return (
     <div
       role="group"
       aria-label={ariaLabel}
-      className="flex gap-1 rounded-[var(--radius-md)] bg-paper-deep p-1 md:inline-flex md:items-center md:gap-0.5 md:rounded-[var(--radius-sm)] md:bg-paper-deep/75 md:p-0.5"
+      className={cn(
+        "flex items-center gap-0.5 rounded-[var(--radius-sm)] bg-paper-deep/75 p-0.5 md:inline-flex",
+        className,
+      )}
     >
       {options.map((o) => {
         const active = value === o.id;
@@ -61,10 +66,10 @@ export function ToolbarSegmented<T extends string>({
             aria-pressed={active}
             onClick={() => onChange(o.id)}
             className={cn(
-              "flex-1 min-h-11 rounded-[var(--radius-sm)] px-2 font-ui text-sm uppercase tracking-wide transition-[background-color,color,box-shadow] duration-150 md:flex-none md:whitespace-nowrap md:px-2 md:text-xs",
-              !uppercaseDesktop && "md:normal-case md:tracking-normal",
+              "flex-auto min-h-11 min-w-11 whitespace-nowrap rounded-[var(--radius-sm)] px-2 font-ui text-xs transition-[background-color,color,box-shadow] duration-150 md:flex-none md:min-w-0",
+              uppercase ? "uppercase tracking-wide" : "normal-case tracking-normal",
               active
-                ? "bg-paper text-ink shadow-[var(--shadow-border)] md:font-medium"
+                ? "bg-paper font-medium text-ink shadow-[var(--shadow-border)]"
                 : "text-muted hover:text-ink",
             )}
           >
@@ -143,48 +148,42 @@ export function DailyLessonToolbar({
 
       <span className="hidden md:block h-5 w-px bg-rule/50 shrink-0" aria-hidden="true" />
 
-      <div className="flex flex-col gap-2 md:flex-row md:items-center md:gap-1">
-        <div className="flex items-center gap-2 md:gap-0.5">
-          <Button
-            variant="outline"
-            size="icon"
-            className="md:border-transparent md:bg-transparent md:shadow-none md:rounded-full md:hover:border-transparent md:hover:bg-paper-deep/60"
-            aria-label="Previous day"
-            onClick={() => onDateChange(isoDate(addDays(date, -1)))}
+      <div className="flex items-center gap-1 md:gap-0.5">
+        <Button
+          variant="ghost"
+          size="icon"
+          className="min-w-11 min-h-11 shrink-0"
+          aria-label="Previous day"
+          onClick={() => onDateChange(isoDate(addDays(date, -1)))}
+        >
+          <ChevronLeft className="size-5" />
+        </Button>
+        <div className="flex flex-1 min-w-0 items-center justify-center gap-2 md:contents">
+          <p
+            title={`${longDate(date)} · ${cal.sundayName}`}
+            className="whitespace-nowrap font-ui text-sm font-medium tabular-nums text-ink md:px-1 md:text-xs"
           >
-            <ChevronLeft className="size-5" />
-          </Button>
-          <div className="flex-1 min-w-0 text-center md:flex-none md:px-1">
-            <p className="font-display text-base text-ink leading-tight md:hidden">
-              {longDate(date)}
-            </p>
-            <p className="font-ui text-xs text-muted mt-0.5 md:hidden">{cal.sundayName}</p>
-            <p
-              title={`${longDate(date)} · ${cal.sundayName}`}
-              className="hidden md:block whitespace-nowrap font-ui text-xs font-medium tabular-nums text-ink"
+            {shortDate(date)}
+          </p>
+          {dateIso !== todayKey ? (
+            <button
+              type="button"
+              className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full border border-rule/50 bg-paper/75 px-3 font-ui text-xs font-medium text-ink transition-colors duration-150 hover:border-rule/75 hover:bg-paper-deep/60 md:order-4 md:ml-0.5 md:min-w-0 md:px-2.5"
+              onClick={() => onDateChange(todayKey)}
             >
-              {shortDate(date)}
-            </p>
-          </div>
-          <Button
-            variant="outline"
-            size="icon"
-            className="md:border-transparent md:bg-transparent md:shadow-none md:rounded-full md:hover:border-transparent md:hover:bg-paper-deep/60"
-            aria-label="Next day"
-            onClick={() => onDateChange(isoDate(addDays(date, 1)))}
-          >
-            <ChevronRight className="size-5" />
-          </Button>
+              Today
+            </button>
+          ) : null}
         </div>
-        {dateIso !== todayKey ? (
-          <button
-            type="button"
-            className="min-h-11 w-full rounded-[var(--radius-md)] bg-paper-deep px-3 font-ui text-sm text-ink md:w-auto md:rounded-full md:border md:border-rule/50 md:bg-paper/75 md:px-2.5 md:text-xs md:font-medium md:transition-colors md:duration-150 md:hover:border-rule/75 md:hover:bg-paper-deep/60"
-            onClick={() => onDateChange(todayKey)}
-          >
-            Today
-          </button>
-        ) : null}
+        <Button
+          variant="ghost"
+          size="icon"
+          className="min-w-11 min-h-11 shrink-0 md:order-3"
+          aria-label="Next day"
+          onClick={() => onDateChange(isoDate(addDays(date, 1)))}
+        >
+          <ChevronRight className="size-5" />
+        </Button>
       </div>
     </>
   );
@@ -207,7 +206,7 @@ export function DailyLessonsView({ date }: { date: Date }) {
   return (
     <main
       className={cn(
-        "office-prose mx-auto max-w-2xl px-5 py-8 pb-32 md:max-w-[44rem] md:px-8 md:pt-10 print:py-0 print:pt-0 print:pb-0",
+        "office-prose mx-auto max-w-2xl px-5 pt-7 pb-28 md:max-w-[44rem] md:px-8 md:pt-10 md:pb-32 print:py-0 print:pt-0 print:pb-0",
         fs,
       )}
     >
@@ -216,24 +215,24 @@ export function DailyLessonsView({ date }: { date: Date }) {
           Appointed this day
         </p>
         <h2 className="font-display text-center text-2xl tracking-tight mb-2">Daily lessons</h2>
-        <p className="hidden md:block print:block text-center font-display text-base text-ink mb-1">
+        <p className="text-center font-display text-base text-ink mb-1">
           {longDate(date)} · {mp.calendar.sundayName}
         </p>
-        <p className="text-center font-ui text-xs text-muted mb-8 md:mb-5 print:mb-6">
+        <p className="text-center font-ui text-xs text-muted mb-5 print:mb-6">
           {LECTIONARY_LABEL[settings.lectionary]} · {TRANSLATION_LABEL[settings.translation]}
         </p>
       </div>
 
       <nav
         aria-label="Jump to lesson"
-        className="hidden md:flex md:flex-wrap md:justify-center md:gap-1.5 md:mb-8 print:hidden"
+        className="grid grid-cols-2 gap-1.5 mb-8 md:flex md:flex-wrap md:justify-center print:hidden"
       >
         {jumpLinks.map((link) => (
           <a
             key={link.id}
             href={`#${link.id}`}
             title={link.reference || undefined}
-            className="inline-flex min-h-11 items-center rounded-full border border-rule/45 bg-paper/70 px-3.5 font-ui text-xs text-ink-soft backdrop-blur-xs transition-colors duration-150 hover:border-rule/75 hover:bg-paper-deep/60 hover:text-ink"
+            className="inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-full border border-rule/45 bg-paper/75 px-3 font-ui text-xs text-ink-soft transition-colors duration-150 hover:border-rule/75 hover:bg-paper-deep/60 hover:text-ink md:bg-paper/70 md:px-3.5 md:backdrop-blur-xs"
           >
             {link.label}
           </a>
@@ -257,10 +256,7 @@ export function DailyLessonsView({ date }: { date: Date }) {
             openRsvp({ title: mp.first, subtitle: "Morning Prayer · First Lesson", verses })
           }
         />
-        <div
-          aria-hidden="true"
-          className="hidden md:block mx-auto my-8 h-px w-10 bg-rule/55 print:hidden"
-        />
+        <div aria-hidden="true" className="mx-auto my-8 h-px w-10 bg-rule/55 print:hidden" />
         <LessonCard
           id="mp-2"
           heading="The Second Lesson"
@@ -273,7 +269,7 @@ export function DailyLessonsView({ date }: { date: Date }) {
         />
       </section>
 
-      <section className="hairline-t md:mt-14 md:pt-12 print:mt-0 print:pt-0">
+      <section className="hairline-t mt-10 pt-10 md:mt-14 md:pt-12 print:mt-0 print:pt-0">
         <div className="print-keep-next">
           <p className="flex items-center justify-center gap-2 font-ui text-xs tracking-widest uppercase text-rubric mb-4">
             <Sunset className="size-4" />
@@ -290,10 +286,7 @@ export function DailyLessonsView({ date }: { date: Date }) {
             openRsvp({ title: ep.first, subtitle: "Evening Prayer · First Lesson", verses })
           }
         />
-        <div
-          aria-hidden="true"
-          className="hidden md:block mx-auto my-8 h-px w-10 bg-rule/55 print:hidden"
-        />
+        <div aria-hidden="true" className="mx-auto my-8 h-px w-10 bg-rule/55 print:hidden" />
         <LessonCard
           id="ep-2"
           heading="The Second Lesson"
