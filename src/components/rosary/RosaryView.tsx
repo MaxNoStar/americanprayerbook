@@ -1,4 +1,13 @@
-import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  Suspense,
+  lazy,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import {
   BookOpen,
   ChevronDown,
@@ -656,6 +665,8 @@ function JumpMenu({
   onJump: (index: number) => void;
 }) {
   const wrapRef = useRef<HTMLDivElement | null>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const menuRef = useRef<HTMLUListElement | null>(null);
   const current = landmarks.find((m) => m.id === activeId);
 
   useEffect(() => {
@@ -666,9 +677,11 @@ function JumpMenu({
       }
     };
     const onKeyDown = (e: KeyboardEvent) => {
+      if (overlayOpen()) return;
       if (e.key === "Escape") {
         e.preventDefault();
         onClose();
+        triggerRef.current?.focus();
       }
     };
     window.addEventListener("pointerdown", onPointerDown);
@@ -679,9 +692,20 @@ function JumpMenu({
     };
   }, [open, onClose]);
 
+  useLayoutEffect(() => {
+    if (!open) return;
+    const menu = menuRef.current;
+    const activeEl = menu?.querySelector<HTMLElement>('[aria-current="step"]');
+    if (!menu || !activeEl) return;
+    const delta =
+      activeEl.getBoundingClientRect().top - menu.getBoundingClientRect().top + menu.scrollTop;
+    menu.scrollTop = Math.max(0, delta - (menu.clientHeight - activeEl.offsetHeight) / 2);
+  }, [open]);
+
   return (
     <div ref={wrapRef} className="relative mt-1.5 sm:mt-2">
       <button
+        ref={triggerRef}
         type="button"
         onClick={onToggle}
         aria-expanded={open}
@@ -693,12 +717,19 @@ function JumpMenu({
         <span className="flex-1 truncate">
           {current?.roman ? `${current.roman}. ${current.label}` : current?.label ?? "…"}
         </span>
-        <ChevronDown className={cn("size-4 text-muted shrink-0 transition-transform duration-150", open ? "rotate-180" : "")} />
+        <ChevronDown
+          aria-hidden="true"
+          className={cn(
+            "size-4 text-muted shrink-0 transition-transform duration-150",
+            open ? "rotate-180" : "",
+          )}
+        />
       </button>
       {open ? (
         <ul
+          ref={menuRef}
           id="rosary-jump"
-          className="absolute inset-x-0 top-full z-30 mt-1 max-h-[60dvh] overflow-y-auto rounded-[var(--radius-md)] border border-rule bg-paper-deep p-1 shadow-lg"
+          className="folio-scroll absolute inset-x-0 top-full z-30 mt-1.5 max-h-[60dvh] overflow-y-auto rounded-[var(--radius-md)] border border-rule/75 bg-paper p-1.5 shadow-[var(--shadow-float)]"
         >
           {landmarks.map((m) => {
             const active = m.id === activeId;
@@ -709,8 +740,10 @@ function JumpMenu({
                   onClick={() => onJump(m.index)}
                   aria-current={active ? "step" : undefined}
                   className={cn(
-                    "w-full min-h-11 px-3 rounded-[var(--radius-sm)] font-ui text-sm text-left",
-                    active ? "bg-ink text-paper" : "text-ink-soft",
+                    "w-full min-h-11 px-3 py-2 rounded-[var(--radius-sm)] font-ui text-sm leading-snug text-left transition-colors duration-150",
+                    active
+                      ? "bg-ink text-paper"
+                      : "text-ink-soft hover:bg-paper-deep hover:text-ink",
                   )}
                 >
                   {m.roman ? `${m.roman}. ${m.label}` : m.label}

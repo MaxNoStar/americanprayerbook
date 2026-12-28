@@ -201,14 +201,14 @@ export function RosaryPrayerModal({
       }}
     >
       <Dialog.Portal>
-        <Dialog.Overlay className="sheet-backdrop fixed inset-0 z-50 bg-ink/40" />
+        <Dialog.Overlay className="sheet-backdrop fixed inset-0 z-50 bg-ink/40 print:hidden" />
         <Dialog.Content
           aria-describedby={undefined}
           onOpenAutoFocus={() => {
             remember();
           }}
           onCloseAutoFocus={restore}
-          className="prayer-modal z-50 flex max-h-[82dvh] w-[calc(100%-2rem)] max-w-md flex-col rounded-[var(--radius-lg)] border border-rule bg-paper text-ink shadow-xl"
+          className="prayer-modal z-50 flex max-h-[82dvh] w-[calc(100%-2rem)] max-w-md flex-col rounded-[var(--radius-lg)] border border-rule bg-paper text-ink shadow-xl print:hidden"
         >
           <header className="flex shrink-0 items-center justify-between gap-3 border-b border-rule/80 px-5 py-3">
             <Dialog.Title className="font-display text-lg leading-snug text-ink text-balance">

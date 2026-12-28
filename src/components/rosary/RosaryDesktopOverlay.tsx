@@ -11,6 +11,7 @@ import {
   type RosarySpotProgress,
 } from "@/lib/office/rosary-beads";
 import type { RosaryKind, RosarySet } from "@/lib/office/types";
+import { overlayOpen } from "@/lib/ui-store";
 import { cn } from "@/lib/utils";
 import {
   compactRubric,
@@ -196,6 +197,7 @@ export function RosaryDesktopTopBar({
                 <span className="hidden sm:block h-5 w-px bg-rule/50" aria-hidden="true" />
                 <DesktopJumpMenu
                   open={jumpOpen}
+                  rolledUp={rolledUp}
                   onToggle={onJumpToggle}
                   onClose={onJumpClose}
                   landmarks={landmarks}
@@ -213,6 +215,7 @@ export function RosaryDesktopTopBar({
 
 function DesktopJumpMenu({
   open,
+  rolledUp,
   onToggle,
   onClose,
   landmarks,
@@ -220,6 +223,7 @@ function DesktopJumpMenu({
   onJump,
 }: {
   open: boolean;
+  rolledUp: boolean;
   onToggle: () => void;
   onClose: () => void;
   landmarks: readonly RosaryLandmark[];
@@ -227,19 +231,31 @@ function DesktopJumpMenu({
   onJump: (index: number) => void;
 }) {
   const wrapRef = useRef<HTMLDivElement | null>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const menuRef = useRef<HTMLUListElement | null>(null);
+  const [alignRight, setAlignRight] = useState(true);
+  const isOpen = open && !rolledUp;
   const current = landmarks.find((m) => m.id === activeId);
 
   useEffect(() => {
-    if (!open) return;
+    if (rolledUp && open) {
+      onClose();
+    }
+  }, [rolledUp, open, onClose]);
+
+  useEffect(() => {
+    if (!isOpen) return;
     const onPointerDown = (e: PointerEvent) => {
       if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) {
         onClose();
       }
     };
     const onKeyDown = (e: KeyboardEvent) => {
+      if (overlayOpen()) return;
       if (e.key === "Escape") {
         e.preventDefault();
         onClose();
+        triggerRef.current?.focus();
       }
     };
     window.addEventListener("pointerdown", onPointerDown);
@@ -248,16 +264,42 @@ function DesktopJumpMenu({
       window.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [open, onClose]);
+  }, [isOpen, onClose]);
+
+  useLayoutEffect(() => {
+    if (!isOpen) return;
+    const update = () => {
+      const rect = wrapRef.current?.getBoundingClientRect();
+      if (!rect) return;
+      // 18rem (288px) max menu width; AppNav left rail is 14rem (224px) + 12px margin = 236px
+      const fitsLeftEdge = rect.right - 288 >= 236;
+      const fitsRightEdge = rect.left + 288 <= window.innerWidth - 12;
+      setAlignRight(fitsLeftEdge || !fitsRightEdge);
+    };
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, [isOpen]);
+
+  useLayoutEffect(() => {
+    if (!isOpen) return;
+    const menu = menuRef.current;
+    const activeEl = menu?.querySelector<HTMLElement>('[aria-current="step"]');
+    if (!menu || !activeEl) return;
+    const delta =
+      activeEl.getBoundingClientRect().top - menu.getBoundingClientRect().top + menu.scrollTop;
+    menu.scrollTop = Math.max(0, delta - (menu.clientHeight - activeEl.offsetHeight) / 2);
+  }, [isOpen]);
 
   const currentText = current?.roman ? `${current.roman}. ${current.label}` : (current?.label ?? "…");
 
   return (
     <div ref={wrapRef} className="relative">
       <button
+        ref={triggerRef}
         type="button"
         onClick={onToggle}
-        aria-expanded={open}
+        aria-expanded={isOpen}
         aria-controls="rosary-desktop-jump"
         aria-label={
           current ? `Go to, currently ${currentText}` : "Go to a part of the rosary"
@@ -267,16 +309,21 @@ function DesktopJumpMenu({
         <span className="text-muted shrink-0">Go to</span>
         <span className="truncate">{currentText}</span>
         <ChevronDown
+          aria-hidden="true"
           className={cn(
             "size-4 text-muted shrink-0 transition-transform duration-150",
-            open && "rotate-180",
+            isOpen && "rotate-180",
           )}
         />
       </button>
-      {open ? (
+      {isOpen ? (
         <ul
+          ref={menuRef}
           id="rosary-desktop-jump"
-          className="absolute left-0 lg:left-auto lg:right-0 top-full z-30 mt-1.5 min-w-[15rem] max-w-[min(18rem,calc(100vw-3rem))] max-h-[60dvh] overflow-y-auto rounded-[var(--radius-md)] border border-rule/70 bg-paper/95 p-1 backdrop-blur-md shadow-lg"
+          className={cn(
+            "folio-scroll absolute top-full z-30 mt-3 min-w-[15rem] max-w-[min(18rem,calc(100vw-16rem))] max-h-[60dvh] overflow-y-auto rounded-[var(--radius-md)] border border-rule/75 bg-paper p-1.5 shadow-[var(--shadow-float)]",
+            alignRight ? "right-0" : "left-0",
+          )}
         >
           {landmarks.map((m) => {
             const active = m.id === activeId;
@@ -287,11 +334,27 @@ function DesktopJumpMenu({
                   onClick={() => onJump(m.index)}
                   aria-current={active ? "step" : undefined}
                   className={cn(
-                    "w-full min-h-11 px-3 rounded-[var(--radius-sm)] font-ui text-sm text-left transition-colors duration-150",
-                    active ? "bg-ink text-paper" : "text-ink-soft hover:bg-paper-deep hover:text-ink",
+                    "w-full min-h-10 pointer-coarse:min-h-11 px-3 py-2 rounded-[var(--radius-sm)] font-ui text-sm leading-snug text-left transition-colors duration-150",
+                    active
+                      ? "bg-ink text-paper"
+                      : "text-ink-soft hover:bg-paper-deep hover:text-ink",
                   )}
                 >
-                  {m.roman ? `${m.roman}. ${m.label}` : m.label}
+                  {m.roman ? (
+                    <span className="flex items-baseline gap-2">
+                      <span
+                        className={cn(
+                          "min-w-[1.75rem] shrink-0 text-right font-ui text-xs font-medium tracking-[0.04em] uppercase",
+                          active ? "text-paper/80" : "text-rubric",
+                        )}
+                      >
+                        {m.roman}.
+                      </span>
+                      <span>{m.label}</span>
+                    </span>
+                  ) : (
+                    m.label
+                  )}
                 </button>
               </li>
             );
