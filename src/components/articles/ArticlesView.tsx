@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ChevronDown } from "lucide-react";
 import { HomiliesView } from "@/components/articles/HomiliesView";
@@ -95,7 +95,7 @@ export function ArticlesView({
         }
       >
         <div className="mx-auto max-w-3xl px-4 pb-3 md:max-w-[44rem] md:px-8 md:pb-3.5">
-          <div className="md:relative md:inline-flex md:max-w-full md:flex-wrap md:items-center md:gap-1.5 md:rounded-[var(--radius-md)] md:border md:border-rule/45 md:bg-paper/82 md:p-1 md:shadow-[var(--shadow-border)] md:backdrop-blur-md">
+          <div className="md:relative md:inline-flex md:max-w-full md:flex-wrap md:items-center md:gap-1.5 md:rounded-[var(--radius-md)] md:border md:border-rule/45 md:bg-paper/82 md:p-1 md:shadow-[var(--shadow-border)]">
             <div className="grid grid-cols-4 gap-2 md:flex md:items-center md:gap-0.5 md:rounded-[calc(var(--radius-md)-2px)] md:bg-paper-deep/75 md:p-0.5">
               <PaneLink id="articles" to="/articles" active={pane === "articles"} />
               <PaneLink id="homilies" to="/homilies" active={onHomilies} />
@@ -226,11 +226,23 @@ function ArticleJumpMenu({
   const [prevRolledUp, setPrevRolledUp] = useState(rolledUp);
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const menuRef = useRef<HTMLUListElement | null>(null);
 
   if (prevRolledUp !== rolledUp) {
     setPrevRolledUp(rolledUp);
     if (rolledUp) setOpen(false);
   }
+
+  useLayoutEffect(() => {
+    if (!open) return;
+    const menu = menuRef.current;
+    const activeEl = menu?.querySelector<HTMLElement>('[aria-current="location"]');
+    if (!menu || !activeEl) return;
+    const activeTop = activeEl.getBoundingClientRect().top;
+    const menuTop = menu.getBoundingClientRect().top + menu.clientTop;
+    const delta = activeTop - menuTop + menu.scrollTop;
+    menu.scrollTop = Math.max(0, delta - (menu.clientHeight - activeEl.offsetHeight) / 2);
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -253,6 +265,16 @@ function ArticleJumpMenu({
       window.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("keydown", onKeyDown);
     };
+  }, [open]);
+
+  useEffect(() => {
+    if (!open || typeof window === "undefined" || typeof window.matchMedia !== "function") return;
+    const mq = window.matchMedia("(min-width: 768px)");
+    const onChange = (e: MediaQueryListEvent) => {
+      if (!e.matches) setOpen(false);
+    };
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
   }, [open]);
 
   const label = active !== null ? `Article ${roman(active)}` : "Article I–XXXIX";
@@ -283,8 +305,9 @@ function ArticleJumpMenu({
       </button>
       {open ? (
         <ul
+          ref={menuRef}
           id="articles-desktop-jump"
-          className="folio-scroll absolute right-0 top-full z-30 mt-1.5 w-[21rem] max-w-[calc(100vw-16rem)] max-h-[60dvh] overflow-y-auto rounded-[var(--radius-md)] border border-rule/70 bg-paper/95 p-1 shadow-[var(--shadow-float)] backdrop-blur-md"
+          className="folio-scroll absolute right-0 top-full z-30 mt-2 w-[22rem] max-w-[calc(100vw-16rem)] max-h-[60dvh] overflow-y-auto rounded-[var(--radius-md)] border border-rule/75 bg-paper p-1.5 shadow-[var(--shadow-float)]"
         >
           {ARTICLES.map((a) => {
             const isCurrent = active === a.n;
@@ -298,7 +321,7 @@ function ArticleJumpMenu({
                     setOpen(false);
                   }}
                   className={cn(
-                    "flex min-h-11 items-baseline gap-2.5 rounded-[var(--radius-sm)] px-3 py-2 font-ui text-sm text-left transition-colors duration-150",
+                    "grid grid-cols-[3rem_1fr] items-baseline content-center gap-x-2.5 rounded-[var(--radius-sm)] pl-2 pr-3 py-2 min-h-9 pointer-coarse:min-h-11 font-ui text-sm text-left transition-colors duration-150",
                     isCurrent
                       ? "bg-ink text-paper"
                       : "text-ink-soft hover:bg-paper-deep hover:text-ink",
@@ -306,7 +329,7 @@ function ArticleJumpMenu({
                 >
                   <span
                     className={cn(
-                      "min-w-[3.75rem] shrink-0 font-ui text-xs tracking-[0.12em] uppercase tabular-nums",
+                      "text-right font-ui text-xs font-medium tracking-[0.04em] uppercase",
                       isCurrent ? "text-paper/80" : "text-rubric",
                     )}
                   >
