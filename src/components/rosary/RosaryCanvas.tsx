@@ -162,41 +162,51 @@ function makeCrossShape(
   return s;
 }
 
-/** Creates a fluted metallic bead-cap collar that hugs a bead pole along +Y. */
-function makeBeadCapGeometry(radius: number, ornate: boolean): THREE.LatheGeometry {
-  const pts: THREE.Vector2[] = ornate
-    ? [
-        new THREE.Vector2(radius * 0.24, radius * 1.13),
-        new THREE.Vector2(radius * 0.38, radius * 1.1),
-        new THREE.Vector2(radius * 0.34, radius * 1.03),
-        new THREE.Vector2(radius * 0.56, radius * 0.99),
-        new THREE.Vector2(radius * 0.72, radius * 0.86),
-        new THREE.Vector2(radius * 0.66, radius * 0.81),
-      ]
-    : [
-        new THREE.Vector2(radius * 0.24, radius * 1.09),
-        new THREE.Vector2(radius * 0.36, radius * 1.05),
-        new THREE.Vector2(radius * 0.54, radius * 0.96),
-        new THREE.Vector2(radius * 0.62, radius * 0.86),
-      ];
-  return new THREE.LatheGeometry(pts, 16);
-}
+type BeadCapTier = "simple" | "ornate" | "cruciform";
 
-/** Creates a subtly faceted cushion-lantern geometry for the four Anglican cruciform beads. */
-function makeCruciformBeadGeometry(radius: number): THREE.LatheGeometry {
-  const pts: THREE.Vector2[] = [];
-  const steps = 14;
-  for (let i = 0; i <= steps; i++) {
-    const t = i / steps;
-    const phi = (t - 0.5) * Math.PI; // -pi/2 .. +pi/2
-    const c = Math.cos(phi);
-    const s = Math.sin(phi);
-    // Super-ellipsoidal cushion profile: slightly broader shoulders, crisp sculptural feel.
-    const r = radius * 1.08 * Math.pow(Math.max(0.001, c), 0.72);
-    const y = radius * 0.96 * Math.sign(s) * Math.pow(Math.abs(s), 0.82);
-    pts.push(new THREE.Vector2(Math.max(0.002, r), y));
-  }
-  return new THREE.LatheGeometry(pts, 14);
+const BEAD_CAP_PROFILES: Record<BeadCapTier, readonly (readonly [number, number])[]> = {
+  simple: [
+    [0.495, 0.86],
+    [0.555, 0.875],
+    [0.475, 0.94],
+    [0.32, 1.03],
+    [0.22, 1.075],
+    [0.14, 1.08],
+  ],
+  ornate: [
+    [0.595, 0.79],
+    [0.665, 0.81],
+    [0.6, 0.88],
+    [0.495, 0.96],
+    [0.34, 1.015],
+    [0.4, 1.06],
+    [0.25, 1.115],
+    [0.15, 1.12],
+  ],
+  cruciform: [
+    [0.665, 0.73],
+    [0.735, 0.755],
+    [0.68, 0.825],
+    [0.615, 0.895],
+    [0.48, 0.975],
+    [0.33, 1.025],
+    [0.43, 1.075],
+    [0.31, 1.12],
+    [0.21, 1.14],
+    [0.14, 1.145],
+  ],
+};
+
+/**
+ * Creates an outward-wound, flush-seated metallic bead-cap collar that hugs a spherical bead
+ * pole along +Y. Profile points run strictly bottom-to-top (dy > 0) for outward LatheGeometry
+ * normals, with the lowest skirt tucked ~0.01R inside the bead surface.
+ */
+function makeBeadCapGeometry(radius: number, tier: BeadCapTier): THREE.LatheGeometry {
+  const pts = BEAD_CAP_PROFILES[tier].map(
+    ([r, y]) => new THREE.Vector2(radius * r, radius * y),
+  );
+  return new THREE.LatheGeometry(pts, 24);
 }
 
 function buildAnglicanCross(
@@ -517,18 +527,17 @@ function buildModelObjects(
     }
     return g;
   };
-  const getCollarGeo = (r: number, ornate: boolean) => {
-    const key = `${r}:${ornate ? "o" : "s"}`;
+  const getCollarGeo = (r: number, tier: BeadCapTier) => {
+    const key = `${r.toFixed(4)}:${tier}`;
     let g = collarGeos.get(key);
     if (!g) {
-      g = makeBeadCapGeometry(r, ornate);
+      g = makeBeadCapGeometry(r, tier);
       collarGeos.set(key, g);
       disposables.push(g);
     }
     return g;
   };
 
-  let cruciformGeo: THREE.LatheGeometry | null = null;
   const hitMat = new THREE.MeshBasicMaterial({ visible: false });
   disposables.push(hitMat);
 
@@ -555,24 +564,9 @@ function buildModelObjects(
       nodeGroup.add(crucifixSlot);
     } else if (node.kind === "medal") {
       nodeGroup.add(buildCenterpieceMedal(metalMat, accentMat, disposables));
-    } else if (node.kind === "cruciform") {
-      if (!cruciformGeo) {
-        cruciformGeo = makeCruciformBeadGeometry(node.radius);
-        disposables.push(cruciformGeo);
-      }
-      beadMesh = new THREE.Mesh(cruciformGeo, beadMat);
-      beadMesh.rotation.set(0, seededRand(node.index * 17 + 3) * Math.PI * 2, 0);
-      nodeGroup.add(beadMesh);
-
-      const capGeo = getCollarGeo(node.radius, true);
-      const topCap = new THREE.Mesh(capGeo, metalMat);
-      const botCap = new THREE.Mesh(capGeo, metalMat);
-      botCap.rotation.x = Math.PI;
-      nodeGroup.add(topCap, botCap);
-      collars.push(topCap, botCap);
     } else {
       beadMesh = new THREE.Mesh(getSphereGeo(node.radius), beadMat);
-      // Deterministic per-bead orientation keeping UV poles tucked near the metallic caps.
+      // Deterministic per-bead orientation keeping UV poles tucked inside the metallic caps.
       beadMesh.rotation.set(
         (seededRand(node.index * 13 + 1) - 0.5) * 0.65,
         seededRand(node.index * 29 + 5) * Math.PI * 2,
@@ -580,13 +574,28 @@ function buildModelObjects(
       );
       nodeGroup.add(beadMesh);
 
-      const ornate = node.kind === "large" || node.kind === "invitatory";
-      const capGeo = getCollarGeo(node.radius, ornate);
+      const tier: BeadCapTier =
+        node.kind === "cruciform"
+          ? "cruciform"
+          : node.kind === "large" || node.kind === "invitatory"
+            ? "ornate"
+            : "simple";
+      const capGeo = getCollarGeo(node.radius, tier);
       const topCap = new THREE.Mesh(capGeo, metalMat);
       const botCap = new THREE.Mesh(capGeo, metalMat);
       botCap.rotation.x = Math.PI;
       nodeGroup.add(topCap, botCap);
       collars.push(topCap, botCap);
+
+      // Seated stem junction eyelet on Anglican Cruciform 1 (maps local +X to world -Y).
+      if (node.kind === "cruciform" && node.index === 2) {
+        const eyeletGeo = new THREE.TorusGeometry(0.024, 0.007, 8, 16);
+        disposables.push(eyeletGeo);
+        const eyelet = new THREE.Mesh(eyeletGeo, metalMat);
+        eyelet.position.set(node.radius * 0.99, 0, 0);
+        nodeGroup.add(eyelet);
+        collars.push(eyelet);
+      }
     }
 
     // Generous invisible hit sphere for effortless tapping and grabbing without overlapping neighbors.
@@ -673,9 +682,9 @@ function haloRadiusFor(node: RosaryNode): number {
     case "medal":
       return 0.31;
     case "cruciform":
-      return 0.3;
+      return 0.262;
     case "invitatory":
-      return 0.255;
+      return 0.245;
     case "large":
       return 0.205;
     case "week":

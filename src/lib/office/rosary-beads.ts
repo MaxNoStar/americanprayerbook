@@ -255,7 +255,7 @@ function buildAnglicanLayout(): RosaryLayout {
   const cy = 0.85;
 
   // Slightly wider breathing gaps flanking each of the four cruciform beads.
-  const gapWeight = 1.48;
+  const gapWeight = 1.52;
   const weekStepWeight = 1.0;
   const quadrantWeight = 2 * gapWeight + 6 * weekStepWeight;
   const totalWeight = 4 * quadrantWeight;
@@ -270,7 +270,7 @@ function buildAnglicanLayout(): RosaryLayout {
 
   const nodes: RosaryNode[] = [
     { index: 0, kind: "cross", x: 0, y: -3.12, z: 0.02, radius: 0.42, label: "The Cross" },
-    { index: 1, kind: "invitatory", x: 0, y: -2.12, z: 0.01, radius: 0.18, label: "The Invitatory" },
+    { index: 1, kind: "invitatory", x: 0, y: -2.08, z: 0.01, radius: 0.172, label: "The Invitatory" },
   ];
 
   let cursor = 0;
@@ -282,7 +282,7 @@ function buildAnglicanLayout(): RosaryLayout {
       x: cx,
       y: cY,
       z: cz,
-      radius: 0.21,
+      radius: 0.185,
       label: `Cruciform ${w}`,
     });
     cursor += gapWeight;

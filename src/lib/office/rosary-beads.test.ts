@@ -88,6 +88,109 @@ test("Anglican layout has 34 non-overlapping nodes, valid edges, and cruciforms 
   }
 });
 
+test("Anglican layout keeps harmonious bead proportions, balanced stem gaps, and distinct cruciform breathing room", () => {
+  const layout = rosaryLayout("anglican");
+  const cross = layout.nodes[0]!;
+  const invitatory = layout.nodes[1]!;
+  const cruciforms = [2, 10, 18, 26].map((idx) => layout.nodes[idx]!);
+  const weeks = layout.nodes.filter((n) => n.kind === "week");
+
+  assert.equal(weeks.length, 28);
+  const weekR = weeks[0]!.radius;
+  const invR = invitatory.radius;
+  const cfR = cruciforms[0]!.radius;
+
+  for (const w of weeks) assert.equal(w.radius, weekR);
+  for (const c of cruciforms) assert.equal(c.radius, cfR);
+  assert.ok(
+    cfR > invR && invR > weekR,
+    `cruciform (${cfR}) > invitatory (${invR}) > week (${weekR})`,
+  );
+  assert.ok(
+    cfR / weekR <= 1.35,
+    `cruciform/week ratio stays natural (got ${(cfR / weekR).toFixed(4)})`,
+  );
+  assert.ok(
+    invR / weekR <= 1.25,
+    `invitatory/week ratio stays natural (got ${(invR / weekR).toFixed(4)})`,
+  );
+
+  const SIMPLE_CAP_Y = 1.08;
+  const ORNATE_CAP_Y = 1.12;
+  const CRUCIFORM_CAP_Y = 1.145;
+  const ATTACH_SCALE = 0.96;
+  const CROSS_BAIL_Y = 0.54;
+
+  // Week-to-week spacing stays cleanly above the 0.072 oval-link threshold.
+  let maxWeekCapGap = 0;
+  for (let w = 0; w < 4; w++) {
+    const start = 3 + w * 8;
+    for (let i = 0; i < 6; i++) {
+      const a = layout.nodes[start + i]!;
+      const b = layout.nodes[start + i + 1]!;
+      const dist = Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z);
+      const attachGap = dist - ATTACH_SCALE * (a.radius + b.radius);
+      assert.ok(
+        attachGap > 0.09,
+        `Week ${w + 1} beads ${i + 1}-${i + 2} attach gap exceeds 0.072 link threshold (got ${attachGap.toFixed(4)})`,
+      );
+      const capGap = dist - SIMPLE_CAP_Y * (a.radius + b.radius);
+      assert.ok(
+        capGap > 0.06,
+        `Week ${w + 1} beads ${i + 1}-${i + 2} clear cap gap remains positive (got ${capGap.toFixed(4)})`,
+      );
+      if (capGap > maxWeekCapGap) maxWeekCapGap = capGap;
+    }
+  }
+
+  // Cruciform-to-week gaps provide distinctly wider breathing room than week-to-week gaps.
+  for (let w = 0; w < 4; w++) {
+    const cfIdx = 2 + w * 8;
+    const cf = layout.nodes[cfIdx]!;
+    for (const nbIdx of [w === 0 ? 33 : cfIdx - 1, cfIdx + 1]) {
+      const nb = layout.nodes[nbIdx]!;
+      const dist = Math.hypot(nb.x - cf.x, nb.y - cf.y, nb.z - cf.z);
+      const attachGap = dist - ATTACH_SCALE * (cf.radius + nb.radius);
+      const capGap = dist - (CRUCIFORM_CAP_Y * cf.radius + SIMPLE_CAP_Y * nb.radius);
+      assert.ok(
+        attachGap > 0.22,
+        `Cruciform ${w + 1} to node ${nbIdx} attach gap leaves generous chain span (got ${attachGap.toFixed(4)})`,
+      );
+      assert.ok(
+        capGap > maxWeekCapGap * 2.5,
+        `Cruciform ${w + 1} to node ${nbIdx} clear cap gap (${capGap.toFixed(4)}) exceeds week-week (${maxWeekCapGap.toFixed(4)})`,
+      );
+    }
+  }
+
+  // Balanced vertical stem chain spans: Cross -> Invitatory -> Cruciform 1.
+  const cf1 = layout.nodes[2]!;
+  assert.ok(Math.abs(cross.x) < 1e-6 && Math.abs(invitatory.x) < 1e-6 && Math.abs(cf1.x) < 1e-6);
+  assert.ok(cross.y < invitatory.y && invitatory.y < cf1.y, "stem climbs Cross -> Invitatory -> Cruciform 1");
+
+  const crossToInvAttach = invitatory.y - ATTACH_SCALE * invR - (cross.y + CROSS_BAIL_Y);
+  const invToCf1Attach = cf1.y - ATTACH_SCALE * cfR - (invitatory.y + ATTACH_SCALE * invR);
+  assert.ok(
+    crossToInvAttach > 0.25 && invToCf1Attach > 0.25,
+    `stem attach gaps generous (${crossToInvAttach.toFixed(4)}, ${invToCf1Attach.toFixed(4)})`,
+  );
+  assert.ok(
+    Math.abs(crossToInvAttach - invToCf1Attach) < 0.04,
+    `stem attach gaps balanced (${crossToInvAttach.toFixed(4)} vs ${invToCf1Attach.toFixed(4)})`,
+  );
+
+  const crossToInvClear = invitatory.y - ORNATE_CAP_Y * invR - (cross.y + CROSS_BAIL_Y);
+  const invToCf1Clear = cf1.y - cfR - (invitatory.y + ORNATE_CAP_Y * invR);
+  assert.ok(
+    crossToInvClear > 0.25 && invToCf1Clear > 0.25,
+    `stem clear cap gaps generous (${crossToInvClear.toFixed(4)}, ${invToCf1Clear.toFixed(4)})`,
+  );
+  assert.ok(
+    Math.abs(crossToInvClear - invToCf1Clear) < 0.04,
+    `stem clear cap gaps balanced (${crossToInvClear.toFixed(4)} vs ${invToCf1Clear.toFixed(4)})`,
+  );
+});
+
 test("five-decade layout has 61 non-overlapping nodes, pendant tail, centerpiece medal, and five decades", () => {
   assert.equal(rosaryModelFor("five-decade"), "five-decade");
   assert.equal(rosaryModelFor("trent"), "five-decade");

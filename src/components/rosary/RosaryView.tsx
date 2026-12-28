@@ -795,15 +795,22 @@ function AnglicanBeads({ steps, index }: { steps: RosaryStep[]; index: number })
   const bead = current?.hailIndex ?? 0;
   const isCruciform = current?.bead === "cruciform";
   const onCross = current?.bead === "cross";
+  const onInvitatory = current?.bead === "invitatory";
   return (
     <div className="flex flex-col items-center my-4" aria-hidden>
       <CrossMark active={!!onCross} />
-      <div className="flex gap-6 items-start mt-4">
+      <span
+        className={cn(
+          "size-2.5 rounded-full mt-2.5 transition-colors duration-150",
+          onInvitatory ? "bg-rubric" : index > 2 ? "bg-ink" : "bg-rule",
+        )}
+      />
+      <div className="flex gap-6 items-start mt-3">
         {[1, 2, 3, 4].map((w) => (
           <div key={w} className="flex flex-col items-center gap-1.5">
             <span
               className={cn(
-                "size-3.5 rotate-45 rounded-sm",
+                "size-2.5 rotate-45 rounded-sm transition-colors duration-150",
                 isCruciform && week === w ? "bg-rubric" : week === w ? "bg-ink" : "bg-rule",
               )}
             />
@@ -812,8 +819,12 @@ function AnglicanBeads({ steps, index }: { steps: RosaryStep[]; index: number })
                 <span
                   key={i}
                   className={cn(
-                    "size-1.5 rounded-full",
-                    week === w && bead === i + 1 ? "bg-rubric" : week === w && bead > i + 1 ? "bg-ink" : "bg-rule",
+                    "size-2 rounded-full transition-colors duration-150",
+                    week === w && bead === i + 1
+                      ? "bg-rubric"
+                      : week === w && bead > i + 1
+                        ? "bg-ink"
+                        : "bg-rule",
                   )}
                 />
               ))}
