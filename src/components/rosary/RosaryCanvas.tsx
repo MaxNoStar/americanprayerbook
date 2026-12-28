@@ -27,6 +27,7 @@ import {
   type RosaryZoomTargetFraming,
   type ScreenRect,
 } from "@/lib/office/rosary-beads";
+import { isDarkTheme } from "@/lib/office/themes";
 import type {
   RosaryColorId,
   RosaryFinishId,
@@ -118,9 +119,8 @@ function seededRand(seed: number): number {
 function readThemePalette(): { rubric: THREE.Color; isDark: boolean } {
   const root = document.documentElement;
   const themeAttr = root.getAttribute("data-theme");
-  const isDark =
-    themeAttr === "dark" ||
-    (themeAttr !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const isDark = isDarkTheme(themeAttr, prefersDark);
   const cssRubric = getComputedStyle(root).getPropertyValue("--color-rubric").trim();
   const rubric = new THREE.Color(cssRubric || (isDark ? "#d98a86" : "#8f2d3a"));
   return { rubric, isDark };

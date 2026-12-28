@@ -13,6 +13,7 @@ import {
   sanitizeList,
   sanitizeSettings,
 } from "./settings.ts";
+import { THEME_IDS } from "./themes.ts";
 
 test("unknown preference values fall back instead of being trusted", () => {
   // A stale lectionary used to fall through resolveOffice's if/else chain to
@@ -25,6 +26,7 @@ test("unknown preference values fall back instead of being trusted", () => {
   assert.equal(sanitizeSettings({ creed: "athanasian" }).creed, "apostles");
   assert.equal(sanitizeSettings({ statePrayers: "parliament" }).statePrayers, "us");
   assert.equal(sanitizeSettings({ readingTradition: "broad" }).readingTradition, "traditional");
+  assert.equal(sanitizeSettings({ theme: "sepia" }).theme, "auto");
   assert.equal(sanitizeSettings({ rsvpTheme: "neon" }).rsvpTheme, "parchment");
   assert.equal(sanitizeSettings({ rosaryView: "flat" }).rosaryView, "beads");
   assert.equal(sanitizeSettings({ rosaryColor: "gold" }).rosaryColor, "blue");
@@ -67,6 +69,15 @@ test("recognised values are kept", () => {
   assert.equal(s.rosaryMetal, "brass");
 });
 
+test("all six reading themes are accepted and unknown theme values fall back to auto", () => {
+  for (const theme of THEME_IDS) {
+    assert.equal(sanitizeSettings({ theme }).theme, theme);
+  }
+  for (const invalid of ["sepia", "sage", "slate", "DARK", "", 42, null]) {
+    assert.equal(sanitizeSettings({ theme: invalid }).theme, "auto");
+  }
+});
+
 test("booleans are not coerced from strings or numbers", () => {
   assert.equal(sanitizeSettings({ showRubrics: "false" }).showRubrics, true);
   assert.equal(sanitizeSettings({ hymns: 0 }).hymns, true);
@@ -88,6 +99,7 @@ test("junk, null and missing input all give the defaults", () => {
     assert.equal(s.lectionary, "1928");
     assert.equal(s.translation, "kjv");
     assert.equal(s.statePrayers, "us");
+    assert.equal(s.theme, "auto");
     assert.equal(s.rsvpWpm, 300);
     // The office is said as a Priest says it unless a lay reader is chosen.
     assert.equal(s.layReader, false);

@@ -279,7 +279,48 @@ try {
     `data-print-job=${afterCleanup.printJob}, docs=${afterCleanup.docs}`,
   );
 
-  // ---- e. Secondary routes under print media ----
+  // ---- e. Additional reading themes still print white with dark ink ----
+  for (const theme of ["mint", "midnight"]) {
+    await page.emulateMedia({ media: "screen" });
+    await page.evaluate(
+      ({ key, nextTheme }) => {
+        const saved = JSON.parse(localStorage.getItem(key) ?? '{"state":{},"version":4}');
+        saved.state = { ...(saved.state ?? {}), theme: nextTheme };
+        saved.version = saved.version ?? 4;
+        localStorage.setItem(key, JSON.stringify(saved));
+      },
+      { key: STORE, nextTheme: theme },
+    );
+    await page.reload({ waitUntil: "networkidle" });
+    await page.waitForFunction(
+      (expected) => document.documentElement.getAttribute("data-theme") === expected,
+      theme,
+      { timeout: 10000 },
+    );
+    await page.waitForSelector("main", { timeout: 10000 });
+
+    await page.emulateMedia({ media: "print" });
+    const { backgroundImage, backgroundColor, color } = await page.evaluate(() => {
+      const bg = getComputedStyle(document.querySelector(".paper-bg"));
+      const ink = getComputedStyle(document.querySelector("main"));
+      return {
+        backgroundImage: bg.backgroundImage,
+        backgroundColor: bg.backgroundColor,
+        color: ink.color,
+      };
+    });
+    const inkRgb = parseRgb(color);
+    check(
+      `${theme} theme prints on white paper with dark ink`,
+      backgroundImage === "none" &&
+        backgroundColor === "rgb(255, 255, 255)" &&
+        inkRgb !== null &&
+        inkRgb.every((ch) => ch < 80),
+      `${backgroundColor}, image=${backgroundImage}, ink=${color}`,
+    );
+  }
+
+  // ---- f. Secondary routes under print media ----
   for (const path of ["/bible/gen/1", "/bible/", "/hymnal/1", "/articles", "/guide", "/rosary"]) {
     await page.emulateMedia({ media: "screen" });
     await page.goto(`${BASE}${path}`, { waitUntil: "networkidle" });
@@ -305,7 +346,7 @@ try {
     }
   }
 
-  // ---- f. Zero uncaught page errors throughout ----
+  // ---- g. Zero uncaught page errors throughout ----
   check("no uncaught page errors", errors.length === 0, errors.join("; "));
 } catch (e) {
   check("print smoke run finished", false, e.message.split("\n")[0]);

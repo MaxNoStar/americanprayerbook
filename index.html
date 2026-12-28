@@ -11,6 +11,25 @@
 
     <meta name="theme-color" content="#f3ead8" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#16120f" media="(prefers-color-scheme: dark)" />
+    <script>
+      try {
+        const colors = {
+          light: "#f3ead8",
+          paper: "#f9f8f4",
+          mint: "#dcece0",
+          dark: "#16120f",
+          midnight: "#121720",
+        };
+        const raw = localStorage.getItem("daily-office-1928");
+        const theme = raw ? JSON.parse(raw)?.state?.theme : null;
+        if (typeof theme === "string" && Object.prototype.hasOwnProperty.call(colors, theme)) {
+          document.documentElement.dataset.theme = theme;
+          for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
+            meta.setAttribute("content", colors[theme]);
+          }
+        }
+      } catch {}
+    </script>
     <meta name="apple-mobile-web-app-title" content="Daily Office" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />

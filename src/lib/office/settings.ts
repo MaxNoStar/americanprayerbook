@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { THEME_IDS } from "./themes.ts";
 import type { PrayerBookId, PsalterId, Settings } from "./types";
 
 /** The most names a prayer list keeps, and the longest any one may be. */
@@ -82,7 +83,7 @@ const SPEC = {
   thanksgivings: list,
   creed: oneOf("apostles", ["apostles", "nicene"]),
   afterCollects: oneOf("prayers", ["prayers", "litany", "penitential", "both"]),
-  theme: oneOf("auto", ["auto", "light", "dark"]),
+  theme: oneOf("auto", THEME_IDS),
   fontSize: oneOf("md", ["sm", "md", "lg"]),
   rsvpWpm: int(300, 100, 500),
   rsvpTheme: oneOf("parchment", ["parchment", "night", "lamp"]),

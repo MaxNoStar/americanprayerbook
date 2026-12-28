@@ -171,3 +171,21 @@ test("patching a 1662 preset or Prayer Book switch persists the expected fields"
   assert.equal(switched.devotionalKalendar, true);
   assert.equal(stored().state.prayerBook, "1928");
 });
+
+test("new themes persist and rehydrate at version 4; unknown themes fall back", async () => {
+  for (const theme of ["paper", "mint", "midnight"] as const) {
+    useOfficeStore.getState().patch({ theme });
+    assert.equal(stored().version, 4);
+    assert.equal(stored().state.theme, theme);
+
+    const written = saved.get("daily-office-1928")!;
+    useOfficeStore.setState({ ...sanitizeSettings({}), seenGuide: false });
+    saved.set("daily-office-1928", written);
+    await useOfficeStore.persist.rehydrate();
+    assert.equal(useOfficeStore.getState().theme, theme);
+  }
+
+  saved.set("daily-office-1928", JSON.stringify({ state: { theme: "sepia" }, version: 4 }));
+  await useOfficeStore.persist.rehydrate();
+  assert.equal(useOfficeStore.getState().theme, "auto");
+});

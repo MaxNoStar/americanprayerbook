@@ -84,7 +84,7 @@ export type CreedId = "apostles" | "nicene";
 export type AfterCollectsId = "prayers" | "litany" | "penitential" | "both";
 export type RsvpTheme = "parchment" | "night" | "lamp";
 /** Page theme. "auto" follows the device. */
-export type ThemeId = "auto" | "light" | "dark";
+export type ThemeId = "auto" | "light" | "paper" | "mint" | "dark" | "midnight";
 
 export type ArticlesPane = "articles" | "homilies" | "confessions" | "readings";
 export type BiblePane = "lessons" | "browse";
