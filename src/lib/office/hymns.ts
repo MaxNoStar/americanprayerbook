@@ -9,6 +9,41 @@ export type Hymn = {
   verses: string[];
 };
 
+export type HymnalSectionItem = { name: string; range: string; count: number };
+
+/** Strip any sub-part suffix (e.g. "142.1" -> "142") for compact section ranges. */
+function baseHymnNumber(n: string): string {
+  const dot = n.indexOf(".");
+  return dot === -1 ? n : n.slice(0, dot);
+}
+
+/**
+ * Contiguous hymn-number range and hymn count for each section in hymnal order.
+ * Unmatched sections produce an empty range and zero count.
+ */
+export function hymnalSectionItems(
+  sections: readonly string[],
+  hymns: readonly Hymn[],
+): HymnalSectionItem[] {
+  const bounds = new Map<string, { first: string; last: string; count: number }>();
+  for (const h of hymns) {
+    const num = baseHymnNumber(h.n);
+    const entry = bounds.get(h.section);
+    if (entry) {
+      entry.last = num;
+      entry.count += 1;
+    } else {
+      bounds.set(h.section, { first: num, last: num, count: 1 });
+    }
+  }
+  return sections.map((name) => {
+    const entry = bounds.get(name);
+    if (!entry) return { name, range: "", count: 0 };
+    const range = entry.first === entry.last ? entry.first : `${entry.first}–${entry.last}`;
+    return { name, range, count: entry.count };
+  });
+}
+
 /** Longer than this, a hymn stays in the book and is not read at the office. */
 const OFFICE_VERSES = 9;
 

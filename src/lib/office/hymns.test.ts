@@ -4,13 +4,14 @@ import { test } from "node:test";
 import { THEME_HYMNS } from "../../data/proper-collects.ts";
 import { devotionalOn } from "../../data/sanctorale.ts";
 import { eveOf, liturgicalDay } from "./calendar.ts";
-import { appointedHymn, type Hymn, type HymnDevotion } from "./hymns.ts";
+import { appointedHymn, hymnalSectionItems, type Hymn, type HymnDevotion } from "./hymns.ts";
 import { saintForHymns } from "./proper-saint.ts";
 
 const file = JSON.parse(
   readFileSync(new URL("../../data/hymnal1916.json", import.meta.url), "utf8"),
-) as { hymns: Hymn[] };
+) as { sections: string[]; hymns: Hymn[] };
 
+const sections = file.sections;
 const hymns = file.hymns;
 
 function on(iso: string, office: "mp" | "ep", devotion: HymnDevotion | null = null, eve = false) {
@@ -234,4 +235,35 @@ test("the kalendar’s own days: the Conception on a Tuesday in Advent, St. Lucy
     assert.ok(THEME_HYMNS.martyr.includes(h.n), h.n);
     assert.ok(!h.verses.some((v) => /alleluia/i.test(v)), h.n);
   }
+});
+
+test("hymnalSectionItems computes contiguous hymn ranges and counts for every section", () => {
+  const items = hymnalSectionItems(sections, hymns);
+  assert.equal(items.length, 80);
+  assert.ok(items.every((item) => item.count > 0 && item.range.length > 0));
+  assert.equal(
+    items.reduce((sum, item) => sum + item.count, 0),
+    563,
+  );
+
+  // Every section forms a single uninterrupted slice in HYMNS.
+  const seenSections: string[] = [];
+  for (const h of hymns) {
+    if (seenSections.at(-1) !== h.section) seenSections.push(h.section);
+  }
+  assert.deepEqual(seenSections, sections);
+
+  const byName = new Map(items.map((item) => [item.name, item]));
+  assert.deepEqual(byName.get("Morning"), { name: "Morning", range: "1–8", count: 8 });
+  assert.deepEqual(byName.get("Friday"), { name: "Friday", range: "52", count: 1 });
+  assert.deepEqual(byName.get("Litanies of Penitence"), {
+    name: "Litanies of Penitence",
+    range: "141–142",
+    count: 4,
+  });
+  assert.deepEqual(byName.get("Carols"), { name: "Carols", range: "545–561", count: 17 });
+
+  assert.deepEqual(hymnalSectionItems(["Not a Section"], hymns), [
+    { name: "Not a Section", range: "", count: 0 },
+  ]);
 });

@@ -1,15 +1,23 @@
-import { useMemo, useState } from "react";
-import { ChevronLeft, Search, Sunrise, Sunset, X } from "lucide-react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent as ReactKeyboardEvent,
+} from "react";
+import { ChevronDown, ChevronLeft, Search, Sunrise, Sunset, X } from "lucide-react";
 import { SettingsButton } from "@/components/settings/SettingsButton";
 import { PageHeader } from "@/components/ui/page-header";
 import { PrintButton } from "@/components/ui/print-button";
-import { hymnFor, HYMNAL_SECTIONS, HYMNS } from "@/data/hymnal";
+import { hymnFor, HYMNAL_SECTION_ITEMS, HYMNS } from "@/data/hymnal";
 import { devotionalOn } from "@/data/sanctorale";
 import { liturgicalDay } from "@/lib/office/calendar";
 import { useOfficeStore } from "@/lib/office/settings";
 import { useFontSizeClass } from "@/lib/office/use-font-size";
 import { useSetting } from "@/lib/office/use-setting";
 import { triggerPagePrint } from "@/lib/print";
+import { overlayOpen } from "@/lib/ui-store";
 import { cn } from "@/lib/utils";
 import { HymnText } from "./HymnText";
 
@@ -26,7 +34,7 @@ export function HymnalView({
   const devotional = useOfficeStore((s) => s.devotionalKalendar);
   const [prayerBook] = useSetting("prayerBook");
   const [query, setQuery] = useState("");
-  const [section, setSection] = useState(HYMNAL_SECTIONS[0] ?? "Morning");
+  const [section, setSection] = useState(HYMNAL_SECTION_ITEMS[0]?.name ?? "Morning");
 
   const day = liturgicalDay(date, prayerBook);
   const devotion = devotional ? devotionalOn(date.getMonth() + 1, date.getDate()) : null;
@@ -125,7 +133,7 @@ export function HymnalView({
                   onChange={(e) => setQuery(e.target.value)}
                   aria-label="Search the hymnal"
                   placeholder="Search the first line, or a name"
-                  className="min-h-11 w-full rounded-[var(--radius-md)] border border-rule bg-paper-deep py-2 pl-10 pr-11 font-ui text-sm text-ink placeholder:text-muted transition-colors [&::-webkit-search-cancel-button]:appearance-none md:rounded-full md:border-rule/45 md:bg-paper/75 md:backdrop-blur-xs md:hover:border-rule/75 md:focus:border-rule"
+                  className="min-h-11 w-full rounded-[var(--radius-md)] border border-rule bg-paper-deep py-2 pl-10 pr-11 font-ui text-sm text-ink placeholder:text-muted transition-colors [&::-webkit-search-cancel-button]:appearance-none md:rounded-full md:border-rule/45 md:bg-paper/75 md:hover:border-rule/75 md:focus:border-rule"
                 />
                 {query ? (
                   <button
@@ -138,20 +146,7 @@ export function HymnalView({
                   </button>
                 ) : null}
               </div>
-              {q ? null : (
-                <select
-                  value={section}
-                  onChange={(e) => setSection(e.target.value)}
-                  aria-label="Hymnal section"
-                  className="min-h-11 w-full rounded-[var(--radius-md)] border border-rule bg-paper px-3 py-2 font-ui text-sm text-ink transition-colors md:w-48 md:shrink-0 md:rounded-[var(--radius-md)] md:border-rule/45 md:bg-paper/75 md:backdrop-blur-xs md:hover:border-rule/75 md:hover:bg-paper-deep/55 lg:w-60"
-                >
-                  {HYMNAL_SECTIONS.map((name) => (
-                    <option key={name} value={name}>
-                      {name}
-                    </option>
-                  ))}
-                </select>
-              )}
+              {q ? null : <HymnalSectionMenu section={section} onSelect={setSection} />}
             </div>
             <ul className="divide-y divide-rule/70 md:divide-rule/30">
               {listed.map((h) => (
@@ -218,5 +213,168 @@ function Appointed({
         <span className="tabular-nums">{n}.</span> {title}
       </span>
     </button>
+  );
+}
+
+function HymnalSectionMenu({
+  section,
+  onSelect,
+}: {
+  section: string;
+  onSelect: (name: string) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const wrapRef = useRef<HTMLDivElement | null>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const menuRef = useRef<HTMLUListElement | null>(null);
+  const focusActiveOnOpenRef = useRef(false);
+
+  useLayoutEffect(() => {
+    if (!open) return;
+    const shouldFocus = focusActiveOnOpenRef.current;
+    focusActiveOnOpenRef.current = false;
+    const menu = menuRef.current;
+    if (!menu) return;
+    const activeEl = menu.querySelector<HTMLElement>('[aria-current="true"]');
+    if (activeEl) {
+      const activeTop = activeEl.getBoundingClientRect().top;
+      const menuTop = menu.getBoundingClientRect().top + menu.clientTop;
+      const delta = activeTop - menuTop + menu.scrollTop;
+      menu.scrollTop = Math.max(0, delta - (menu.clientHeight - activeEl.offsetHeight) / 2);
+    }
+    if (shouldFocus) {
+      (activeEl ?? menu.querySelector<HTMLElement>("button"))?.focus({ preventScroll: true });
+    }
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (e: PointerEvent) => {
+      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (overlayOpen()) return;
+      if (e.key === "Escape") {
+        e.preventDefault();
+        setOpen(false);
+        triggerRef.current?.focus();
+      }
+    };
+    window.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
+
+  const handleTriggerKeyDown = (e: ReactKeyboardEvent<HTMLButtonElement>) => {
+    if (!open && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
+      e.preventDefault();
+      focusActiveOnOpenRef.current = true;
+      setOpen(true);
+      return;
+    }
+    if (open && e.key === "ArrowDown") {
+      e.preventDefault();
+      const menu = menuRef.current;
+      const target =
+        menu?.querySelector<HTMLElement>('[aria-current="true"]') ??
+        menu?.querySelector<HTMLElement>("button");
+      target?.focus({ preventScroll: true });
+    }
+  };
+
+  const handleMenuKeyDown = (e: ReactKeyboardEvent<HTMLUListElement>) => {
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp" && e.key !== "Home" && e.key !== "End") {
+      return;
+    }
+    const buttons = Array.from(
+      menuRef.current?.querySelectorAll<HTMLButtonElement>("button") ?? [],
+    );
+    if (!buttons.length) return;
+    e.preventDefault();
+    const index = buttons.findIndex((b) => b === document.activeElement);
+    let next = index;
+    if (e.key === "ArrowDown") {
+      next = index === -1 ? 0 : Math.min(buttons.length - 1, index + 1);
+    } else if (e.key === "ArrowUp") {
+      next = index === -1 ? buttons.length - 1 : Math.max(0, index - 1);
+    } else if (e.key === "Home") {
+      next = 0;
+    } else if (e.key === "End") {
+      next = buttons.length - 1;
+    }
+    buttons[next]?.focus();
+  };
+
+  return (
+    <div ref={wrapRef} className="relative w-full md:w-48 md:shrink-0 lg:w-60">
+      <button
+        ref={triggerRef}
+        type="button"
+        onClick={() => setOpen((was) => !was)}
+        onKeyDown={handleTriggerKeyDown}
+        aria-expanded={open}
+        aria-controls="hymnal-section-menu"
+        aria-label={`Hymnal section, currently ${section}`}
+        className={cn(
+          "flex min-h-11 w-full items-center justify-between gap-2 rounded-[var(--radius-md)] border border-rule bg-paper px-3 py-2 font-ui text-sm text-left text-ink transition-colors duration-150 hover:bg-paper-deep/55 md:border-rule/45 md:bg-paper/75 md:hover:border-rule/75 md:hover:bg-paper-deep/55",
+          open && "border-rule/75 bg-paper-deep/55 md:border-rule/75 md:bg-paper-deep/55",
+        )}
+      >
+        <span className="truncate">{section}</span>
+        <ChevronDown
+          aria-hidden="true"
+          className={cn(
+            "size-4 shrink-0 text-muted transition-transform duration-150",
+            open && "rotate-180",
+          )}
+        />
+      </button>
+      {open ? (
+        <ul
+          ref={menuRef}
+          id="hymnal-section-menu"
+          onKeyDown={handleMenuKeyDown}
+          className="folio-scroll absolute inset-x-0 top-full z-20 mt-1.5 max-h-[60dvh] overflow-y-auto rounded-[var(--radius-md)] border border-rule/75 bg-paper p-1.5 shadow-[var(--shadow-float)] md:left-auto md:right-0 md:mt-2 md:w-[22rem] md:max-w-[calc(100vw-16rem)]"
+        >
+          {HYMNAL_SECTION_ITEMS.map((item) => {
+            const isCurrent = item.name === section;
+            return (
+              <li key={item.name}>
+                <button
+                  type="button"
+                  aria-current={isCurrent ? "true" : undefined}
+                  onClick={() => {
+                    onSelect(item.name);
+                    setOpen(false);
+                    triggerRef.current?.focus({ preventScroll: true });
+                  }}
+                  className={cn(
+                    "grid w-full grid-cols-[3.75rem_1fr] items-baseline content-center gap-x-2.5 rounded-[var(--radius-sm)] pl-2 pr-3 py-2 min-h-9 pointer-coarse:min-h-11 font-ui text-sm text-left transition-colors duration-150",
+                    isCurrent
+                      ? "bg-ink text-paper"
+                      : "text-ink-soft hover:bg-paper-deep hover:text-ink",
+                  )}
+                >
+                  <span
+                    className={cn(
+                      "text-right font-ui text-xs font-medium tabular-nums whitespace-nowrap",
+                      isCurrent ? "text-paper/80" : "text-rubric",
+                    )}
+                  >
+                    {item.range}
+                  </span>
+                  <span className="leading-snug">{item.name}</span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      ) : null}
+    </div>
   );
 }
