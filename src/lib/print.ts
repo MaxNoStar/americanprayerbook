@@ -31,6 +31,15 @@ export async function waitForPrintPaint(delayMs = 0): Promise<void> {
   await nextAnimationFrame();
 }
 
+function supportsAfterPrint(): boolean {
+  return typeof window !== "undefined" && "onafterprint" in window;
+}
+
+function getPrintMediaFallback(): MediaQueryList | null {
+  if (supportsAfterPrint() || typeof window === "undefined") return null;
+  return typeof window.matchMedia === "function" ? window.matchMedia("print") : null;
+}
+
 /**
  * Print the current page cleanly, optionally swapping `document.title` for the
  * print dialog / Save as PDF filename and restoring it once printing ends.
@@ -40,7 +49,7 @@ export async function triggerPagePrint(title?: string): Promise<void> {
 
   const nextTitle = typeof title === "string" && title.length > 0 ? title : null;
   const previousTitle = document.title;
-  const mql = typeof window.matchMedia === "function" ? window.matchMedia("print") : null;
+  const mql = nextTitle !== null ? getPrintMediaFallback() : null;
   let restored = false;
 
   function restore(): void {
@@ -94,22 +103,18 @@ export type CustomPrintJobArgs = {
 /**
  * Activate a dedicated print job on `<html>` (`data-print-job`, `data-print-layout`,
  * `data-print-ink`), set `document.title`, wait for paint, and invoke `window.print()`.
- * Returns an idempotent cleanup/cancel function suitable for React `useEffect` unmount.
+ * Returns an idempotent teardown function suitable for React `useEffect` cleanup
+ * (cancels pending printing and restores DOM state without invoking `onCleanup`).
  */
 export function startCustomPrintJob(args: CustomPrintJobArgs): () => void {
   if (typeof window === "undefined" || typeof document === "undefined") {
-    let cleaned = false;
-    return () => {
-      if (cleaned) return;
-      cleaned = true;
-      args.onCleanup();
-    };
+    return () => {};
   }
 
   const root = document.documentElement;
   const hasTitle = args.title.length > 0;
   const previousTitle = document.title;
-  const mql = typeof window.matchMedia === "function" ? window.matchMedia("print") : null;
+  const mql = getPrintMediaFallback();
   let cleaned = false;
 
   root.dataset.printJob = "active";
@@ -119,7 +124,7 @@ export function startCustomPrintJob(args: CustomPrintJobArgs): () => void {
     document.title = args.title;
   }
 
-  function cleanup(): void {
+  function teardown(): void {
     if (cleaned) return;
     cleaned = true;
     window.removeEventListener("afterprint", onAfterPrint);
@@ -132,15 +137,20 @@ export function startCustomPrintJob(args: CustomPrintJobArgs): () => void {
     if (hasTitle) {
       document.title = previousTitle;
     }
+  }
+
+  function finish(): void {
+    if (cleaned) return;
+    teardown();
     args.onCleanup();
   }
 
   function onAfterPrint(): void {
-    cleanup();
+    finish();
   }
 
   function onMediaChange(event: MediaQueryListEvent): void {
-    if (!event.matches) cleanup();
+    if (!event.matches) finish();
   }
 
   window.addEventListener("afterprint", onAfterPrint);
@@ -153,9 +163,9 @@ export function startCustomPrintJob(args: CustomPrintJobArgs): () => void {
     try {
       window.print();
     } catch {
-      cleanup();
+      finish();
     }
   });
 
-  return cleanup;
+  return teardown;
 }

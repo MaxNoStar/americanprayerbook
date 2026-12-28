@@ -241,19 +241,19 @@ try {
     rubricColor,
   );
 
+  const jobMainCount = await page.locator("main").count();
+  check(
+    "custom print job preserves single-<main> invariant",
+    jobMainCount === 1,
+    `count=${jobMainCount}`,
+  );
+
   const pdf = await page.pdf({ format: "Letter" });
   const pdfHeader = pdf.subarray(0, 5).toString("ascii");
   check(
     "page.pdf() generates a non-trivial Letter PDF",
     pdfHeader === "%PDF-" && pdf.length > 10000,
     `${pdfHeader}, ${pdf.length} bytes`,
-  );
-
-  const jobMainCount = await page.locator("main").count();
-  check(
-    "custom print job preserves single-<main> invariant",
-    jobMainCount === 1,
-    `count=${jobMainCount}`,
   );
 
   await page.evaluate(() => {

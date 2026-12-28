@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { CalendarDays, ChevronLeft, ChevronRight, Sunrise, Sunset } from "lucide-react";
 import { SettingsButton } from "@/components/settings/SettingsButton";
 import { CollapsibleControls, RollupButton } from "@/components/ui/page-header";
+import { PrintButton } from "@/components/ui/print-button";
 import { longDate } from "@/lib/office/calendar";
 import type { OfficeHeading } from "@/lib/office/office-document";
 import type { OfficeId } from "@/lib/office/types";
@@ -15,6 +16,7 @@ export function OfficeHeader({
   kalendar,
   kalendarOpen,
   onOpenKalendar,
+  onOpenPrint,
   onDateChange,
   onOfficeChange,
 }: {
@@ -25,6 +27,7 @@ export function OfficeHeader({
   kalendar: boolean;
   kalendarOpen: boolean;
   onOpenKalendar: () => void;
+  onOpenPrint: () => void;
   onDateChange: (iso: string) => void;
   onOfficeChange: (office: OfficeId) => void;
 }) {
@@ -36,46 +39,60 @@ export function OfficeHeader({
     onDateChange(isoDate(addDays(date, days)));
   }
 
+  const officeDateLine = `${office === "mp" ? "Morning Prayer" : "Evening Prayer"} · ${longDate(date)}`;
+
   return (
     <header
       ref={headerRef}
-      className="sticky top-0 z-30 border-b border-rule/80 bg-paper/90 backdrop-blur-sm"
+      className="sticky top-0 z-30 border-b border-rule/80 bg-paper/90 backdrop-blur-sm print:static print:border-rule/60 print:bg-transparent print:backdrop-blur-none"
     >
-      <div className="mx-auto flex max-w-3xl items-start gap-2 px-4 py-3 sm:items-center">
-        <div className="min-w-0 flex-1 text-left sm:pl-24 sm:text-center">
+      <div className="mx-auto flex max-w-3xl items-start gap-2 px-4 py-3 sm:items-center print:max-w-none print:px-0 print:pt-0">
+        <div className="min-w-0 flex-1 text-left sm:pl-36 sm:text-center print:pl-0 print:text-center">
           <h1
             className={cn(
-              "font-display leading-tight text-balance",
+              "font-display leading-tight text-balance print:text-2xl",
               rolledUp ? "text-xl" : "text-2xl",
             )}
           >
             {heading.day}
           </h1>
           {rolledUp ? (
-            <p className="truncate font-ui text-xs text-muted">
-              {office === "mp" ? "Morning Prayer" : "Evening Prayer"} · {longDate(date)}
+            <p className="truncate font-ui text-xs text-muted print:hidden">{officeDateLine}</p>
+          ) : null}
+          <p className="mt-1 hidden font-ui text-xs text-muted print:block">{officeDateLine}</p>
+          {heading.eve ? (
+            <p
+              className={cn(
+                "font-display text-sm italic leading-tight text-balance text-rubric",
+                rolledUp && "hidden print:block",
+              )}
+            >
+              {heading.eve}
             </p>
-          ) : (
-            <>
-              {heading.eve ? (
-                <p className="font-display text-sm italic leading-tight text-balance text-rubric">
-                  {heading.eve}
-                </p>
-              ) : null}
-              {heading.saint ? (
-                <p className="font-display text-sm italic leading-tight text-balance text-rubric">
-                  {heading.saint}
-                </p>
-              ) : null}
-              {heading.observance ? (
-                <p className="font-ui text-[0.65rem] uppercase leading-tight tracking-[0.16em] text-rubric">
-                  {heading.observance}
-                </p>
-              ) : null}
-            </>
-          )}
+          ) : null}
+          {heading.saint ? (
+            <p
+              className={cn(
+                "font-display text-sm italic leading-tight text-balance text-rubric",
+                rolledUp && "hidden print:block",
+              )}
+            >
+              {heading.saint}
+            </p>
+          ) : null}
+          {heading.observance ? (
+            <p
+              className={cn(
+                "font-ui text-[0.65rem] uppercase leading-tight tracking-[0.16em] text-rubric",
+                rolledUp && "hidden print:block",
+              )}
+            >
+              {heading.observance}
+            </p>
+          ) : null}
         </div>
-        <div className="flex shrink-0 items-center">
+        <div className="flex shrink-0 items-center print:hidden">
+          <PrintButton onClick={onOpenPrint} label="Print the office" />
           <RollupButton
             rolledUp={rolledUp}
             onToggle={toggleRollup}
@@ -125,7 +142,15 @@ export function OfficeHeader({
   );
 }
 
-function OfficeToggle({ id, active, onClick }: { id: OfficeId; active: boolean; onClick: () => void }) {
+function OfficeToggle({
+  id,
+  active,
+  onClick,
+}: {
+  id: OfficeId;
+  active: boolean;
+  onClick: () => void;
+}) {
   const Icon = id === "mp" ? Sunrise : Sunset;
   return (
     <button
