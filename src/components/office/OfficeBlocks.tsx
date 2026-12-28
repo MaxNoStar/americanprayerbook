@@ -24,7 +24,7 @@ const CHOICE_LOOK: { [N in ChoiceName]?: "pill-loose" } = {
   president: "pill-loose",
 };
 
-/** Major structural shifts that receive a quiet centered hairline on desktop. */
+/** Major structural shifts that receive a quiet centered hairline. */
 const DIVIDED_SECTIONS = new Set(["reading", "saint", "marian-anthem"]);
 
 /**
@@ -93,10 +93,7 @@ function OfficeBlock({
       return (
         <section className="my-8 md:my-10 print:my-8" id={printMode ? undefined : block.id}>
           {!printMode && block.id && DIVIDED_SECTIONS.has(block.id) ? (
-            <div
-              className="mx-auto mb-6 hidden h-px w-10 bg-rule/55 md:block print:hidden"
-              aria-hidden="true"
-            />
+            <div className="mx-auto mb-6 h-px w-10 bg-rule/55 print:hidden" aria-hidden="true" />
           ) : null}
           <OfficeBlocks
             blocks={block.blocks}
@@ -252,11 +249,16 @@ function OfficeBlock({
         <>
           {printMode ? null : (
             <div
-              className="mx-auto mb-5 mt-10 hidden h-px w-10 bg-rule/55 md:block print:hidden"
+              className="mx-auto mb-5 mt-10 h-px w-10 bg-rule/55 print:hidden"
               aria-hidden="true"
             />
           )}
-          <p className="rubric mt-10 text-center md:mt-0 print:mt-10 print-keep-prev">
+          <p
+            className={cn(
+              "rubric text-center print:mt-10 print-keep-prev",
+              printMode ? "mt-10" : "mt-0",
+            )}
+          >
             {block.text}
           </p>
         </>
@@ -313,7 +315,7 @@ function Choice({ block, onChoose }: { block: BlockOf<"choice">; onChoose: Choos
         <div
           role="group"
           aria-label="After the Collects"
-          className="grid grid-cols-2 gap-1 rounded-[var(--radius-md)] bg-paper-deep p-1 md:inline-flex md:flex-wrap md:justify-center md:rounded-full md:border md:border-rule/45 md:bg-paper-deep/60 md:backdrop-blur-sm"
+          className="grid grid-cols-2 gap-1 rounded-[var(--radius-md)] border border-rule/45 bg-paper-deep/60 p-1 md:inline-flex md:flex-wrap md:justify-center md:rounded-full md:backdrop-blur-sm"
         >
           {block.options.map((o) => {
             const active = block.value === o.id;
@@ -326,7 +328,7 @@ function Choice({ block, onChoose }: { block: BlockOf<"choice">; onChoose: Choos
                 className={cn(
                   "min-h-11 rounded-[var(--radius-sm)] px-2 font-ui text-sm leading-tight transition-[background-color,color,box-shadow] duration-150 md:whitespace-nowrap md:rounded-full md:px-2.5 lg:px-3.5",
                   active
-                    ? "bg-paper text-ink shadow-[var(--shadow-border)] md:font-medium"
+                    ? "bg-paper font-medium text-ink shadow-[var(--shadow-border)]"
                     : "text-muted hover:text-ink",
                 )}
               >

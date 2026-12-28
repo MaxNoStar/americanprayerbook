@@ -71,7 +71,7 @@ function Month({ date, onPick }: { date: Date; onPick: (next: Date) => void }) {
           >
             <ChevronLeft className="size-5" />
           </Button>
-          <h2 className="flex-1 text-center font-display text-2xl text-ink md:font-medium md:tracking-tight">
+          <h2 className="flex-1 text-center font-display text-2xl font-medium tracking-tight text-ink">
             {monthLabel}
           </h2>
           <Button
@@ -84,7 +84,7 @@ function Month({ date, onPick }: { date: Date; onPick: (next: Date) => void }) {
           </Button>
         </div>
       </SideSheetHeader>
-      <div className="folio-scroll flex-1 overflow-y-auto">
+      <div className="folio-scroll min-h-0 flex-1 overflow-y-auto">
         {Array.from({ length: dim }, (_, i) => i + 1).map((day) => {
           const cell = new Date(year, month, day);
           const holy = holyOn(cell, prayerBook);
@@ -98,13 +98,13 @@ function Month({ date, onPick }: { date: Date; onPick: (next: Date) => void }) {
               type="button"
               onClick={() => onPick(cell)}
               className={cn(
-                "flex w-full gap-3 border-b border-rule/60 px-5 py-3 text-left transition-colors duration-150 md:border-l-2 md:border-b-rule/30 md:px-6",
+                "flex w-full gap-3 border-b border-b-rule/30 border-l-2 px-5 py-3 text-left transition-colors duration-150 md:px-6",
                 selected
-                  ? "bg-paper-deep md:border-l-rubric md:bg-paper-deep/55"
-                  : "hover:bg-paper-deep/50 md:border-l-transparent md:hover:bg-paper-deep/45",
+                  ? "border-l-rubric bg-paper-deep/65 md:bg-paper-deep/55"
+                  : "border-l-transparent hover:bg-paper-deep/45",
               )}
             >
-              <span className="w-8 shrink-0 pt-0.5 font-display text-lg leading-none text-ink md:tabular-nums">
+              <span className="w-8 shrink-0 pt-0.5 font-display text-lg leading-none tabular-nums text-ink">
                 {day}
               </span>
               <span className="min-w-0">

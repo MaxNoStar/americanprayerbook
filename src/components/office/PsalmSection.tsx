@@ -49,7 +49,7 @@ export function PsalmSection({
       {groups.map((g) => (
         <div key={g.heading} className="my-6 md:my-7 print:my-6">
           <div className="print-keep-next">
-            <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 print:block">
+            <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 md:gap-3 print:block">
               <h4 className="col-start-2 text-center font-display text-base print:text-center">
                 {g.heading}
               </h4>

@@ -44,13 +44,13 @@ export function OfficeHeader({
   return (
     <header
       ref={headerRef}
-      className="hairline-b sticky top-0 z-30 border-b border-rule/80 bg-paper/90 backdrop-blur-sm md:border-b-0 md:bg-paper/82 md:backdrop-blur-md print:static print:border-b print:border-rule/60 print:bg-transparent print:backdrop-blur-none"
+      className="hairline-b sticky top-0 z-30 border-b-0 bg-paper/86 backdrop-blur-md md:bg-paper/82 print:static print:border-b print:border-rule/60 print:bg-transparent print:backdrop-blur-none"
     >
       <div className="mx-auto flex max-w-3xl items-start gap-2 px-4 py-3 sm:items-center md:max-w-[44rem] md:gap-4 md:px-8 md:py-4 print:max-w-none print:px-0 print:pt-0">
-        <div className="min-w-0 flex-1 text-left sm:pl-36 sm:text-center md:pl-0 md:text-left print:pl-0 print:text-center">
+        <div className="min-w-0 flex-1 text-left print:text-center">
           <h1
             className={cn(
-              "font-display leading-tight text-balance md:font-medium md:tracking-tight print:text-2xl print:font-normal print:tracking-normal",
+              "font-display font-medium leading-tight tracking-tight text-balance print:text-2xl print:font-normal print:tracking-normal",
               rolledUp ? "text-xl md:text-2xl" : "text-2xl md:text-[1.6rem]",
             )}
           >
@@ -93,7 +93,7 @@ export function OfficeHeader({
             </p>
           ) : null}
         </div>
-        <div className="flex shrink-0 items-center print:hidden md:inline-flex md:gap-0.5 md:rounded-full md:border md:border-rule/45 md:bg-paper/82 md:px-1 md:py-0.5 md:shadow-[var(--shadow-border)]">
+        <div className="inline-flex shrink-0 items-center rounded-full border border-rule/45 bg-paper/80 p-0.5 shadow-[var(--shadow-border)] md:gap-0.5 md:bg-paper/82 md:px-1 print:hidden">
           <PrintButton onClick={onOpenPrint} label="Print the office" />
           <RollupButton
             rolledUp={rolledUp}
@@ -105,12 +105,12 @@ export function OfficeHeader({
       </div>
 
       <CollapsibleControls id="office-controls" rolledUp={rolledUp}>
-        <div className="mx-auto max-w-3xl md:max-w-[44rem] md:px-8 md:pb-3.5">
-          <div className="flex flex-col-reverse md:inline-flex md:max-w-full md:flex-row md:flex-wrap md:items-center md:gap-2 md:rounded-[var(--radius-md)] md:border md:border-rule/45 md:bg-paper/82 md:p-1 md:shadow-[var(--shadow-border)] lg:flex-nowrap lg:gap-1.5">
+        <div className="mx-auto max-w-3xl px-4 pb-3 md:max-w-[44rem] md:px-8 md:pb-3.5">
+          <div className="flex flex-col-reverse rounded-[var(--radius-md)] border border-rule/45 bg-paper/75 p-1 shadow-[var(--shadow-border)] md:inline-flex md:max-w-full md:flex-row md:flex-wrap md:items-center md:gap-2 md:bg-paper/82 lg:flex-nowrap lg:gap-1.5">
             <div
               role="group"
               aria-label="Office"
-              className="flex gap-2 px-4 pb-3 md:inline-flex md:shrink-0 md:items-center md:gap-0.5 md:rounded-[calc(var(--radius-md)-2px)] md:bg-paper-deep/75 md:p-0.5"
+              className="flex items-center gap-0.5 rounded-[calc(var(--radius-md)-2px)] bg-paper-deep/75 p-0.5 md:inline-flex md:shrink-0"
             >
               <OfficeToggle
                 id="mp"
@@ -129,12 +129,12 @@ export function OfficeHeader({
               aria-hidden="true"
             />
 
-            <div className="flex items-center justify-between gap-2 px-2 pb-2 md:min-w-0 md:justify-start md:gap-0.5 md:p-0">
+            <div className="mb-1 flex items-center justify-between gap-1 border-b border-rule/35 pb-1 md:mb-0 md:min-w-0 md:justify-start md:gap-0.5 md:border-b-0 md:pb-0">
               <button
                 type="button"
                 aria-label="Previous day"
                 onClick={() => shift(-1)}
-                className="min-h-11 min-w-11 shrink-0 text-ink-soft transition-colors duration-150 md:rounded-full md:hover:bg-paper-deep/60 md:hover:text-ink"
+                className="min-h-11 min-w-11 shrink-0 rounded-full text-ink-soft transition-[color,background-color,transform] duration-150 hover:bg-paper-deep/60 hover:text-ink active:scale-[0.98]"
               >
                 <ChevronLeft className="mx-auto size-5 md:size-4" />
               </button>
@@ -145,16 +145,16 @@ export function OfficeHeader({
                 aria-haspopup="dialog"
                 aria-expanded={kalendarOpen}
                 aria-label={`${longDate(date)}: open the kalendar`}
-                className="inline-flex min-h-11 min-w-0 items-center gap-2 font-ui text-sm text-ink-soft transition-colors duration-150 disabled:cursor-default disabled:opacity-100 md:gap-1.5 md:rounded-[calc(var(--radius-md)-2px)] md:px-2 md:text-ink md:enabled:hover:bg-paper-deep/60"
+                className="inline-flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-[calc(var(--radius-md)-2px)] px-2 font-ui text-sm font-medium text-ink transition-colors duration-150 enabled:hover:bg-paper-deep/60 disabled:cursor-default disabled:opacity-100 md:font-normal"
               >
-                <CalendarDays className="size-4 shrink-0 md:text-muted" />
+                <CalendarDays className="size-4 shrink-0 text-muted" />
                 <span className="truncate">{longDate(date)}</span>
               </button>
               <button
                 type="button"
                 aria-label="Next day"
                 onClick={() => shift(1)}
-                className="min-h-11 min-w-11 shrink-0 text-ink-soft transition-colors duration-150 md:rounded-full md:hover:bg-paper-deep/60 md:hover:text-ink"
+                className="min-h-11 min-w-11 shrink-0 rounded-full text-ink-soft transition-[color,background-color,transform] duration-150 hover:bg-paper-deep/60 hover:text-ink active:scale-[0.98]"
               >
                 <ChevronRight className="mx-auto size-5 md:size-4" />
               </button>
@@ -182,13 +182,13 @@ function OfficeToggle({
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        "flex min-h-11 flex-1 items-center justify-center gap-2 rounded-[var(--radius-md)] font-ui text-sm transition-[background-color,color,box-shadow] duration-150 md:flex-none md:gap-1.5 md:whitespace-nowrap md:rounded-[var(--radius-sm)] md:px-2.5 lg:px-3",
+        "flex min-h-11 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-[var(--radius-sm)] px-2 font-ui text-sm transition-[background-color,color,box-shadow] duration-150 md:flex-none md:px-2.5 lg:px-3",
         active
-          ? "bg-ink text-paper md:bg-paper md:font-medium md:text-ink md:shadow-[var(--shadow-border)]"
-          : "bg-paper-deep text-ink-soft md:bg-transparent md:text-muted md:hover:text-ink",
+          ? "bg-paper font-medium text-ink shadow-[var(--shadow-border)]"
+          : "bg-transparent text-muted hover:text-ink",
       )}
     >
-      <Icon className="size-4 shrink-0" />
+      <Icon className={cn("size-4 shrink-0", active && "text-rubric md:text-current")} />
       {id === "mp" ? "Morning Prayer" : "Evening Prayer"}
     </button>
   );

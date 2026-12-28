@@ -278,7 +278,7 @@ function PrintSheetBody({
     <>
       <SideSheetHeader
         title={
-          <h2 className="font-display text-xl text-ink md:font-medium md:tracking-tight">
+          <h2 className="font-display text-xl font-medium tracking-tight text-ink">
             Print the Office
           </h2>
         }
@@ -289,7 +289,7 @@ function PrintSheetBody({
         </p>
       </SideSheetHeader>
 
-      <div className="folio-scroll flex-1 space-y-5 overflow-y-auto px-5 py-4 md:px-6 md:py-5">
+      <div className="folio-scroll min-h-0 flex-1 space-y-5 overflow-y-auto px-5 py-4 md:px-6 md:py-5">
         <section className="space-y-2.5">
           <p className="kicker">What to print</p>
           <Segmented
@@ -301,7 +301,7 @@ function PrintSheetBody({
           />
 
           {scope === "range" ? (
-            <div className="space-y-3 rounded-[var(--radius-md)] border border-rule/70 bg-paper-deep/45 p-3 md:border-rule/45 md:bg-paper-deep/35 md:p-3.5">
+            <div className="space-y-3 rounded-[var(--radius-md)] border border-rule/45 bg-paper-deep/35 p-3 md:p-3.5">
               <div className="space-y-2">
                 <p className="font-ui text-xs font-medium text-ink">Number of days</p>
                 <div className="grid grid-cols-3 gap-1.5" role="group" aria-label="Quick day range">
@@ -314,10 +314,10 @@ function PrintSheetBody({
                         aria-pressed={active}
                         onClick={() => updateOptions({ days: n })}
                         className={cn(
-                          "min-h-11 rounded-[var(--radius-sm)] px-2 font-ui text-sm transition-colors duration-150",
+                          "min-h-11 rounded-[var(--radius-sm)] border px-2 font-ui text-sm transition-[background-color,border-color,color,box-shadow] duration-150",
                           active
-                            ? "bg-ink text-paper md:font-medium"
-                            : "bg-paper text-ink-soft shadow-[var(--shadow-border)] hover:bg-paper-deep md:bg-paper/80 md:hover:bg-paper-deep/60",
+                            ? "border-rubric/45 bg-paper font-medium text-ink shadow-[var(--shadow-border)]"
+                            : "border-rule/40 bg-paper/65 text-ink-soft hover:bg-paper-deep/55 hover:text-ink",
                         )}
                       >
                         {n} days
@@ -337,7 +337,7 @@ function PrintSheetBody({
                     <Minus className="size-4" aria-hidden />
                   </Button>
                   <div className="min-w-0 text-center">
-                    <p className="font-ui text-sm font-medium text-ink">{days} days</p>
+                    <p className="font-ui text-sm font-medium tabular-nums text-ink">{days} days</p>
                     <p className="font-ui text-xs text-muted">{rangeLabel}</p>
                   </div>
                   <Button
@@ -353,7 +353,7 @@ function PrintSheetBody({
                 </div>
               </div>
 
-              <div className="space-y-1.5 border-t border-rule/60 pt-3 md:border-rule/35">
+              <div className="space-y-1.5 border-t border-rule/35 pt-3">
                 <p className="font-ui text-xs font-medium text-ink">Offices</p>
                 <Segmented
                   look="panel"
@@ -367,7 +367,7 @@ function PrintSheetBody({
           ) : null}
         </section>
 
-        <section className="space-y-2 border-t border-rule/70 pt-4 md:border-rule/40">
+        <section className="space-y-2 border-t border-rule/40 pt-4">
           <p className="kicker">Page layout</p>
           <Segmented
             look="panel"
@@ -379,7 +379,7 @@ function PrintSheetBody({
           <p className="font-ui text-xs leading-snug text-muted">{LAYOUT_NOTE[layout]}</p>
         </section>
 
-        <section className="space-y-2 border-t border-rule/70 pt-4 md:border-rule/40">
+        <section className="space-y-2 border-t border-rule/40 pt-4">
           <p className="kicker">Ink &amp; rubrics</p>
           <Segmented
             look="panel"
@@ -388,7 +388,7 @@ function PrintSheetBody({
             onChange={(next) => updateOptions({ ink: next })}
             ariaLabel="Ink color"
           />
-          <label className="mt-1 flex min-h-11 cursor-pointer items-center gap-3 font-ui text-sm text-ink transition-colors duration-150 md:-mx-2 md:rounded-[var(--radius-sm)] md:px-2 md:hover:bg-paper-deep/40">
+          <label className="-mx-2 mt-1 flex min-h-11 cursor-pointer items-center gap-3 rounded-[var(--radius-sm)] px-2 font-ui text-sm text-ink transition-colors duration-150 hover:bg-paper-deep/40">
             <input
               type="checkbox"
               className="size-4 shrink-0 accent-rubric"
@@ -402,7 +402,7 @@ function PrintSheetBody({
           </p>
         </section>
 
-        <section className="rounded-[var(--radius-md)] border border-rule/70 bg-paper-deep/45 p-3.5 md:border-rule/45 md:bg-paper-deep/35">
+        <section className="rounded-[var(--radius-md)] border border-rule/45 bg-paper-deep/35 p-3.5">
           <p className="font-ui text-sm font-medium text-ink">{summaryLine}</p>
           {progress && progress.total > 0 ? (
             <p className="mt-1.5 font-ui text-xs text-muted" aria-live="polite">
@@ -426,7 +426,7 @@ function PrintSheetBody({
         </section>
       </div>
 
-      <div className="shrink-0 border-t border-rule px-5 py-4 md:border-rule/40 md:px-6">
+      <div className="shrink-0 border-t border-rule/40 px-5 py-4 md:px-6">
         <button
           type="button"
           data-testid="office-print-submit"

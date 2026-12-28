@@ -35,8 +35,8 @@ export function ScriptureLesson({
 
   return (
     <section className="my-8 md:my-10 print:my-8" id={printMode ? undefined : id}>
-      <div className="mb-3 flex items-end justify-between gap-3 md:mb-4 md:items-center print:mb-3 print:block print-keep-next">
-        <div>
+      <div className="mb-3 flex items-center justify-between gap-3 md:mb-4 print:mb-3 print:block print-keep-next">
+        <div className="min-w-0">
           <h3 className="font-display text-lg">{heading}</h3>
           <p className="font-ui text-sm text-muted">{reference}</p>
         </div>

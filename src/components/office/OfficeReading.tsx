@@ -110,10 +110,7 @@ function ReadingText({
         </div>
       )}
       {printMode ? null : (
-        <div
-          className="mx-auto my-5 hidden h-px w-10 bg-rule/55 md:block print:hidden"
-          aria-hidden="true"
-        />
+        <div className="mx-auto my-5 h-px w-10 bg-rule/55 print:hidden" aria-hidden="true" />
       )}
       {reading.parts.flatMap((part) =>
         part.paragraphs.map((text, i) => (
@@ -128,10 +125,7 @@ function ReadingText({
         )),
       )}
       {printMode ? null : (
-        <div
-          className="mx-auto my-5 hidden h-px w-10 bg-rule/55 md:block print:hidden"
-          aria-hidden="true"
-        />
+        <div className="mx-auto my-5 h-px w-10 bg-rule/55 print:hidden" aria-hidden="true" />
       )}
       <p className="mt-4 font-ui text-xs leading-snug text-muted print-keep-prev">
         {readingCredit(reading)}
