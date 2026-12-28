@@ -18,14 +18,14 @@ export function RsvpLaunch({
     <Button
       variant="outline"
       className={cn(
-        "min-h-11 print:hidden md:rounded-full md:border-rule/50 md:bg-paper/75 md:px-3.5 md:text-xs md:tracking-wide md:backdrop-blur-sm md:hover:bg-paper-deep/65",
+        "min-h-11 rounded-full border-rule/50 bg-paper/80 px-3.5 text-xs tracking-wide hover:bg-paper-deep/65 md:bg-paper/75 md:backdrop-blur-sm print:hidden",
         className,
       )}
       disabled={disabled}
       onClick={onClick}
       aria-label={label}
     >
-      <Play className="size-4 md:size-3.5 md:text-rubric" />
+      <Play className="size-3.5 text-rubric" />
       RSVP
     </Button>
   );

@@ -8,16 +8,15 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary: "bg-ink text-paper hover:bg-ink-soft",
-        ghost:
-          "bg-transparent text-ink hover:bg-paper-deep md:hover:bg-paper-deep/60 md:active:scale-[0.98]",
+        ghost: "bg-transparent text-ink hover:bg-paper-deep/60 active:scale-[0.98]",
         outline:
-          "bg-transparent text-ink shadow-[var(--shadow-border)] hover:bg-paper-deep md:border md:border-rule/50 md:bg-paper/70 md:hover:border-rule/75 md:hover:bg-paper-deep/60",
+          "border border-rule/50 bg-paper/75 text-ink shadow-[var(--shadow-border)] hover:border-rule/75 hover:bg-paper-deep/60",
         rubric: "bg-rubric text-accent-fg hover:opacity-90",
       },
       size: {
         sm: "px-3 text-sm rounded-[var(--radius-sm)]",
         md: "px-4 text-sm rounded-[var(--radius-md)]",
-        icon: "size-11 rounded-[var(--radius-md)] md:rounded-full",
+        icon: "size-11 rounded-full",
       },
     },
     defaultVariants: { variant: "ghost", size: "md" },

@@ -39,8 +39,8 @@ export function AppNav() {
   return (
     <nav
       aria-label="Sections"
-      className="app-tabbar hairline-r fixed inset-x-0 bottom-0 z-40 border-t border-rule/80 bg-paper
-                 md:inset-y-0 md:left-0 md:right-auto md:w-56 md:border-r-0 md:border-t-0 md:bg-transparent
+      className="app-tabbar hairline-r fixed inset-x-0 bottom-0 z-40 border-t border-rule/45 bg-paper/92 backdrop-blur-md
+                 md:inset-y-0 md:left-0 md:right-auto md:w-56 md:border-r-0 md:border-t-0 md:bg-transparent md:backdrop-blur-none
                  print:hidden"
     >
       <div className="mx-auto grid max-w-3xl grid-cols-6 md:mx-0 md:max-w-none md:grid-cols-1 md:gap-1 md:p-3 md:pt-6">
@@ -60,14 +60,22 @@ export function AppNav() {
               activeOptions={{ exact: false }}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "flex min-h-14 flex-col items-center justify-center gap-1 font-ui text-[0.65rem] tracking-wide transition-colors duration-150",
-                "md:min-h-11 md:flex-row md:justify-start md:gap-3 md:rounded-full md:border md:px-3 md:text-sm",
+                "flex min-h-14 flex-col items-center justify-center gap-0.5 py-1 font-ui text-[0.65rem] tracking-wide transition-[color,background-color,transform] duration-150 active:scale-95",
+                "md:min-h-11 md:flex-row md:justify-start md:gap-3 md:rounded-full md:border md:px-3 md:py-0 md:text-sm md:active:scale-100",
                 active
-                  ? "text-rubric md:border-rule/45 md:bg-paper/80 md:font-medium md:shadow-[var(--shadow-border)] md:backdrop-blur-sm"
+                  ? "font-medium text-rubric md:border-rule/45 md:bg-paper/80 md:shadow-[var(--shadow-border)] md:backdrop-blur-sm"
                   : "text-muted md:border-transparent md:hover:bg-paper-deep/45 md:hover:text-ink",
               )}
             >
-              <Icon className="size-5 shrink-0" strokeWidth={active ? 2.2 : 1.7} />
+              <span
+                className={cn(
+                  "flex h-7 w-11 items-center justify-center rounded-full transition-[background-color,box-shadow] duration-150 md:h-auto md:w-auto md:rounded-none md:bg-transparent md:shadow-none",
+                  active &&
+                    "bg-rubric/12 text-rubric shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-rubric)_22%,transparent)]",
+                )}
+              >
+                <Icon className="size-5 shrink-0" strokeWidth={active ? 2.1 : 1.65} />
+              </span>
               {label}
             </Link>
           );

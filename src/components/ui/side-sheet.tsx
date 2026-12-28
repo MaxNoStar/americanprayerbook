@@ -5,9 +5,9 @@ import { Button } from "@/components/ui/button";
 import { useReturnFocus } from "@/components/ui/use-return-focus";
 
 /**
- * A panel that slides in from the right. The dialog keeps the focus inside it
- * while it is open, gives the focus back when it closes, and closes on Escape
- * or a press outside it.
+ * A bottom sheet on phones and a panel sliding in from the right on desktop.
+ * The dialog keeps focus inside while open, returns focus when it closes, and
+ * closes on Escape or a press outside it.
  */
 export function SideSheet({
   open,
@@ -30,7 +30,7 @@ export function SideSheet({
       }}
     >
       <Dialog.Portal>
-        <Dialog.Overlay className="sheet-backdrop fixed inset-0 z-50 bg-ink/30 md:bg-ink/25 md:backdrop-blur-[2px] print:hidden" />
+        <Dialog.Overlay className="sheet-backdrop fixed inset-0 z-50 bg-ink/30 backdrop-blur-[2px] md:bg-ink/25 print:hidden" />
         <Dialog.Content
           aria-describedby={undefined}
           onOpenAutoFocus={(e) => {
@@ -38,8 +38,12 @@ export function SideSheet({
             onOpenAutoFocus?.(e);
           }}
           onCloseAutoFocus={restore}
-          className="sheet fixed top-0 right-0 z-50 flex h-full w-full max-w-md flex-col bg-paper text-ink shadow-[var(--shadow-border)] md:border-l md:border-rule/50 md:bg-paper/94 md:shadow-[var(--shadow-sheet)] md:backdrop-blur-md print:hidden"
+          className="sheet fixed inset-x-0 bottom-0 z-50 flex max-h-[90dvh] w-full flex-col rounded-t-[20px] border-t border-rule/50 bg-paper pb-[env(safe-area-inset-bottom,0px)] text-ink shadow-[var(--shadow-sheet-up)] md:inset-y-0 md:left-auto md:right-0 md:h-full md:max-h-none md:max-w-md md:rounded-none md:border-t-0 md:border-l md:bg-paper/94 md:pb-0 md:shadow-[var(--shadow-sheet)] md:backdrop-blur-md print:hidden"
         >
+          <div
+            aria-hidden="true"
+            className="mx-auto mt-2.5 mb-0.5 h-1 w-10 shrink-0 rounded-full bg-rule/65 md:hidden"
+          />
           {children}
         </Dialog.Content>
       </Dialog.Portal>
@@ -59,7 +63,7 @@ export function SideSheetHeader({
   children?: ReactNode;
 }) {
   return (
-    <header className="border-b border-rule px-5 py-4 md:border-rule/40 md:px-6 md:py-4">
+    <header className="shrink-0 border-b border-rule/40 px-5 py-4 md:px-6">
       <div className="flex items-center justify-between">
         <Dialog.Title asChild>{title}</Dialog.Title>
         <Dialog.Close asChild>

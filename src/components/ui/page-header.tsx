@@ -42,9 +42,9 @@ export function PageHeader({
     <header
       ref={headerRef}
       className={cn(
-        "hairline-b z-30 border-b border-rule/80 md:border-b-0 print:static print:mb-6 print:border-b print:border-rule/60 print:bg-transparent print:backdrop-blur-none",
+        "hairline-b z-30 border-b-0 print:static print:mb-6 print:border-b print:border-rule/60 print:bg-transparent print:backdrop-blur-none",
         sticky
-          ? "sticky top-0 bg-paper/90 backdrop-blur-sm md:bg-paper/82 md:backdrop-blur-md"
+          ? "sticky top-0 bg-paper/86 backdrop-blur-md md:bg-paper/82"
           : "relative shrink-0 bg-paper md:bg-transparent",
         hideInPrint && "print:hidden",
       )}
@@ -59,7 +59,7 @@ export function PageHeader({
           <p className="font-ui text-xs tracking-widest uppercase text-rubric">{kicker}</p>
           <h1
             className={cn(
-              "font-display text-xl leading-tight text-ink md:text-2xl md:font-medium md:tracking-tight",
+              "font-display text-xl leading-tight font-medium tracking-tight text-ink md:text-2xl",
               titleClassName,
             )}
           >
@@ -67,7 +67,7 @@ export function PageHeader({
           </h1>
         </div>
         {actions ? (
-          <div className="shrink-0 print:hidden md:inline-flex md:items-center md:gap-0.5 md:rounded-full md:border md:border-rule/45 md:bg-paper/82 md:px-1 md:py-0.5 md:shadow-[var(--shadow-border)]">
+          <div className="inline-flex shrink-0 items-center rounded-full border border-rule/45 bg-paper/80 p-0.5 shadow-[var(--shadow-border)] md:gap-0.5 md:bg-paper/82 md:px-1 print:hidden">
             {actions}
           </div>
         ) : null}

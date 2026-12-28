@@ -35,10 +35,19 @@
   --shadow-border: 0 0 0 1px rgba(28, 22, 18, 0.08), 0 1px 2px rgba(28, 22, 18, 0.06);
   --shadow-float: 0 12px 32px -8px rgba(28, 22, 18, 0.16), 0 0 0 1px rgba(28, 22, 18, 0.08);
   --shadow-sheet: -12px 0 36px -12px rgba(28, 22, 18, 0.18), 0 0 0 1px rgba(28, 22, 18, 0.08);
+  --shadow-sheet-up: 0 -12px 36px -12px rgba(28, 22, 18, 0.18), 0 0 0 1px rgba(28, 22, 18, 0.08);
+  --paper-wash-top: rgba(243, 234, 216, 0.4);
+  --paper-wash-bottom: rgba(230, 217, 192, 0.55);
+  --paper-laid-line: rgba(28, 22, 18, 0.015);
   --spacing-app-nav: calc(3.5rem + env(safe-area-inset-bottom, 0px));
   --spacing-rosary-bar: 3.5rem;
   --spacing-rosary-dock: calc(var(--spacing-app-nav) + var(--spacing-rosary-bar) + 1.5rem);
   --spacing-safe: env(safe-area-inset-bottom, 0px);
+}
+
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
 }
 
 /*
@@ -49,10 +58,12 @@
  * off-white ink, and a rubric lifted well off the deep red, which is close to
  * unreadable on a dark ground.
  *
- * "Auto" follows the system; the data-theme attribute overrides it either way.
+ * "Auto" leaves data-theme unset so OS dark mode activates only when theme is
+ * automatic; explicit data-theme values override it either way.
  */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
     --color-paper: #16120f;
     --color-paper-deep: #221c17;
     --color-ink: #ece0cb;
@@ -69,10 +80,16 @@
       0 14px 36px -8px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(236, 224, 203, 0.1);
     --shadow-sheet:
       -16px 0 42px -12px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(236, 224, 203, 0.1);
+    --shadow-sheet-up:
+      0 -16px 42px -12px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(236, 224, 203, 0.1);
+    --paper-wash-top: rgba(34, 28, 23, 0.5);
+    --paper-wash-bottom: rgba(14, 11, 9, 0.6);
+    --paper-laid-line: rgba(236, 224, 203, 0.02);
   }
 }
 
 :root[data-theme="dark"] {
+  color-scheme: dark;
   --color-paper: #16120f;
   --color-paper-deep: #221c17;
   --color-ink: #ece0cb;
@@ -89,20 +106,87 @@
     0 14px 36px -8px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(236, 224, 203, 0.1);
   --shadow-sheet:
     -16px 0 42px -12px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(236, 224, 203, 0.1);
+  --shadow-sheet-up:
+    0 -16px 42px -12px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(236, 224, 203, 0.1);
+  --paper-wash-top: rgba(34, 28, 23, 0.5);
+  --paper-wash-bottom: rgba(14, 11, 9, 0.6);
+  --paper-laid-line: rgba(236, 224, 203, 0.02);
 }
 
-/* The laid-paper texture has to invert with it, or it glows. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .paper-bg {
-    background-image:
-      linear-gradient(180deg, rgba(34, 28, 23, 0.5), rgba(14, 11, 9, 0.6)),
-      repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(236, 224, 203, 0.02) 28px);
-  }
+/* Additional reading themes: Oxford paper, soft mint, and midnight slate. */
+:root[data-theme="paper"] {
+  color-scheme: light;
+  --color-paper: #f9f8f4;
+  --color-paper-deep: #eeece6;
+  --color-ink: #181715;
+  --color-ink-soft: #3b3935;
+  --color-rubric: #942132;
+  --color-muted: #615d57;
+  --color-rule: #cecac0;
+  --color-surface: #f3f1ec;
+  --color-accent: #942132;
+  --color-accent-fg: #f9f8f4;
+  --shadow-border:
+    0 0 0 1px rgba(24, 23, 21, 0.08), 0 1px 2px rgba(24, 23, 21, 0.05);
+  --shadow-float:
+    0 12px 32px -8px rgba(24, 23, 21, 0.14), 0 0 0 1px rgba(24, 23, 21, 0.08);
+  --shadow-sheet:
+    -12px 0 36px -12px rgba(24, 23, 21, 0.16), 0 0 0 1px rgba(24, 23, 21, 0.08);
+  --shadow-sheet-up:
+    0 -12px 36px -12px rgba(24, 23, 21, 0.16), 0 0 0 1px rgba(24, 23, 21, 0.08);
+  --paper-wash-top: rgba(249, 248, 244, 0.4);
+  --paper-wash-bottom: rgba(238, 236, 230, 0.45);
+  --paper-laid-line: rgba(24, 23, 21, 0.014);
 }
-:root[data-theme="dark"] .paper-bg {
-  background-image:
-    linear-gradient(180deg, rgba(34, 28, 23, 0.5), rgba(14, 11, 9, 0.6)),
-    repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(236, 224, 203, 0.02) 28px);
+
+:root[data-theme="mint"] {
+  color-scheme: light;
+  --color-paper: #dcece0;
+  --color-paper-deep: #cde1d2;
+  --color-ink: #142119;
+  --color-ink-soft: #2d4034;
+  --color-rubric: #8a2636;
+  --color-muted: #495d50;
+  --color-rule: #9fb9a6;
+  --color-surface: #d4e6d8;
+  --color-accent: #8a2636;
+  --color-accent-fg: #f3f9f4;
+  --shadow-border:
+    0 0 0 1px rgba(20, 33, 25, 0.09), 0 1px 2px rgba(20, 33, 25, 0.06);
+  --shadow-float:
+    0 12px 32px -8px rgba(20, 33, 25, 0.16), 0 0 0 1px rgba(20, 33, 25, 0.09);
+  --shadow-sheet:
+    -12px 0 36px -12px rgba(20, 33, 25, 0.18), 0 0 0 1px rgba(20, 33, 25, 0.09);
+  --shadow-sheet-up:
+    0 -12px 36px -12px rgba(20, 33, 25, 0.18), 0 0 0 1px rgba(20, 33, 25, 0.09);
+  --paper-wash-top: rgba(220, 236, 224, 0.4);
+  --paper-wash-bottom: rgba(205, 225, 210, 0.55);
+  --paper-laid-line: rgba(20, 33, 25, 0.016);
+}
+
+:root[data-theme="midnight"] {
+  color-scheme: dark;
+  --color-paper: #121720;
+  --color-paper-deep: #1c2331;
+  --color-ink: #e6ebf3;
+  --color-ink-soft: #bcc6d6;
+  --color-rubric: #e48c95;
+  --color-muted: #92a0b4;
+  --color-rule: #323d50;
+  --color-surface: #171d29;
+  --color-accent: #e48c95;
+  --color-accent-fg: #121720;
+  --shadow-border:
+    0 0 0 1px rgba(230, 235, 243, 0.1), 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-float:
+    0 14px 36px -8px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(230, 235, 243, 0.1);
+  --shadow-sheet:
+    -16px 0 42px -12px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(230, 235, 243, 0.1);
+  --shadow-sheet-up:
+    0 -16px 42px -12px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(230, 235, 243, 0.1);
+  --paper-wash-top: rgba(28, 35, 49, 0.45);
+  --paper-wash-bottom: rgba(11, 14, 21, 0.6);
+  --paper-laid-line: rgba(230, 235, 243, 0.02);
 }
 
 @layer base {
@@ -144,31 +228,32 @@
 }
 
 /*
- * Desktop tapered hairlines and thin parchment scrollbars, matching the Rosary
+ * Tapered hairlines and thin desktop parchment scrollbars, matching the Rosary
  * folio grammar. Hairlines use `background-image` so they paint behind child
  * content, popovers, and focus rings without pseudo-elements or positioning.
+ * `.hairline-r` stays desktop-only for horizontal splits (`AppNav`, `HymnalView`).
  */
 @layer components {
+  .hairline-t,
+  .hairline-b {
+    background-image: linear-gradient(
+      to right,
+      transparent 0%,
+      color-mix(in srgb, var(--color-rule) 65%, transparent) 12%,
+      color-mix(in srgb, var(--color-rule) 65%, transparent) 88%,
+      transparent 100%
+    );
+    background-repeat: no-repeat;
+    background-origin: border-box;
+    background-size: 100% 1px;
+  }
+  .hairline-t {
+    background-position: top;
+  }
+  .hairline-b {
+    background-position: bottom;
+  }
   @media (min-width: 48rem) {
-    .hairline-t,
-    .hairline-b {
-      background-image: linear-gradient(
-        to right,
-        transparent 0%,
-        color-mix(in srgb, var(--color-rule) 65%, transparent) 12%,
-        color-mix(in srgb, var(--color-rule) 65%, transparent) 88%,
-        transparent 100%
-      );
-      background-repeat: no-repeat;
-      background-origin: border-box;
-      background-size: 100% 1px;
-    }
-    .hairline-t {
-      background-position: top;
-    }
-    .hairline-b {
-      background-position: bottom;
-    }
     .hairline-r {
       background-image: linear-gradient(
         to bottom,
@@ -221,19 +306,38 @@
   }
 }
 
-/* The side sheet. Opening and closing are named apart, because the dialog waits
-   for a closing animation only when its name differs from the opening one. */
+/* The sheet (bottom sheet on phones, right drawer on desktop). Opening and
+   closing are named apart, because the dialog waits for a closing animation
+   only when its name differs from the opening one. */
 .sheet[data-state="open"] {
-  animation: sheet-in 200ms ease-out;
+  animation: sheet-up-in 200ms ease-out;
 }
 .sheet[data-state="closed"] {
-  animation: sheet-out 200ms ease-out forwards;
+  animation: sheet-up-out 200ms ease-out forwards;
+}
+@media (min-width: 48rem) {
+  .sheet[data-state="open"] {
+    animation: sheet-in 200ms ease-out;
+  }
+  .sheet[data-state="closed"] {
+    animation: sheet-out 200ms ease-out forwards;
+  }
 }
 .sheet-backdrop[data-state="open"] {
   animation: backdrop-in 200ms ease-out;
 }
 .sheet-backdrop[data-state="closed"] {
   animation: backdrop-out 200ms ease-out forwards;
+}
+@keyframes sheet-up-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes sheet-up-out {
+  to {
+    transform: translateY(100%);
+  }
 }
 @keyframes sheet-in {
   from {
@@ -456,24 +560,18 @@
   font-family: var(--font-ui);
   font-size: 0.95rem;
   color: var(--color-ink);
-  background-color: var(--color-paper-deep);
-  border: 1px solid color-mix(in srgb, var(--color-rule) 80%, transparent);
+  background-color: color-mix(in srgb, var(--color-paper) 75%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-rule) 50%, transparent);
   border-radius: var(--radius-sm);
   min-height: 2.75rem;
   padding: 0 0.75rem;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
 }
-@media (min-width: 48rem) {
-  .bible-select {
-    background-color: color-mix(in srgb, var(--color-paper) 75%, transparent);
-    border-color: color-mix(in srgb, var(--color-rule) 50%, transparent);
-    transition:
-      background-color 150ms ease,
-      border-color 150ms ease;
-  }
-  .bible-select:hover:not(:disabled) {
-    background-color: color-mix(in srgb, var(--color-paper-deep) 55%, transparent);
-    border-color: color-mix(in srgb, var(--color-rule) 75%, transparent);
-  }
+.bible-select:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--color-paper-deep) 55%, transparent);
+  border-color: color-mix(in srgb, var(--color-rule) 75%, transparent);
 }
 
 .office-prose section[id] {
@@ -483,12 +581,12 @@
 .paper-bg {
   background-color: var(--color-paper);
   background-image:
-    linear-gradient(180deg, rgba(243, 234, 216, 0.4), rgba(230, 217, 192, 0.55)),
+    linear-gradient(180deg, var(--paper-wash-top), var(--paper-wash-bottom)),
     repeating-linear-gradient(
       0deg,
       transparent,
       transparent 27px,
-      rgba(28, 22, 18, 0.015) 28px
+      var(--paper-laid-line) 28px
     );
 }
 
@@ -516,7 +614,7 @@
   --rsvp-bg: var(--color-rsvp-night);
   --rsvp-fg: var(--color-rsvp-night-fg);
   --rsvp-orp: var(--color-rsvp-night-orp);
-  --rsvp-rule: var(--color-ink-soft);
+  --rsvp-rule: color-mix(in srgb, var(--color-rsvp-night-fg) 28%, var(--color-rsvp-night));
 }
 .rsvp-overlay.rsvp-lamp {
   --rsvp-bg: var(--color-rsvp-lamp);
@@ -672,13 +770,19 @@
 .rsvp-chip {
   flex: 1;
   min-height: 2.75rem;
-  padding: 0 0.25rem;
+  padding: 0 0.375rem;
   font-family: var(--font-ui);
   font-size: 0.75rem;
-  border-radius: var(--radius-sm);
+  border-radius: 9999px;
   color: inherit;
   background: transparent;
   border: 0;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+.rsvp-chip:not(.rsvp-chip-on):hover {
+  background: color-mix(in srgb, var(--rsvp-fg) 10%, transparent);
 }
 .rsvp-chip-on {
   background: var(--rsvp-fg);
@@ -688,23 +792,33 @@
   display: flex;
   gap: 0.25rem;
   padding: 0.25rem;
-  border-radius: var(--radius-md);
-  background: color-mix(in srgb, var(--rsvp-fg) 10%, transparent);
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--rsvp-fg) 14%, transparent);
+  background: color-mix(in srgb, var(--rsvp-fg) 7%, transparent);
 }
 .rsvp-play {
   min-height: 2.75rem;
   min-width: 7rem;
-  padding: 0 1rem;
+  padding: 0 1.35rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: var(--radius-md);
+  border-radius: 9999px;
   font-family: var(--font-ui);
   font-size: 0.9rem;
   background: var(--rsvp-fg);
   color: var(--rsvp-bg);
   border: 0;
+  transition:
+    opacity 150ms ease,
+    transform 150ms ease;
+}
+.rsvp-play:hover {
+  opacity: 0.9;
+}
+.rsvp-play:active {
+  transform: scale(0.98);
 }
 .rsvp-play svg {
   margin-left: 2px;
@@ -715,58 +829,24 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: var(--radius-md);
+  border-radius: 9999px;
   color: inherit;
   background: transparent;
-  border: 1px solid color-mix(in srgb, var(--rsvp-fg) 25%, transparent);
+  border: 1px solid color-mix(in srgb, var(--rsvp-fg) 18%, transparent);
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    transform 150ms ease;
+}
+.rsvp-icon-btn:not(:disabled):hover {
+  background: color-mix(in srgb, var(--rsvp-fg) 10%, transparent);
+  border-color: color-mix(in srgb, var(--rsvp-fg) 30%, transparent);
+}
+.rsvp-icon-btn:not(:disabled):active {
+  transform: scale(0.97);
 }
 .rsvp-icon-btn:disabled {
   opacity: 0.35;
-}
-@media (min-width: 48rem) {
-  .rsvp-well {
-    border-radius: 9999px;
-    border: 1px solid color-mix(in srgb, var(--rsvp-fg) 14%, transparent);
-    background: color-mix(in srgb, var(--rsvp-fg) 7%, transparent);
-  }
-  .rsvp-chip {
-    border-radius: 9999px;
-    padding: 0 0.375rem;
-    transition:
-      background-color 150ms ease,
-      color 150ms ease;
-  }
-  .rsvp-chip:not(.rsvp-chip-on):hover {
-    background: color-mix(in srgb, var(--rsvp-fg) 10%, transparent);
-  }
-  .rsvp-play {
-    border-radius: 9999px;
-    padding: 0 1.35rem;
-    transition:
-      opacity 150ms ease,
-      transform 150ms ease;
-  }
-  .rsvp-play:hover {
-    opacity: 0.9;
-  }
-  .rsvp-play:active {
-    transform: scale(0.98);
-  }
-  .rsvp-icon-btn {
-    border-radius: 9999px;
-    border-color: color-mix(in srgb, var(--rsvp-fg) 18%, transparent);
-    transition:
-      background-color 150ms ease,
-      border-color 150ms ease,
-      transform 150ms ease;
-  }
-  .rsvp-icon-btn:not(:disabled):hover {
-    background: color-mix(in srgb, var(--rsvp-fg) 10%, transparent);
-    border-color: color-mix(in srgb, var(--rsvp-fg) 30%, transparent);
-  }
-  .rsvp-icon-btn:not(:disabled):active {
-    transform: scale(0.97);
-  }
 }
 
 .office-print-document {
@@ -783,9 +863,9 @@
 
 @media print {
   :root,
-  :root:not([data-theme="light"]),
-  :root[data-theme="dark"],
-  :root[data-theme="light"] {
+  :root[data-theme],
+  :root:not([data-theme]) {
+    color-scheme: light;
     --color-paper: #ffffff;
     --color-paper-deep: #f5f5f5;
     --color-surface: #ffffff;
@@ -799,6 +879,7 @@
     --shadow-border: none;
     --shadow-float: none;
     --shadow-sheet: none;
+    --shadow-sheet-up: none;
   }
 
   :root[data-print-ink="bw"] {
@@ -809,9 +890,8 @@
   }
 
   :root .paper-bg,
-  :root:not([data-theme="light"]) .paper-bg,
-  :root[data-theme="dark"] .paper-bg,
-  :root[data-theme="light"] .paper-bg {
+  :root[data-theme] .paper-bg,
+  :root:not([data-theme]) .paper-bg {
     background-color: #ffffff !important;
     background-image: none !important;
   }
