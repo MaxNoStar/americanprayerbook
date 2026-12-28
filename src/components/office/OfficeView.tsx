@@ -79,7 +79,7 @@ export function OfficeView({
 
         <main
           className={cn(
-            "office-prose mx-auto max-w-3xl px-5 pb-28 pt-6 print:pb-0 print:pt-4",
+            "office-prose mx-auto max-w-3xl px-5 pb-28 pt-6 md:max-w-[44rem] md:px-8 md:pt-10 lg:pt-12 print:pb-0 print:pt-4",
             fs,
           )}
         >

@@ -42,12 +42,12 @@ export function PsalmSection({
   const failed = preloaded ? preloaded.failedPsalms.has(key) : loaded.state === "failed";
 
   return (
-    <section className="my-8" id={printMode ? undefined : "psalms"}>
+    <section className="my-8 md:my-10 print:my-8" id={printMode ? undefined : "psalms"}>
       <h3 className="mb-3 font-display text-lg print-keep-next">The Psalms</h3>
       {/* Each psalm has its own reader, which reads the psalm's verses only:
           the Gloria Patri after it is said from the page. */}
       {groups.map((g) => (
-        <div key={g.heading} className="my-6">
+        <div key={g.heading} className="my-6 md:my-7 print:my-6">
           <div className="print-keep-next">
             <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 print:block">
               <h4 className="col-start-2 text-center font-display text-base print:text-center">

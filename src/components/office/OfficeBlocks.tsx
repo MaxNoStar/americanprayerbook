@@ -20,10 +20,12 @@ const HEADING = {
 const SPACE = { apart: "my-4", wide: "my-8" } as const;
 
 /** How a choice looks: in one row, unless its names are too long for that. */
-const CHOICE_LOOK: { [N in ChoiceName]?: "pairs" | "pill-loose" } = {
+const CHOICE_LOOK: { [N in ChoiceName]?: "pill-loose" } = {
   president: "pill-loose",
-  afterCollects: "pairs",
 };
+
+/** Major structural shifts that receive a quiet centered hairline on desktop. */
+const DIVIDED_SECTIONS = new Set(["reading", "saint", "marian-anthem"]);
 
 /**
  * What a block is known by from one drawing to the next. The places in the page
@@ -89,7 +91,13 @@ function OfficeBlock({
       );
     case "section":
       return (
-        <section className="my-8" id={printMode ? undefined : block.id}>
+        <section className="my-8 md:my-10 print:my-8" id={printMode ? undefined : block.id}>
+          {!printMode && block.id && DIVIDED_SECTIONS.has(block.id) ? (
+            <div
+              className="mx-auto mb-6 hidden h-px w-10 bg-rule/55 md:block print:hidden"
+              aria-hidden="true"
+            />
+          ) : null}
           <OfficeBlocks
             blocks={block.blocks}
             onChoose={onChoose}
@@ -185,7 +193,7 @@ function OfficeBlock({
       );
     case "canticle":
       return (
-        <section className="my-8">
+        <section className="my-8 md:my-10 print:my-8">
           <h3 className={HEADING.plain}>{block.title}</h3>
           <div className="space-y-2">
             <Lines lines={block.lines} />
@@ -240,7 +248,19 @@ function OfficeBlock({
         />
       );
     case "end":
-      return <p className="rubric mt-10 text-center print-keep-prev">{block.text}</p>;
+      return (
+        <>
+          {printMode ? null : (
+            <div
+              className="mx-auto mb-5 mt-10 hidden h-px w-10 bg-rule/55 md:block print:hidden"
+              aria-hidden="true"
+            />
+          )}
+          <p className="rubric mt-10 text-center md:mt-0 print:mt-10 print-keep-prev">
+            {block.text}
+          </p>
+        </>
+      );
   }
 }
 
@@ -286,9 +306,46 @@ function Bracketed({ prayer, names }: Pick<BlockOf<"bracketed">, "prayer" | "nam
 }
 
 function Choice({ block, onChoose }: { block: BlockOf<"choice">; onChoose: Choose }) {
+  if (block.name === "afterCollects") {
+    // Two-by-two pairs on mobile, settling into a single centered pill strip on desktop.
+    return (
+      <div className="my-4 md:my-5 md:flex md:justify-center print:hidden">
+        <div
+          role="group"
+          aria-label="After the Collects"
+          className="grid grid-cols-2 gap-1 rounded-[var(--radius-md)] bg-paper-deep p-1 md:inline-flex md:flex-wrap md:justify-center md:rounded-full md:border md:border-rule/45 md:bg-paper-deep/60 md:backdrop-blur-sm"
+        >
+          {block.options.map((o) => {
+            const active = block.value === o.id;
+            return (
+              <button
+                key={o.id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => onChoose(block.name, o.id)}
+                className={cn(
+                  "min-h-11 rounded-[var(--radius-sm)] px-2 font-ui text-sm leading-tight transition-[background-color,color,box-shadow] duration-150 md:whitespace-nowrap md:rounded-full md:px-2.5 lg:px-3.5",
+                  active
+                    ? "bg-paper text-ink shadow-[var(--shadow-border)] md:font-medium"
+                    : "text-muted hover:text-ink",
+                )}
+              >
+                {o.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    );
+  }
   const look = CHOICE_LOOK[block.name] ?? "pill";
   return (
-    <div className={cn("my-4 print:hidden", look === "pill-loose" && "flex justify-center")}>
+    <div
+      className={cn(
+        "my-4 md:my-5 md:flex md:justify-center print:hidden",
+        look === "pill-loose" && "flex justify-center",
+      )}
+    >
       <Segmented
         look={look}
         value={block.value}
