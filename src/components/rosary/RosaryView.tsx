@@ -309,6 +309,11 @@ export function RosaryView({
     toggleRollup();
   }, [rolledUp, toggleRollup]);
 
+  const handleJumpToggle = useCallback(() => setJumpOpen((v) => !v), []);
+  const handleJumpClose = useCallback(() => setJumpOpen(false), []);
+  const handleDesktopJumpToggle = useCallback(() => setDesktopJumpOpen((v) => !v), []);
+  const handleDesktopJumpClose = useCallback(() => setDesktopJumpOpen(false), []);
+
   const handleDesktopCardMetrics = useCallback((patch: Partial<DesktopCardMetrics>) => {
     setDesktopCardMetrics((prev) => {
       const nextTop = patch.topBandHeight ?? prev.topBandHeight;
@@ -381,8 +386,8 @@ export function RosaryView({
                 />
                 <JumpMenu
                   open={jumpOpen}
-                  onToggle={() => setJumpOpen((v) => !v)}
-                  onClose={() => setJumpOpen(false)}
+                  onToggle={handleJumpToggle}
+                  onClose={handleJumpClose}
                   landmarks={landmarks}
                   activeId={activeMark}
                   onJump={jumpTo}
@@ -412,8 +417,8 @@ export function RosaryView({
           jumpOpen={desktopJumpOpen}
           onKindChange={onKindChange}
           onSetChange={onSetChange}
-          onJumpToggle={() => setDesktopJumpOpen((v) => !v)}
-          onJumpClose={() => setDesktopJumpOpen(false)}
+          onJumpToggle={handleDesktopJumpToggle}
+          onJumpClose={handleDesktopJumpClose}
           onJump={jumpTo}
           onRestart={handleRestart}
           onPrint={handlePrint}
@@ -697,8 +702,9 @@ function JumpMenu({
     const menu = menuRef.current;
     const activeEl = menu?.querySelector<HTMLElement>('[aria-current="step"]');
     if (!menu || !activeEl) return;
-    const delta =
-      activeEl.getBoundingClientRect().top - menu.getBoundingClientRect().top + menu.scrollTop;
+    const activeTop = activeEl.getBoundingClientRect().top;
+    const menuTop = menu.getBoundingClientRect().top + menu.clientTop;
+    const delta = activeTop - menuTop + menu.scrollTop;
     menu.scrollTop = Math.max(0, delta - (menu.clientHeight - activeEl.offsetHeight) / 2);
   }, [open]);
 

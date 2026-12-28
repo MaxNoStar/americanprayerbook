@@ -286,8 +286,9 @@ function DesktopJumpMenu({
     const menu = menuRef.current;
     const activeEl = menu?.querySelector<HTMLElement>('[aria-current="step"]');
     if (!menu || !activeEl) return;
-    const delta =
-      activeEl.getBoundingClientRect().top - menu.getBoundingClientRect().top + menu.scrollTop;
+    const activeTop = activeEl.getBoundingClientRect().top;
+    const menuTop = menu.getBoundingClientRect().top + menu.clientTop;
+    const delta = activeTop - menuTop + menu.scrollTop;
     menu.scrollTop = Math.max(0, delta - (menu.clientHeight - activeEl.offsetHeight) / 2);
   }, [isOpen]);
 
