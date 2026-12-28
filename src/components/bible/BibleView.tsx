@@ -6,9 +6,13 @@ import { RsvpLaunch } from "@/components/rsvp/RsvpLaunch";
 import { Notice } from "@/components/ui/notice";
 import { PageHeader, RollupButton } from "@/components/ui/page-header";
 import { PrintButton } from "@/components/ui/print-button";
-import { Segmented, type SegmentedOption } from "@/components/ui/segmented";
+import type { SegmentedOption } from "@/components/ui/segmented";
 import { VerseList } from "@/components/ui/verse-list";
-import { DailyLessonToolbar, DailyLessonsView } from "@/components/bible/DailyLessonsView";
+import {
+  DailyLessonToolbar,
+  DailyLessonsView,
+  ToolbarSegmented,
+} from "@/components/bible/DailyLessonsView";
 import {
   adjacentChapter,
   groupBooks,
@@ -77,8 +81,24 @@ export function BibleView({
     [books, bookId, chapter],
   );
   const groups = useMemo(() => groupBooks(books ?? []), [books]);
-  const prev = books ? adjacentChapter(books, place.book.id, place.chapter, -1) : null;
-  const next = books ? adjacentChapter(books, place.book.id, place.chapter, 1) : null;
+  const prev = useMemo(
+    () => (books ? adjacentChapter(books, place.book.id, place.chapter, -1) : null),
+    [books, place.book.id, place.chapter],
+  );
+  const next = useMemo(
+    () => (books ? adjacentChapter(books, place.book.id, place.chapter, 1) : null),
+    [books, place.book.id, place.chapter],
+  );
+  const prevLabel = useMemo(() => {
+    if (!prev || !books) return null;
+    const name = books.find((b) => b.id === prev.book)?.name;
+    return name ? `${name} ${prev.chapter}` : null;
+  }, [prev, books]);
+  const nextLabel = useMemo(() => {
+    if (!next || !books) return null;
+    const name = books.find((b) => b.id === next.book)?.name;
+    return name ? `${name} ${next.chapter}` : null;
+  }, [next, books]);
 
   useEffect(() => {
     if (manifest.state !== "ready") return;
@@ -147,6 +167,7 @@ export function BibleView({
             : TRANSLATION_LABEL[translation]
         }
         titleClassName={rolledUp ? "truncate" : undefined}
+        containerClassName="md:max-w-[44rem] md:px-8"
         hideInPrint
         rolledUp={rolledUp}
         controlsId="bible-controls"
@@ -172,109 +193,142 @@ export function BibleView({
           </div>
         }
       >
-        <div className="mx-auto max-w-3xl px-4 pb-3 flex flex-col gap-2">
-          <Segmented look="bar" value={pane} options={PANES} onChange={onPaneChange} />
-          <Segmented
-            look="bar"
-            value={translation}
-            options={TRANSLATIONS}
-            onChange={(id) => patch({ translation: id })}
-          />
+        <div className="mx-auto max-w-3xl px-4 pb-3 md:max-w-[44rem] md:px-8 md:pb-3.5">
+          <div className="flex flex-col gap-2 md:flex-row md:flex-wrap md:items-center md:gap-1.5 md:rounded-[var(--radius-md)] md:border md:border-rule/45 md:bg-paper/82 md:p-1 md:backdrop-blur-md md:shadow-[var(--shadow-border)]">
+            <ToolbarSegmented
+              ariaLabel="Bible view"
+              value={pane}
+              options={PANES}
+              onChange={onPaneChange}
+            />
+            <span className="hidden md:block h-5 w-px bg-rule/50 shrink-0" aria-hidden="true" />
+            <ToolbarSegmented
+              ariaLabel="Bible translation"
+              value={translation}
+              options={TRANSLATIONS}
+              uppercaseDesktop
+              onChange={(id) => patch({ translation: id })}
+            />
+            <span className="hidden md:block h-5 w-px bg-rule/50 shrink-0" aria-hidden="true" />
 
-          {pane === "lessons" ? (
-            <DailyLessonToolbar date={lessonsDate} onDateChange={onDateChange} />
-          ) : null}
+            {pane === "lessons" ? (
+              <DailyLessonToolbar date={lessonsDate} onDateChange={onDateChange} />
+            ) : null}
 
-          {pane === "browse" ? (
-            <>
-              <div className="flex gap-2">
-                <label className="flex-1 min-w-0">
-                  <span className="sr-only">Book</span>
-                  <select
-                    className="bible-select w-full"
-                    value={place.book.id}
-                    disabled={!books}
-                    onChange={(e) => go(e.target.value, 1)}
-                  >
-                    {(Object.keys(TESTAMENT_LABEL) as Array<keyof typeof TESTAMENT_LABEL>).map((key) =>
-                      groups[key].length ? (
-                        <optgroup key={key} label={TESTAMENT_LABEL[key]}>
-                          {groups[key].map((b) => (
-                            <option key={b.id} value={b.id}>
-                              {b.name}
-                            </option>
-                          ))}
-                        </optgroup>
-                      ) : null,
-                    )}
-                  </select>
-                </label>
-                <label className="w-24 shrink-0">
-                  <span className="sr-only">Chapter</span>
-                  <select
-                    className="bible-select w-full"
-                    value={place.chapter}
-                    disabled={!books}
-                    onChange={(e) => go(place.book.id, Number(e.target.value))}
-                  >
-                    {chapters.map((n) => (
-                      <option key={n} value={n}>
-                        {n}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              </div>
+            {pane === "browse" ? (
+              <>
+                <div className="flex flex-col gap-2 md:flex-1 md:min-w-[20rem] md:flex-row md:items-center md:gap-1.5">
+                  <div className="flex gap-2 md:flex-1 md:min-w-0 md:items-center md:gap-1.5">
+                    <label className="flex-1 min-w-0 md:min-w-[9.5rem]">
+                      <span className="sr-only">Book</span>
+                      <select
+                        className="bible-select w-full"
+                        value={place.book.id}
+                        disabled={!books}
+                        onChange={(e) => go(e.target.value, 1)}
+                      >
+                        {(Object.keys(TESTAMENT_LABEL) as Array<keyof typeof TESTAMENT_LABEL>).map(
+                          (key) =>
+                            groups[key].length ? (
+                              <optgroup key={key} label={TESTAMENT_LABEL[key]}>
+                                {groups[key].map((b) => (
+                                  <option key={b.id} value={b.id}>
+                                    {b.name}
+                                  </option>
+                                ))}
+                              </optgroup>
+                            ) : null,
+                        )}
+                      </select>
+                    </label>
+                    <label className="w-24 shrink-0 md:w-auto">
+                      <span className="sr-only">Chapter</span>
+                      <select
+                        className="bible-select w-full md:w-auto md:min-w-[4rem]"
+                        value={place.chapter}
+                        disabled={!books}
+                        onChange={(e) => go(place.book.id, Number(e.target.value))}
+                      >
+                        {chapters.map((n) => (
+                          <option key={n} value={n}>
+                            {n}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  </div>
 
-              <div className="flex items-center gap-2">
-                <Button
-                  variant="outline"
-                  size="icon"
-                  aria-label="Previous chapter"
-                  disabled={!prev}
-                  onClick={() => prev && go(prev.book, prev.chapter)}
-                >
-                  <ChevronLeft className="size-5" />
-                </Button>
-                <p className="flex-1 text-center font-display text-base text-ink leading-tight">
-                  {place.book.name} {place.chapter}
-                </p>
-                <Button
-                  variant="outline"
-                  size="icon"
-                  aria-label="Next chapter"
-                  disabled={!next}
-                  onClick={() => next && go(next.book, next.chapter)}
-                >
-                  <ChevronRight className="size-5" />
-                </Button>
-              </div>
-              <RsvpLaunch className="w-full" disabled={!verses.length} onClick={readRsvp} />
-            </>
-          ) : null}
+                  <div className="flex items-center gap-2 md:gap-0.5 md:shrink-0">
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      className="md:border-transparent md:bg-transparent md:shadow-none md:backdrop-blur-none md:rounded-full md:hover:border-transparent md:hover:bg-paper-deep/60"
+                      aria-label="Previous chapter"
+                      disabled={!prev}
+                      onClick={() => prev && go(prev.book, prev.chapter)}
+                    >
+                      <ChevronLeft className="size-5" />
+                    </Button>
+                    <p className="flex-1 text-center font-display text-base text-ink leading-tight md:hidden">
+                      {place.book.name} {place.chapter}
+                    </p>
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      className="md:border-transparent md:bg-transparent md:shadow-none md:backdrop-blur-none md:rounded-full md:hover:border-transparent md:hover:bg-paper-deep/60"
+                      aria-label="Next chapter"
+                      disabled={!next}
+                      onClick={() => next && go(next.book, next.chapter)}
+                    >
+                      <ChevronRight className="size-5" />
+                    </Button>
+                  </div>
+                </div>
+                <div className="md:hidden">
+                  <RsvpLaunch className="w-full" disabled={!verses.length} onClick={readRsvp} />
+                </div>
+              </>
+            ) : null}
+          </div>
         </div>
       </PageHeader>
 
       {pane === "lessons" ? (
         <DailyLessonsView date={lessonsDate} />
       ) : (
-        <main className={cn("office-prose mx-auto max-w-2xl px-5 py-8 pb-32 print:py-0 print:pb-0", fs)}>
+        <main
+          className={cn(
+            "office-prose mx-auto max-w-2xl px-5 py-8 pb-32 md:max-w-[44rem] md:px-8 md:pt-10 print:py-0 print:pt-0 print:pb-0",
+            fs,
+          )}
+        >
           <div className="print-keep-next">
             <p className="text-center font-ui text-xs tracking-widest uppercase text-rubric mb-2">
               {place.book.name}
             </p>
-            <h2 className="font-display text-center text-3xl tracking-tight mb-8 print:mb-1">
+            <h2 className="font-display text-center text-3xl tracking-tight mb-8 md:mb-0 print:mb-1">
               Chapter {place.chapter}
             </h2>
             <p className="hidden print:block text-center font-ui text-xs text-muted mb-6">
               {TRANSLATION_LABEL[translation]}
             </p>
           </div>
+          <div className="mt-3 hidden md:flex md:justify-center print:hidden">
+            <RsvpLaunch disabled={!verses.length} onClick={readRsvp} />
+          </div>
+          <div
+            aria-hidden="true"
+            className="hidden md:block mx-auto my-6 h-px w-10 bg-rule/55 print:hidden"
+          />
 
           {manifest.state === "failed" ? (
-            <Notice failed>This translation could not be loaded. It may not be saved for offline use yet.</Notice>
+            <Notice failed>
+              This translation could not be loaded. It may not be saved for offline use yet.
+            </Notice>
           ) : loaded.state === "failed" ? (
-            <Notice failed>This chapter could not be loaded. It may not be saved for offline use yet.</Notice>
+            <Notice failed>
+              This chapter could not be loaded. It may not be saved for offline use yet.
+            </Notice>
           ) : loaded.state === "loading" ? (
             <Notice>Loading Holy Scripture…</Notice>
           ) : verses.length === 0 ? (
@@ -283,26 +337,31 @@ export function BibleView({
             <VerseList look="reading" verses={verses} />
           )}
 
-          <div className="mt-10 pt-6 border-t border-rule/80 flex gap-2 print:hidden">
+          <nav
+            aria-label="Chapter navigation"
+            className="mt-10 pt-6 border-t border-rule/80 flex gap-2 md:mt-12 md:border-t-0 hairline-t md:pt-6 md:items-center md:justify-between print:hidden"
+          >
             <Button
               variant="outline"
-              className="flex-1"
+              className="flex-1 min-h-11 md:flex-none md:rounded-full md:px-4"
               disabled={!prev}
               onClick={() => prev && go(prev.book, prev.chapter)}
             >
-              <ChevronLeft className="size-4" />
-              Previous
+              <ChevronLeft className="size-4 shrink-0" />
+              <span className={prevLabel ? "md:hidden" : undefined}>Previous</span>
+              {prevLabel ? <span className="hidden md:inline">{prevLabel}</span> : null}
             </Button>
             <Button
               variant="outline"
-              className="flex-1"
+              className="flex-1 min-h-11 md:flex-none md:rounded-full md:px-4"
               disabled={!next}
               onClick={() => next && go(next.book, next.chapter)}
             >
-              Next
-              <ChevronRight className="size-4" />
+              <span className={nextLabel ? "md:hidden" : undefined}>Next</span>
+              {nextLabel ? <span className="hidden md:inline">{nextLabel}</span> : null}
+              <ChevronRight className="size-4 shrink-0" />
             </Button>
-          </div>
+          </nav>
         </main>
       )}
     </div>
