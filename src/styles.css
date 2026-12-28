@@ -145,51 +145,42 @@
 
 /*
  * Desktop tapered hairlines and thin parchment scrollbars, matching the Rosary
- * folio grammar. Layered in `components` with `:where(...)` so Tailwind
- * positioning utilities (`sticky`, `fixed`, `print:static`) always win.
+ * folio grammar. Hairlines use `background-image` so they paint behind child
+ * content, popovers, and focus rings without pseudo-elements or positioning.
  */
 @layer components {
   @media (min-width: 48rem) {
-    :where(.hairline-t, .hairline-b, .hairline-r) {
-      position: relative;
-    }
-    .hairline-t::before,
-    .hairline-b::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      height: 1px;
-      pointer-events: none;
-      background: linear-gradient(
+    .hairline-t,
+    .hairline-b {
+      background-image: linear-gradient(
         to right,
         transparent 0%,
         color-mix(in srgb, var(--color-rule) 65%, transparent) 12%,
         color-mix(in srgb, var(--color-rule) 65%, transparent) 88%,
         transparent 100%
       );
+      background-repeat: no-repeat;
+      background-origin: border-box;
+      background-size: 100% 1px;
     }
-    .hairline-t::before {
-      top: 0;
+    .hairline-t {
+      background-position: top;
     }
-    .hairline-b::after {
-      bottom: 0;
+    .hairline-b {
+      background-position: bottom;
     }
-    .hairline-r::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      right: 0;
-      width: 1px;
-      pointer-events: none;
-      background: linear-gradient(
+    .hairline-r {
+      background-image: linear-gradient(
         to bottom,
         transparent 0%,
         color-mix(in srgb, var(--color-rule) 65%, transparent) 12%,
         color-mix(in srgb, var(--color-rule) 65%, transparent) 88%,
         transparent 100%
       );
+      background-repeat: no-repeat;
+      background-origin: border-box;
+      background-size: 1px 100%;
+      background-position: right;
     }
     .folio-scroll {
       scrollbar-width: thin;
@@ -850,11 +841,14 @@
   .sheet-backdrop,
   .prayer-modal,
   [data-radix-portal],
-  [role="dialog"],
-  .hairline-t::before,
-  .hairline-b::after,
-  .hairline-r::after {
+  [role="dialog"] {
     display: none !important;
+  }
+
+  .hairline-t,
+  .hairline-b,
+  .hairline-r {
+    background-image: none !important;
   }
 
   .rosary-page {

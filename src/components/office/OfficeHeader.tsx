@@ -93,7 +93,7 @@ export function OfficeHeader({
             </p>
           ) : null}
         </div>
-        <div className="flex shrink-0 items-center print:hidden md:inline-flex md:gap-0.5 md:rounded-full md:border md:border-rule/45 md:bg-paper/82 md:px-1 md:py-0.5 md:shadow-[var(--shadow-border)] md:backdrop-blur-md">
+        <div className="flex shrink-0 items-center print:hidden md:inline-flex md:gap-0.5 md:rounded-full md:border md:border-rule/45 md:bg-paper/82 md:px-1 md:py-0.5 md:shadow-[var(--shadow-border)]">
           <PrintButton onClick={onOpenPrint} label="Print the office" />
           <RollupButton
             rolledUp={rolledUp}
@@ -106,7 +106,7 @@ export function OfficeHeader({
 
       <CollapsibleControls id="office-controls" rolledUp={rolledUp}>
         <div className="mx-auto max-w-3xl md:max-w-[44rem] md:px-8 md:pb-3.5">
-          <div className="flex flex-col-reverse md:inline-flex md:max-w-full md:flex-row md:flex-wrap md:items-center md:gap-2 md:rounded-[var(--radius-md)] md:border md:border-rule/45 md:bg-paper/82 md:p-1 md:shadow-[var(--shadow-border)] md:backdrop-blur-md lg:flex-nowrap lg:gap-1.5">
+          <div className="flex flex-col-reverse md:inline-flex md:max-w-full md:flex-row md:flex-wrap md:items-center md:gap-2 md:rounded-[var(--radius-md)] md:border md:border-rule/45 md:bg-paper/82 md:p-1 md:shadow-[var(--shadow-border)] lg:flex-nowrap lg:gap-1.5">
             <div
               role="group"
               aria-label="Office"

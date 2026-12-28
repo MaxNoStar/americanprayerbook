@@ -148,7 +148,7 @@ export function DailyLessonToolbar({
           <Button
             variant="outline"
             size="icon"
-            className="md:border-transparent md:bg-transparent md:shadow-none md:backdrop-blur-none md:rounded-full md:hover:border-transparent md:hover:bg-paper-deep/60"
+            className="md:border-transparent md:bg-transparent md:shadow-none md:rounded-full md:hover:border-transparent md:hover:bg-paper-deep/60"
             aria-label="Previous day"
             onClick={() => onDateChange(isoDate(addDays(date, -1)))}
           >
@@ -169,7 +169,7 @@ export function DailyLessonToolbar({
           <Button
             variant="outline"
             size="icon"
-            className="md:border-transparent md:bg-transparent md:shadow-none md:backdrop-blur-none md:rounded-full md:hover:border-transparent md:hover:bg-paper-deep/60"
+            className="md:border-transparent md:bg-transparent md:shadow-none md:rounded-full md:hover:border-transparent md:hover:bg-paper-deep/60"
             aria-label="Next day"
             onClick={() => onDateChange(isoDate(addDays(date, 1)))}
           >

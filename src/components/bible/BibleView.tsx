@@ -194,7 +194,7 @@ export function BibleView({
         }
       >
         <div className="mx-auto max-w-3xl px-4 pb-3 md:max-w-[44rem] md:px-8 md:pb-3.5">
-          <div className="flex flex-col gap-2 md:flex-row md:flex-wrap md:items-center md:gap-1.5 md:rounded-[var(--radius-md)] md:border md:border-rule/45 md:bg-paper/82 md:p-1 md:backdrop-blur-md md:shadow-[var(--shadow-border)]">
+          <div className="flex flex-col gap-2 md:flex-row md:flex-wrap md:items-center md:gap-1.5 md:rounded-[var(--radius-md)] md:border md:border-rule/45 md:bg-paper/82 md:p-1 md:shadow-[var(--shadow-border)]">
             <ToolbarSegmented
               ariaLabel="Bible view"
               value={pane}
@@ -262,7 +262,7 @@ export function BibleView({
                     <Button
                       variant="outline"
                       size="icon"
-                      className="md:border-transparent md:bg-transparent md:shadow-none md:backdrop-blur-none md:rounded-full md:hover:border-transparent md:hover:bg-paper-deep/60"
+                      className="md:border-transparent md:bg-transparent md:shadow-none md:rounded-full md:hover:border-transparent md:hover:bg-paper-deep/60"
                       aria-label="Previous chapter"
                       disabled={!prev}
                       onClick={() => prev && go(prev.book, prev.chapter)}
@@ -275,7 +275,7 @@ export function BibleView({
                     <Button
                       variant="outline"
                       size="icon"
-                      className="md:border-transparent md:bg-transparent md:shadow-none md:backdrop-blur-none md:rounded-full md:hover:border-transparent md:hover:bg-paper-deep/60"
+                      className="md:border-transparent md:bg-transparent md:shadow-none md:rounded-full md:hover:border-transparent md:hover:bg-paper-deep/60"
                       aria-label="Next chapter"
                       disabled={!next}
                       onClick={() => next && go(next.book, next.chapter)}

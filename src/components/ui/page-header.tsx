@@ -45,7 +45,7 @@ export function PageHeader({
         "hairline-b z-30 border-b border-rule/80 md:border-b-0 print:static print:mb-6 print:border-b print:border-rule/60 print:bg-transparent print:backdrop-blur-none",
         sticky
           ? "sticky top-0 bg-paper/90 backdrop-blur-sm md:bg-paper/82 md:backdrop-blur-md"
-          : "shrink-0 bg-paper md:bg-transparent",
+          : "relative shrink-0 bg-paper md:bg-transparent",
         hideInPrint && "print:hidden",
       )}
     >
@@ -67,7 +67,7 @@ export function PageHeader({
           </h1>
         </div>
         {actions ? (
-          <div className="shrink-0 print:hidden md:inline-flex md:items-center md:gap-0.5 md:rounded-full md:border md:border-rule/45 md:bg-paper/82 md:px-1 md:py-0.5 md:shadow-[var(--shadow-border)] md:backdrop-blur-md">
+          <div className="shrink-0 print:hidden md:inline-flex md:items-center md:gap-0.5 md:rounded-full md:border md:border-rule/45 md:bg-paper/82 md:px-1 md:py-0.5 md:shadow-[var(--shadow-border)]">
             {actions}
           </div>
         ) : null}

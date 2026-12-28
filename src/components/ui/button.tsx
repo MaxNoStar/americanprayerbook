@@ -11,7 +11,7 @@ const buttonVariants = cva(
         ghost:
           "bg-transparent text-ink hover:bg-paper-deep md:hover:bg-paper-deep/60 md:active:scale-[0.98]",
         outline:
-          "bg-transparent text-ink shadow-[var(--shadow-border)] hover:bg-paper-deep md:border md:border-rule/50 md:bg-paper/70 md:backdrop-blur-xs md:hover:border-rule/75 md:hover:bg-paper-deep/60",
+          "bg-transparent text-ink shadow-[var(--shadow-border)] hover:bg-paper-deep md:border md:border-rule/50 md:bg-paper/70 md:hover:border-rule/75 md:hover:bg-paper-deep/60",
         rubric: "bg-rubric text-accent-fg hover:opacity-90",
       },
       size: {

@@ -11,13 +11,13 @@ const LOOKS = {
   },
   /** Across a page header. */
   bar: {
-    box: "flex rounded-[var(--radius-md)] bg-paper-deep p-1 gap-1 md:border md:border-rule/45 md:bg-paper-deep/60 md:backdrop-blur-sm",
+    box: "flex rounded-[var(--radius-md)] bg-paper-deep p-1 gap-1 md:border md:border-rule/45 md:bg-paper-deep/60",
     button:
       "flex-1 min-h-11 px-2 text-sm rounded-[var(--radius-sm)] font-ui uppercase tracking-wide transition-[background-color,color,box-shadow] duration-150",
   },
   /** Across a page header, for longer names. */
   "bar-small": {
-    box: "flex rounded-[var(--radius-md)] bg-paper-deep p-1 gap-1 md:border md:border-rule/45 md:bg-paper-deep/60 md:backdrop-blur-sm",
+    box: "flex rounded-[var(--radius-md)] bg-paper-deep p-1 gap-1 md:border md:border-rule/45 md:bg-paper-deep/60",
     button:
       "flex-1 min-h-11 px-1 text-[0.7rem] sm:text-sm leading-tight rounded-[var(--radius-sm)] font-ui transition-[background-color,color,box-shadow] duration-150",
   },

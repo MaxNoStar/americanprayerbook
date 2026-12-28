@@ -90,7 +90,7 @@ export function HymnalView({
         ) : (
           <>
             {morning && evening ? (
-              <div className="mb-6 grid gap-2 md:grid-cols-2 md:gap-0 md:overflow-hidden md:rounded-[var(--radius-lg)] md:border md:border-rule/45 md:bg-paper/60 md:backdrop-blur-xs">
+              <div className="mb-6 grid gap-2 md:grid-cols-2 md:gap-0 md:overflow-hidden md:rounded-[var(--radius-lg)] md:border md:border-rule/45 md:bg-paper/60">
                 <Appointed
                   office="mp"
                   label="Morning Prayer"
