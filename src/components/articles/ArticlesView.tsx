@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
+import { ChevronDown } from "lucide-react";
 import { HomiliesView } from "@/components/articles/HomiliesView";
 import { ConfessionsView } from "@/components/articles/ConfessionsView";
 import { ReadingsView } from "@/components/articles/ReadingsView";
@@ -69,6 +70,7 @@ export function ArticlesView({
       <PageHeader
         kicker="1928 Book of Common Prayer"
         title={heading}
+        containerClassName="md:max-w-[44rem] md:px-8"
         hideInPrint={hasOpenItem}
         rolledUp={rolledUp}
         controlsId="articles-controls"
@@ -91,14 +93,24 @@ export function ArticlesView({
           </div>
         }
       >
-        <div className="mx-auto max-w-3xl px-4 pb-3 grid grid-cols-4 gap-2">
-          <PaneLink id="articles" to="/articles" active={pane === "articles"} />
-          <PaneLink id="homilies" to="/homilies" active={onHomilies} />
-          <PaneLink id="confessions" to="/confessions" active={onConfessions} />
-          <PaneLink id="readings" to="/readings" active={onReadings} />
+        <div className="mx-auto max-w-3xl px-4 pb-3 md:max-w-[44rem] md:px-8 md:pb-3.5">
+          <div className="md:inline-flex md:max-w-full md:flex-wrap md:items-center md:gap-1.5 md:rounded-[var(--radius-md)] md:border md:border-rule/45 md:bg-paper/82 md:p-1 md:shadow-[var(--shadow-border)] md:backdrop-blur-md">
+            <div className="grid grid-cols-4 gap-2 md:flex md:items-center md:gap-0.5 md:rounded-[calc(var(--radius-md)-2px)] md:bg-paper-deep/75 md:p-0.5">
+              <PaneLink id="articles" to="/articles" active={pane === "articles"} />
+              <PaneLink id="homilies" to="/homilies" active={onHomilies} />
+              <PaneLink id="confessions" to="/confessions" active={onConfessions} />
+              <PaneLink id="readings" to="/readings" active={onReadings} />
+            </div>
+            {pane === "articles" ? (
+              <>
+                <span className="hidden md:block h-5 w-px bg-rule/50 shrink-0" aria-hidden="true" />
+                <ArticleJumpMenu active={active} rolledUp={rolledUp} onSelect={setActive} />
+              </>
+            ) : null}
+          </div>
         </div>
         {pane === "articles" ? (
-          <div className="mx-auto max-w-3xl px-3 pb-3 overflow-x-auto">
+          <div className="mx-auto max-w-3xl px-3 pb-3 overflow-x-auto md:hidden">
             <div className="flex gap-1 min-w-min">
               {ARTICLES.map((a) => (
                 <a
@@ -129,7 +141,12 @@ export function ArticlesView({
       ) : onReadings ? (
         <ReadingsView fontClass={fs} readingId={readingId ?? null} onOpen={onOpenReading ?? noop} />
       ) : (
-        <main className={cn("office-prose mx-auto max-w-2xl px-5 py-10 pb-32 print:py-0 print:pb-0", fs)}>
+        <main
+          className={cn(
+            "office-prose mx-auto max-w-2xl px-5 py-10 pb-32 md:max-w-[44rem] md:px-8 md:pt-10 print:py-0 print:pb-0",
+            fs,
+          )}
+        >
           <div className="print-keep-next">
             <p className="text-center font-ui text-xs tracking-widest uppercase text-rubric mb-3">
               Established 12 September 1801
@@ -137,11 +154,14 @@ export function ArticlesView({
             <p className="rubric text-center mb-10">{ARTICLES_PREFACE}</p>
           </div>
 
-          {ARTICLES.map((article) => (
+          {ARTICLES.map((article, index) => (
             <article
               key={article.n}
               id={`article-${article.n}`}
-              className="mb-12 scroll-mt-[calc(var(--page-header-h,9rem)+0.75rem)]"
+              className={cn(
+                "mb-12 scroll-mt-[calc(var(--page-header-h,9rem)+0.75rem)]",
+                index > 0 && "hairline-t md:pt-10 print:pt-0",
+              )}
             >
               <div className="print-keep-next">
                 <p className="font-ui text-xs tracking-[0.14em] uppercase text-rubric mb-1">
@@ -181,11 +201,122 @@ function PaneLink({
     <Link
       to={to}
       className={cn(
-        "min-h-11 w-full rounded-[var(--radius-md)] font-ui text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors duration-150",
-        active ? "bg-ink text-paper" : "bg-paper-deep text-ink-soft",
+        "min-h-11 w-full rounded-[var(--radius-md)] font-ui text-xs sm:text-sm flex items-center justify-center gap-2 transition-[background-color,color,box-shadow] duration-150 md:w-auto md:rounded-[var(--radius-sm)] md:px-2.5 lg:px-3 md:whitespace-nowrap",
+        active
+          ? "bg-ink text-paper md:bg-paper md:text-ink md:shadow-[var(--shadow-border)] md:font-medium"
+          : "bg-paper-deep text-ink-soft md:bg-transparent md:text-muted md:hover:text-ink",
       )}
     >
       {PANE_LABEL[id]}
     </Link>
+  );
+}
+
+function ArticleJumpMenu({
+  active,
+  rolledUp,
+  onSelect,
+}: {
+  active: number | null;
+  rolledUp: boolean;
+  onSelect: (n: number) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const [prevRolledUp, setPrevRolledUp] = useState(rolledUp);
+  const wrapRef = useRef<HTMLDivElement | null>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+
+  if (prevRolledUp !== rolledUp) {
+    setPrevRolledUp(rolledUp);
+    if (rolledUp) setOpen(false);
+  }
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (e: PointerEvent) => {
+      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        setOpen(false);
+        triggerRef.current?.focus();
+      }
+    };
+    window.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
+
+  const label = active !== null ? `Article ${roman(active)}` : "Article I–XXXIX";
+
+  return (
+    <div ref={wrapRef} className="hidden md:relative md:block">
+      <button
+        ref={triggerRef}
+        type="button"
+        onClick={() => setOpen((was) => !was)}
+        aria-expanded={open}
+        aria-controls="articles-desktop-jump"
+        aria-label={
+          active !== null
+            ? `Jump to an article, currently Article ${roman(active)}`
+            : "Jump to an article, I through XXXIX"
+        }
+        className="flex min-h-11 max-w-[13.5rem] items-center gap-1.5 rounded-[var(--radius-sm)] px-2.5 font-ui text-xs text-left text-ink whitespace-nowrap transition-colors duration-150 hover:bg-paper-deep/70"
+      >
+        <span className="truncate">{label}</span>
+        <ChevronDown
+          aria-hidden="true"
+          className={cn(
+            "size-4 shrink-0 text-muted transition-transform duration-150",
+            open && "rotate-180",
+          )}
+        />
+      </button>
+      {open ? (
+        <ul
+          id="articles-desktop-jump"
+          className="folio-scroll absolute right-0 top-full z-30 mt-1.5 w-[21rem] max-w-[calc(100vw-16rem)] max-h-[60dvh] overflow-y-auto rounded-[var(--radius-md)] border border-rule/70 bg-paper/95 p-1 shadow-[var(--shadow-float)] backdrop-blur-md"
+        >
+          {ARTICLES.map((a) => {
+            const isCurrent = active === a.n;
+            return (
+              <li key={a.n}>
+                <a
+                  href={`#article-${a.n}`}
+                  aria-current={isCurrent ? "location" : undefined}
+                  onClick={() => {
+                    onSelect(a.n);
+                    setOpen(false);
+                  }}
+                  className={cn(
+                    "flex min-h-11 items-baseline gap-2.5 rounded-[var(--radius-sm)] px-3 py-2 font-ui text-sm text-left transition-colors duration-150",
+                    isCurrent
+                      ? "bg-ink text-paper"
+                      : "text-ink-soft hover:bg-paper-deep hover:text-ink",
+                  )}
+                >
+                  <span
+                    className={cn(
+                      "min-w-[3.75rem] shrink-0 font-ui text-xs tracking-[0.12em] uppercase tabular-nums",
+                      isCurrent ? "text-paper/80" : "text-rubric",
+                    )}
+                  >
+                    {roman(a.n)}
+                  </span>
+                  <span className="leading-snug">{a.title}</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      ) : null}
+    </div>
   );
 }

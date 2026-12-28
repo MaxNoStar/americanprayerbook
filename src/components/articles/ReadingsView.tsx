@@ -256,7 +256,12 @@ export function ReadingsView({
   const activeSection = category === "all" ? null : (SECTIONS.find((s) => s.id === category) ?? null);
 
   return (
-    <main className={cn("office-prose mx-auto max-w-2xl px-5 py-10 pb-32 print:py-0 print:pb-0", fontClass)}>
+    <main
+      className={cn(
+        "office-prose mx-auto max-w-2xl px-5 py-10 pb-32 md:max-w-[44rem] md:px-8 md:pt-8 print:py-0 print:pb-0",
+        fontClass,
+      )}
+    >
       <p className="text-center font-ui text-xs tracking-widest uppercase text-rubric mb-3">
         From the Fathers, the Reformers, and the English divines
       </p>
@@ -264,63 +269,78 @@ export function ReadingsView({
         Read after the Creed whenever A Reading is turned on in Settings. Every passage comes from a
         public-domain edition or translation published before 1931.
       </p>
-      <div className="mb-4 flex justify-center print:hidden">
-        <Segmented look="panel" value={filter} onChange={setFilter} options={FILTER_OPTIONS} />
-      </div>
+      <div className="mb-8 flex flex-col gap-4 md:flex-row md:flex-wrap md:items-center md:justify-between md:gap-3 print:hidden">
+        <div className="flex justify-center md:order-1 md:shrink-0 md:justify-start">
+          <Segmented
+            look="panel"
+            ariaLabel="Reading tradition"
+            value={filter}
+            onChange={setFilter}
+            options={FILTER_OPTIONS}
+          />
+        </div>
 
-      <div
-        role="group"
-        aria-label="Reading categories"
-        className="mb-4 flex flex-wrap justify-center gap-1.5 print:hidden"
-      >
-        {CATEGORY_TABS.map((tab) => {
-          const active = category === tab.id;
-          const count = catalog.state === "ready" ? counts[tab.id] : null;
-          return (
+        <div
+          role="group"
+          aria-label="Reading categories"
+          className="flex flex-wrap justify-center gap-1.5 md:order-3 md:basis-full md:justify-start"
+        >
+          {CATEGORY_TABS.map((tab) => {
+            const active = category === tab.id;
+            const count = catalog.state === "ready" ? counts[tab.id] : null;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setCategory(tab.id)}
+                className={cn(
+                  "min-h-11 rounded-full px-3.5 py-2 font-ui text-xs sm:text-sm transition-colors duration-150 md:border md:backdrop-blur-xs",
+                  active
+                    ? "bg-ink text-paper md:border-rubric/45 md:bg-paper md:text-ink md:shadow-[var(--shadow-border)] md:font-medium"
+                    : "bg-paper-deep text-ink-soft hover:text-ink md:border-rule/40 md:bg-paper/65 md:text-ink-soft md:hover:bg-paper-deep/55 md:hover:text-ink",
+                )}
+              >
+                {tab.label}
+                {count !== null ? (
+                  <span
+                    className={cn(
+                      "ml-1.5 tabular-nums",
+                      active ? "opacity-75 md:opacity-100 md:text-rubric" : "text-muted",
+                    )}
+                  >
+                    {count.toLocaleString("en-US")}
+                  </span>
+                ) : null}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="relative md:order-2 md:min-w-[13rem] md:flex-1 lg:w-72 lg:flex-none">
+          <Search
+            aria-hidden="true"
+            className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted"
+          />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            aria-label="Search readings"
+            placeholder="Search by day, author, book, or title…"
+            className="min-h-11 w-full rounded-[var(--radius-md)] border border-rule bg-paper-deep/70 py-2 pl-10 pr-11 font-ui text-sm text-ink placeholder:text-muted transition-colors duration-150 md:rounded-full md:border-rule/45 md:bg-paper/75 md:backdrop-blur-xs md:hover:border-rule/70 [&::-webkit-search-cancel-button]:appearance-none"
+          />
+          {query ? (
             <button
-              key={tab.id}
               type="button"
-              aria-pressed={active}
-              onClick={() => setCategory(tab.id)}
-              className={cn(
-                "min-h-11 rounded-full px-3.5 py-2 font-ui text-xs sm:text-sm transition-colors duration-150",
-                active ? "bg-ink text-paper" : "bg-paper-deep text-ink-soft hover:text-ink",
-              )}
+              onClick={() => setQuery("")}
+              aria-label="Clear search"
+              className="absolute right-0 top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-[var(--radius-md)] md:rounded-full text-muted hover:text-ink"
             >
-              {tab.label}
-              {count !== null ? (
-                <span className={cn("ml-1.5 tabular-nums", active ? "opacity-75" : "text-muted")}>
-                  {count.toLocaleString("en-US")}
-                </span>
-              ) : null}
+              <X aria-hidden="true" className="size-4" />
             </button>
-          );
-        })}
-      </div>
-
-      <div className="relative mb-8 print:hidden">
-        <Search
-          aria-hidden="true"
-          className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted"
-        />
-        <input
-          type="search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          aria-label="Search readings"
-          placeholder="Search by day, author, book, or title…"
-          className="min-h-11 w-full rounded-[var(--radius-md)] border border-rule bg-paper-deep/70 py-2 pl-10 pr-11 font-ui text-sm text-ink placeholder:text-muted [&::-webkit-search-cancel-button]:appearance-none"
-        />
-        {query ? (
-          <button
-            type="button"
-            onClick={() => setQuery("")}
-            aria-label="Clear search"
-            className="absolute right-0 top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-[var(--radius-md)] text-muted hover:text-ink"
-          >
-            <X className="size-4" />
-          </button>
-        ) : null}
+          ) : null}
+        </div>
       </div>
 
       {catalog.state === "loading" ? (
@@ -328,11 +348,16 @@ export function ReadingsView({
       ) : catalog.state === "failed" ? (
         <Notice failed>The Readings could not be loaded. They may not be saved for offline use yet.</Notice>
       ) : showGrouped ? (
-        SECTIONS.map((section) => {
+        SECTIONS.filter((section) => grouped[section.id].length > 0).map((section, index) => {
           const items = grouped[section.id];
-          if (!items.length) return null;
           return (
-            <section key={section.id} className="mb-12">
+            <section
+              key={section.id}
+              className={cn(
+                "mb-12",
+                index > 0 && "hairline-t md:mt-12 md:pt-10 print:mt-0 print:pt-0",
+              )}
+            >
               <div className="mb-1 flex items-baseline justify-between gap-2">
                 <p className="font-ui text-xs tracking-[0.14em] uppercase text-rubric">{section.kicker}</p>
                 <span className="font-ui text-xs tabular-nums text-muted">{readingCount(items.length)}</span>
@@ -379,7 +404,7 @@ export function ReadingsView({
                   <button
                     type="button"
                     onClick={() => setCategory("all")}
-                    className="min-h-11 rounded-[var(--radius-md)] bg-paper-deep px-4 font-ui text-sm text-ink"
+                    className="min-h-11 rounded-[var(--radius-md)] bg-paper-deep px-4 font-ui text-sm text-ink transition-colors md:rounded-full md:border md:border-rule/45 md:bg-paper/75 md:hover:bg-paper-deep/60"
                   >
                     Show all categories ({counts.all.toLocaleString("en-US")})
                   </button>
@@ -388,7 +413,7 @@ export function ReadingsView({
                   <button
                     type="button"
                     onClick={() => setQuery("")}
-                    className="min-h-11 rounded-[var(--radius-md)] bg-paper-deep px-4 font-ui text-sm text-ink"
+                    className="min-h-11 rounded-[var(--radius-md)] bg-paper-deep px-4 font-ui text-sm text-ink transition-colors md:rounded-full md:border md:border-rule/45 md:bg-paper/75 md:hover:bg-paper-deep/60"
                   >
                     Clear search
                   </button>
@@ -412,24 +437,25 @@ function ReadingList({
   onOpen: (id: string) => void;
 }) {
   return (
-    <div className="space-y-1">
+    <ul className="space-y-1 md:space-y-0 md:divide-y md:divide-rule/30">
       {items.map(({ reading: r, label }) => {
         const tag = filter === "all" ? readingTraditionLabel(r.tradition) : null;
         return (
-          <button
-            key={r.id}
-            type="button"
-            onClick={() => onOpen(r.id)}
-            className="w-full text-left min-h-11 px-3 py-2 rounded-[var(--radius-md)] hover:bg-paper-deep transition-colors duration-150"
-          >
-            <span className="block font-ui text-xs tracking-[0.14em] uppercase text-rubric">{label}</span>
-            <span className="font-display text-lg leading-snug">{r.title}</span>
-            <span className="block font-ui text-xs text-muted mt-0.5">
-              {tag ? `${r.author} · ${tag}` : r.author}
-            </span>
-          </button>
+          <li key={r.id} className="md:py-0.5">
+            <button
+              type="button"
+              onClick={() => onOpen(r.id)}
+              className="block w-full text-left min-h-11 px-3 py-2 rounded-[var(--radius-md)] hover:bg-paper-deep transition-colors duration-150 md:w-[calc(100%+1.5rem)] md:-mx-3 md:px-3 md:py-3 md:hover:bg-paper-deep/45"
+            >
+              <span className="block font-ui text-xs tracking-[0.14em] uppercase text-rubric">{label}</span>
+              <span className="font-display text-lg leading-snug">{r.title}</span>
+              <span className="block font-ui text-xs text-muted mt-0.5">
+                {tag ? `${r.author} · ${tag}` : r.author}
+              </span>
+            </button>
+          </li>
         );
       })}
-    </div>
+    </ul>
   );
 }
