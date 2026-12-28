@@ -315,6 +315,11 @@ try {
       .waitFor({ timeout: 30000 })
       .then(() => true)
       .catch(() => false);
+  const disappears = () =>
+    notice()
+      .waitFor({ state: "hidden", timeout: 5000 })
+      .then(() => true)
+      .catch(() => false);
   overlay = deploy("[DEPLOY D]", "d0d0d0d0d0d0", "2026-12-08");
   await page.goto(`${BASE}/office`, { waitUntil: "domcontentloaded" });
   check("deploy D: a notice offers the new version unasked", await appears());
@@ -326,7 +331,7 @@ try {
   );
   if (SHOTS) await page.screenshot({ path: join(SHOTS, "D-notice.png") });
   await notice().getByRole("button", { name: "Later" }).click();
-  check("deploy D: Later puts the notice away", await notice().isHidden());
+  check("deploy D: Later puts the notice away", await disappears());
   await openSettings();
   check(
     "deploy D: put off, the new version waits in Settings",

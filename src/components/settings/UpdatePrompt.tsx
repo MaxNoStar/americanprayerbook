@@ -1,5 +1,6 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import { RefreshCw } from "lucide-react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useReturnFocus } from "@/components/ui/use-return-focus";
 import { readyWords } from "@/lib/office/update-prompt";
@@ -16,6 +17,8 @@ export function UpdatePrompt({ offline }: { offline: ReturnType<typeof useOfflin
   const { offer, update, later } = offline;
   const busy = useUiStore((s) => s.settingsOpen || s.rsvpTarget !== null);
   const { remember, restore } = useReturnFocus();
+  const [shown, setShown] = useState(offer);
+  if (offer && offer !== shown) setShown(offer);
 
   return (
     <Dialog.Root
@@ -35,8 +38,8 @@ export function UpdatePrompt({ offline }: { offline: ReturnType<typeof useOfflin
             A new version is ready
           </Dialog.Title>
           <Dialog.Description className="mt-3 font-ui text-sm leading-relaxed">
-            {readyWords(offer)} The settings, the prayer lists and everything saved for offline use are
-            kept.
+            {readyWords(offer ?? shown)} The settings, the prayer lists and everything saved for
+            offline use are kept.
           </Dialog.Description>
           <Button variant="rubric" className="mt-5 w-full rounded-full" onClick={update}>
             <RefreshCw className="size-4" aria-hidden />
