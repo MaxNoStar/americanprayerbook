@@ -27,6 +27,7 @@ export type OfficeHeading = {
   eve: string | null;
   saint: string | null;
   observance: string | null;
+  color: LiturgicalDay["color"];
 };
 
 type Context = {
@@ -67,6 +68,7 @@ export function officeDocument(
         resolved.eve ?? (office === "ep" ? eveTitle(eveOf(date, settings.prayerBook), day) : null),
       saint: devotion?.name ?? null,
       observance: observance(day),
+      color: day.color,
     },
     blocks:
       settings.prayerBook === "1662"

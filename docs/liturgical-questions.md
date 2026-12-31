@@ -1226,6 +1226,100 @@ resolved together.
 `resolve-office.test.ts`, `office-document.test.ts`, `office-1662.test.ts`,
 `proper-saint.test.ts`, `hymns.test.ts`, and `readings.test.ts`.
 
+### 31. Liturgical colors for the 1928 and 1662 calendars — *fixed*
+
+Neither the 1662 Sealed Book nor the American 1928 Book of Common Prayer prints a binding color
+table, so liturgical colors in Anglican use rest on traditional Western and Anglican *ordo*
+customs built around each book’s seasons, octaves, feasts, and fasts. Auditing
+`LiturgicalDay["color"]` in `src/lib/office/calendar.ts` before exposing liturgical colors in
+the kalendar date picker and office header uncovered eight concrete inaccuracies, all now fixed
+for both **1928 American** and **1662 Classic** modes.
+
+- **Defects fixed in `calendar.ts`.**
+  1. **Advent III weekdays and December Ember Days:** previously colored `rose` across all seven
+     days of Advent Week 3 (`n === 3`), painting every December Ember Day `rose`. Restricted to
+     Gaudete Sunday alone (`isSunday && n === 3`).
+  2. **Laetare Sunday (Lent IV):** previously `violet`, asymmetric with Gaudete Sunday. Now
+     `rose` on Lent IV Sunday alone (`isSunday && n === 4`), with Monday–Saturday staying
+     `violet`.
+  3. **Epiphany Octave:** previously used `date < first` for both books, producing anywhere from
+     one to seven white days depending on January 6’s weekday. In **1928** (which orders an
+     explicit eight-day Epiphany Octave in the Propers), **January 6–13 inclusive** are now
+     `white` (including the First Sunday after the Epiphany), turning `green` on January 14; in
+     **1662** (which has no Epiphany Octave rubric), `white` continues until the First Sunday
+     after the Epiphany (`date < first`), then turns `green`.
+  4. **Monday–Saturday after Trinity Sunday:** previously painted `white` for the whole week of
+     Trinity Sunday (`w === 0`). Neither Prayer Book appoints an Octave of Trinity, so only
+     Trinity Sunday itself (`w === 0 && isSunday`) is `white`, and Monday–Saturday after Trinity
+     are `green`.
+  5. **Ember Days and Rogation Days:** previously ignored in color resolution, leaving September
+     Ember Days `green` and Rogation Days `white`. Non-Whitsun Ember Days (Lent, September,
+     December) and all three Rogation Days are now `violet` unless superseded by a kept
+     Red-Letter Holy Day (such as St. Matthias, St. Matthew, St. Thomas, or SS. Philip and
+     James, which remain `red`); **Whitsun Ember Days** remain `red` inside the Pentecost
+     Octave.
+  6. **All Saints’ Octave (November 2–8):** previously `green` in both books. In **1928** (which
+     appoints an explicit eight-day Octave of All Saints), weekdays November 2–8 are now `white`,
+     while a Sunday after Trinity falling within November 2–8 stays `green` because the Sunday
+     Collect leads. In **1662** (no All Saints’ Octave), November 2–8 remain `green`, and All
+     Saints’ Day itself yields to Trinity `green` when November 1 falls on a Sunday.
+  7. **Independence Day (July 4) in 1928:** weekday July 4 previously kept Trinity `green` even
+     though its own Collect leads; it is now `white` in 1928, while Sunday July 4 keeps Trinity
+     `green` because the Sunday leads, and 1662 omits July 4 (`green`).
+  8. **Maundy Thursday and 1662 Whitsun Eve:** Maundy Thursday is now `white` in both books
+     (commemorating the Institution of the Eucharist), and Whitsun Eve is `violet` in **1662**
+     (as a fasting Vigil in the 1662 Table of Vigils, unless superseded by St. Barnabas on June
+     11) while staying Ascensiontide `white` in **1928**. An unreachable `sameDay(date,
+     ascension)` branch inside the Sunday-after-Ascension block was also removed.
+
+- **Color precedence and book comparison.** `liturgicalDay(input, prayerBook)` evaluates
+  `LiturgicalDay["color"]` in strict precedence order:
+  1. Thanksgiving Day (1928 only) → `white`
+  2. Kept Red-Letter Holy Day (`observeHoly && holy`) → the feast’s own color (`white` for
+     feasts of our Lord, the Blessed Virgin, St. John the Evangelist, Conversion of St. Paul,
+     Nativity of St. John Baptist, St. Michael and All Angels, and All Saints; `red` for
+     apostles, evangelists, and martyrs; transferred weekday in 1928; omitted Transfiguration
+     and yielded feasts in 1662 fall through)
+  3. Good Friday → `black`
+  4. Maundy Thursday → `white`
+  5. Weekday Independence Day (1928 only) → `white` (Sunday July 4 falls through to Trinity
+     `green`)
+  6. Non-Whitsun Ember Days and Rogation Days → `violet` (Whitsun Ember Days stay `red`)
+  7. 1928 Octaves → Epiphany Octave (`Jan 6–13`) `white`; All Saints’ Octave weekdays
+     (`Nov 2–8`, non-Sunday) `white`
+  8. 1662 Whitsun Eve → `violet` (1928 stays Ascensiontide `white`)
+  9. Seasonal base → Advent `violet` (Gaudete Sunday `rose`), Christmastide `white`, Epiphany
+     (`date < first` `white`, else `green` in 1662; `green` from Jan 14 in 1928), Pre-Lent
+     `violet`, Lent `violet` (Laetare Sunday `rose`), Holy Week Palm Sunday / Mon–Wed / Easter
+     Even `violet`, Eastertide & Ascensiontide `white`, Whitsun Week `red`, Trinity Sunday
+     `white`, and Mon–Sat after Trinity through the Sunday next before Advent `green`.
+
+- **Judgments, said here so they can be overruled.**
+  - *Western Anglican six-color sequence for both books.* Both 1928 and 1662 use the classic
+    six-color Western Anglican sequence (`white`, `red`, `violet`, `green`, `rose`, `black`),
+    rather than reconstructing a separate Old English / Sarum sequence for 1662.
+  - *Holy Week.* Palm Sunday, Monday–Wednesday before Easter, and Easter Even keep classic
+    pre-1955 Western `violet`; Maundy Thursday takes `white` (standard 1928 *Living Church
+    Annual* / altar-guild custom rather than office-only `violet`); Good Friday takes `black`.
+  - *Rose Sundays.* Both Gaudete (Advent III) and Laetare (Lent IV) Sundays keep `rose` on the
+    Sunday alone.
+  - *Monday–Saturday after Trinity Sunday and Holy Innocents.* Weekdays after Trinity Sunday
+    take `green` (matching standard 1928 *ordo* tables rather than the minority custom of
+    keeping `white` all week). The Holy Innocents (December 28) is `red` on both Sundays and
+    weekdays (standard American 1928 and English usage rather than pre-1960 Roman weekday
+    `violet`).
+  - *1662 Vigils.* Whitsun Eve takes `violet` in 1662; other 1662 fasting Vigils falling in
+    green seasons keep the seasonal color because the 1662 book appoints no proper Vigil
+    service.
+  - *Civil-day color and optional devotional kalendar.* Both the kalendar picker and
+    `OfficeHeading.color` display the civil day’s Prayer Book color (`liturgicalDay(date,
+    prayerBook).color`), without shifting to tomorrow’s Eve color on calendar cells or
+    overriding Prayer Book seasonal colors for optional black-letter commemorations.
+
+`src/lib/office/calendar.ts`, `src/lib/office/kalendar-grid.ts`, and
+`src/lib/office/office-document.ts`, pinned by `calendar.test.ts`, `kalendar-grid.test.ts`,
+`office-document.test.ts`, and `print-plan.test.ts`.
+
 ## Open
 
 ### A. Ember Days when the anchor date is itself a Wednesday

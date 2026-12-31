@@ -338,7 +338,7 @@ export function liturgicalDay(input: Date, prayerBook: PrayerBookId = "1928"): L
     weekKey = `advent-${n}`;
     sundayName = ["The First Sunday in Advent", "The Second Sunday in Advent", "The Third Sunday in Advent", "The Fourth Sunday in Advent"][n - 1];
     collectId = weekKey;
-    color = n === 3 ? "rose" : "violet";
+    color = isSunday && n === 3 ? "rose" : "violet";
   } else if (date >= christmas && date < epiphany) {
     season = "christmas";
     color = "white";
@@ -416,6 +416,7 @@ export function liturgicalDay(input: Date, prayerBook: PrayerBookId = "1928"): L
       sundayName =
         n === 5 ? "The Fifth Sunday in Lent (Passion Sunday)" : `The ${ordinal(n)} Sunday in Lent`;
       collectId = weekKey;
+      if (isSunday && n === 4) color = "rose";
     }
   } else if (date >= palm && date < easterForSeason) {
     season = "holy-week";
@@ -438,6 +439,7 @@ export function liturgicalDay(input: Date, prayerBook: PrayerBookId = "1928"): L
       sundayName = "Good Friday";
     } else if (weekday === 4) {
       collectId = is1662 ? "palm-sunday" : "maundy-thursday";
+      color = "white";
       sundayName = "Maundy Thursday";
     } else if (weekday === 6) {
       collectId = "easter-even";
@@ -472,10 +474,6 @@ export function liturgicalDay(input: Date, prayerBook: PrayerBookId = "1928"): L
     weekKey = "ascension-week";
     sundayName = "The Sunday after Ascension Day";
     collectId = "ascension-sunday";
-    if (sameDay(date, ascension)) {
-      sundayName = "Ascension Day";
-      collectId = "ascension";
-    }
   } else if (date >= pentecost && date < trinity) {
     season = "whitsun";
     color = "red";
@@ -514,7 +512,7 @@ export function liturgicalDay(input: Date, prayerBook: PrayerBookId = "1928"): L
         weekKey = "trinity";
         sundayName = "Trinity Sunday";
         collectId = "trinity";
-        color = "white";
+        if (isSunday) color = "white";
       } else {
         const n = Math.min(24, Math.max(1, w));
         weekKey = `trinity-${n}`;
@@ -672,6 +670,37 @@ export function liturgicalDay(input: Date, prayerBook: PrayerBookId = "1928"): L
   }
 
   const independenceWeekday = independenceDay && !isSunday && !observeHoly;
+  const isWhitsunEve = sameDay(date, addDays(pentecost, -1));
+
+  // Liturgical color precedence (see docs/liturgical-questions.md item 31):
+  // 1. Thanksgiving Day (1928) -> white
+  // 2. Kept Red-Letter Holy Day -> holy.color
+  // 3. Good Friday -> black
+  // 4. Maundy Thursday -> white
+  // 5. Weekday Independence Day (1928) -> white (Sunday July 4 keeps Trinity green)
+  // 6. Non-Whitsun Ember Days & Rogation Days -> violet (Whitsun Ember Days stay red)
+  // 7. 1928 Octaves: Epiphany (Jan 6–13) -> white; All Saints weekdays (Nov 2–8) -> white
+  // 8. 1662 Whitsun Eve (fasting Vigil) -> violet
+  // 9. Seasonal base (incl. Gaudete & Laetare Sundays rose, Trinity Sunday white)
+  const dayColor: LiturgicalDay["color"] = isThanksgiving
+    ? "white"
+    : observeHoly && holy
+      ? holy.color
+      : collectId === "good-friday"
+        ? "black"
+        : season === "holy-week" && weekday === 4
+          ? "white"
+          : independenceDay && !isSunday
+            ? "white"
+            : (isEmberDay && season !== "whitsun") || isRogationDay
+              ? "violet"
+              : !is1662 && md >= 106 && md <= 113
+                ? "white"
+                : !is1662 && md >= 1102 && md <= 1108 && !isSunday
+                  ? "white"
+                  : is1662 && isWhitsunEve
+                    ? "violet"
+                    : color;
 
   return {
     date: isoDate(date),
@@ -691,7 +720,7 @@ export function liturgicalDay(input: Date, prayerBook: PrayerBookId = "1928"): L
     collectId: isThanksgiving ? "thanksgiving" : observeHoly && holy ? holy.collectId : collectId,
     collects,
     seasonalCollects,
-    color: isThanksgiving ? "white" : observeHoly && holy ? holy.color : color,
+    color: dayColor,
     isFast,
     isEmberDay,
     isRogationDay,

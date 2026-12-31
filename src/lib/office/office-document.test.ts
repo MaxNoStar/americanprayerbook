@@ -351,27 +351,37 @@ test("the Collects of the day, of the eve, and of the season", () => {
   assert.deepEqual(collects(on(2027, 2, 17), "mp"), ["Collect: The Ember Days", "Collect: Ash Wednesday"]);
 });
 
-test("the head of the page names the day, its eve, its saint and its fast", () => {
+test("the head of the page names the day, its eve, its saint, its fast and its color", () => {
   assert.deepEqual(heading(FERIA, "mp"), {
     day: "The First Sunday in Advent",
     eve: null,
     saint: null,
     observance: null,
+    color: "violet",
   });
   assert.deepEqual(heading(on(2026, 12, 24), "ep"), {
     day: "The Fourth Sunday in Advent",
     eve: "Christmas Eve",
     saint: null,
     observance: null,
+    color: "violet",
   });
   assert.deepEqual(heading(ASH_WEDNESDAY, "mp"), {
     day: "Ash Wednesday",
     eve: null,
     saint: "Scholastica",
     observance: "Fast",
+    color: "violet",
   });
   assert.equal(heading(on(2027, 2, 17), "mp").observance, "Ember Day");
   assert.equal(heading(on(2027, 5, 3), "mp").observance, "Rogation Day");
+  assert.equal(heading(on(2026, 12, 13), "mp").color, "rose");
+  assert.equal(heading(GOOD_FRIDAY, "mp").color, "black");
+  assert.equal(heading(EASTER, "mp").color, "white");
+  assert.equal(
+    heading(on(2026, 8, 6), "mp", { prayerBook: "1662", propers: "1662" }).color,
+    "green",
+  );
 });
 
 test("heading.eve names Principal Feast and Red-Letter Eves in both 1928 and 1662, except Easter Even and plain Saturdays", () => {

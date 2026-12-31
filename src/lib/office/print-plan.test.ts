@@ -60,7 +60,7 @@ function makeSpec(slot: PrintSlot, blocks: Block[]): PrintDocumentSpec {
   return {
     slot,
     document: {
-      heading: { day: "Test Day", eve: null, saint: null, observance: null },
+      heading: { day: "Test Day", eve: null, saint: null, observance: null, color: "green" },
       blocks,
     },
   };

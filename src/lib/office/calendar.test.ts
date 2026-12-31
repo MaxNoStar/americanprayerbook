@@ -657,3 +657,202 @@ test("fasts and weekdays have no eve", () => {
   // Morning Prayer never takes the morrow's Collect.
   assert.deepEqual(at("2026-12-24", "mp"), collects("2026-12-24"));
 });
+
+// --- Liturgical colors (1928 American BCP & 1662 Classic BCP; item 31) ---
+
+function colorOf(iso: string, prayerBook: PrayerBookId = "1928") {
+  const [y, m, d] = iso.split("-").map(Number);
+  return liturgicalDay(new Date(y!, m! - 1, d), prayerBook).color;
+}
+
+test("Gaudete and Laetare Sundays alone are rose, never their weekdays or Ember Days", () => {
+  for (const book of ["1928", "1662"] as const) {
+    // Advent III (Gaudete) 2026: Sun Dec 13 is rose; Mon–Sat & Dec Ember Days are violet.
+    assert.equal(colorOf("2026-12-13", book), "rose", `Gaudete 2026 (${book})`);
+    assert.equal(colorOf("2026-12-14", book), "violet", `Advent III Mon (${book})`);
+    assert.equal(colorOf("2026-12-16", book), "violet", `Dec Ember Wed (${book})`);
+    assert.equal(colorOf("2026-12-18", book), "violet", `Dec Ember Fri (${book})`);
+    assert.equal(colorOf("2026-12-19", book), "violet", `Dec Ember Sat (${book})`);
+
+    // Lent IV (Laetare) 2026 & 2027: Sun is rose; Mon–Sat are violet.
+    assert.equal(colorOf("2026-03-15", book), "rose", `Laetare 2026 (${book})`);
+    assert.equal(colorOf("2026-03-16", book), "violet", `Lent IV Mon 2026 (${book})`);
+    assert.equal(colorOf("2027-03-07", book), "rose", `Laetare 2027 (${book})`);
+    assert.equal(colorOf("2027-03-08", book), "violet", `Lent IV Mon 2027 (${book})`);
+  }
+});
+
+test("Ember Days and Rogation Days are violet except Whitsun Ember Days and kept Holy Days", () => {
+  for (const book of ["1928", "1662"] as const) {
+    // Lent Ember Days (2027: Feb 17, 19, 20) -> violet; St. Matthias on Lent Ember Sat (2029-02-24) -> red.
+    assert.equal(colorOf("2027-02-17", book), "violet");
+    assert.equal(colorOf("2027-02-19", book), "violet");
+    assert.equal(colorOf("2027-02-20", book), "violet");
+    assert.equal(colorOf("2029-02-24", book), "red");
+
+    // Whitsun Ember Days (2027: May 19, 21, 22) MUST stay red inside Pentecost Octave.
+    assert.equal(colorOf("2027-05-19", book), "red");
+    assert.equal(colorOf("2027-05-21", book), "red");
+    assert.equal(colorOf("2027-05-22", book), "red");
+
+    // September Ember Days (2026: Sep 16, 18, 19) -> violet; St. Matthew on Sept Ember Fri (2029-09-21) -> red.
+    assert.equal(colorOf("2026-09-16", book), "violet");
+    assert.equal(colorOf("2026-09-18", book), "violet");
+    assert.equal(colorOf("2026-09-19", book), "violet");
+    assert.equal(colorOf("2029-09-21", book), "red");
+
+    // December Ember Days (2029: Dec 19 violet; St. Thomas Fri Dec 21 -> red).
+    assert.equal(colorOf("2029-12-19", book), "violet");
+    assert.equal(colorOf("2029-12-21", book), "red");
+
+    // Rogation Days (2027: May 3, 4, 5 -> violet; 2035: Apr 30 violet, May 1 SS. Philip & James red, May 2 violet).
+    assert.equal(colorOf("2027-05-03", book), "violet");
+    assert.equal(colorOf("2027-05-04", book), "violet");
+    assert.equal(colorOf("2027-05-05", book), "violet");
+    assert.equal(colorOf("2035-04-30", book), "violet");
+    assert.equal(colorOf("2035-05-01", book), "red");
+    assert.equal(colorOf("2035-05-02", book), "violet");
+  }
+});
+
+test("Epiphany Octave is white Jan 6–13 in 1928 and shifts to green at Epiphany I in 1662", () => {
+  // Saturday Jan 6 (2024): Epiphany I is Jan 7.
+  assert.equal(colorOf("2024-01-06", "1928"), "white");
+  assert.equal(colorOf("2024-01-07", "1928"), "white");
+  assert.equal(colorOf("2024-01-13", "1928"), "white");
+  assert.equal(colorOf("2024-01-14", "1928"), "green");
+  assert.equal(colorOf("2024-01-06", "1662"), "white");
+  assert.equal(colorOf("2024-01-07", "1662"), "green");
+  assert.equal(colorOf("2024-01-13", "1662"), "green");
+
+  // Wednesday Jan 6 (2027): Epiphany I is Jan 10.
+  assert.equal(colorOf("2027-01-06", "1928"), "white");
+  assert.equal(colorOf("2027-01-09", "1928"), "white");
+  assert.equal(colorOf("2027-01-10", "1928"), "white");
+  assert.equal(colorOf("2027-01-13", "1928"), "white");
+  assert.equal(colorOf("2027-01-14", "1928"), "green");
+  assert.equal(colorOf("2027-01-06", "1662"), "white");
+  assert.equal(colorOf("2027-01-09", "1662"), "white");
+  assert.equal(colorOf("2027-01-10", "1662"), "green");
+  assert.equal(colorOf("2027-01-13", "1662"), "green");
+
+  // Sunday Jan 6 (2030): Epiphany I is Jan 13.
+  assert.equal(colorOf("2030-01-06", "1928"), "white");
+  assert.equal(colorOf("2030-01-12", "1928"), "white");
+  assert.equal(colorOf("2030-01-13", "1928"), "white");
+  assert.equal(colorOf("2030-01-14", "1928"), "green");
+  assert.equal(colorOf("2030-01-06", "1662"), "white");
+  assert.equal(colorOf("2030-01-12", "1662"), "white");
+  assert.equal(colorOf("2030-01-13", "1662"), "green");
+  assert.equal(colorOf("2030-01-14", "1662"), "green");
+});
+
+test("Trinity Sunday is white and Monday–Saturday after Trinity are green", () => {
+  for (const book of ["1928", "1662"] as const) {
+    assert.equal(colorOf("2026-05-31", book), "white");
+    assert.equal(colorOf("2026-06-01", book), "green");
+    assert.equal(colorOf("2026-06-06", book), "green");
+    assert.equal(colorOf("2027-05-23", book), "white");
+    assert.equal(colorOf("2027-05-24", book), "green");
+  }
+});
+
+test("All Saints' Day and its 1928 Octave differ cleanly between 1928 and 1662", () => {
+  // 2026: Nov 1 is Sunday (All Saints kept in 1928, yields to Trinity in 1662); Nov 8 is Sunday.
+  assert.equal(colorOf("2026-11-01", "1928"), "white");
+  assert.equal(colorOf("2026-11-02", "1928"), "white");
+  assert.equal(colorOf("2026-11-07", "1928"), "white");
+  assert.equal(colorOf("2026-11-08", "1928"), "green");
+  assert.equal(colorOf("2026-11-09", "1928"), "green");
+
+  assert.equal(colorOf("2026-11-01", "1662"), "green");
+  assert.equal(colorOf("2026-11-02", "1662"), "green");
+  assert.equal(colorOf("2026-11-08", "1662"), "green");
+
+  // 2027: Nov 1 is Monday; Nov 7 is Sunday (stays green in 1928); Nov 8 is Monday (white in 1928).
+  assert.equal(colorOf("2027-11-01", "1928"), "white");
+  assert.equal(colorOf("2027-11-02", "1928"), "white");
+  assert.equal(colorOf("2027-11-07", "1928"), "green");
+  assert.equal(colorOf("2027-11-08", "1928"), "white");
+  assert.equal(colorOf("2027-11-09", "1928"), "green");
+
+  assert.equal(colorOf("2027-11-01", "1662"), "white");
+  assert.equal(colorOf("2027-11-02", "1662"), "green");
+  assert.equal(colorOf("2027-11-07", "1662"), "green");
+  assert.equal(colorOf("2027-11-08", "1662"), "green");
+});
+
+test("Transfiguration, transferred vs yielded feasts, Independence Day, and Thanksgiving follow book rules", () => {
+  // Transfiguration (Aug 6): white in 1928, green (Black-Letter) in 1662.
+  assert.equal(colorOf("2026-08-06", "1928"), "white");
+  assert.equal(colorOf("2026-08-06", "1662"), "green");
+
+  // St. Andrew falling on Advent Sunday (2025-11-30): transferred Mon Dec 1 red in 1928; yields in 1662.
+  assert.equal(colorOf("2025-11-30", "1928"), "violet");
+  assert.equal(colorOf("2025-12-01", "1928"), "red");
+  assert.equal(colorOf("2025-11-30", "1662"), "violet");
+  assert.equal(colorOf("2025-12-01", "1662"), "violet");
+
+  // St. Luke on Sunday (2026-10-18): red in 1928, yields to Trinity green in 1662.
+  assert.equal(colorOf("2026-10-18", "1928"), "red");
+  assert.equal(colorOf("2026-10-18", "1662"), "green");
+
+  // Independence Day: weekday Sat 2026-07-04 is white in 1928 / green in 1662; Sun 2027-07-04 is green in both.
+  assert.equal(colorOf("2026-07-04", "1928"), "white");
+  assert.equal(colorOf("2026-07-04", "1662"), "green");
+  assert.equal(colorOf("2027-07-04", "1928"), "green");
+  assert.equal(colorOf("2027-07-04", "1662"), "green");
+
+  // Thanksgiving Day (2026-11-26): white in 1928, green in 1662.
+  assert.equal(colorOf("2026-11-26", "1928"), "white");
+  assert.equal(colorOf("2026-11-26", "1662"), "green");
+});
+
+test("Holy Week and Whitsun Eve colors follow 1928 and 1662 rules", () => {
+  for (const book of ["1928", "1662"] as const) {
+    assert.equal(colorOf("2027-03-21", book), "violet", `Palm Sunday (${book})`);
+    assert.equal(colorOf("2027-03-24", book), "violet", `Holy Wednesday (${book})`);
+    assert.equal(colorOf("2027-03-25", book), "white", `Maundy Thursday (${book})`);
+    assert.equal(colorOf("2027-03-26", book), "black", `Good Friday (${book})`);
+    assert.equal(colorOf("2027-03-27", book), "violet", `Easter Even (${book})`);
+    assert.equal(colorOf("2027-03-28", book), "white", `Easter Day (${book})`);
+  }
+
+  // Whitsun Eve: white (Ascensiontide) in 1928; violet (fasting Vigil) in 1662.
+  assert.equal(colorOf("2027-05-15", "1928"), "white");
+  assert.equal(colorOf("2027-05-15", "1662"), "violet");
+  // St. Barnabas on Whitsun Eve (2011-06-11) takes precedence as red in both books.
+  assert.equal(colorOf("2011-06-11", "1928"), "red");
+  assert.equal(colorOf("2011-06-11", "1662"), "red");
+});
+
+test("multi-year liturgical color invariants hold across 1900–2100 in both Prayer Books", () => {
+  for (const book of ["1928", "1662"] as const) {
+    for (let year = 1900; year <= 2100; year += 1) {
+      let roseCount = 0;
+      let blackCount = 0;
+      for (let d = new Date(year, 0, 1); d.getFullYear() === year; d = addDays(d, 1)) {
+        const cal = liturgicalDay(d, book);
+        if (cal.color === "rose") {
+          roseCount += 1;
+          assert.equal(cal.weekday, 0, `${cal.date} (${book}) rose on non-Sunday`);
+        }
+        if (cal.color === "black") {
+          blackCount += 1;
+          assert.equal(cal.collectId, "good-friday", `${cal.date} (${book}) black on non-Good Friday`);
+        }
+        if (cal.isEmberDay && cal.season === "whitsun") {
+          assert.equal(cal.color, "red", `${cal.date} (${book}) Whitsun Ember must stay red`);
+        }
+        if (cal.isEmberDay && cal.season !== "whitsun" && !cal.holyDay) {
+          assert.equal(cal.color, "violet", `${cal.date} (${book}) non-Whitsun Ember must be violet`);
+        }
+        if (cal.isRogationDay && !cal.holyDay) {
+          assert.equal(cal.color, "violet", `${cal.date} (${book}) Rogation must be violet`);
+        }
+      }
+      assert.equal(roseCount, 2, `${year} (${book}) should have exactly 2 rose Sundays`);
+      assert.equal(blackCount, 1, `${year} (${book}) should have exactly 1 black day`);
+    }
+  }
+});
