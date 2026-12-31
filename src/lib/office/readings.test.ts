@@ -226,7 +226,12 @@ test("gospelKey has zero duplicates in any civil year from 2000 to 2100 in both 
   }
 });
 
-test("eveKey covers all 26 Principal and Red-Letter Eves in 1928 and all 19 in 1662, never firing on plain Sunday Saturdays", () => {
+test("eveKey covers all 26 Principal and Red-Letter Eves in 1928 and all 25 in 1662, never firing on plain Sunday Saturdays", () => {
+  // 1662 non-vigil Red-Letter Eves fire, while Black-Letter Transfiguration remains null.
+  assert.equal(eveKey(on(2026, 12, 31), "1662"), "circumcision");
+  assert.equal(eveKey(on(2027, 1, 5), "1662"), "epiphany");
+  assert.equal(eveKey(on(2026, 8, 5), "1662"), null);
+
   for (const pb of PRAYER_BOOKS) {
     // Plain Sunday Saturdays return null.
     assert.equal(eveKey(on(2026, 11, 28), pb), null, `${pb}: Sat before Advent I`);
@@ -254,10 +259,11 @@ test("eveKey covers all 26 Principal and Red-Letter Eves in 1928 and all 19 in 1
     if (pb === "1928") {
       assert.deepEqual([...allEves].sort(), [...EXPECTED_EVE_KEYS]);
     } else {
-      assert.equal(allEves.size, 19);
-      for (const ek of allEves) {
-        assert.ok(EXPECTED_EVE_KEYS.includes(ek as (typeof EXPECTED_EVE_KEYS)[number]), `1662 eve "${ek}"`);
-      }
+      assert.equal(allEves.size, 25);
+      assert.deepEqual(
+        [...allEves].sort(),
+        EXPECTED_EVE_KEYS.filter((k) => k !== "transfiguration"),
+      );
     }
   }
 });

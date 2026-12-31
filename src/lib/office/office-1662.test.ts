@@ -539,7 +539,7 @@ test("Benedictus is excluded on St. John Baptistâ€™s Day and whenever Luke 1:68â
   assert.ok(mar25.some((b) => b.kind === "rubric" && b.text === L1662.RUBRICS_1662.benedictusExcluded));
 });
 
-test("1662 collects, repetition rules, Ember Week prayers, 16-vigil eves & fasts, and concurrence", () => {
+test("1662 collects, Ember Week prayers, 16-vigil fasts, Red-Letter eves, and concurrence", () => {
   // 84 authentic 1662 collects, 24 fixed red-letter feasts (no Transfiguration).
   assert.equal(Object.keys(COLLECTS_1662).length, 84);
   assert.equal(HOLY_DAYS_1662.length, 24);
@@ -594,20 +594,99 @@ test("1662 collects, repetition rules, Ember Week prayers, 16-vigil eves & fasts
   assert.ok(!flatten(doc1662(FERIA, "mp").blocks).some((b) => b.kind === "heading" && b.text === "In the Ember Weeks"));
 
   // 1662 Vigils & Fasts: Christmas Day alone exempt among Fridays; Rogation fasts; Monday feast shifts vigil to Saturday.
+  // Suppressed feasts and non-vigil feast eves do NOT mark fasting Vigils.
   assert.equal(liturgicalDay(on(2026, 12, 25), "1662").isFast, false, "Christmas Friday does not fast");
   assert.equal(liturgicalDay(on(2027, 1, 1), "1662").isFast, true, "Circumcision Friday fasts in 1662");
   assert.equal(liturgicalDay(on(2027, 5, 3), "1662").isFast, true, "Rogation Monday fasts in 1662");
   assert.equal(liturgicalDay(on(2026, 12, 24), "1662").isFast, true, "Christmas Eve vigil fasts");
   assert.equal(liturgicalDay(on(2027, 10, 30), "1662").isFast, true, "Monday All Saints shifts vigil to Saturday");
   assert.equal(liturgicalDay(on(2027, 10, 31), "1662").isFast, false, "Sunday never fasts");
+  assert.equal(
+    liturgicalDay(on(2026, 10, 31), "1662").isFast,
+    false,
+    "suppressed Sunday All Saints marks no Vigil fast",
+  );
+  assert.equal(
+    liturgicalDay(on(2008, 3, 24), "1662").isFast,
+    false,
+    "Easter Monday before yielded Annunciation marks no Vigil fast",
+  );
+  assert.equal(
+    liturgicalDay(on(2026, 12, 31), "1662").isFast,
+    false,
+    "Circumcision Eve is not a fasting Vigil",
+  );
+  assert.equal(
+    liturgicalDay(on(2027, 1, 5), "1662").isFast,
+    false,
+    "Epiphany Eve is not a fasting Vigil",
+  );
+  assert.equal(
+    liturgicalDay(on(2026, 9, 28), "1662").isFast,
+    false,
+    "St. Michael Eve is not a fasting Vigil",
+  );
 
-  // 1662 Eve collects: Sundays and the 16 vigil feasts only (NOT St. Michael, NOT Epiphany).
+  // 1662 Eve collects: all 24 kept Red-Letter Feasts, Sundays, and Ascension (Transfiguration is Black-Letter).
   assert.equal(eveOf(on(2026, 12, 24), "1662")?.holyDay?.id, "christmas");
   assert.equal(eveOf(on(2026, 10, 27), "1662")?.holyDay?.id, "simon-jude");
   assert.equal(eveOf(on(2027, 10, 31), "1662")?.holyDay?.id, "all-saints");
-  assert.equal(eveOf(on(2026, 9, 28), "1662"), null, "St. Michael has no vigil in 1662");
-  assert.equal(eveOf(on(2027, 1, 5), "1662"), null, "Epiphany has no vigil in 1662");
   assert.deepEqual(officeCollects(on(2026, 12, 24), "ep", "1662").collects, ["christmas"]);
+
+  // All 8 non-vigil Red-Letter Feasts take First Evensong / Eve Collects in 1662 when kept.
+  const nonVigilEves: [Date, string][] = [
+    [on(2026, 12, 31), "circumcision"], // Thu -> Fri Jan 1 (no Christmas repeat in 1662)
+    [on(2027, 1, 5), "epiphany"], // Tue -> Wed Jan 6 Epiphany
+    [on(2028, 1, 24), "paul"], // Mon -> Tue Jan 25 St. Paul
+    [on(2026, 4, 24), "mark"], // Fri -> Sat Apr 25 St. Mark
+    [on(2026, 4, 30), "philip-james"], // Thu -> Fri May 1 SS. Philip & James
+    [on(2026, 6, 10), "barnabas"], // Wed -> Thu Jun 11 St. Barnabas
+    [on(2026, 9, 28), "michael"], // Mon -> Tue Sep 29 St. Michael
+    [on(2028, 10, 17), "luke"], // Tue -> Wed Oct 18 St. Luke
+  ];
+  for (const [eveDate, id] of nonVigilEves) {
+    assert.equal(eveOf(eveDate, "1662")?.holyDay?.id, id, `${eveDate.toDateString()} eveOf`);
+    assert.deepEqual(
+      officeCollects(eveDate, "ep", "1662").collects,
+      [id],
+      `${eveDate.toDateString()} collects`,
+    );
+  }
+
+  // Transfiguration is Black-Letter in 1662 (no Eve); suppressed Sunday feast yields to the Sunday's Eve.
+  assert.equal(eveOf(on(2026, 8, 5), "1662"), null, "Transfiguration is Black-Letter in 1662");
+  const satBeforeSunAllSaints = eveOf(on(2026, 10, 31), "1662");
+  assert.equal(satBeforeSunAllSaints?.holyDay, null);
+  assert.equal(satBeforeSunAllSaints?.isSunday, true);
+
+  // 1662 Eve header subtitle, Eve rubric, and Collect on Circumcision Eve and Epiphany Eve.
+  const circEveDoc = doc1662(on(2026, 12, 31), "ep");
+  assert.equal(circEveDoc.heading.eve, "Eve of the Circumcision");
+  assert.equal(doc1662(on(2027, 1, 5), "ep").heading.eve, "Epiphany Eve");
+  const circEveFlat = flatten(circEveDoc.blocks);
+  assert.ok(
+    circEveFlat.some(
+      (b) =>
+        b.kind === "rubric" &&
+        b.text ===
+          "Note, that the Collect appointed for every Sunday, or for any Holy-day that hath a Vigil or Eve, shall be said at the Evening Service next before.",
+    ),
+  );
+  const circEveCollects = circEveFlat.find(
+    (b): b is Extract<Block, { kind: "collects" }> => b.kind === "collects",
+  );
+  assert.deepEqual(
+    circEveCollects?.collects.map((c) => c.title),
+    ["The Circumcision of Christ"],
+  );
+
+  // Saturday Red-Letter Holy Day EP before an ordinary Sunday keeps Second Evensong + Sunday commemoration.
+  assert.equal(eveOf(on(2026, 7, 25), "1662"), null);
+  assert.deepEqual(officeCollects(on(2026, 7, 25), "ep", "1662").collects, ["james", "trinity-8"]);
+  assert.deepEqual(officeCollects(on(2024, 12, 28), "ep", "1662").collects, [
+    "innocents",
+    "christmas",
+  ]);
 });
 
 test("propers-1662 and 1871 table fixes resolve accurately", () => {

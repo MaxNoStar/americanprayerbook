@@ -984,7 +984,10 @@ reviewed or revised deliberately:
   vigil to Saturday rather than Sunday, per the 1662 rubric), and all Fridays of the year
   except Christmas Day alone (so Fridays between December 26 and January 6 fast in 1662).
   Evening Prayer takes the morrow's Collect only for Sundays and the sixteen feasts that have
-  a Vigil or Eve (not St. Michael, and not the Epiphany).
+  a Vigil or Eve (not St. Michael, and not the Epiphany). *(Revised in item 30: all twenty-four
+  kept Red-Letter Feasts now take First Evensong / Eve Collects in 1662, while the sixteen-feast
+  Table of Vigils continues to govern fasting Vigils alone, excluding suppressed feasts and
+  Easter Week.)*
 - **State prayers (US Civil vs. Historic 1662 Royal).** Controlled by `settings.statePrayers`,
   defaulting to `"us"` (public-domain 1789/1928 American BCP prayers for the President and all in
   Civil Authority—plus Christian Rulers & Magistrates in the Litany—with *"O Lord, save the
@@ -1073,7 +1076,8 @@ and 1871).
   the **26** eves in the 1928 calendar (the six Principal Feasts plus 20 Fixed Holy Days,
   including the Eve of the Circumcision on December 31) and 100% of the **19** eves in the 1662
   calendar (the 16 Vigil feasts plus Trinity Sunday, and Circumcision or Epiphany when kept on a
-  Sunday). Ordinary Saturday eves of plain Sundays return `null` from `eveKey()` so ordinary
+  Sunday; expanded to **25** eves in 1662—all twenty-six minus the Transfiguration—in item 30).
+  Ordinary Saturday eves of plain Sundays return `null` from `eveKey()` so ordinary
   Saturday Evening Prayer draws from the weekday pool. When a Principal or Red-Letter Eve lands
   on a Proper Day (such as Easter Even → Easter Day, Advent IV → Christmas, or an ordinary Sunday
   before a Holy Day), Morning Prayer keeps the day's own reading and Evening Prayer takes the
@@ -1144,6 +1148,83 @@ the full order of Morning and Evening Prayer.
 `src/components/office/OfficeBlocks.tsx`, and `src/data/guide.ts`, pinned by
 `settings.test.ts`, `settings-store.test.ts`, `office-document.test.ts`, `office-1662.test.ts`,
 `after-collects.test.ts`, and `guide.test.ts`.
+
+### 30. Feast Eves in 1662 and 1928 — *fixed*
+
+A full audit of Evening Prayer on Feast Eves across both the 1662 Sealed Book and the American
+1928 Book of Common Prayer uncovered eight concrete defects and two rubrical questions, all now
+resolved together.
+
+- **All 24 kept Red-Letter Feasts take First Evensong in 1662; fasting Vigils remain the 16
+  Table-of-Vigils feasts.** The 1662 rubric at the head of *The Collects, Epistles, and Gospels*
+  orders *"that the Collect appointed for every Sunday, or for any Holy-day that hath a Vigil or
+  Eve, shall be said at the Evening Service next before."* Following the classic liturgical
+  reading of John Henry Blunt (*The Annotated Book of Common Prayer*), Vernon Staley (*The
+  Liturgical Year*), Percy Dearmer (*The Parson’s Handbook*), *Directorium Anglicanum*, and the
+  1879 Convocation of Canterbury (*Convocation Prayer Book*, 1880), the words *"Vigil or Eve"*
+  distinguish a fasted **Vigil** (the sixteen feasts listed in *A Table of the Vigils, Fasts,
+  and Days of Abstinence*) from an unfasted **Eve** or First Evensong (kept for every Red-Letter
+  Feast, while fast days such as Ash Wednesday and Good Friday have neither). For December 31 in
+  particular, St. Stephen’s 1662 rubric directs that the Christmas Collect *"shall be said
+  continually unto New-year’s Eve"*, stopping the Christmas repeat before December 31 Evening
+  Prayer so Circumcision Eve says `["circumcision"]` alone (unlike 1928, where Christmas Day
+  repeats through the Octave, `["circumcision", "christmas"]`).
+  - `eveOf(date, "1662")` now uses `isFeast(tomorrow)` just as 1928 does, enabling First
+    Evensong Collects, Eve header subtitles, hymns, and Eve readings for all 24 kept 1662
+    Red-Letter Feasts plus Sundays and Ascension Day (including the eight non-vigil fixed feasts:
+    Circumcision, Epiphany, Conversion of St. Paul, St. Mark, SS. Philip and James, St. Barnabas,
+    St. Michael and All Angels, and St. Luke), expanding 1662 Eve readings from 19 to **25** keys
+    (all 26 Eve keys minus the Transfiguration, which remains a Black-Letter day in 1662).
+  - Fasting Vigils (`isFast`) remain strictly the 16 feasts of the 1662 Table of Vigils, and
+    `fixedVigils1662()` / `isVigil1662()` now skip any feast that yields in 1662 and never mark a
+    Vigil fast inside Easter Week—fixing Easter Monday March 24, 2008 (before a yielded
+    Annunciation on Easter Tuesday) and Saturday October 31, 2026 (before a yielded Sunday All
+    Saints). When a kept Vigil feast falls on a Monday, the fast still shifts to Saturday while
+    the Eve Collect remains on Sunday Evening Prayer (*"at the Evening Service next before"*).
+- **Saturday Red-Letter Holy Day Evening Prayer and consecutive Christmas Octave feasts.** Under
+  both the 1662 Sunday Eve rubric and standard Anglican concurrence (1879 Convocation, Blunt,
+  Staley), when a non-Principal Red-Letter Holy Day falls on a Saturday before an ordinary Sunday
+  (for example Saturday July 25, 2026, St. James before Trinity VIII), Evening Prayer keeps
+  Second Evensong of the Feast (`eve: null`) and commemorates tomorrow’s Sunday Collect after the
+  feast’s (`["james", "trinity-8"]`, inserted before any repeating seasonal collect)—while
+  suppressing duplicate verbatim Christmas text on Saturday December 28 Holy Innocents
+  (`["innocents", "christmas"]`). Consecutive equal-rank Christmas Octave feasts (December
+  25→26→27→28) and Easter/Whitsun Monday→Tuesday continue to keep today’s Second Evensong,
+  matching the American 1928 p. 90 permissive rubric (*"may"*), the 1945 Lectionary (which prints
+  no Eve rows for St. Stephen, St. John, or Holy Innocents), and `readings.ts`.
+- **1928 and 1662 Sunday and Eve collect fixes.** Fixed three collect bugs in `calendar.ts`:
+  1. Eliminated duplicate `["christmas", "christmas"]` on Sunday Christmas Day and Christmas Eve
+     (e.g. 2022, 2033) and `["epiphany", "epiphany"]` on Sunday Epiphany and Epiphany Eve (e.g.
+     2030) in 1928.
+  2. Eliminated duplicate verbatim Christmas Collect text (`christmas-1` appended after
+     `christmas`) on Sunday December 31 Evening Prayer in 1928 (now `["circumcision",
+     "christmas"]`, while 1662 keeps `["circumcision", "christmas-1"]` because 1662 has no
+     Christmas repeat on Circumcision).
+  3. Omitted the ordinary Sunday Collect after Principal Feast Epiphany (`dignity 6`, American
+     1928 Tables of Precedence, p. li) on Sunday January 5 Evening Prayer, so both 1928 and 1662
+     say `["epiphany"]` alone.
+- **`prayerBook` alignment, movable Principal Feast Eve proper psalms, and `heading.eve`.**
+  - `hymnFor()` (`src/data/hymnal.ts`) and `eveOffice()` (`src/lib/office/eves.ts`) now accept
+    `prayerBook` and pass it to `eveOf(date, prayerBook)` (wired through `office-1662.ts`,
+    `HymnalView.tsx`, and `lectionary.ts`), ensuring 1662 mode never sings Transfiguration or
+    suppressed-feast Eve hymns and never overlays 1928-only Eve lessons when `propers: "1928"` is
+    paired with `prayerBook: "1662"`.
+  - Under `propers: "1928"` with default `psalter: "30day"` and `useProperPsalms: true`, the four
+    movable Principal Feast Eves (Easter Even, Ascension Eve, Whitsun Eve, and Trinity Eve) now
+    load their 1945 Table proper psalms (Ps. 27; Ps. 99; Pss. 46, 133; Pss. 111, 113) instead of
+    falling back to the thirty-day psalter, correcting the earlier note in item 17.
+  - `officeDocument().heading.eve` now falls back to `eveTitle(eveOf(date, settings.prayerBook),
+    day)` at Evening Prayer, showing canonical Eve subtitles (such as *"Christmas Eve"*, *"Eve of
+    the Circumcision"*, *"Epiphany Eve"*, *"Ascension Eve"*, *"Whitsun Eve"*, *"Trinity Eve"*,
+    *"Eve of St. Michael and All Angels"*, and *"Eve of All Saints"*) in both 1662 and 1928,
+    while remaining `null` on Easter Even (already titled *"Easter Even"*) and on plain Saturday
+    eves of ordinary Sundays.
+
+`src/lib/office/calendar.ts`, `src/lib/office/eves.ts`, `src/lib/office/lectionary.ts`,
+`src/lib/office/office-document.ts`, `src/lib/office/office-1662.ts`, `src/data/hymnal.ts`, and
+`src/components/hymnal/HymnalView.tsx`, pinned by `calendar.test.ts`, `eves.test.ts`,
+`resolve-office.test.ts`, `office-document.test.ts`, `office-1662.test.ts`,
+`proper-saint.test.ts`, `hymns.test.ts`, and `readings.test.ts`.
 
 ## Open
 

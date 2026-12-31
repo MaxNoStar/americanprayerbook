@@ -7,7 +7,7 @@ import {
   type HymnalSectionItem,
 } from "../lib/office/hymns.ts";
 import { saintForHymns } from "../lib/office/proper-saint.ts";
-import type { LiturgicalDay, OfficeId } from "@/lib/office/types";
+import type { LiturgicalDay, OfficeId, PrayerBookId } from "../lib/office/types.ts";
 import type { KalendarDay } from "./sanctorale.ts";
 
 const file = raw as { sections: string[]; hymns: Hymn[] };
@@ -18,7 +18,20 @@ export const HYMNS: Hymn[] = file.hymns;
 export const HYMNAL_SECTION_ITEMS: HymnalSectionItem[] = hymnalSectionItems(HYMNAL_SECTIONS, HYMNS);
 
 /** The hymn of the office, with the saint of the devotional kalendar when it is kept. */
-export function hymnFor(date: Date, office: OfficeId, day: LiturgicalDay, devotion: KalendarDay | null): Hymn | null {
+export function hymnFor(
+  date: Date,
+  office: OfficeId,
+  day: LiturgicalDay,
+  devotion: KalendarDay | null,
+  prayerBook: PrayerBookId = "1928",
+): Hymn | null {
   const saint = devotion ? saintForHymns(day, devotion) : null;
-  return appointedHymn(HYMNS, date, office, day, saint, office === "ep" ? eveOf(date) : null);
+  return appointedHymn(
+    HYMNS,
+    date,
+    office,
+    day,
+    saint,
+    office === "ep" ? eveOf(date, prayerBook) : null,
+  );
 }

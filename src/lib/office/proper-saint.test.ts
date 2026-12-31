@@ -214,3 +214,39 @@ test("a shared day: the proper collect, then the common collect for the others t
   const sunday = kept("2030-11-17", "mp"); // the Twenty-fourth Sunday after Trinity
   assert.deepEqual(sunday.saint!.section, [properCollectOn(11, 17)!.text, saintMemorialCollect("Saint Hilda")]);
 });
+
+test("1662 devotional kalendar on Eve days: Silvester leads at morning and yields to Circumcision Eve at evening", () => {
+  const date = at("2026-12-31");
+  const silvester = devotionalOn(12, 31)!;
+
+  const mp = collectsAt(date, "mp", silvester, "1662");
+  assert.equal(mp.saint?.leads, true);
+  assert.equal(mp.eve, null);
+  assert.deepEqual(ids(mp), ["saint-12-31", "christmas"]);
+  assert.deepEqual(mp.saint?.section, []);
+
+  const ep = collectsAt(date, "ep", silvester, "1662");
+  assert.equal(ep.saint?.leads, false);
+  assert.equal(ep.eve?.holyDay?.id, "circumcision");
+  assert.deepEqual(ids(ep), ["circumcision"]);
+  assert.deepEqual(ep.saint?.section, [properCollectOn(12, 31)!.text]);
+});
+
+test("2026–2028 1662 sweep with devotional kalendar on emits zero duplicate collect IDs or texts", () => {
+  for (const d = new Date(2026, 0, 1); d.getFullYear() < 2029; d.setDate(d.getDate() + 1)) {
+    const date = new Date(d);
+    const devotion = devotionalOn(date.getMonth() + 1, date.getDate());
+    for (const office of ["mp", "ep"] as const) {
+      const said = collectsAt(date, office, devotion, "1662");
+      const collectIds = said.collects.map((c) => c.id);
+      const collectTexts = said.collects.map((c) => c.text);
+      const when = `${date.toDateString()} ${office}`;
+      assert.equal(new Set(collectIds).size, collectIds.length, `duplicate collect id on ${when}`);
+      assert.equal(
+        new Set(collectTexts).size,
+        collectTexts.length,
+        `duplicate collect text on ${when}`,
+      );
+    }
+  }
+});

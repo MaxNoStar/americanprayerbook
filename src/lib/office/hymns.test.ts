@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { hymnFor } from "../../data/hymnal.ts";
 import { THEME_HYMNS } from "../../data/proper-collects.ts";
 import { devotionalOn } from "../../data/sanctorale.ts";
 import { eveOf, liturgicalDay } from "./calendar.ts";
@@ -266,4 +267,29 @@ test("hymnalSectionItems computes contiguous hymn ranges and counts for every se
   assert.deepEqual(hymnalSectionItems(["Not a Section"], hymns), [
     { name: "Not a Section", range: "", count: 0 },
   ]);
+});
+
+test("hymnFor respects 1662 Eves (omits Transfiguration and suppressed Sunday feasts, keeps Circumcision)", () => {
+  const pick = (y: number, m: number, d: number, pb: "1928" | "1662", withDevotion = false) => {
+    const date = new Date(y, m - 1, d);
+    const devotion = withDevotion ? devotionalOn(m, d) : null;
+    return hymnFor(date, "ep", liturgicalDay(date, pb), devotion, pb);
+  };
+
+  // Aug 5, 2026: Transfiguration is Black-Letter in 1662, so 1662 does not sing Transfiguration Eve hymns.
+  assert.equal(pick(2026, 8, 5, "1928")?.section, "The Transfiguration");
+  assert.notEqual(pick(2026, 8, 5, "1662")?.section, "The Transfiguration");
+  assert.equal(pick(2026, 8, 5, "1662")?.section, "Evening");
+  // With St. Oswald kept in 1662, his martyr theme hymn is not suppressed by Transfiguration Eve.
+  assert.ok(THEME_HYMNS.martyr.includes(pick(2026, 8, 5, "1662", true)!.n));
+
+  // Oct 31, 2026: Sun Nov 1 All Saints yields to Trinity XXII in 1662, so 1662 does not sing All Saints hymns.
+  assert.equal(pick(2026, 10, 31, "1928")?.section, "All Saints");
+  assert.notEqual(pick(2026, 10, 31, "1662")?.section, "All Saints");
+  assert.equal(pick(2026, 10, 31, "1662")?.section, "Evening");
+
+  // Dec 31, 2026: Circumcision is kept in 1662, so 1662 sings Circumcision Eve hymns.
+  assert.equal(pick(2026, 12, 31, "1928")?.section, "Circumcision");
+  assert.equal(pick(2026, 12, 31, "1662")?.section, "Circumcision");
+  assert.equal(pick(2026, 12, 31, "1662", true)?.section, "Circumcision");
 });

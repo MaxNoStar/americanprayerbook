@@ -161,7 +161,7 @@ function canticleChoice1662<Id extends L1662.Canticle1662Id>(
 }
 
 function hymn1662({ date, office, settings, day, devotion }: Office1662Context): Block[] {
-  const appointed = settings.hymns ? hymnFor(date, office, day, devotion) : null;
+  const appointed = settings.hymns ? hymnFor(date, office, day, devotion, "1662") : null;
   if (!appointed) return [];
   return [{ kind: "hymn", hymn: appointed, rubric: settings.showRubrics ? L.HYMN_RUBRIC[office] : null }];
 }

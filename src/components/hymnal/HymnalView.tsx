@@ -38,8 +38,8 @@ export function HymnalView({
 
   const day = liturgicalDay(date, prayerBook);
   const devotion = devotional ? devotionalOn(date.getMonth() + 1, date.getDate()) : null;
-  const morning = hymnsOn ? hymnFor(date, "mp", day, devotion) : null;
-  const evening = hymnsOn ? hymnFor(date, "ep", day, devotion) : null;
+  const morning = hymnsOn ? hymnFor(date, "mp", day, devotion, prayerBook) : null;
+  const evening = hymnsOn ? hymnFor(date, "ep", day, devotion, prayerBook) : null;
 
   const q = query.trim().toLowerCase();
   const listed = useMemo(() => {
