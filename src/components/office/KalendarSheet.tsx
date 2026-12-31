@@ -1,19 +1,85 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SideSheet, SideSheetHeader } from "@/components/ui/side-sheet";
-import { devotionalOn } from "@/data/sanctorale";
-import { liturgicalDay } from "@/lib/office/calendar";
+import { longDate } from "@/lib/office/calendar";
+import {
+  LITURGICAL_COLORS,
+  YEAR_MAX,
+  YEAR_MIN,
+  buildMonthGrid,
+  buildYearOverview,
+  liturgicalColorLabel,
+  notableDaysInMonth,
+  type KalendarCell,
+} from "@/lib/office/kalendar-grid";
 import { useOfficeStore } from "@/lib/office/settings";
-import type { PrayerBookId } from "@/lib/office/types";
-import { cn } from "@/lib/utils";
+import { todayIso } from "@/lib/office/today";
+import { addDays, cn, isoDate, parseIsoDate } from "@/lib/utils";
 
-const WEEK = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const SELECTED = "kalendar-selected";
 
-/** The Holy Day kept on this date under the active Prayer Book. */
-function holyOn(date: Date, prayerBook: PrayerBookId) {
-  return liturgicalDay(date, prayerBook).holyDay;
+const MONTH_NAMES = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+] as const;
+
+const WEEKDAY_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] as const;
+const WEEKDAY_LONG = [
+  "Sunday",
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+] as const;
+const WEEKDAY_INITIALS = ["S", "M", "T", "W", "T", "F", "S"] as const;
+
+const YEARS = Array.from({ length: YEAR_MAX - YEAR_MIN + 1 }, (_, i) => YEAR_MIN + i);
+
+type KalendarMode = "month" | "year";
+
+function clampYear(year: number): number {
+  return Math.min(YEAR_MAX, Math.max(YEAR_MIN, year));
+}
+
+function clampCalendarDate(d: Date): Date {
+  if (d.getFullYear() < YEAR_MIN) return new Date(YEAR_MIN, 0, 1);
+  if (d.getFullYear() > YEAR_MAX) return new Date(YEAR_MAX, 11, 31);
+  return d;
+}
+
+function shiftMonths(d: Date, deltaMonths: number): Date {
+  const totalMonths = d.getFullYear() * 12 + d.getMonth() + deltaMonths;
+  const minMonths = YEAR_MIN * 12;
+  const maxMonths = YEAR_MAX * 12 + 11;
+  const clamped = Math.min(maxMonths, Math.max(minMonths, totalMonths));
+  const y = Math.floor(clamped / 12);
+  const m = clamped % 12;
+  const maxDay = new Date(y, m + 1, 0).getDate();
+  return new Date(y, m, Math.min(d.getDate(), maxDay));
+}
+
+function cellAriaLabel(cell: KalendarCell): string {
+  const parts = [
+    longDate(cell.date),
+    cell.title,
+    liturgicalColorLabel(cell.liturgical.color),
+  ];
+  if (cell.observance) parts.push(cell.observance);
+  if (cell.devotion) parts.push(cell.devotion.name);
+  return parts.join(", ");
 }
 
 export function KalendarSheet({
@@ -38,103 +104,653 @@ export function KalendarSheet({
         selected.focus({ preventScroll: true });
       }}
     >
-      <Month date={date} onPick={onPick} />
+      <KalendarBody date={date} onPick={onPick} />
     </SideSheet>
   );
 }
 
-/** One month, opening at the month of `date`. Mounted afresh each time the sheet opens. */
-function Month({ date, onPick }: { date: Date; onPick: (next: Date) => void }) {
+/** Mounted afresh each time the sheet opens, starting at the month of `date`. */
+function KalendarBody({ date, onPick }: { date: Date; onPick: (next: Date) => void }) {
   const prayerBook = useOfficeStore((s) => s.prayerBook);
-  const [view, setView] = useState(() => new Date(date.getFullYear(), date.getMonth(), 1));
-  const year = view.getFullYear();
-  const month = view.getMonth();
-  const dim = new Date(year, month + 1, 0).getDate();
-  const monthLabel = view.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+  const showDevotional = useOfficeStore((s) => s.devotionalKalendar);
+
+  const selectedIso = isoDate(date);
+  const todayKey = useMemo(() => todayIso(), []);
+  const today = useMemo(() => parseIsoDate(todayKey), [todayKey]);
+
+  const [mode, setMode] = useState<KalendarMode>("month");
+  const [viewYear, setViewYear] = useState(() => clampYear(date.getFullYear()));
+  const [viewMonth, setViewMonth] = useState(() => date.getMonth());
+  const [focusedIso, setFocusedIso] = useState(selectedIso);
+  const [pendingFocusIso, setPendingFocusIso] = useState<string | null>(null);
+  const [previewIso, setPreviewIso] = useState<string | null>(null);
+
+  const cellRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
+
+  const cells = useMemo(
+    () =>
+      mode === "month"
+        ? buildMonthGrid({
+            year: viewYear,
+            month: viewMonth,
+            selectedIso,
+            todayIso: todayKey,
+            prayerBook,
+            showDevotional,
+          })
+        : [],
+    [mode, viewYear, viewMonth, selectedIso, todayKey, prayerBook, showDevotional],
+  );
+
+  const weeks = useMemo(() => {
+    const out: KalendarCell[][] = [];
+    for (let i = 0; i < cells.length; i += 7) {
+      out.push(cells.slice(i, i + 7));
+    }
+    return out;
+  }, [cells]);
+
+  const notable = useMemo(
+    () =>
+      mode === "month"
+        ? notableDaysInMonth({
+            year: viewYear,
+            month: viewMonth,
+            selectedIso,
+            todayIso: todayKey,
+            prayerBook,
+            showDevotional,
+          })
+        : [],
+    [mode, viewYear, viewMonth, selectedIso, todayKey, prayerBook, showDevotional],
+  );
+
+  const yearOverview = useMemo(
+    () =>
+      mode === "year"
+        ? buildYearOverview({
+            year: viewYear,
+            selectedIso,
+            todayIso: todayKey,
+            prayerBook,
+          })
+        : [],
+    [mode, viewYear, selectedIso, todayKey, prayerBook],
+  );
 
   useEffect(() => {
-    document.getElementById(SELECTED)?.scrollIntoView({ block: "center" });
-  }, [year, month]);
+    if (!pendingFocusIso || mode !== "month") return;
+    cellRefs.current.get(pendingFocusIso)?.focus();
+    setPendingFocusIso(null);
+  }, [pendingFocusIso, mode]);
+
+  const rovingIso = useMemo(() => {
+    if (cells.length === 0) return selectedIso;
+    if (cells.some((c) => c.inMonth && c.iso === focusedIso)) return focusedIso;
+    if (cells.some((c) => c.inMonth && c.iso === selectedIso)) return selectedIso;
+    if (cells.some((c) => c.inMonth && c.iso === todayKey)) return todayKey;
+    return cells.find((c) => c.inMonth)?.iso ?? cells[0].iso;
+  }, [cells, focusedIso, selectedIso, todayKey]);
+
+  const activeCell = useMemo(() => {
+    if (cells.length === 0) return null;
+    const wanted = previewIso ?? rovingIso;
+    return cells.find((c) => c.iso === wanted) ?? cells.find((c) => c.inMonth) ?? cells[0];
+  }, [cells, previewIso, rovingIso]);
+
+  const showToday =
+    viewYear !== today.getFullYear() ||
+    viewMonth !== today.getMonth() ||
+    selectedIso !== todayKey;
+
+  const canPrevMonth = viewYear > YEAR_MIN || viewMonth > 0;
+  const canNextMonth = viewYear < YEAR_MAX || viewMonth < 11;
+  const canPrevYear = viewYear > YEAR_MIN;
+  const canNextYear = viewYear < YEAR_MAX;
+
+  function goPrevMonth() {
+    if (viewMonth === 0) {
+      if (viewYear <= YEAR_MIN) return;
+      setViewYear(viewYear - 1);
+      setViewMonth(11);
+    } else {
+      setViewMonth(viewMonth - 1);
+    }
+    setPreviewIso(null);
+  }
+
+  function goNextMonth() {
+    if (viewMonth === 11) {
+      if (viewYear >= YEAR_MAX) return;
+      setViewYear(viewYear + 1);
+      setViewMonth(0);
+    } else {
+      setViewMonth(viewMonth + 1);
+    }
+    setPreviewIso(null);
+  }
+
+  function goPrevYear() {
+    if (viewYear <= YEAR_MIN) return;
+    setViewYear(viewYear - 1);
+    setPreviewIso(null);
+  }
+
+  function goNextYear() {
+    if (viewYear >= YEAR_MAX) return;
+    setViewYear(viewYear + 1);
+    setPreviewIso(null);
+  }
+
+  function moveFocus(currentIso: string, targetDate: Date) {
+    const clamped = clampCalendarDate(targetDate);
+    const nextIso = isoDate(clamped);
+    if (nextIso === currentIso) return;
+    setFocusedIso(nextIso);
+    setPendingFocusIso(nextIso);
+    setPreviewIso(nextIso);
+    if (clamped.getFullYear() !== viewYear) setViewYear(clamped.getFullYear());
+    if (clamped.getMonth() !== viewMonth) setViewMonth(clamped.getMonth());
+  }
+
+  function handleCellKeyDown(e: KeyboardEvent<HTMLButtonElement>, cell: KalendarCell) {
+    let target: Date | null = null;
+    switch (e.key) {
+      case "ArrowLeft":
+        target = addDays(cell.date, -1);
+        break;
+      case "ArrowRight":
+        target = addDays(cell.date, 1);
+        break;
+      case "ArrowUp":
+        target = addDays(cell.date, -7);
+        break;
+      case "ArrowDown":
+        target = addDays(cell.date, 7);
+        break;
+      case "Home":
+        target = addDays(cell.date, -cell.date.getDay());
+        break;
+      case "End":
+        target = addDays(cell.date, 6 - cell.date.getDay());
+        break;
+      case "PageUp":
+        target = shiftMonths(cell.date, e.shiftKey ? -12 : -1);
+        break;
+      case "PageDown":
+        target = shiftMonths(cell.date, e.shiftKey ? 12 : 1);
+        break;
+      default:
+        return;
+    }
+    e.preventDefault();
+    moveFocus(cell.iso, target);
+  }
+
+  function openMonthFromYear(month: number) {
+    const selectedDate = parseIsoDate(selectedIso);
+    const nextFocusIso =
+      selectedDate.getFullYear() === viewYear && selectedDate.getMonth() === month
+        ? selectedIso
+        : today.getFullYear() === viewYear && today.getMonth() === month
+          ? todayKey
+          : isoDate(new Date(viewYear, month, 1));
+    setFocusedIso(nextFocusIso);
+    setPendingFocusIso(nextFocusIso);
+    setViewMonth(month);
+    setPreviewIso(null);
+    setMode("month");
+  }
 
   return (
     <>
       <SideSheetHeader
-        title={<p className="font-ui text-[0.65rem] uppercase tracking-[0.16em] text-rubric">Kalendar</p>}
+        title={
+          <p className="font-ui text-[0.65rem] uppercase tracking-[0.16em] text-rubric">
+            Kalendar · {prayerBook === "1662" ? "1662 BCP" : "1928 BCP"}
+          </p>
+        }
         closeLabel="Close kalendar"
       >
-        <div className="mt-1 flex items-center gap-1">
-          <Button
-            variant="ghost"
-            size="icon"
-            aria-label="Previous month"
-            onClick={() => setView(new Date(year, month - 1, 1))}
+        <div className="mt-2.5 flex items-center justify-between gap-2">
+          <div
+            role="group"
+            aria-label="Kalendar view"
+            className="inline-flex items-center gap-0.5 rounded-[var(--radius-sm)] bg-paper-deep/75 p-0.5"
           >
-            <ChevronLeft className="size-5" />
-          </Button>
-          <h2 className="flex-1 text-center font-display text-2xl font-medium tracking-tight text-ink">
-            {monthLabel}
-          </h2>
-          <Button
-            variant="ghost"
-            size="icon"
-            aria-label="Next month"
-            onClick={() => setView(new Date(year, month + 1, 1))}
-          >
-            <ChevronRight className="size-5" />
-          </Button>
+            {(
+              [
+                { id: "month", label: "Month" },
+                { id: "year", label: "Year" },
+              ] as const
+            ).map((opt) => {
+              const active = mode === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => {
+                    setMode(opt.id);
+                    setPreviewIso(null);
+                  }}
+                  className={cn(
+                    "min-h-11 min-w-16 rounded-[var(--radius-sm)] px-3 font-ui text-xs transition-[background-color,color,box-shadow] duration-150 md:min-h-9",
+                    active
+                      ? "bg-paper font-medium text-ink shadow-[var(--shadow-border)]"
+                      : "text-muted hover:text-ink",
+                  )}
+                >
+                  {opt.label}
+                </button>
+              );
+            })}
+          </div>
+
+          {showToday ? (
+            <button
+              type="button"
+              onClick={() => onPick(parseIsoDate(todayKey))}
+              className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full border border-rule/50 bg-paper/75 px-3.5 font-ui text-xs font-medium text-ink transition-colors duration-150 hover:border-rule/75 hover:bg-paper-deep/60 md:min-h-9"
+            >
+              Today
+            </button>
+          ) : null}
+        </div>
+
+        <div className="mt-2 flex items-center gap-1">
+          {mode === "month" ? (
+            <>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="min-h-11 min-w-11 shrink-0"
+                aria-label="Previous month"
+                disabled={!canPrevMonth}
+                onClick={goPrevMonth}
+              >
+                <ChevronLeft className="size-5" />
+              </Button>
+              <select
+                aria-label="Month"
+                className="bible-select min-w-0 flex-1 px-2.5! text-sm!"
+                value={viewMonth}
+                onChange={(e) => {
+                  setViewMonth(Number(e.target.value));
+                  setPreviewIso(null);
+                }}
+              >
+                {MONTH_NAMES.map((name, idx) => (
+                  <option key={name} value={idx}>
+                    {name}
+                  </option>
+                ))}
+              </select>
+              <select
+                aria-label="Year"
+                className="bible-select shrink-0 px-2.5! text-sm! tabular-nums"
+                value={viewYear}
+                onChange={(e) => {
+                  setViewYear(Number(e.target.value));
+                  setPreviewIso(null);
+                }}
+              >
+                {YEARS.map((y) => (
+                  <option key={y} value={y}>
+                    {y}
+                  </option>
+                ))}
+              </select>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="min-h-11 min-w-11 shrink-0"
+                aria-label="Next month"
+                disabled={!canNextMonth}
+                onClick={goNextMonth}
+              >
+                <ChevronRight className="size-5" />
+              </Button>
+            </>
+          ) : (
+            <>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="min-h-11 min-w-11 shrink-0"
+                aria-label="Previous year"
+                disabled={!canPrevYear}
+                onClick={goPrevYear}
+              >
+                <ChevronLeft className="size-5" />
+              </Button>
+              <select
+                aria-label="Year"
+                className="bible-select min-w-0 flex-1 text-center text-sm! tabular-nums"
+                value={viewYear}
+                onChange={(e) => {
+                  setViewYear(Number(e.target.value));
+                  setPreviewIso(null);
+                }}
+              >
+                {YEARS.map((y) => (
+                  <option key={y} value={y}>
+                    {y}
+                  </option>
+                ))}
+              </select>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="min-h-11 min-w-11 shrink-0"
+                aria-label="Next year"
+                disabled={!canNextYear}
+                onClick={goNextYear}
+              >
+                <ChevronRight className="size-5" />
+              </Button>
+            </>
+          )}
         </div>
       </SideSheetHeader>
+
       <div className="folio-scroll min-h-0 flex-1 overflow-y-auto">
-        {Array.from({ length: dim }, (_, i) => i + 1).map((day) => {
-          const cell = new Date(year, month, day);
-          const holy = holyOn(cell, prayerBook);
-          const devotion = devotionalOn(month + 1, day);
-          const selected =
-            date.getFullYear() === year && date.getMonth() === month && date.getDate() === day;
-          return (
-            <button
-              key={day}
-              id={selected ? SELECTED : undefined}
-              type="button"
-              onClick={() => onPick(cell)}
-              className={cn(
-                "flex w-full gap-3 border-b border-b-rule/30 border-l-2 px-5 py-3 text-left transition-colors duration-150 md:px-6",
-                selected
-                  ? "border-l-rubric bg-paper-deep/65 md:bg-paper-deep/55"
-                  : "border-l-transparent hover:bg-paper-deep/45",
-              )}
+        {mode === "month" ? (
+          <>
+            <div
+              role="grid"
+              aria-label={`${MONTH_NAMES[viewMonth]} ${viewYear}`}
+              className="px-3.5 pt-3.5 pb-2.5 sm:px-5 md:px-6"
+              onMouseLeave={() => setPreviewIso(null)}
             >
-              <span className="w-8 shrink-0 pt-0.5 font-display text-lg leading-none tabular-nums text-ink">
-                {day}
-              </span>
-              <span className="min-w-0">
-                <span className="block font-ui text-[0.65rem] uppercase tracking-[0.12em] text-muted">
-                  {WEEK[cell.getDay()]}
-                </span>
-                {holy ? (
-                  <span className="block font-display text-lg leading-snug text-rubric">
-                    {holy.name}
-                    {holy.transferred ? <span className="font-ui text-xs text-muted"> · transferred</span> : null}
-                  </span>
-                ) : null}
-                {devotion ? (
+              <div role="row" className="mb-1.5 grid grid-cols-7 gap-1">
+                {WEEKDAY_SHORT.map((label, idx) => (
+                  <div
+                    key={label}
+                    role="columnheader"
+                    aria-label={WEEKDAY_LONG[idx]}
+                    className="text-center font-ui text-[0.65rem] uppercase tracking-[0.12em] text-muted"
+                  >
+                    {label}
+                  </div>
+                ))}
+              </div>
+              <div className="space-y-1">
+                {weeks.map((week) => (
+                  <div key={week[0].iso} role="row" className="grid grid-cols-7 gap-1">
+                    {week.map((cell) => {
+                      const isTabStop = cell.iso === rovingIso;
+                      return (
+                        <div
+                          key={cell.iso}
+                          role="gridcell"
+                          aria-selected={cell.isSelected}
+                          className="min-w-0"
+                        >
+                          <button
+                            ref={(el) => {
+                              if (el) cellRefs.current.set(cell.iso, el);
+                              else cellRefs.current.delete(cell.iso);
+                            }}
+                            id={cell.isSelected ? SELECTED : undefined}
+                            type="button"
+                            tabIndex={isTabStop ? 0 : -1}
+                            data-lit-color={cell.inMonth ? cell.liturgical.color : undefined}
+                            aria-current={cell.isToday ? "date" : undefined}
+                            aria-label={cellAriaLabel(cell)}
+                            onClick={() => onPick(cell.date)}
+                            onMouseEnter={() => setPreviewIso(cell.iso)}
+                            onFocus={() => {
+                              setFocusedIso(cell.iso);
+                              setPreviewIso(cell.iso);
+                            }}
+                            onKeyDown={(e) => handleCellKeyDown(e, cell)}
+                            className={cn(
+                              "relative flex min-h-11 w-full flex-col items-center justify-center rounded-[var(--radius-sm)] px-0.5 py-1 transition-[box-shadow,background-color,transform] duration-150 active:scale-[0.97]",
+                              cell.inMonth
+                                ? "lit-tile text-ink"
+                                : "border border-transparent text-muted/60 hover:bg-paper-deep/45 hover:text-ink-soft",
+                              cell.inMonth && !cell.isSelected && "hover:ring-1 hover:ring-ink/40",
+                              cell.isSelected &&
+                                "font-semibold ring-2 ring-ink ring-offset-1 ring-offset-paper",
+                            )}
+                          >
+                            <span
+                              className={cn(
+                                "font-ui text-sm leading-none tabular-nums",
+                                cell.inMonth &&
+                                  (cell.liturgical.isSunday ||
+                                    cell.isRedLetter ||
+                                    cell.isSelected)
+                                  ? "font-semibold"
+                                  : "font-normal",
+                              )}
+                            >
+                              {cell.day}
+                            </span>
+                            <span
+                              aria-hidden="true"
+                              className="mt-1 flex h-1.5 items-center justify-center"
+                            >
+                              {cell.inMonth && cell.isRedLetter ? (
+                                <span className="size-[5px] rounded-full bg-rubric" />
+                              ) : cell.inMonth && cell.devotion && !cell.isRedLetter ? (
+                                <span className="size-[4.5px] rounded-full border border-ink-soft/75" />
+                              ) : null}
+                            </span>
+                            {cell.isToday ? (
+                              <span
+                                aria-hidden="true"
+                                className="pointer-events-none absolute inset-x-2.5 bottom-0.5 h-[2px] rounded-full bg-rubric"
+                              />
+                            ) : null}
+                          </button>
+                        </div>
+                      );
+                    })}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <ColorKey className="px-4 pb-3 sm:px-5 md:px-6" />
+
+            {activeCell ? (
+              <div className="mx-3.5 mb-3 rounded-[var(--radius-md)] border border-rule/45 bg-paper-deep/45 px-3.5 py-2.5 sm:mx-5 md:mx-6">
+                <div className="flex flex-wrap items-center gap-2">
                   <span
+                    data-lit-color={activeCell.liturgical.color}
+                    className="lit-badge inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 font-ui text-[0.7rem] font-medium leading-tight"
+                  >
+                    <span aria-hidden="true" className="lit-dot size-2 shrink-0 rounded-full" />
+                    {liturgicalColorLabel(activeCell.liturgical.color)}
+                  </span>
+                  {activeCell.observance ? (
+                    <span className="font-ui text-[0.65rem] font-medium uppercase tracking-[0.14em] text-rubric">
+                      {activeCell.observance}
+                    </span>
+                  ) : null}
+                  {activeCell.isToday ? (
+                    <span className="ml-auto font-ui text-[0.65rem] font-medium uppercase tracking-[0.14em] text-rubric">
+                      Today
+                    </span>
+                  ) : null}
+                </div>
+                <p className="mt-1.5 font-ui text-xs text-ink-soft">
+                  {longDate(activeCell.date)}
+                </p>
+                <p
+                  className={cn(
+                    "mt-0.5 font-display text-lg leading-snug",
+                    activeCell.isRedLetter ? "text-rubric" : "text-ink",
+                  )}
+                >
+                  {activeCell.title}
+                  {activeCell.liturgical.holyDay?.transferred ? (
+                    <span className="font-ui text-xs text-ink-soft"> · Transferred</span>
+                  ) : null}
+                </p>
+                {activeCell.devotion ? (
+                  <p className="mt-0.5 font-display text-sm italic leading-snug text-ink-soft">
+                    {activeCell.devotion.name}
+                  </p>
+                ) : null}
+              </div>
+            ) : null}
+
+            {notable.length > 0 ? (
+              <section
+                aria-labelledby="kalendar-notable-heading"
+                className="hairline-t pt-3 pb-5"
+              >
+                <h3
+                  id="kalendar-notable-heading"
+                  className="px-4 pb-2 font-ui text-[0.68rem] uppercase tracking-[0.14em] text-muted sm:px-5 md:px-6"
+                >
+                  Notable days
+                </h3>
+                <div>
+                  {notable.map((item) => (
+                    <button
+                      key={item.iso}
+                      type="button"
+                      onClick={() => onPick(item.date)}
+                      className={cn(
+                        "flex w-full items-start gap-3 border-b border-b-rule/25 border-l-2 px-4 py-2.5 text-left transition-colors duration-150 last:border-b-0 sm:px-5 md:px-6",
+                        item.isSelected
+                          ? "border-l-rubric bg-paper-deep/65 md:bg-paper-deep/55"
+                          : "border-l-transparent hover:bg-paper-deep/45",
+                      )}
+                    >
+                      <span className="w-6 shrink-0 pt-0.5 text-right font-display text-base leading-none tabular-nums text-ink">
+                        {item.day}
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        data-lit-color={item.liturgical.color}
+                        className="lit-swatch mt-1.5 size-2.5 shrink-0 rounded-full"
+                      />
+                      <span className="min-w-0 flex-1">
+                        <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                          <span className="font-ui text-[0.65rem] uppercase tracking-[0.12em] text-muted">
+                            {WEEKDAY_LONG[item.date.getDay()]}
+                          </span>
+                          {item.observance ? (
+                            <span className="font-ui text-[0.62rem] font-medium uppercase tracking-[0.12em] text-rubric">
+                              {item.observance}
+                            </span>
+                          ) : null}
+                        </span>
+                        <span
+                          className={cn(
+                            "block font-display text-base leading-snug",
+                            item.isRedLetter ? "text-rubric" : "text-ink",
+                          )}
+                        >
+                          {item.title}
+                          {item.liturgical.holyDay?.transferred ? (
+                            <span className="font-ui text-xs text-ink-soft"> · Transferred</span>
+                          ) : null}
+                        </span>
+                        {item.devotion ? (
+                          <span className="block font-display text-sm italic leading-snug text-ink-soft">
+                            {item.devotion.name}
+                          </span>
+                        ) : null}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </section>
+            ) : null}
+          </>
+        ) : (
+          <>
+            <ColorKey className="px-4 pt-3.5 pb-2 sm:px-5 md:px-6" />
+            <div className="grid grid-cols-2 gap-2.5 px-3.5 pb-6 sm:grid-cols-3 sm:px-5 md:px-6">
+              {yearOverview.map((m) => {
+                const isCurrentView = m.month === viewMonth;
+                const hasSelected = m.days.some((d) => d.isSelected);
+                return (
+                  <button
+                    key={m.month}
+                    type="button"
+                    aria-label={`${m.name} ${m.year}: view month`}
+                    aria-current={isCurrentView ? "true" : undefined}
+                    onClick={() => openMonthFromYear(m.month)}
                     className={cn(
-                      "block font-display italic leading-snug text-ink",
-                      holy ? "text-base" : "text-lg not-italic",
+                      "flex flex-col rounded-[var(--radius-md)] border bg-paper-deep/30 p-2 text-left transition-colors duration-150 hover:border-rule/80 hover:bg-paper-deep/55",
+                      isCurrentView || hasSelected ? "border-rubric/60" : "border-rule/40",
                     )}
                   >
-                    {devotion.name}
-                  </span>
-                ) : null}
-                {!holy && !devotion ? (
-                  <span className="block font-display text-base italic text-muted">Feria</span>
-                ) : null}
-              </span>
-            </button>
-          );
-        })}
+                    <div className="mb-1 flex items-baseline justify-between gap-1">
+                      <span className="font-display text-sm font-medium leading-none text-ink">
+                        {m.shortName}
+                      </span>
+                      {hasSelected ? (
+                        <span className="font-ui text-[0.55rem] uppercase tracking-[0.12em] text-rubric">
+                          Selected
+                        </span>
+                      ) : null}
+                    </div>
+                    <div
+                      aria-hidden="true"
+                      className="mb-1 grid grid-cols-7 gap-[2px] text-center font-ui text-[0.5rem] leading-none text-muted"
+                    >
+                      {WEEKDAY_INITIALS.map((ch, idx) => (
+                        <span key={idx}>{ch}</span>
+                      ))}
+                    </div>
+                    <div aria-hidden="true" className="grid grid-cols-7 gap-[2px]">
+                      {Array.from({ length: m.leadingBlanks }, (_, idx) => (
+                        <span key={`blank-${idx}`} className="aspect-square" />
+                      ))}
+                      {m.days.map((d) => (
+                        <span
+                          key={d.iso}
+                          data-lit-color={d.color}
+                          className={cn(
+                            "lit-tile relative flex aspect-square items-center justify-center rounded-[2px]",
+                            d.isSelected && "z-10 ring-1 ring-ink",
+                          )}
+                        >
+                          {d.isToday ? (
+                            <span className="size-1 rounded-full bg-rubric" />
+                          ) : null}
+                        </span>
+                      ))}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </>
+        )}
       </div>
     </>
+  );
+}
+
+function ColorKey({ className }: { className?: string }) {
+  return (
+    <ul
+      aria-label="Liturgical colors"
+      className={cn("flex flex-wrap items-center gap-x-3 gap-y-1.5", className)}
+    >
+      {LITURGICAL_COLORS.map((c) => (
+        <li
+          key={c.id}
+          title={c.meaning}
+          className="inline-flex items-center gap-1.5 font-ui text-[0.7rem] text-ink-soft"
+        >
+          <span
+            aria-hidden="true"
+            data-lit-color={c.id}
+            className="lit-swatch size-2.5 shrink-0 rounded-full"
+          />
+          <span>{c.label}</span>
+        </li>
+      ))}
+    </ul>
   );
 }

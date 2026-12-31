@@ -18,7 +18,7 @@ export function PageHeader({
   children,
 }: {
   kicker: string;
-  title: string;
+  title: ReactNode;
   titleClassName?: string;
   /** Overrides the inner title/actions container width and padding (default `max-w-3xl`). */
   containerClassName?: string;
