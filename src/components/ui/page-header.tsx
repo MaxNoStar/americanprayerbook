@@ -51,7 +51,7 @@ export function PageHeader({
     >
       <div
         className={cn(
-          "mx-auto flex max-w-3xl items-center gap-2 px-4 py-3 md:py-4 print:max-w-none print:px-0 print:pt-0",
+          "mx-auto flex max-w-3xl items-center gap-2 px-4 py-3 md:items-start md:py-4 print:max-w-none print:px-0 print:pt-0",
           containerClassName,
         )}
       >
