@@ -54,8 +54,9 @@ export function OfficeHeader({
           </p>
           <h1
             className={cn(
-              "font-display font-medium leading-tight tracking-tight text-balance print:text-2xl print:font-normal print:tracking-normal",
+              "font-display font-medium tracking-tight text-balance print:text-2xl print:font-normal print:tracking-normal",
               rolledUp ? "text-xl md:text-2xl" : "text-2xl",
+              "md:leading-tight",
             )}
           >
             {heading.day}
