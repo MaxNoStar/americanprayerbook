@@ -4,6 +4,7 @@ import { MARIAN_ANTHEM_OMITTED, marianAnthem } from "../../data/marian.ts";
 import { devotionalOn, type KalendarDay } from "../../data/sanctorale.ts";
 import { afterCollects } from "./after-collects.ts";
 import { prayer, rubricPrinter, type Block, type OfficeChoices, type PrintRubric } from "./blocks.ts";
+import { eveOf, eveTitle } from "./calendar.ts";
 import { resolveOffice } from "./lectionary.ts";
 import { blocks1662, isAthanasianCreedDay, isBenedictusExcluded } from "./office-1662.ts";
 import { collectsAt } from "./proper-saint.ts";
@@ -62,7 +63,8 @@ export function officeDocument(
   return {
     heading: {
       day: day.sundayName,
-      eve: resolved.eve,
+      eve:
+        resolved.eve ?? (office === "ep" ? eveTitle(eveOf(date, settings.prayerBook), day) : null),
       saint: devotion?.name ?? null,
       observance: observance(day),
     },

@@ -1,5 +1,5 @@
 import { daysFromEaster, eveOf } from "./calendar.ts";
-import type { DayOffice, LiturgicalDay, OfficeLessons } from "./types";
+import type { DayOffice, LiturgicalDay, OfficeLessons, PrayerBookId } from "./types";
 
 /**
  * One of the 1945 table's footnotes to a Fixed Holy Day: in a stated part of the year,
@@ -66,8 +66,13 @@ export type Eve = {
  * Ascension, Whitsun and Trinity Eve need nothing here: they always fall on the
  * weekday that the table prints them as.
  */
-export function eveOffice(date: Date, holyDays: HolyDayRow[], weeks: Weeks): Eve | null {
-  const feast = eveOf(date);
+export function eveOffice(
+  date: Date,
+  holyDays: HolyDayRow[],
+  weeks: Weeks,
+  prayerBook: PrayerBookId = "1928",
+): Eve | null {
+  const feast = eveOf(date, prayerBook);
   const holy = feast?.holyDay;
   if (!feast || !holy) return null;
   if (holy.id === "christmas") {

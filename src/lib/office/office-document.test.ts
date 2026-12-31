@@ -374,6 +374,25 @@ test("the head of the page names the day, its eve, its saint and its fast", () =
   assert.equal(heading(on(2027, 5, 3), "mp").observance, "Rogation Day");
 });
 
+test("heading.eve names Principal Feast and Red-Letter Eves in both 1928 and 1662, except Easter Even and plain Saturdays", () => {
+  // Eve of the Circumcision (Thursday 31 December 2026) in both Prayer Books.
+  assert.equal(heading(on(2026, 12, 31), "ep").eve, "Eve of the Circumcision");
+  assert.equal(
+    heading(on(2026, 12, 31), "ep", { prayerBook: "1662", propers: "1662" }).eve,
+    "Eve of the Circumcision",
+  );
+  assert.equal(heading(on(2026, 12, 31), "mp").eve, null);
+  // Movable Principal Feast Eves.
+  assert.equal(heading(on(2027, 5, 5), "ep").eve, "Ascension Eve");
+  assert.equal(heading(on(2027, 5, 15), "ep").eve, "Whitsun Eve");
+  assert.equal(heading(on(2027, 5, 22), "ep").eve, "Trinity Eve");
+  // Easter Even is already titled "Easter Even", so heading.eve is null.
+  assert.equal(heading(on(2027, 3, 27), "ep").day, "Easter Even");
+  assert.equal(heading(on(2027, 3, 27), "ep").eve, null);
+  // Plain Saturday before an ordinary Sunday has no Eve subtitle.
+  assert.equal(heading(on(2026, 7, 11), "ep").eve, null);
+});
+
 test("a saint of the kalendar has a Collect after that of the day, if the kalendar is kept", () => {
   // St. Scholastica’s own collect, after the Collect of Ash Wednesday.
   assert.deepEqual(between(outline(ASH_WEDNESDAY, "ep"), "#saint", "A Collect for Peace"), [

@@ -83,6 +83,36 @@ test("the Eve of a Feast is read at Evening Prayer, with the 1928 propers only",
   assert.deepEqual([without.first, without.second], ["Isaiah 1:10-20", "Revelation 3:14-22"]);
 });
 
+test("the four movable Principal Feast Eves receive 1928 proper psalms under the default 30-day psalter", () => {
+  const defaults = { psalter: "30day" as const, propers: "1928" as const, useProperPsalms: true };
+  const cases: [string, Date, string[], string][] = [
+    ["Easter Even", on(2027, 3, 27), ["27"], "1928 proper psalms · Easter Eve"],
+    ["Ascension Eve", on(2027, 5, 5), ["99"], "1928 proper psalms · Ascension Eve"],
+    ["Whitsun Eve", on(2027, 5, 15), ["46", "133"], "1928 proper psalms · Whitsun Eve"],
+    ["Trinity Eve", on(2027, 5, 22), ["111", "113"], "1928 proper psalms · Trinity Eve"],
+  ];
+  for (const [label, date, expectedPsalms, expectedSource] of cases) {
+    const ep = resolved(date, "ep", defaults);
+    assert.deepEqual(ep.psalms, expectedPsalms, label);
+    assert.equal(ep.psalmSource, expectedSource, label);
+    assert.equal(ep.eve, null, label);
+  }
+
+  // On rare Rogation Wednesday 1 May (1940), Ascension Eve keeps Ps 99 rather than SS. Philip & James.
+  const rogationMay1 = resolved(on(1940, 5, 1), "ep", defaults);
+  assert.deepEqual(rogationMay1.psalms, ["99"]);
+  assert.equal(rogationMay1.psalmSource, "1928 proper psalms · Ascension Eve");
+
+  // 1662 propers are unaffected: Easter Even EP keeps the 30-day psalter.
+  const easterEven1662 = resolved(on(2027, 3, 27), "ep", {
+    psalter: "30day",
+    propers: "1662",
+    useProperPsalms: true,
+  });
+  assert.deepEqual(easterEven1662.psalms, ["126", "127", "128", "129", "130", "131"]);
+  assert.equal(easterEven1662.psalmSource, "30-day psalter · Day 27");
+});
+
 test("the weekdays the 1662 Table of Proper Lessons names read them, with the 1662 propers", () => {
   // Easter 28 March 2027.
   const appointed: [string, Date, [string, string], [string, string]][] = [

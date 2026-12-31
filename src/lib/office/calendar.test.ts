@@ -1,7 +1,17 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { addDays } from "../utils.ts";
-import { adventSunday, easterSunday, eveOf, HOLY_DAYS, liturgicalDay, longDate, officeCollects } from "./calendar.ts";
+import {
+  adventSunday,
+  easterSunday,
+  eveOf,
+  eveTitle,
+  HOLY_DAYS,
+  liturgicalDay,
+  longDate,
+  officeCollects,
+} from "./calendar.ts";
+import type { PrayerBookId } from "./types.ts";
 import { saintMemorialCollect } from "../../data/collects.ts";
 import { DEVOTIONAL_KALENDAR, devotionalOn } from "../../data/sanctorale.ts";
 
@@ -504,9 +514,9 @@ test("every Collect the calendar can name is in the book of Collects", async () 
 // --- "The Collect appointed for any Sunday or other Feast may be used at the Evening
 // Service of the day before." (the second rubric at the head of the Collects) ---
 
-function at(iso: string, office: "mp" | "ep"): string[] {
+function at(iso: string, office: "mp" | "ep", prayerBook: PrayerBookId = "1928"): string[] {
   const [y, m, d] = iso.split("-").map(Number);
-  return officeCollects(new Date(y!, m! - 1, d), office).collects;
+  return officeCollects(new Date(y!, m! - 1, d), office, prayerBook).collects;
 }
 
 test("Saturday evening takes the Sunday's Collect, with its season's", () => {
@@ -552,8 +562,89 @@ test("a Holy Day's eve takes its Collect, but a greater day keeps its own", () =
   // An ordinary Sunday gives way to the Holy Day, and its own Collect follows
   // (St. Bartholomew, Monday 24 August 2026).
   assert.deepEqual(at("2026-08-23", "ep"), ["bartholomew", "trinity-12"]);
-  // A Holy Day on a Saturday keeps its Collect before an ordinary Sunday.
-  assert.deepEqual(at("2026-07-25", "ep"), ["james"]);
+  // A Saturday non-Principal Red-Letter Holy Day keeps Second Evensong of the Feast
+  // and commemorates tomorrow's ordinary Sunday Collect (St. James, Sat 25 July 2026).
+  assert.deepEqual(at("2026-07-25", "ep"), ["james", "trinity-8"]);
+  assert.deepEqual(at("2026-07-25", "ep", "1662"), ["james", "trinity-8"]);
+  assert.equal(officeCollects(new Date(2026, 6, 25), "ep").eve, null);
+});
+
+test("Saturday Red-Letter Holy Days commemorate tomorrow's ordinary Sunday without duplicating Christmas", () => {
+  // Saturday 28 December 2024 (Holy Innocents): Sunday is Christmas I (same text as Christmas Day).
+  assert.deepEqual(at("2024-12-28", "ep"), ["innocents", "christmas"]);
+  assert.deepEqual(at("2024-12-28", "ep", "1662"), ["innocents", "christmas"]);
+  assert.equal(officeCollects(new Date(2024, 11, 28), "ep").eve, null);
+
+  // Saturday 1 January 2028 (Circumcision): 1928 inserts Christmas II before Christmas Day;
+  // 1662 repeats Circumcision on Christmas II, so Circumcision stands alone.
+  assert.deepEqual(at("2028-01-01", "ep"), ["circumcision", "christmas-2", "christmas"]);
+  assert.deepEqual(at("2028-01-01", "ep", "1662"), ["circumcision"]);
+  assert.equal(officeCollects(new Date(2028, 0, 1), "ep").eve, null);
+});
+
+test("Sunday Christmas, Epiphany, and New Year's Eve never duplicate collects or append below Principal Feasts", () => {
+  // Sunday Christmas Day and its Saturday Eve (2022, 2033).
+  for (const year of [2022, 2033]) {
+    assert.deepEqual(at(`${year}-12-25`, "mp"), ["christmas"]);
+    assert.deepEqual(at(`${year}-12-24`, "ep"), ["christmas"]);
+  }
+  // Sunday Epiphany and its Saturday Eve (2030).
+  assert.deepEqual(at("2030-01-06", "mp"), ["epiphany"]);
+  assert.deepEqual(at("2030-01-05", "ep"), ["epiphany"]);
+
+  // Sunday 31 December (First Sunday after Christmas) EP: 1928 avoids repeating Christmas Day's
+  // text; 1662 Circumcision has no Christmas repeat, so Christmas I commemorates the Sunday.
+  for (const year of [2023, 2028]) {
+    assert.deepEqual(at(`${year}-12-31`, "ep"), ["circumcision", "christmas"]);
+    assert.deepEqual(at(`${year}-12-31`, "ep", "1662"), ["circumcision", "christmas-1"]);
+  }
+  // Weekday 31 December (Thursday 2026) EP.
+  assert.deepEqual(at("2026-12-31", "ep"), ["circumcision", "christmas"]);
+  assert.deepEqual(at("2026-12-31", "ep", "1662"), ["circumcision"]);
+
+  // Sunday 5 January (Second Sunday after Christmas) EP: Principal Feast Epiphany stands alone.
+  for (const year of [2025, 2031]) {
+    assert.deepEqual(at(`${year}-01-05`, "ep"), ["epiphany"]);
+    assert.deepEqual(at(`${year}-01-05`, "ep", "1662"), ["epiphany"]);
+  }
+});
+
+test("eveTitle returns canonical BCP Eve names for Principal Feasts and Red-Letter Holy Days only", () => {
+  const on = (y: number, m: number, d: number) => new Date(y, m - 1, d);
+  assert.equal(eveTitle(eveOf(on(2026, 12, 24))), "Christmas Eve");
+  assert.equal(eveTitle(eveOf(on(2026, 12, 31))), "Eve of the Circumcision");
+  assert.equal(eveTitle(eveOf(on(2026, 12, 31), "1662")), "Eve of the Circumcision");
+  assert.equal(eveTitle(eveOf(on(2027, 1, 5))), "Epiphany Eve");
+  assert.equal(eveTitle(eveOf(on(2027, 3, 27)), liturgicalDay(on(2027, 3, 27))), null);
+  assert.equal(eveTitle(eveOf(on(2027, 3, 27))), "Easter Eve");
+  assert.equal(eveTitle(eveOf(on(2027, 5, 5))), "Ascension Eve");
+  assert.equal(eveTitle(eveOf(on(2027, 5, 15))), "Whitsun Eve");
+  assert.equal(eveTitle(eveOf(on(2027, 5, 22))), "Trinity Eve");
+  assert.equal(eveTitle(eveOf(on(2026, 9, 28))), "Eve of St. Michael and All Angels");
+  assert.equal(eveTitle(eveOf(on(2026, 7, 11))), null);
+  // Saturday before Second Sunday after Christmas in 1662 (collectId "circumcision", holyDay null)
+  // is an ordinary Sunday eve, never Circumcision Eve.
+  assert.equal(eveTitle(eveOf(on(2027, 1, 2), "1662")), null);
+});
+
+test("officeCollects never emits duplicate Collect IDs or both christmas and christmas-1 (2000–2100, both books)", () => {
+  for (const prayerBook of ["1928", "1662"] as const) {
+    for (let d = new Date(2000, 0, 1); d.getFullYear() <= 2100; d = addDays(d, 1)) {
+      for (const office of ["mp", "ep"] as const) {
+        const { collects: ids } = officeCollects(d, office, prayerBook);
+        const where = `${isoOf(d)} ${office} (${prayerBook}): [${ids.join(", ")}]`;
+        assert.equal(new Set(ids).size, ids.length, `duplicate collect ID on ${where}`);
+        assert.ok(
+          !(ids.includes("christmas") && ids.includes("christmas-1")),
+          `duplicate Christmas collect text on ${where}`,
+        );
+      }
+    }
+  }
+  // Suppressed 1662 feasts never mark Vigil fasts (Annunciation yielding on Easter Tue 2008;
+  // Sunday All Saints 2026).
+  assert.equal(liturgicalDay(new Date(2008, 2, 24), "1662").isFast, false);
+  assert.equal(liturgicalDay(new Date(2026, 9, 31), "1662").isFast, false);
 });
 
 test("fasts and weekdays have no eve", () => {

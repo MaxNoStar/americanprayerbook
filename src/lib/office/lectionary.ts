@@ -13,7 +13,7 @@ import lect1662 from "../../data/lectionary-1662.json" with { type: "json" };
 import lect1871 from "../../data/lectionary-1871.json" with { type: "json" };
 import { PROPER_WEEKDAYS_1662, PROPERS_1662 } from "../../data/propers-1662.ts";
 import { psalmsFor30Day } from "../../data/psalter-30.ts";
-import { daysFromEaster, HOLY_DAYS_1662, liturgicalDay } from "./calendar.ts";
+import { daysFromEaster, eveOf, eveTitle, HOLY_DAYS_1662, liturgicalDay } from "./calendar.ts";
 import { isJanuary13Sunday, JANUARY_13_FIRST_LESSON, mmdd, tableRow } from "./dated-rows.ts";
 import { type Eve, eveOffice, holyDayLessons, type HolyDayRow } from "./eves.ts";
 import { parsePsalmStrings } from "./scripture.ts";
@@ -42,6 +42,7 @@ export const LECTIONARY_LABEL: Record<LectionaryId, string> = {
 };
 
 const EMPTY: OfficeLessons = { psalms: [], first: "", second: "" };
+const MOVABLE_PRINCIPAL_EVES = new Set(["easter", "ascension", "whitsunday", "trinity"]);
 
 function weekOffice(weekKey: string, weekdayKey: string): DayOffice | null {
   const week = WEEKS[weekKey];
@@ -159,6 +160,7 @@ function psalmsFrom1928(
   cal: LiturgicalDay,
   office: OfficeId,
   eve: Eve | null,
+  movableEveTitle?: string | null,
 ): { refs: PsalmRef[]; source: string } {
   const week = tableOffice(date, cal);
   let strings = week?.[office]?.psalms ?? [];
@@ -166,6 +168,8 @@ function psalmsFrom1928(
   if (eve?.lessons.psalms.length) {
     strings = eve.lessons.psalms;
     source = `1928 proper psalms · ${eve.title}`;
+  } else if (movableEveTitle) {
+    source = `1928 proper psalms · ${movableEveTitle}`;
   } else if (cal.holyDay) {
     const h = holyOffice(cal.holyDay.month, cal.holyDay.day, date);
     if (h?.[office]?.psalms?.length) {
@@ -182,7 +186,17 @@ export function resolveOffice(date: Date, office: OfficeId, settings: Settings):
   const isProper = cal.isProperDay;
   // Evening Prayer that belongs to the morrow's Feast, when the 1945 table prints an Eve for it.
   // Suppressed under 1662 propers (1662 has no separate Eve lesson/psalm table).
-  const eve = office === "ep" && settings.propers === "1928" ? eveOffice(date, HOLY, WEEKS) : null;
+  const eve =
+    office === "ep" && settings.propers === "1928"
+      ? eveOffice(date, HOLY, WEEKS, prayerBook)
+      : null;
+  const movableEve =
+    office === "ep" && settings.propers === "1928" ? eveOf(date, prayerBook) : null;
+  const isMovablePrincipalEve =
+    movableEve !== null && MOVABLE_PRINCIPAL_EVES.has(movableEve.collectId);
+  const movableEveTitle = isMovablePrincipalEve
+    ? (eveTitle(movableEve) ?? "Easter Even")
+    : null;
   let eveRead = false;
 
   // --- lessons ---
@@ -256,7 +270,7 @@ export function resolveOffice(date: Date, office: OfficeId, settings: Settings):
     psalms = psalmsFor30Day(day, office);
     psalmSource = `30-day psalter · Day ${day === 31 ? 30 : day}`;
   } else {
-    const from1928 = psalmsFrom1928(date, cal, office, eve);
+    const from1928 = psalmsFrom1928(date, cal, office, eve, movableEveTitle);
     psalms = from1928.refs;
     psalmSource = from1928.source;
     if (!psalms.length) {
@@ -274,8 +288,8 @@ export function resolveOffice(date: Date, office: OfficeId, settings: Settings):
           psalmSource = `1662 proper psalms · ${p1662.key}`;
         }
       }
-    } else if (isProper || eve) {
-      const from1928 = psalmsFrom1928(date, cal, office, eve);
+    } else if (isProper || eve || isMovablePrincipalEve) {
+      const from1928 = psalmsFrom1928(date, cal, office, eve, movableEveTitle);
       if (from1928.refs.length) {
         psalms = from1928.refs;
         psalmSource = from1928.source.includes("proper") ? from1928.source : "1928 proper psalms";

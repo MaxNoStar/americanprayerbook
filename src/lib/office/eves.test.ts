@@ -68,6 +68,17 @@ test("a Feast of greater dignity keeps its own evening", () => {
   assert.equal(eve(2027, 10, 31)?.title, "Eve of All Saints");
 });
 
+test("eveOffice honors the chosen Prayer Book in 1662 mode", () => {
+  const eve1662 = (y: number, m: number, d: number) => eveOffice(on(y, m, d), HOLY, WEEKS, "1662");
+  // Transfiguration is a Black-Letter day in 1662.
+  assert.equal(eve1662(2026, 8, 5), null);
+  // Sunday All Saints (1 November 2026) yields to Trinity XXII in 1662.
+  assert.equal(eve1662(2026, 10, 31), null);
+  // Kept 1662 Red-Letter Feasts take their Eve rows.
+  assert.equal(eve1662(2026, 9, 28)?.title, "Eve of St. Michael and All Angels");
+  assert.equal(eve1662(2027, 1, 5)?.title, "Epiphany Eve");
+});
+
 test("Christmas Eve and Epiphany Eve are the Christian Year's own rows", () => {
   const christmasEve = WEEKS["advent-4"]!.sat!;
   assert.equal(christmasEve.title, "Christmas Eve");
