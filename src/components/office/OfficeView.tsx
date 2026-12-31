@@ -33,6 +33,7 @@ export function OfficeView({
   const [printOpen, setPrintOpen] = useState(false);
   const [preparedJob, setPreparedJob] = useState<PreparedPrintJob | null>(null);
   const closeKalendar = useCallback(() => setKalendarOpen(false), []);
+  const openKalendar = useCallback(() => setKalendarOpen(true), []);
   const closePrint = useCallback(() => setPrintOpen(false), []);
   const openPrint = useCallback(() => setPrintOpen(true), []);
   const handleStartPrint = useCallback((job: PreparedPrintJob) => {
@@ -69,9 +70,8 @@ export function OfficeView({
           date={date}
           office={office}
           heading={heading}
-          kalendar={settings.devotionalKalendar}
           kalendarOpen={kalendarOpen}
-          onOpenKalendar={() => setKalendarOpen(true)}
+          onOpenKalendar={openKalendar}
           onOpenPrint={openPrint}
           onDateChange={onDateChange}
           onOfficeChange={onOfficeChange}
@@ -87,7 +87,7 @@ export function OfficeView({
         </main>
 
         <KalendarSheet
-          open={kalendarOpen && settings.devotionalKalendar}
+          open={kalendarOpen}
           date={date}
           onClose={closeKalendar}
           onPick={(d) => {

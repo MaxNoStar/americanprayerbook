@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { ChevronLeft, ChevronRight, Sunrise, Sunset } from "lucide-react";
+import { CalendarDays, ChevronLeft, ChevronRight, Sunrise, Sunset } from "lucide-react";
 import { useShallow } from "zustand/react/shallow";
 import { Button } from "@/components/ui/button";
 import { RsvpLaunch } from "@/components/rsvp/RsvpLaunch";
@@ -126,9 +126,13 @@ function LessonCard({
 
 export function DailyLessonToolbar({
   date,
+  kalendarOpen,
+  onOpenKalendar,
   onDateChange,
 }: {
   date: Date;
+  kalendarOpen: boolean;
+  onOpenKalendar: () => void;
   onDateChange: (iso: string) => void;
 }) {
   const [lectionary, setLectionary] = useSetting("lectionary");
@@ -159,12 +163,25 @@ export function DailyLessonToolbar({
           <ChevronLeft className="size-5" />
         </Button>
         <div className="flex flex-1 min-w-0 items-center justify-center gap-2 md:contents">
-          <p
+          <button
+            type="button"
+            onClick={onOpenKalendar}
+            aria-haspopup="dialog"
+            aria-expanded={kalendarOpen}
+            aria-label={`${longDate(date)}: open the kalendar`}
             title={`${longDate(date)} · ${cal.sundayName}`}
-            className="whitespace-nowrap font-ui text-sm font-medium tabular-nums text-ink md:px-1 md:text-xs"
+            className="inline-flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-[var(--radius-sm)] px-2 transition-colors duration-150 hover:bg-paper-deep/60 md:gap-1 md:px-1.5"
           >
-            {shortDate(date)}
-          </p>
+            <span
+              aria-hidden="true"
+              data-lit-color={cal.color}
+              className="lit-swatch size-2.5 shrink-0 rounded-full"
+            />
+            <CalendarDays className="size-3.5 shrink-0 text-muted" />
+            <span className="whitespace-nowrap font-ui text-sm font-medium tabular-nums text-ink md:text-xs">
+              {shortDate(date)}
+            </span>
+          </button>
           {dateIso !== todayKey ? (
             <button
               type="button"

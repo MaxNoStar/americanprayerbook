@@ -13,7 +13,6 @@ export function OfficeHeader({
   date,
   office,
   heading,
-  kalendar,
   kalendarOpen,
   onOpenKalendar,
   onOpenPrint,
@@ -23,8 +22,6 @@ export function OfficeHeader({
   date: Date;
   office: OfficeId;
   heading: OfficeHeading;
-  /** Whether the kalendar of saints is kept, and so may be opened. */
-  kalendar: boolean;
   kalendarOpen: boolean;
   onOpenKalendar: () => void;
   onOpenPrint: () => void;
@@ -62,10 +59,25 @@ export function OfficeHeader({
             {heading.day}
           </h1>
           {rolledUp ? (
-            <p className="truncate font-ui text-xs text-muted md:mt-0.5 print:hidden">
-              <span className="md:hidden">{officeLabel} · </span>
-              {longDate(date)}
-            </p>
+            <button
+              type="button"
+              onClick={onOpenKalendar}
+              aria-haspopup="dialog"
+              aria-expanded={kalendarOpen}
+              aria-label={`${longDate(date)}: open the kalendar`}
+              className="-mx-1.5 mt-0.5 inline-flex max-w-full items-center gap-1.5 rounded-[var(--radius-sm)] px-1.5 py-1 text-left font-ui text-xs text-muted transition-colors duration-150 hover:bg-paper-deep/60 hover:text-ink print:hidden"
+            >
+              <span
+                aria-hidden="true"
+                data-lit-color={heading.color}
+                className="lit-swatch size-2.5 shrink-0 rounded-full"
+              />
+              <CalendarDays className="size-3.5 shrink-0" />
+              <span className="truncate">
+                <span className="md:hidden">{officeLabel} · </span>
+                {longDate(date)}
+              </span>
+            </button>
           ) : null}
           <p className="mt-1 hidden font-ui text-xs text-muted print:block">{officeDateLine}</p>
           {heading.eve ? (
@@ -147,12 +159,16 @@ export function OfficeHeader({
               <button
                 type="button"
                 onClick={onOpenKalendar}
-                disabled={!kalendar}
                 aria-haspopup="dialog"
                 aria-expanded={kalendarOpen}
                 aria-label={`${longDate(date)}: open the kalendar`}
-                className="inline-flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-[calc(var(--radius-md)-2px)] px-2 font-ui text-sm font-medium text-ink transition-colors duration-150 enabled:hover:bg-paper-deep/60 disabled:cursor-default disabled:opacity-100 md:font-normal"
+                className="inline-flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-[calc(var(--radius-md)-2px)] px-2 font-ui text-sm font-medium text-ink transition-colors duration-150 hover:bg-paper-deep/60 md:font-normal"
               >
+                <span
+                  aria-hidden="true"
+                  data-lit-color={heading.color}
+                  className="lit-swatch size-2.5 shrink-0 rounded-full"
+                />
                 <CalendarDays className="size-4 shrink-0 text-muted" />
                 <span className="truncate">{longDate(date)}</span>
               </button>

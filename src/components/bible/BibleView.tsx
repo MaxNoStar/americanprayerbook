@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
+import { KalendarSheet } from "@/components/office/KalendarSheet";
 import { Button } from "@/components/ui/button";
 import { SettingsButton } from "@/components/settings/SettingsButton";
 import { RsvpLaunch } from "@/components/rsvp/RsvpLaunch";
@@ -22,7 +23,7 @@ import {
   TRANSLATION_LABEL,
   type BibleBookMeta,
 } from "@/lib/office/bible";
-import { longDate } from "@/lib/office/calendar";
+import { liturgicalDay, longDate } from "@/lib/office/calendar";
 import { useOfficeStore } from "@/lib/office/settings";
 import { useFontSizeClass } from "@/lib/office/use-font-size";
 import type { BiblePane, Translation } from "@/lib/office/types";
@@ -30,7 +31,7 @@ import { triggerPagePrint } from "@/lib/print";
 import { overlayOpen, useUiStore } from "@/lib/ui-store";
 import { useHeaderRollup } from "@/lib/use-header-rollup";
 import { useLoaded } from "@/lib/use-loaded";
-import { cn } from "@/lib/utils";
+import { cn, isoDate } from "@/lib/utils";
 
 const TESTAMENT_LABEL = {
   ot: "Old Testament",
@@ -67,11 +68,19 @@ export function BibleView({
 }) {
   const [rolledUp, toggleRollup] = useHeaderRollup("bible");
   const [books, setBooks] = useState<BibleBookMeta[] | null>(null);
+  const [kalendarOpen, setKalendarOpen] = useState(false);
+  const closeKalendar = useCallback(() => setKalendarOpen(false), []);
+  const openKalendar = useCallback(() => setKalendarOpen(true), []);
   const openRsvp = useUiStore((s) => s.openRsvp);
 
   const translation = useOfficeStore((s) => s.translation);
   const lectionary = useOfficeStore((s) => s.lectionary);
+  const prayerBook = useOfficeStore((s) => s.prayerBook);
   const patch = useOfficeStore((s) => s.patch);
+  const lessonsDayColor = useMemo(
+    () => liturgicalDay(lessonsDate, prayerBook).color,
+    [lessonsDate, prayerBook],
+  );
   const manifest = useLoaded(useCallback(() => loadManifest(translation), [translation]));
   // The books in hand stay while another translation's are on their way, so
   // the place does not jump to Genesis and back.
@@ -160,13 +169,32 @@ export function BibleView({
       <PageHeader
         kicker={rolledUp ? `Holy Scripture · ${translation.toUpperCase()}` : "Holy Scripture"}
         title={
-          rolledUp
-            ? pane === "lessons"
-              ? longDate(lessonsDate)
-              : `${place.book.name} ${place.chapter}`
-            : TRANSLATION_LABEL[translation]
+          rolledUp ? (
+            pane === "lessons" ? (
+              <button
+                type="button"
+                onClick={openKalendar}
+                aria-haspopup="dialog"
+                aria-expanded={kalendarOpen}
+                aria-label={`${longDate(lessonsDate)}: open the kalendar`}
+                className="-mx-1.5 inline-flex max-w-full items-center gap-2 rounded-[var(--radius-sm)] px-1.5 py-0.5 text-left transition-colors duration-150 hover:bg-paper-deep/60"
+              >
+                <span
+                  aria-hidden="true"
+                  data-lit-color={lessonsDayColor}
+                  className="lit-swatch size-2.5 shrink-0 rounded-full"
+                />
+                <CalendarDays className="size-4 shrink-0 text-muted" />
+                <span className="truncate">{longDate(lessonsDate)}</span>
+              </button>
+            ) : (
+              `${place.book.name} ${place.chapter}`
+            )
+          ) : (
+            TRANSLATION_LABEL[translation]
+          )
         }
-        titleClassName={rolledUp ? "truncate" : undefined}
+        titleClassName={rolledUp && pane !== "lessons" ? "truncate" : undefined}
         containerClassName="md:max-w-[44rem] md:px-8"
         hideInPrint
         rolledUp={rolledUp}
@@ -216,7 +244,12 @@ export function BibleView({
             <span className="hidden md:block h-5 w-px bg-rule/50 shrink-0" aria-hidden="true" />
 
             {pane === "lessons" ? (
-              <DailyLessonToolbar date={lessonsDate} onDateChange={onDateChange} />
+              <DailyLessonToolbar
+                date={lessonsDate}
+                kalendarOpen={kalendarOpen}
+                onOpenKalendar={openKalendar}
+                onDateChange={onDateChange}
+              />
             ) : null}
 
             {pane === "browse" ? (
@@ -352,6 +385,16 @@ export function BibleView({
           </nav>
         </main>
       )}
+
+      <KalendarSheet
+        open={kalendarOpen && pane === "lessons"}
+        date={lessonsDate}
+        onClose={closeKalendar}
+        onPick={(d) => {
+          onDateChange(isoDate(d));
+          setKalendarOpen(false);
+        }}
+      />
     </div>
   );
 }
