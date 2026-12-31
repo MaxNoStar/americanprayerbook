@@ -39,26 +39,31 @@ export function OfficeHeader({
     onDateChange(isoDate(addDays(date, days)));
   }
 
-  const officeDateLine = `${office === "mp" ? "Morning Prayer" : "Evening Prayer"} · ${longDate(date)}`;
+  const officeLabel = office === "mp" ? "Morning Prayer" : "Evening Prayer";
+  const officeDateLine = `${officeLabel} · ${longDate(date)}`;
 
   return (
     <header
       ref={headerRef}
       className="hairline-b sticky top-0 z-30 border-b-0 bg-paper/86 backdrop-blur-md md:bg-paper/82 print:static print:border-b print:border-rule/60 print:bg-transparent print:backdrop-blur-none"
     >
-      <div className="mx-auto flex max-w-3xl items-start gap-2 px-4 py-3 sm:items-center md:max-w-[44rem] md:gap-4 md:px-8 md:py-4 print:max-w-none print:px-0 print:pt-0">
+      <div className="mx-auto flex max-w-3xl items-start gap-2 px-4 py-3 sm:items-center md:max-w-[44rem] md:items-start md:gap-4 md:px-8 md:py-4 print:max-w-none print:px-0 print:pt-0">
         <div className="min-w-0 flex-1 text-left print:text-center">
+          <p className="hidden font-ui text-xs tracking-widest uppercase text-rubric md:block print:hidden">
+            {officeLabel}
+          </p>
           <h1
             className={cn(
               "font-display font-medium leading-tight tracking-tight text-balance print:text-2xl print:font-normal print:tracking-normal",
-              rolledUp ? "text-xl md:text-2xl" : "text-2xl md:text-[1.6rem]",
+              rolledUp ? "text-xl md:text-2xl" : "text-2xl",
             )}
           >
             {heading.day}
           </h1>
           {rolledUp ? (
             <p className="truncate font-ui text-xs text-muted md:mt-0.5 print:hidden">
-              {officeDateLine}
+              <span className="md:hidden">{officeLabel} · </span>
+              {longDate(date)}
             </p>
           ) : null}
           <p className="mt-1 hidden font-ui text-xs text-muted print:block">{officeDateLine}</p>

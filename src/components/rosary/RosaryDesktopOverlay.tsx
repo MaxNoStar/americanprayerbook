@@ -111,7 +111,7 @@ export function RosaryDesktopTopBar({
   return (
     <header
       ref={barRef}
-      className="hidden md:block absolute inset-x-0 top-0 z-30 pointer-events-none px-5 pt-3.5 print:hidden"
+      className="hidden md:block absolute inset-x-0 top-0 z-30 pointer-events-none px-5 pt-4 print:hidden"
     >
       <div className="flex items-start justify-between gap-4">
         <div className="pointer-events-auto min-w-0">
