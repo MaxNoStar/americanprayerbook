@@ -20,6 +20,7 @@ export type Office1662Context = {
   day: LiturgicalDay;
   devotion: KalendarDay | null;
   rubric: PrintRubric;
+  occasionalIds: readonly string[];
 };
 
 /** 1662 BCP rubric at the head of the Collects, Epistles, and Gospels. */
@@ -359,12 +360,13 @@ function anthem1662({ date, office, rubric }: Office1662Context): Block[] {
 }
 
 function close1662(context: Office1662Context): Block[] {
-  const { office, settings, choices, day, rubric } = context;
+  const { office, settings, choices, day, rubric, occasionalIds } = context;
   return [
     ...(settings.marianAnthems ? anthem1662(context) : []),
     afterCollects(office, settings, choices.president, rubric, {
       isEmberDay: day.isEmberDay,
       isAshWednesday: day.collectId === "ash-wednesday",
+      occasionalIds,
     }),
     prayer("2 Cor. xiii.", L1662.GRACE_1662),
     { kind: "end", text: L1662.OFFICE_ENDS_1662[office] },

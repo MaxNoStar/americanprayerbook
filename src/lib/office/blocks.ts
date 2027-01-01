@@ -2,7 +2,14 @@ import type { Petition } from "../../data/litany";
 import type { BracketedPrayer, Suffrage } from "../../data/liturgy";
 import type { Hymn } from "./hymns";
 import type { ReadingWhy } from "./readings.ts";
-import type { PsalmRef, PsalmTextId, Settings, Translation } from "./types";
+import type {
+  OfficeId,
+  PrayerBookId,
+  PsalmRef,
+  PsalmTextId,
+  Settings,
+  Translation,
+} from "./types.ts";
 
 /** What the reader chooses as the office goes, where the book offers more than one. Not saved. */
 export type OfficeChoices = {
@@ -27,6 +34,23 @@ export const FIRST_CHOICES: OfficeChoices = {
 /** Two of the choices in the office are settings, and are kept with them. */
 export type SavedChoice = keyof Pick<Settings, "creed" | "afterCollects">;
 export type ChoiceName = keyof OfficeChoices | SavedChoice;
+
+/** One checkable prayer or thanksgiving inside an in-office occasional picker. */
+export type OccasionalPickerOption = {
+  id: string;
+  label: string;
+  hint?: string;
+  includedToday?: true;
+};
+
+/** Ephemeral per-office key for checked occasional prayers and thanksgivings. */
+export function occasionalSlotKey(
+  prayerBook: PrayerBookId,
+  dateIso: string,
+  office: OfficeId,
+): string {
+  return `${prayerBook}:${dateIso}:${office}`;
+}
 
 /**
  * One piece of the office, in the order it is said. A block says what a piece
@@ -74,6 +98,14 @@ export type Block =
   | { kind: "bracketed"; prayer: BracketedPrayer; names: string }
   | { kind: "hymn"; hymn: Hymn; rubric: string | null }
   | { kind: "choice"; name: ChoiceName; value: string; options: { id: string; label: string }[] }
+  /** Collapsible in-office checklist for occasional Prayers or Thanksgivings (hidden in print). */
+  | {
+      kind: "occasional-picker";
+      slot: "prayers" | "thanksgivings";
+      title: string;
+      selected: readonly string[];
+      options: readonly OccasionalPickerOption[];
+    }
   /** The words of these three are fetched when they are drawn. */
   | { kind: "psalms"; psalms: PsalmRef[]; translation: Translation; psalmText: PsalmTextId }
   | { kind: "lesson"; id: string; heading: string; reference: string; translation: Translation }

@@ -4,7 +4,7 @@ import * as Lit from "../../data/litany.ts";
 import * as Lit1662 from "../../data/litany-1662.ts";
 import * as L1662 from "../../data/liturgy-1662.ts";
 import { afterCollects, namesPhrase } from "./after-collects.ts";
-import { rubricPrinter, type Block } from "./blocks.ts";
+import { occasionalSlotKey, rubricPrinter, type Block } from "./blocks.ts";
 import { sanitizeSettings } from "./settings.ts";
 
 function flatten(block: Block): Block[] {
@@ -222,5 +222,293 @@ test("1662 Ember Day Litany emits Ember Week prayers after #litany and before St
     });
     assert.deepEqual(headings(ordinary), ["The Litany", "A Prayer of St. Chrysostom"]);
     assert.equal(rubrics(ordinary).includes(L1662.RUBRICS_1662.emberWeeks), false);
+  }
+});
+
+test("occasionalSlotKey formats per-book, per-date, per-office keys", () => {
+  assert.equal(occasionalSlotKey("1928", "2026-12-28", "mp"), "1928:2026-12-28:mp");
+  assert.equal(occasionalSlotKey("1662", "2027-02-17", "ep"), "1662:2027-02-17:ep");
+});
+
+test("1928 prayers mode places pickers and checked occasional prayers in canonical rubrical order", () => {
+  const settings = sanitizeSettings({
+    prayerBook: "1928",
+    afterCollects: "prayers",
+    showRubrics: true,
+  });
+
+  // Deliberately unsorted, duplicated, and mixed with invalid/cross-book IDs.
+  const selectedIds = [
+    "1928-prisoners",
+    "1928-rain",
+    "1928-convention",
+    "1928-congress",
+    "1928-rain",
+    "1662-rain",
+    "not-a-prayer",
+    "1928-tg-journey",
+    "1928-tg-fruits",
+  ];
+
+  for (const office of ["mp", "ep"] as const) {
+    const block = afterCollects(office, settings, "ruler", rubricPrinter(true), {
+      occasionalIds: selectedIds,
+    });
+    if (block.kind !== "section") {
+      throw new Error(`expected section block, got ${block.kind}`);
+    }
+
+    const top = block.blocks;
+    const clergyIdx = top.findIndex(
+      (b) => b.kind === "section" && headings(b).includes("A Prayer for the Clergy and People"),
+    );
+    const prayersPickerIdx = top.findIndex(
+      (b) => b.kind === "occasional-picker" && b.slot === "prayers",
+    );
+    const prayersSectionIdx = top.findIndex(
+      (b) => b.kind === "section" && b.id === "occasional-prayers",
+    );
+    const allCondIdx = top.findIndex(
+      (b) => b.kind === "section" && headings(b).includes("A Prayer for all Conditions of Men"),
+    );
+    const genTgIdx = top.findIndex(
+      (b) => b.kind === "section" && headings(b).includes("A General Thanksgiving"),
+    );
+    const tgPickerIdx = top.findIndex(
+      (b) => b.kind === "occasional-picker" && b.slot === "thanksgivings",
+    );
+    const tgSectionIdx = top.findIndex(
+      (b) => b.kind === "section" && b.id === "occasional-thanksgivings",
+    );
+    const chrysostomIdx = top.findIndex(
+      (b) => b.kind === "section" && headings(b).includes("A Prayer of St. Chrysostom"),
+    );
+
+    assert.ok(clergyIdx >= 0, `${office}: clergy`);
+    assert.equal(prayersPickerIdx, clergyIdx + 1, `${office}: prayers picker after clergy`);
+    assert.equal(
+      prayersSectionIdx,
+      prayersPickerIdx + 1,
+      `${office}: prayers section after picker`,
+    );
+    assert.equal(allCondIdx, prayersSectionIdx + 1, `${office}: all conditions after prayers`);
+    assert.equal(genTgIdx, allCondIdx + 1, `${office}: general thanksgiving after all conditions`);
+    assert.equal(tgPickerIdx, genTgIdx + 1, `${office}: thanksgivings picker after general tg`);
+    assert.equal(tgSectionIdx, tgPickerIdx + 1, `${office}: thanksgivings section after picker`);
+    assert.equal(chrysostomIdx, tgSectionIdx + 1, `${office}: chrysostom after thanksgivings`);
+
+    const prayersPicker = top[prayersPickerIdx]!;
+    if (prayersPicker.kind !== "occasional-picker") {
+      throw new Error(`expected occasional-picker, got ${prayersPicker.kind}`);
+    }
+    assert.equal(prayersPicker.title, "Additional Prayers");
+    assert.equal(prayersPicker.options.length, 36);
+    assert.deepEqual(prayersPicker.selected, [
+      "1928-congress",
+      "1928-convention",
+      "1928-rain",
+      "1928-prisoners",
+    ]);
+
+    const tgPicker = top[tgPickerIdx]!;
+    if (tgPicker.kind !== "occasional-picker") {
+      throw new Error(`expected occasional-picker, got ${tgPicker.kind}`);
+    }
+    assert.equal(tgPicker.title, "Additional Thanksgivings");
+    assert.equal(tgPicker.options.length, 10);
+    assert.deepEqual(tgPicker.selected, ["1928-tg-fruits", "1928-tg-journey"]);
+
+    const prayersSection = top[prayersSectionIdx]!;
+    if (prayersSection.kind !== "section") {
+      throw new Error(`expected section, got ${prayersSection.kind}`);
+    }
+    assert.deepEqual(headings(prayersSection), [
+      "A Prayer for Congress",
+      "A Prayer to be used at the Meetings of Convention",
+      "For Rain",
+      "For Prisoners",
+    ]);
+    // rubricBefore precedes Congress heading; rubricAfter follows Convention said text.
+    const firstBlock = prayersSection.blocks[0]!;
+    if (firstBlock.kind !== "rubric") {
+      throw new Error(`expected rubricBefore, got ${firstBlock.kind}`);
+    }
+    assert.equal(firstBlock.text, "To be used during their Session.");
+    const convRubric = prayersSection.blocks.find(
+      (b) => b.kind === "rubric" && b.text.includes("General or Diocesan Convention"),
+    );
+    assert.ok(convRubric);
+
+    // Hiding rubrics omits rubricBefore and rubricAfter while keeping prayers.
+    const hidden = afterCollects(
+      office,
+      { ...settings, showRubrics: false },
+      "ruler",
+      rubricPrinter(false),
+      { occasionalIds: selectedIds },
+    );
+    assert.deepEqual(rubrics(hidden), []);
+    assert.ok(headings(hidden).includes("A Prayer for Congress"));
+    assert.ok(headings(hidden).includes("For Rain"));
+  }
+});
+
+test("1928 litany, penitential, and both modes emit zero occasional pickers or prayers", () => {
+  for (const mode of ["litany", "penitential", "both"] as const) {
+    const settings = sanitizeSettings({ prayerBook: "1928", afterCollects: mode });
+    for (const office of ["mp", "ep"] as const) {
+      const block = afterCollects(office, settings, "ruler", rubricPrinter(true), {
+        occasionalIds: ["1928-rain", "1928-tg-fruits"],
+      });
+      const flat = flatten(block);
+      assert.equal(
+        flat.some((b) => b.kind === "occasional-picker"),
+        false,
+        `${office} ${mode}: no picker`,
+      );
+      assert.equal(headings(block).includes("For Rain"), false, `${office} ${mode}: no prayer`);
+      assert.equal(
+        headings(block).some((h) => h.includes("Fruits of the Earth")),
+        false,
+        `${office} ${mode}: no thanksgiving`,
+      );
+    }
+  }
+});
+
+test("1662 prayers mode swaps Parliament/Congress, orders canonically, and deduplicates Ember prayers", () => {
+  // Royal mode: canonical order places "after any of the former" before Parliament.
+  const royal = sanitizeSettings({
+    prayerBook: "1662",
+    statePrayers: "royal",
+    afterCollects: "prayers",
+    showRubrics: true,
+  });
+  const royalBlock = afterCollects("mp", royal, "ruler", rubricPrinter(true), {
+    isEmberDay: false,
+    occasionalIds: [
+      "1662-parliament",
+      "1662-after-former",
+      "1662-ember-1",
+      "1662-rain",
+      "1662-congress", // ignored in Royal mode
+      "1662-tg-plague-2",
+    ],
+  });
+  if (royalBlock.kind !== "section") {
+    throw new Error(`expected section, got ${royalBlock.kind}`);
+  }
+  const royalPrayersPicker = royalBlock.blocks.find(
+    (b) => b.kind === "occasional-picker" && b.slot === "prayers",
+  );
+  if (!royalPrayersPicker || royalPrayersPicker.kind !== "occasional-picker") {
+    throw new Error("expected royal prayers occasional-picker");
+  }
+  assert.deepEqual(royalPrayersPicker.selected, [
+    "1662-rain",
+    "1662-ember-1",
+    "1662-after-former",
+    "1662-parliament",
+  ]);
+  assert.equal(
+    royalPrayersPicker.options.some((o) => o.includedToday === true),
+    false,
+    "non-Ember day marks no option includedToday",
+  );
+  const royalSection = royalBlock.blocks.find(
+    (b) => b.kind === "section" && b.id === "occasional-prayers",
+  );
+  if (!royalSection || royalSection.kind !== "section") {
+    throw new Error("expected #occasional-prayers section");
+  }
+  assert.deepEqual(headings(royalSection), [
+    "For Rain",
+    "In the Ember Weeks",
+    "A Prayer that may be said after any of the former",
+    "A Prayer for the High Court of Parliament",
+  ]);
+
+  // US Civil mode on an Ember Day: Ember options are marked includedToday and never doubled;
+  // Congress replaces Parliament; Parliament ID is ignored.
+  const us = sanitizeSettings({
+    prayerBook: "1662",
+    statePrayers: "us",
+    afterCollects: "prayers",
+    showRubrics: true,
+  });
+  const emberBlock = afterCollects("mp", us, "ruler", rubricPrinter(true), {
+    isEmberDay: true,
+    occasionalIds: ["1662-ember-1", "1662-ember-2", "1662-congress", "1662-parliament"],
+  });
+  if (emberBlock.kind !== "section") {
+    throw new Error(`expected section, got ${emberBlock.kind}`);
+  }
+  const emberPickerIdx = emberBlock.blocks.findIndex(
+    (b) => b.kind === "occasional-picker" && b.slot === "prayers",
+  );
+  const autoEmber2Idx = emberBlock.blocks.findIndex(
+    (b) => b.kind === "section" && headings(b).includes("Or this"),
+  );
+  assert.ok(autoEmber2Idx >= 0 && emberPickerIdx === autoEmber2Idx + 1);
+  const emberPicker = emberBlock.blocks[emberPickerIdx]!;
+  if (emberPicker.kind !== "occasional-picker") {
+    throw new Error(`expected occasional-picker, got ${emberPicker.kind}`);
+  }
+  assert.deepEqual(
+    emberPicker.options.filter((o) => o.includedToday === true).map((o) => o.id),
+    ["1662-ember-1", "1662-ember-2"],
+  );
+  assert.deepEqual(emberPicker.selected, ["1662-congress"]);
+  // Auto Ember headings appear exactly once (not duplicated inside #occasional-prayers).
+  assert.equal(headings(emberBlock).filter((h) => h === "In the Ember Weeks").length, 1);
+  assert.equal(headings(emberBlock).filter((h) => h === "Or this").length, 1);
+  assert.equal(headings(emberBlock).filter((h) => h === "A Prayer for Congress").length, 1);
+
+  // 1662 EP always uses prayers mode even if settings.afterCollects is "litany".
+  const epWithLitanySetting = afterCollects(
+    "ep",
+    { ...us, afterCollects: "litany" },
+    "ruler",
+    rubricPrinter(true),
+    { occasionalIds: ["1662-rain"] },
+  );
+  assert.equal(
+    flatten(epWithLitanySetting).filter((b) => b.kind === "occasional-picker").length,
+    2,
+  );
+  assert.ok(headings(epWithLitanySetting).includes("For Rain"));
+
+  // 1662 MP coerces "penitential" -> "prayers" (emits pickers) and "litany"/"both" -> "litany" (omits pickers).
+  const mpPenitential = afterCollects(
+    "mp",
+    { ...us, afterCollects: "penitential" },
+    "ruler",
+    rubricPrinter(true),
+    { occasionalIds: ["1662-rain"] },
+  );
+  assert.equal(
+    flatten(mpPenitential).filter((b) => b.kind === "occasional-picker").length,
+    2,
+  );
+  assert.ok(headings(mpPenitential).includes("For Rain"));
+
+  for (const mode of ["litany", "both"] as const) {
+    const mpLitany = afterCollects(
+      "mp",
+      { ...us, afterCollects: mode },
+      "ruler",
+      rubricPrinter(true),
+      { isEmberDay: true, occasionalIds: ["1662-rain", "1662-tg-rain"] },
+    );
+    assert.equal(
+      flatten(mpLitany).some((b) => b.kind === "occasional-picker"),
+      false,
+      `1662 MP ${mode}: no picker`,
+    );
+    assert.equal(headings(mpLitany).includes("For Rain"), false, `1662 MP ${mode}: no prayer`);
+    assert.ok(
+      headings(mpLitany).includes("In the Ember Weeks"),
+      `1662 MP ${mode}: keeps automatic Ember prayers`,
+    );
   }
 });

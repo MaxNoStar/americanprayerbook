@@ -41,6 +41,8 @@ function line(block: Block): string[] {
       return [`Hymn ${block.hymn.n}${block.rubric ? `: ${block.rubric}` : ""}`];
     case "choice":
       return [`<${block.options.map((o) => (o.id === block.value ? o.id.toUpperCase() : o.id)).join(" ")}>`];
+    case "occasional-picker":
+      return [`[picker:${block.slot} ${block.selected.length}/${block.options.length}]`];
     case "psalms":
       return [`Psalms: ${block.psalms.map(formatPsalmRef).join("; ")}`];
     case "lesson":
@@ -57,12 +59,14 @@ function office(
   id: OfficeId,
   settings: Partial<Settings> = {},
   choices: Partial<OfficeChoices> = {},
+  occasionalIds: readonly string[] = [],
 ) {
   const doc = officeDocument(
     date,
     id,
     { ...sanitizeSettings({}), hymns: false, ...settings },
     { ...FIRST_CHOICES, ...choices },
+    occasionalIds,
   );
   return { heading: doc.heading, outline: doc.blocks.flatMap(line) };
 }
@@ -131,12 +135,14 @@ test("Morning Prayer on a feria, in full", () => {
     "  O LORD, our…",
     "A Prayer for the Clergy…",
     "  ALMIGHTY and everlasting…",
+    "[picker:prayers 0/36]",
     "A Prayer for all Conditions…",
     "  O GOD, the… [*]",
     "note: This may be said when…",
     "A General Thanksgiving",
     "  ALMIGHTY God, Father… [*]",
     "note: This may be said when…",
+    "[picker:thanksgivings 0/10]",
     "A Prayer of St. Chrysostom",
     "  ALMIGHTY God, who…",
     "  THE grace of…",
@@ -180,10 +186,12 @@ test("Evening Prayer on a feria, in full, with a hymn and no rubrics", () => {
     "  ALMIGHTY God, whose…",
     "A Prayer for the Clergy…",
     "  ALMIGHTY and everlasting…",
+    "[picker:prayers 0/36]",
     "A Prayer for all Conditions…",
     "  O GOD, the… [*]",
     "A General Thanksgiving",
     "  ALMIGHTY God, Father… [*]",
+    "[picker:thanksgivings 0/10]",
     "A Prayer of St. Chrysostom",
     "  ALMIGHTY God, who…",
     "  THE grace of…",
@@ -333,6 +341,7 @@ test("the reader's names stand in the brackets, and the note is then left out", 
     "  O GOD, the… [Anna and John]",
     "A General Thanksgiving",
     "  ALMIGHTY God, Father… [the harvest]",
+    "[picker:thanksgivings 0/10]",
   ]);
 });
 
@@ -680,4 +689,32 @@ test("officeDocument emits accurate reading why and connection on Christmas, Chr
   assert.equal(feriaLesson.why, "lesson");
   assert.match(feriaLesson.connection ?? "", /^On the (First|Second) Lesson · .+/);
   assert.ok(outline(adventMon, "mp", { officeReading: "both" }).includes("#reading"));
+});
+
+test("officeDocument forwards occasionalIds in 1928 prayers mode and omits them in Litany and Penitential modes", () => {
+  const withOcc = outline(FERIA, "mp", {}, {}, ["1928-rain", "1928-tg-rain"]);
+  assert.deepEqual(between(withOcc, "A Prayer for the Clergy", "A Prayer for all Conditions"), [
+    "  ALMIGHTY and everlasting…",
+    "[picker:prayers 1/36]",
+    "#occasional-prayers",
+    "For Rain",
+    "  O GOD, heavenly…",
+  ]);
+  assert.deepEqual(between(withOcc, "A General Thanksgiving", "A Prayer of St. Chrysostom"), [
+    "  ALMIGHTY God, Father… [*]",
+    "note: This may be said when…",
+    "[picker:thanksgivings 1/10]",
+    "#occasional-thanksgivings",
+    "For Rain",
+    "  O GOD, our…",
+  ]);
+
+  for (const mode of ["litany", "penitential", "both"] as const) {
+    const lines = outline(FERIA, "mp", { afterCollects: mode }, {}, ["1928-rain", "1928-tg-rain"]);
+    assert.equal(
+      lines.some((l) => l.startsWith("[picker:") || l.startsWith("#occasional-")),
+      false,
+      `1928 ${mode}: no occasional pickers or sections`,
+    );
+  }
 });

@@ -2,7 +2,18 @@ import * as Lit from "../../data/litany.ts";
 import * as Lit1662 from "../../data/litany-1662.ts";
 import * as L from "../../data/liturgy.ts";
 import * as L1662 from "../../data/liturgy-1662.ts";
-import { prayer, type Block, type OfficeChoices, type PrintRubric } from "./blocks.ts";
+import {
+  occasionalCatalog,
+  type OccasionalKind,
+  type OccasionalPrayer,
+} from "../../data/occasional-prayers.ts";
+import {
+  prayer,
+  type Block,
+  type OccasionalPickerOption,
+  type OfficeChoices,
+  type PrintRubric,
+} from "./blocks.ts";
 import type { OfficeId, Settings, StatePrayersId } from "./types.ts";
 
 type AfterCollectsSettings = Pick<
@@ -14,6 +25,7 @@ type AfterCollectsSettings = Pick<
 export type AfterCollectsOptions = {
   isEmberDay?: boolean;
   isAshWednesday?: boolean;
+  occasionalIds?: readonly string[];
 };
 
 const bidding: Block = { kind: "bidding", text: L.LET_US_PRAY };
@@ -54,15 +66,57 @@ function bracketed(title: string, text: L.BracketedPrayer, list: string[], showR
   };
 }
 
-/** The Prayer for all Conditions of Men and the General Thanksgiving. */
-function conditionsAndThanksgiving(
-  settings: Pick<Settings, "intercessions" | "thanksgivings" | "showRubrics">,
+/**
+ * Emit the collapsible picker and any checked occasional prayers/thanksgivings
+ * for `kind`, in canonical Prayer Book order. Unknown or cross-book IDs are
+ * ignored, and 1662 Ember Week prayers are marked `includedToday` (never
+ * doubled) on Ember Days.
+ */
+function occasionalSlot(
+  kind: OccasionalKind,
+  catalog: readonly OccasionalPrayer[],
+  occasionalIds: readonly string[] | undefined,
+  rubric: PrintRubric,
+  isEmberDay: boolean,
 ): Block[] {
-  const { intercessions, thanksgivings, showRubrics } = settings;
-  return [
-    bracketed("A Prayer for all Conditions of Men", L.PRAYER_ALL_CONDITIONS, intercessions, showRubrics),
-    bracketed("A General Thanksgiving", L.GENERAL_THANKSGIVING, thanksgivings, showRubrics),
-  ];
+  const selectedSet = new Set(occasionalIds ?? []);
+  const options: OccasionalPickerOption[] = [];
+  const checked: OccasionalPrayer[] = [];
+
+  for (const item of catalog) {
+    if (item.kind !== kind) continue;
+    const includedToday = isEmberDay && item.autoTag === "ember-1662";
+    const option: OccasionalPickerOption = { id: item.id, label: item.label };
+    if (item.hint !== undefined) option.hint = item.hint;
+    if (includedToday) option.includedToday = true;
+    options.push(option);
+    if (!includedToday && selectedSet.has(item.id)) {
+      checked.push(item);
+    }
+  }
+
+  const picker: Block = {
+    kind: "occasional-picker",
+    slot: kind,
+    title: kind === "prayers" ? "Additional Prayers" : "Additional Thanksgivings",
+    selected: checked.map((p) => p.id),
+    options,
+  };
+
+  if (checked.length === 0) return [picker];
+
+  const section: Block = {
+    kind: "section",
+    id: kind === "prayers" ? "occasional-prayers" : "occasional-thanksgivings",
+    blocks: checked.flatMap((p): Block[] => [
+      ...(p.rubricBefore ? rubric(p.rubricBefore) : []),
+      { kind: "heading", text: p.title },
+      { kind: "said", text: p.text },
+      ...(p.rubricAfter ? rubric(p.rubricAfter) : []),
+    ]),
+  };
+
+  return [picker, section];
 }
 
 const chrysostom = prayer("A Prayer of St. Chrysostom", L.CHRYSOSTOM);
@@ -190,7 +244,9 @@ function prayers1662(
   rubric: PrintRubric,
   statePrayers: StatePrayersId,
   isEmberDay: boolean,
+  occasionalIds?: readonly string[],
 ): Block[] {
+  const catalog = occasionalCatalog("1662", statePrayers);
   const stateBlocks: Block[] =
     statePrayers === "royal"
       ? [
@@ -202,6 +258,7 @@ function prayers1662(
     ...stateBlocks,
     prayer("A Prayer for the Clergy and People", L1662.PRAYER_CLERGY_1662),
     ...(isEmberDay ? emberPrayers1662(rubric) : []),
+    ...occasionalSlot("prayers", catalog, occasionalIds, rubric, isEmberDay),
     bracketed(
       "A Collect or Prayer for all Conditions of men",
       L1662.PRAYER_ALL_CONDITIONS_1662,
@@ -214,6 +271,7 @@ function prayers1662(
       settings.thanksgivings,
       settings.showRubrics,
     ),
+    ...occasionalSlot("thanksgivings", catalog, occasionalIds, rubric, isEmberDay),
     chrysostom1662,
   ];
 }
@@ -238,7 +296,15 @@ function afterCollects1662(
             ? L1662.RUBRICS_1662.afterCollectsEp
             : L1662.RUBRICS_1662.afterCollectsEpUs,
         ),
-        ...prayers1662(office, settings, president, rubric, statePrayers, isEmberDay),
+        ...prayers1662(
+          office,
+          settings,
+          president,
+          rubric,
+          statePrayers,
+          isEmberDay,
+          opts?.occasionalIds,
+        ),
       ],
     };
   }
@@ -263,7 +329,17 @@ function afterCollects1662(
     },
   ];
   if (said === "prayers") {
-    blocks.push(...prayers1662(office, settings, president, rubric, statePrayers, isEmberDay));
+    blocks.push(
+      ...prayers1662(
+        office,
+        settings,
+        president,
+        rubric,
+        statePrayers,
+        isEmberDay,
+        opts?.occasionalIds,
+      ),
+    );
   } else {
     blocks.push(
       litany1662(rubric, statePrayers),
@@ -304,10 +380,24 @@ export function afterCollects(
     },
   ];
   if (said === "prayers") {
+    const catalog = occasionalCatalog("1928");
     blocks.push(
       presidentPrayer(office, president),
       prayer("A Prayer for the Clergy and People", L.PRAYER_CLERGY),
-      ...conditionsAndThanksgiving(settings),
+      ...occasionalSlot("prayers", catalog, opts?.occasionalIds, rubric, false),
+      bracketed(
+        "A Prayer for all Conditions of Men",
+        L.PRAYER_ALL_CONDITIONS,
+        settings.intercessions,
+        settings.showRubrics,
+      ),
+      bracketed(
+        "A General Thanksgiving",
+        L.GENERAL_THANKSGIVING,
+        settings.thanksgivings,
+        settings.showRubrics,
+      ),
+      ...occasionalSlot("thanksgivings", catalog, opts?.occasionalIds, rubric, false),
       chrysostom,
     );
   }

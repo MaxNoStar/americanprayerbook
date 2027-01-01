@@ -40,6 +40,7 @@ type Context = {
   /** The saint in the devotional kalendar, if it is kept. */
   devotion: KalendarDay | null;
   rubric: PrintRubric;
+  occasionalIds: readonly string[];
 };
 
 export function officeDocument(
@@ -47,6 +48,7 @@ export function officeDocument(
   office: OfficeId,
   settings: Settings,
   choices: OfficeChoices,
+  occasionalIds: readonly string[] = [],
 ): OfficeDocument {
   const resolved = resolveOffice(date, office, settings);
   const day = resolved.calendar;
@@ -60,6 +62,7 @@ export function officeDocument(
     day,
     devotion,
     rubric: rubricPrinter(settings.showRubrics),
+    occasionalIds,
   };
   return {
     heading: {
@@ -351,10 +354,10 @@ function anthem({ date, office, rubric }: Context): Block[] {
 
 /** All that follows the Collects, to the Grace. */
 function close(context: Context): Block[] {
-  const { office, settings, choices, rubric } = context;
+  const { office, settings, choices, rubric, occasionalIds } = context;
   return [
     ...(settings.marianAnthems ? anthem(context) : []),
-    afterCollects(office, settings, choices.president, rubric),
+    afterCollects(office, settings, choices.president, rubric, { occasionalIds }),
     { kind: "said", text: L.GRACE, space: "wide" },
     { kind: "end", text: L.OFFICE_ENDS[office] },
   ];

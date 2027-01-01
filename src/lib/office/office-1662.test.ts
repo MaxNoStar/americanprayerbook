@@ -60,6 +60,8 @@ function line(block: Block): string[] {
       return [`Hymn ${block.hymn.n}${block.rubric ? `: ${block.rubric}` : ""}`];
     case "choice":
       return [`<${block.options.map((o) => (o.id === block.value ? o.id.toUpperCase() : o.id)).join(" ")}>`];
+    case "occasional-picker":
+      return [`[picker:${block.slot} ${block.selected.length}/${block.options.length}]`];
     case "psalms":
       return [`Psalms: ${block.psalms.map(formatPsalmRef).join("; ")}`];
     case "lesson":
@@ -76,12 +78,14 @@ function doc1662(
   id: OfficeId,
   settings: Partial<Settings> = {},
   choices: Partial<OfficeChoices> = {},
+  occasionalIds: readonly string[] = [],
 ) {
   return officeDocument(
     date,
     id,
     { ...sanitizeSettings({}), ...rubric1662Preset("1662"), ...settings },
     { ...FIRST_CHOICES, ...choices },
+    occasionalIds,
   );
 }
 
@@ -152,12 +156,14 @@ test("1662 Morning Prayer on a feria emits the full historic 1662 order", () => 
     "  O LORD, our…",
     "A Prayer for the Clergy…",
     "  ALMIGHTY and everlasting…",
+    "[picker:prayers 0/10]",
     "A Collect or Prayer for…",
     "  O GOD, the… [*]",
     "note: This to be said when…",
     "A General Thanksgiving",
     "  ALMIGHTY God, Father… [*]",
     "note: This to be said when…",
+    "[picker:thanksgivings 0/7]",
     "A Prayer of St. Chrysostom",
     "  ALMIGHTY God, who…",
     "2 Cor. xiii.",
@@ -1020,4 +1026,59 @@ test("1662 optional readings cover Christmas, eves, Easter, proper weekdays, and
       assert.equal(new Set([circMp?.id, circEp?.id, xmas2Mp?.id, xmas2Ep?.id]).size, 4);
     }
   }
+});
+
+test("1662 officeDocument forwards occasionalIds, respects Royal/US swap, Ember deduplication, and Litany exclusion", () => {
+  // Ember Monday (2027-02-15, inside Lent Ember Week, not an Ember Day): Ember prayer selectable manually.
+  const emberMon = on(2027, 2, 15);
+  assert.equal(liturgicalDay(emberMon, "1662").isEmberDay, false);
+  const monFlat = flatten(
+    doc1662(emberMon, "mp", { statePrayers: "royal" }, {}, ["1662-ember-1", "1662-parliament"])
+      .blocks,
+  );
+  const monPicker = monFlat.find(
+    (b): b is Extract<Block, { kind: "occasional-picker" }> =>
+      b.kind === "occasional-picker" && b.slot === "prayers",
+  );
+  assert.ok(monPicker);
+  assert.deepEqual(monPicker.selected, ["1662-ember-1", "1662-parliament"]);
+  assert.equal(
+    monPicker.options.some((o) => o.includedToday === true),
+    false,
+  );
+
+  // Ember Wednesday (2027-02-17, Ember Day): Ember options marked includedToday and never doubled;
+  // US mode emits Congress and ignores Parliament.
+  const emberWed = on(2027, 2, 17);
+  const wedFlat = flatten(
+    doc1662(emberWed, "ep", { statePrayers: "us" }, {}, [
+      "1662-ember-1",
+      "1662-congress",
+      "1662-parliament",
+    ]).blocks,
+  );
+  const wedPicker = wedFlat.find(
+    (b): b is Extract<Block, { kind: "occasional-picker" }> =>
+      b.kind === "occasional-picker" && b.slot === "prayers",
+  );
+  assert.ok(wedPicker);
+  assert.deepEqual(
+    wedPicker.options.filter((o) => o.includedToday === true).map((o) => o.id),
+    ["1662-ember-1", "1662-ember-2"],
+  );
+  assert.deepEqual(wedPicker.selected, ["1662-congress"]);
+
+  // 1662 MP Litany omits occasional pickers and prayers while keeping automatic Ember prayers.
+  const wedLitanyFlat = flatten(
+    doc1662(emberWed, "mp", { afterCollects: "litany" }, {}, ["1662-rain", "1662-tg-rain"]).blocks,
+  );
+  assert.equal(
+    wedLitanyFlat.some((b) => b.kind === "occasional-picker"),
+    false,
+  );
+  assert.equal(
+    wedLitanyFlat.some((b) => b.kind === "section" && b.id === "occasional-prayers"),
+    false,
+  );
+  assert.ok(wedLitanyFlat.some((b) => b.kind === "heading" && b.text === "In the Ember Weeks"));
 });

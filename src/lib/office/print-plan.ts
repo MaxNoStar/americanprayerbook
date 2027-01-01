@@ -1,5 +1,7 @@
+import { occasionalCatalog } from "../../data/occasional-prayers.ts";
 import { addDays, isoDate, startOfDay } from "../utils.ts";
-import type { Block, OfficeChoices } from "./blocks.ts";
+import { occasionalSlotKey, type Block, type OfficeChoices } from "./blocks.ts";
+import { liturgicalDay } from "./calendar.ts";
 import { officeDocument, type OfficeDocument } from "./office-document.ts";
 import type {
   AfterCollectsId,
@@ -181,9 +183,87 @@ export function buildPrintSlots(
   return slots;
 }
 
+function slotAfterCollects(
+  slot: PrintSlot,
+  slotCount: number,
+  litanyKeys: ReadonlySet<string>,
+  settings: Pick<Settings, "prayerBook" | "afterCollects">,
+  includeLitany: boolean,
+): AfterCollectsId {
+  const isLitany = litanyKeys.has(`${slot.dateIso}:${slot.office}`);
+  if (includeLitany) {
+    if (isLitany) {
+      return slotCount === 1 && settings.prayerBook === "1928" && settings.afterCollects === "both"
+        ? "both"
+        : "litany";
+    }
+    if (slotCount === 1) return settings.afterCollects;
+    return "prayers";
+  }
+  if (slotCount > 1) return "prayers";
+  if (isLitany) {
+    return settings.afterCollects === "penitential" ? "penitential" : "prayers";
+  }
+  return settings.afterCollects;
+}
+
+function slotUsesPrayersMode(
+  prayerBook: PrayerBookId,
+  office: OfficeId,
+  afterCollects: AfterCollectsId,
+): boolean {
+  if (prayerBook === "1662") {
+    if (office === "ep") return true;
+    return afterCollects !== "litany" && afterCollects !== "both";
+  }
+  return afterCollects === "prayers";
+}
+
+/**
+ * Count the total valid, non-`includedToday` checked occasional prayers and
+ * thanksgivings that will actually render across `slots`.
+ */
+export function countPrintOccasional(
+  slots: readonly PrintSlot[],
+  settings: Settings,
+  includeLitany: boolean,
+  occasionalBySlot?: Readonly<Record<string, readonly string[]>>,
+): number {
+  if (!occasionalBySlot || slots.length === 0) return 0;
+  const catalog = occasionalCatalog(settings.prayerBook, settings.statePrayers);
+  const byId = new Map(catalog.map((p) => [p.id, p]));
+  const litanyKeys = new Set(
+    getLitanySlots(slots, settings.prayerBook).map((s) => `${s.dateIso}:${s.office}`),
+  );
+
+  let total = 0;
+  for (const slot of slots) {
+    const ids = occasionalBySlot[occasionalSlotKey(settings.prayerBook, slot.dateIso, slot.office)];
+    if (!ids || ids.length === 0) continue;
+    const effective = slotAfterCollects(slot, slots.length, litanyKeys, settings, includeLitany);
+    if (!slotUsesPrayersMode(settings.prayerBook, slot.office, effective)) continue;
+
+    let isEmberDay: boolean | undefined;
+    for (const id of new Set(ids)) {
+      const entry = byId.get(id);
+      if (!entry) continue;
+      if (entry.autoTag === "ember-1662") {
+        if (isEmberDay === undefined) {
+          isEmberDay = liturgicalDay(slot.date, "1662").isEmberDay;
+        }
+        if (isEmberDay) continue;
+      }
+      total += 1;
+    }
+  }
+
+  return total;
+}
+
 /**
  * Compose pure OfficeDocuments for each print slot with the requested rubric
- * visibility and inline Litany scheduling, without mutating `settings`.
+ * visibility, inline Litany scheduling, and per-slot occasional prayers,
+ * without mutating `settings`.
  */
 export function buildPrintDocuments(
   slots: readonly PrintSlot[],
@@ -191,35 +271,25 @@ export function buildPrintDocuments(
   choices: OfficeChoices,
   showRubrics: boolean,
   includeLitany = false,
+  occasionalBySlot?: Readonly<Record<string, readonly string[]>>,
 ): PrintDocumentSpec[] {
   const litanyKeys = new Set(
     getLitanySlots(slots, settings.prayerBook).map((s) => `${s.dateIso}:${s.office}`),
   );
   return slots.map((slot) => {
-    const isLitany = litanyKeys.has(`${slot.dateIso}:${slot.office}`);
-    let afterCollects: AfterCollectsId;
-    if (includeLitany) {
-      if (isLitany) {
-        afterCollects =
-          slots.length === 1 && settings.prayerBook === "1928" && settings.afterCollects === "both"
-            ? "both"
-            : "litany";
-      } else if (slots.length === 1) {
-        afterCollects = settings.afterCollects;
-      } else {
-        afterCollects = "prayers";
-      }
-    } else if (slots.length > 1) {
-      afterCollects = "prayers";
-    } else if (isLitany) {
-      afterCollects = settings.afterCollects === "penitential" ? "penitential" : "prayers";
-    } else {
-      afterCollects = settings.afterCollects;
-    }
+    const afterCollects = slotAfterCollects(
+      slot,
+      slots.length,
+      litanyKeys,
+      settings,
+      includeLitany,
+    );
     const printSettings: Settings = { ...settings, showRubrics, afterCollects };
+    const slotKey = occasionalSlotKey(settings.prayerBook, slot.dateIso, slot.office);
+    const occasionalIds = occasionalBySlot?.[slotKey] ?? [];
     return {
       slot,
-      document: officeDocument(slot.date, slot.office, printSettings, choices),
+      document: officeDocument(slot.date, slot.office, printSettings, choices, occasionalIds),
     };
   });
 }

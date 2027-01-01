@@ -2,12 +2,13 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import * as L1662 from "../../data/liturgy-1662.ts";
 import type { LoadedVerse } from "./bible.ts";
-import { FIRST_CHOICES, type Block } from "./blocks.ts";
+import { FIRST_CHOICES, occasionalSlotKey, type Block } from "./blocks.ts";
 import {
   buildPrintDocuments,
   buildPrintSlots,
   clampPrintDays,
   collectAsyncNeeds,
+  countPrintOccasional,
   defaultPrintOptions,
   formatLitanyDates,
   formatPrintTitle,
@@ -1052,4 +1053,167 @@ test("buildPrintDocuments handles 1928 Ash Wednesday, stale screen afterCollects
   const sunOn = buildPrintDocuments(sunMp, plainPrayers, FIRST_CHOICES, true, true);
   assert.equal(hasSection(sunOn[0]!, "litany"), true);
   assert.equal(plainPrayers.afterCollects, "prayers");
+});
+
+function renderedOccasionalCount(docs: readonly PrintDocumentSpec[]): number {
+  let total = 0;
+  for (const spec of docs) {
+    for (const block of flattenBlocks(spec.document.blocks)) {
+      if (block.kind === "occasional-picker") {
+        total += block.selected.length;
+      }
+    }
+  }
+  return total;
+}
+
+test("buildPrintDocuments and countPrintOccasional resolve per-slot occasional prayers and match rendered counts", () => {
+  // 2-day Sun Dec 27 (Litany day) + Mon Dec 28 (ordinary day), both MP & EP.
+  const slots = buildPrintSlots(on(2026, 12, 27), "mp", {
+    scope: "range",
+    days: 2,
+    rangeOffices: "both",
+  });
+  const settings1928 = sanitizeSettings({ prayerBook: "1928", afterCollects: "prayers" });
+
+  const bySlot1928: Record<string, readonly string[]> = {
+    [occasionalSlotKey("1928", "2026-12-27", "mp")]: [
+      "1928-rain",
+      "1928-rain", // duplicate
+      "1928-tg-fruits",
+      "1662-rain", // cross-book
+      "unknown-id",
+    ],
+    [occasionalSlotKey("1928", "2026-12-27", "ep")]: ["1928-fair-weather"],
+    [occasionalSlotKey("1928", "2026-12-28", "mp")]: ["1928-country", "1928-tg-plenty"],
+  };
+
+  // Without Litany: all 3 slots render (2 + 1 + 2 = 5); Mon EP stays isolated with 0.
+  const docsNoLitany = buildPrintDocuments(
+    slots,
+    settings1928,
+    FIRST_CHOICES,
+    true,
+    false,
+    bySlot1928,
+  );
+  assert.equal(countPrintOccasional(slots, settings1928, false, bySlot1928), 5);
+  assert.equal(renderedOccasionalCount(docsNoLitany), 5);
+  assert.ok(headingsOf(docsNoLitany[0]!).includes("For Rain"));
+  assert.equal(headingsOf(docsNoLitany[1]!).includes("For Rain"), false);
+  assert.ok(headingsOf(docsNoLitany[1]!).includes("For Fair Weather"));
+  assert.ok(headingsOf(docsNoLitany[2]!).includes("For our Country"));
+  assert.equal(hasSection(docsNoLitany[3]!, "occasional-prayers"), false);
+  assert.equal(hasSection(docsNoLitany[3]!, "occasional-thanksgivings"), false);
+
+  // With Litany: Sun MP switches to Litany (dropping its 2 prayers), leaving 1 + 2 = 3.
+  const docsWithLitany = buildPrintDocuments(
+    slots,
+    settings1928,
+    FIRST_CHOICES,
+    true,
+    true,
+    bySlot1928,
+  );
+  assert.equal(countPrintOccasional(slots, settings1928, true, bySlot1928), 3);
+  assert.equal(renderedOccasionalCount(docsWithLitany), 3);
+  assert.equal(hasSection(docsWithLitany[0]!, "litany"), true);
+  assert.equal(hasSection(docsWithLitany[0]!, "occasional-prayers"), false);
+  assert.equal(hasSection(docsWithLitany[0]!, "occasional-thanksgivings"), false);
+
+  // 1928 single-office Penitential / Both suppress occasional prayers completely.
+  const ashSingle = buildPrintSlots(on(2027, 2, 10), "mp", {
+    scope: "current",
+    days: 7,
+    rangeOffices: "both",
+  });
+  const ashBySlot = { [occasionalSlotKey("1928", "2027-02-10", "mp")]: ["1928-rain"] };
+  for (const [mode, includeLitany] of [
+    ["penitential", false],
+    ["both", true],
+  ] as const) {
+    const s = sanitizeSettings({ prayerBook: "1928", afterCollects: mode });
+    const docs = buildPrintDocuments(ashSingle, s, FIRST_CHOICES, true, includeLitany, ashBySlot);
+    assert.equal(countPrintOccasional(ashSingle, s, includeLitany, ashBySlot), 0, mode);
+    assert.equal(renderedOccasionalCount(docs), 0, mode);
+  }
+
+  // 1662 Ember Week: Mon Feb 15 (non-Ember) counts 1662-ember-1; Wed Feb 17 (Ember Day) skips
+  // 1662-ember-1 and skips Parliament in US mode; Wed MP Litany drops occasional prayers while EP keeps them.
+  const emberRange = buildPrintSlots(on(2027, 2, 15), "mp", {
+    scope: "range",
+    days: 3,
+    rangeOffices: "both",
+  });
+  const settings1662Us = {
+    ...sanitizeSettings({}),
+    ...rubric1662Preset("1662"),
+    statePrayers: "us" as const,
+    afterCollects: "prayers" as const,
+  };
+  const bySlot1662: Record<string, readonly string[]> = {
+    [occasionalSlotKey("1662", "2027-02-15", "mp")]: ["1662-ember-1", "1662-congress"],
+    [occasionalSlotKey("1662", "2027-02-17", "mp")]: [
+      "1662-ember-1",
+      "1662-rain",
+      "1662-parliament",
+    ],
+    [occasionalSlotKey("1662", "2027-02-17", "ep")]: [
+      "1662-ember-1",
+      "1662-congress",
+      "1662-tg-rain",
+    ],
+  };
+
+  // Without Litany: Mon MP (2) + Wed MP (1: rain only) + Wed EP (2: congress + tg-rain) = 5.
+  const docs1662NoLit = buildPrintDocuments(
+    emberRange,
+    settings1662Us,
+    FIRST_CHOICES,
+    true,
+    false,
+    bySlot1662,
+  );
+  assert.equal(countPrintOccasional(emberRange, settings1662Us, false, bySlot1662), 5);
+  assert.equal(renderedOccasionalCount(docs1662NoLit), 5);
+
+  // With Litany: Wed MP takes Litany (0), leaving Mon MP (2) + Wed EP (2) = 4.
+  const docs1662Lit = buildPrintDocuments(
+    emberRange,
+    settings1662Us,
+    FIRST_CHOICES,
+    true,
+    true,
+    bySlot1662,
+  );
+  assert.equal(countPrintOccasional(emberRange, settings1662Us, true, bySlot1662), 4);
+  assert.equal(renderedOccasionalCount(docs1662Lit), 4);
+
+  // 1662 single-office EP always renders prayers even if screen afterCollects is "litany";
+  // 1662 single-office MP coerces "penitential" -> "prayers" and renders occasional prayers.
+  const epSlot = buildPrintSlots(on(2026, 12, 29), "ep", {
+    scope: "current",
+    days: 7,
+    rangeOffices: "both",
+  });
+  const epMap = { [occasionalSlotKey("1662", "2026-12-29", "ep")]: ["1662-rain"] };
+  const s1662Litany = { ...settings1662Us, afterCollects: "litany" as const };
+  const epDocs = buildPrintDocuments(epSlot, s1662Litany, FIRST_CHOICES, true, true, epMap);
+  assert.equal(countPrintOccasional(epSlot, s1662Litany, true, epMap), 1);
+  assert.equal(renderedOccasionalCount(epDocs), 1);
+
+  const mpSlot = buildPrintSlots(on(2026, 12, 29), "mp", {
+    scope: "current",
+    days: 7,
+    rangeOffices: "both",
+  });
+  const mpMap = { [occasionalSlotKey("1662", "2026-12-29", "mp")]: ["1662-rain"] };
+  const s1662Pen = { ...settings1662Us, afterCollects: "penitential" as const };
+  const mpDocs = buildPrintDocuments(mpSlot, s1662Pen, FIRST_CHOICES, true, false, mpMap);
+  assert.equal(countPrintOccasional(mpSlot, s1662Pen, false, mpMap), 1);
+  assert.equal(renderedOccasionalCount(mpDocs), 1);
+
+  // Empty / undefined maps return 0 cleanly.
+  assert.equal(countPrintOccasional(slots, settings1928, false, undefined), 0);
+  assert.equal(countPrintOccasional([], settings1928, false, bySlot1928), 0);
 });
