@@ -1320,6 +1320,65 @@ for both **1928 American** and **1662 Classic** modes.
 `src/lib/office/office-document.ts`, pinned by `calendar.test.ts`, `kalendar-grid.test.ts`,
 `office-document.test.ts`, and `print-plan.test.ts`.
 
+### 32. The Litany in printed booklets and on 1662 Ember Days — *added & fixed*
+
+Adding a print-time option to include the Litany on Sundays, Wednesdays, and Fridays across
+multi-day booklets exposed a 1662 Ember Day bug in the closing prayers and called for clear
+book-specific scheduling rules for both **1928 American** and **1662 Classic** offices.
+
+- **1662 Ember Week prayers on Litany mornings (bug fix).** `afterCollects1662()` previously
+  emitted `EMBER_PRAYERS_1662` only inside `prayers1662()`, silently dropping both Ember Week
+  prayers on eight of the twelve Ember Days each year (Ember Wednesdays and Fridays whenever
+  the Litany was said at Morning Prayer). Following the 1662 Sealed Book heading over *Prayers
+  and Thanksgivings upon several occasions* (*“To be used before the two final Prayers of the
+  Litany, or of Morning and Evening Prayer”*), `emberPrayers1662()` now emits
+  `RUBRICS_1662.emberWeeks` and both `EMBER_PRAYERS_1662` after the Litany and immediately
+  before *A Prayer of St. Chrysostom* and *2 Cor. xiii.* on Ember Wednesdays and Fridays in
+  both screen and print use (updating item 27).
+- **Print-only Litany scheduling for Sundays, Wednesdays, and Fridays (1928 & 1662).** The
+  Office print sheet now provides a print-job `includeLitany` toggle that places the Litany
+  inline on each eligible Sunday, Wednesday, and Friday office without mutating saved
+  `settings.afterCollects`:
+  - **1662 Classic:** Strictly Morning Prayer on Sundays, Wednesdays, and Fridays (*“to be sung
+    or said after Morning Prayer upon Sundays, Wednesdays, and Fridays”*, Sealed Book); never
+    Evening Prayer (including Evening-only print ranges), with no Principal Feast exclusions,
+    while respecting `statePrayers` (`us` or `royal`), Ember Week prayers on Ember Wednesdays
+    and Fridays, and the Ash Wednesday Commination rubric.
+  - **1928 American:** Morning Prayer on Sundays, Wednesdays, and Fridays when printing Both or
+    Morning (avoiding twice-daily repetition), and permitted at Evening Prayer on Sundays,
+    Wednesdays, and Fridays when printing Evening-only (per 1928 BCP p. 54, *“To be used after
+    the Third Collect at Morning or Evening Prayer”*).
+  - **Multi-day isolation vs. single-office fidelity:** Multi-day and Full-day booklets never
+    leak a saved screen `litany`, `penitential`, or `both` setting onto non-Litany days or
+    Evening Prayer—leaving the print toggle off always prints standard closing prayers across
+    every office in a multi-office booklet. Single-office Current printing preserves on-screen
+    choices (such as the Ash Wednesday Penitential Office or a manual weekday Litany), while
+    turning the print toggle off on a Sunday, Wednesday, or Friday switches a saved `litany` or
+    `both` back to standard closing prayers (keeping `penitential` intact).
+- **Print typography and pagination.** The closing Litany rubrics (`LITANY_END_RUBRIC` and
+  `LITANY_1662_END_RUBRIC`) now mark `closing: true` on the `rubric` block so `<Rubric>`
+  attaches `print-keep-prev` rather than `print-keep-next`, preventing the closing line from
+  stranding at the top of a page or column; `@media print` also tightens Litany petition
+  spacing, indents responses, and scales headings cleanly in compact and two-column layouts.
+
+- **Judgments, said here so they can be overruled.**
+  - *Inline printing on each Litany day.* The Litany prints inline in each eligible office
+    rather than once in a separate appendix, so every office in a printed booklet stands
+    complete on the page.
+  - *Morning Prayer for 1928 Both ranges.* Because the 1928 rubric allows the Litany *“at
+    Morning or Evening Prayer”*, a multi-office booklet covering both offices prints it at
+    Morning Prayer alone rather than repeating it twice in one day, while Evening-only ranges
+    may include it at Evening Prayer on Sundays, Wednesdays, and Fridays.
+  - *General Thanksgiving and prayer lists on Litany offices.* Both books continue to omit *A
+    Prayer for all Conditions of Men* and *A General Thanksgiving* (and personal prayer lists)
+    when the Litany is said, matching on-screen behavior.
+
+`src/lib/office/after-collects.ts`, `src/lib/office/blocks.ts`, `src/lib/office/print-plan.ts`,
+`src/components/office/OfficePrintSheet.tsx`, `src/components/office/OfficeBlocks.tsx`,
+`src/components/office/Rubric.tsx`, `src/styles.css`, and `src/data/guide.ts`, pinned by
+`after-collects.test.ts`, `office-1662.test.ts`, `print-plan.test.ts`, `guide.test.ts`, and
+`scripts/print-smoke.mjs`.
+
 ## Open
 
 ### A. Ember Days when the anchor date is itself a Wednesday

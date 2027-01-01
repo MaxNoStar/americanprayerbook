@@ -279,6 +279,102 @@ try {
     `data-print-job=${afterCleanup.printJob}, docs=${afterCleanup.docs}`,
   );
 
+  // ---- d2. Multi-day Office print job with Litany on Sun, Wed & Fri ----
+  await page.emulateMedia({ media: "screen" });
+  const priorPrintCalls = await page.evaluate(() => window.__printCalled);
+
+  await page.locator('button[aria-label="Print the office"]').click();
+  await dialog.waitFor({ state: "visible", timeout: 5000 });
+  await dialog.getByRole("button", { name: "Multi-day", exact: true }).click();
+  await dialog.getByRole("button", { name: "3 days", exact: true }).click();
+  await dialog
+    .getByRole("group", { name: "Include the Litany" })
+    .getByRole("button", { name: "Sun, Wed & Fri", exact: true })
+    .click();
+  await dialog.getByTestId("office-print-submit").click();
+
+  await page.waitForFunction(
+    (prev) =>
+      document.documentElement.dataset.printJob === "active" &&
+      window.__printCalled > prev &&
+      document.querySelector('[data-testid="office-print-document"]') !== null,
+    priorPrintCalls,
+    { timeout: 20000 },
+  );
+  check("multi-day Litany print job activates and calls window.print()", true);
+
+  await page.emulateMedia({ media: "print" });
+
+  const multiDayEntries = await printDoc
+    .locator(".office-print-entry")
+    .evaluateAll((els) =>
+      els.map((el) => ({
+        text: el.innerText.trim(),
+        headings: [...el.querySelectorAll("h3")].map((h) => h.textContent?.trim() ?? ""),
+      })),
+    );
+  check(
+    "multi-day 3-day range prints all 6 offices",
+    multiDayEntries.length === 6 && multiDayEntries.every((entry) => entry.text.length > 500),
+    `entries=${multiDayEntries.length}`,
+  );
+
+  const sundayMp = multiDayEntries[0];
+  const hasLitanyHeading = sundayMp?.headings.includes("The Litany") ?? false;
+  const hasLitanyResponse = sundayMp?.text.includes("Good Lord, deliver us.") ?? false;
+  check(
+    "Sunday Morning Prayer entry includes The Litany",
+    hasLitanyHeading && hasLitanyResponse,
+    `litanyHeading=${hasLitanyHeading}, response=${hasLitanyResponse}`,
+  );
+
+  const nonLitanyEntries = multiDayEntries.slice(1);
+  check(
+    "non-Litany entries in multi-day range omit The Litany",
+    nonLitanyEntries.length === 5 &&
+      nonLitanyEntries.every(
+        (entry) =>
+          !entry.headings.includes("The Litany") &&
+          !entry.text.includes("or General Supplication") &&
+          !entry.text.includes("Good Lord, deliver us."),
+      ),
+    `checked=${nonLitanyEntries.length}`,
+  );
+
+  const storedAfterCollects = await page.evaluate((key) => {
+    const raw = localStorage.getItem(key);
+    if (!raw) return null;
+    return JSON.parse(raw)?.state?.afterCollects ?? null;
+  }, STORE);
+  check(
+    "print Litany option does not mutate saved afterCollects setting",
+    storedAfterCollects !== "litany" && storedAfterCollects !== "both",
+    `afterCollects=${String(storedAfterCollects)}`,
+  );
+
+  await page.evaluate(() => {
+    window.dispatchEvent(new Event("afterprint"));
+  });
+  const multiDayCleanedUp = await page
+    .waitForFunction(
+      () =>
+        !document.documentElement.hasAttribute("data-print-job") &&
+        document.querySelector('[data-testid="office-print-document"]') === null,
+      null,
+      { timeout: 5000 },
+    )
+    .then(() => true)
+    .catch(() => false);
+  const afterMultiDayCleanup = await page.evaluate(() => ({
+    printJob: document.documentElement.getAttribute("data-print-job"),
+    docs: document.querySelectorAll('[data-testid="office-print-document"]').length,
+  }));
+  check(
+    "afterprint clears multi-day Litany print job and unmounts print document",
+    multiDayCleanedUp,
+    `data-print-job=${afterMultiDayCleanup.printJob}, docs=${afterMultiDayCleanup.docs}`,
+  );
+
   // ---- e. Additional reading themes still print white with dark ink ----
   for (const theme of ["mint", "midnight"]) {
     await page.emulateMedia({ media: "screen" });
