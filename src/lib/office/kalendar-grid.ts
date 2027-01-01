@@ -8,18 +8,32 @@ export type LiturgicalColor = LiturgicalDay["color"];
 export const YEAR_MIN = 1900;
 export const YEAR_MAX = 2100;
 
-export const LITURGICAL_COLORS: readonly {
+export type LiturgicalColorEntry = {
   readonly id: LiturgicalColor;
   readonly label: string;
   readonly meaning: string;
-}[] = [
-  { id: "white", label: "White", meaning: "Feasts & seasons of joy" },
-  { id: "red", label: "Red", meaning: "Martyrs & Whitsuntide" },
-  { id: "violet", label: "Violet", meaning: "Penitence, Advent & fasts" },
-  { id: "green", label: "Green", meaning: "Epiphany & Trinitytide" },
-  { id: "rose", label: "Rose", meaning: "Gaudete & Laetare Sundays" },
+};
+
+export const LITURGICAL_COLORS: readonly LiturgicalColorEntry[] = [
+  { id: "white", label: "White", meaning: "Christmas, Epiphany, Easter, Trinity & joyful feasts" },
+  { id: "red", label: "Red", meaning: "Whitsuntide, Apostles & Martyrs" },
+  { id: "violet", label: "Violet", meaning: "Advent, Pre-Lent, Lent, Ember & Rogation days" },
+  { id: "green", label: "Green", meaning: "After the Epiphany & Trinitytide" },
+  { id: "rose", label: "Rose", meaning: "Advent III (Gaudete) & Lent IV (Laetare)" },
   { id: "black", label: "Black", meaning: "Good Friday" },
 ] as const;
+
+const LITURGICAL_COLORS_1662: readonly LiturgicalColorEntry[] = LITURGICAL_COLORS.map((entry) =>
+  entry.id === "violet"
+    ? { ...entry, meaning: "Advent, Pre-Lent, Lent, Ember, Rogation & Whitsun Eve" }
+    : entry,
+);
+
+export function liturgicalColorsFor(
+  prayerBook: PrayerBookId = "1928",
+): readonly LiturgicalColorEntry[] {
+  return prayerBook === "1662" ? LITURGICAL_COLORS_1662 : LITURGICAL_COLORS;
+}
 
 const COLOR_LABELS: Record<LiturgicalColor, string> = {
   white: "White",
@@ -70,7 +84,7 @@ export type YearMonthOverview = {
   days: YearMonthDay[];
 };
 
-const MONTH_NAMES = [
+export const MONTH_NAMES = [
   "January",
   "February",
   "March",
@@ -99,6 +113,25 @@ const MONTH_SHORT_NAMES = [
   "Nov",
   "Dec",
 ] as const;
+
+export const MONTH_ABBR = [
+  "Jan.",
+  "Feb.",
+  "Mar.",
+  "Apr.",
+  "May",
+  "June",
+  "July",
+  "Aug.",
+  "Sept.",
+  "Oct.",
+  "Nov.",
+  "Dec.",
+] as const;
+
+export function notableMonthLabel(month: number): string {
+  return MONTH_ABBR[month] ?? "";
+}
 
 const WEEKDAY_SEASON_TITLE: Record<Season, string> = {
   advent: "Weekday in Advent",

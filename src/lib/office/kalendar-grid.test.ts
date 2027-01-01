@@ -7,7 +7,11 @@ import {
   dayTitleForKalendar,
   LITURGICAL_COLORS,
   liturgicalColorLabel,
+  liturgicalColorsFor,
+  MONTH_ABBR,
+  MONTH_NAMES,
   notableDaysInMonth,
+  notableMonthLabel,
   observanceForDay,
   YEAR_MAX,
   YEAR_MIN,
@@ -15,17 +19,81 @@ import {
 
 const on = (y: number, m: number, d: number) => new Date(y, m - 1, d);
 
-test("LITURGICAL_COLORS, bounds, and liturgicalColorLabel cover all six colors", () => {
+test("liturgical color keys, bounds, and labels cover all six colors for 1928 and 1662", () => {
   assert.equal(YEAR_MIN, 1900);
   assert.equal(YEAR_MAX, 2100);
-  assert.deepEqual(
-    LITURGICAL_COLORS.map((c) => c.id),
-    ["white", "red", "violet", "green", "rose", "black"],
-  );
-  for (const entry of LITURGICAL_COLORS) {
-    assert.equal(liturgicalColorLabel(entry.id), entry.label);
-    assert.ok(entry.meaning.length > 0);
+  const expectedIds = ["white", "red", "violet", "green", "rose", "black"];
+  const colors1928 = liturgicalColorsFor("1928");
+  const colors1662 = liturgicalColorsFor("1662");
+
+  assert.equal(liturgicalColorsFor(), LITURGICAL_COLORS);
+  assert.equal(colors1928, LITURGICAL_COLORS);
+  assert.notEqual(colors1662, LITURGICAL_COLORS);
+
+  for (const palette of [LITURGICAL_COLORS, colors1928, colors1662]) {
+    assert.deepEqual(palette.map((c) => c.id), expectedIds);
+    for (const entry of palette) {
+      assert.equal(liturgicalColorLabel(entry.id), entry.label);
+      assert.ok(entry.meaning.length > 0);
+      assert.doesNotMatch(entry.label, /ordinary time/i);
+      assert.doesNotMatch(entry.meaning, /ordinary time/i);
+    }
   }
+
+  const violet1928 = colors1928.find((c) => c.id === "violet")!;
+  const violet1662 = colors1662.find((c) => c.id === "violet")!;
+  assert.doesNotMatch(violet1928.meaning, /Whitsun Eve/);
+  assert.match(violet1662.meaning, /Whitsun Eve/);
+
+  for (const id of ["white", "red", "green", "rose", "black"] as const) {
+    assert.deepEqual(colors1662.find((c) => c.id === id), colors1928.find((c) => c.id === id));
+  }
+});
+
+test("MONTH_NAMES, MONTH_ABBR, and notableMonthLabel cover all twelve months", () => {
+  assert.deepEqual([...MONTH_NAMES], [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+  ]);
+
+  const expectedAbbr = [
+    "Jan.",
+    "Feb.",
+    "Mar.",
+    "Apr.",
+    "May",
+    "June",
+    "July",
+    "Aug.",
+    "Sept.",
+    "Oct.",
+    "Nov.",
+    "Dec.",
+  ];
+  assert.deepEqual([...MONTH_ABBR], expectedAbbr);
+
+  for (let month = 0; month < 12; month += 1) {
+    assert.equal(notableMonthLabel(month), expectedAbbr[month]);
+  }
+  assert.equal(notableMonthLabel(11), "Dec.");
+  assert.equal(notableMonthLabel(4), "May");
+  assert.equal(notableMonthLabel(5), "June");
+  assert.equal(notableMonthLabel(6), "July");
+  for (const month of [4, 5, 6]) {
+    assert.equal(notableMonthLabel(month).endsWith("."), false);
+  }
+  assert.equal(notableMonthLabel(-1), "");
+  assert.equal(notableMonthLabel(12), "");
 });
 
 test("buildMonthGrid produces 35 or 42 Sunday-first cells across leap, non-leap, and 6-row months", () => {
