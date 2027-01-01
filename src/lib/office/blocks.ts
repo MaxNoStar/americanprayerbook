@@ -44,8 +44,8 @@ export type Block =
   | { kind: "overline"; text: string }
   /** A line under a service's heading. */
   | { kind: "subtitle"; text: string }
-  /** A direction, with its paragraph mark. */
-  | { kind: "rubric"; text: string }
+  /** A direction, with its paragraph mark. `closing` keeps a closing rubric with what precedes it in print. */
+  | { kind: "rubric"; text: string; closing?: true }
   /** The note to which a prayer's asterisk points. */
   | { kind: "note"; text: string }
   /** Where a Sentence is found. */

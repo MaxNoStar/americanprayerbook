@@ -581,17 +581,58 @@ test("1662 collects, Ember Week prayers, 16-vigil fasts, Red-Letter eves, and co
   assert.equal(liturgicalDay(on(2027, 3, 25), "1662").holyDay, null);
   assert.equal(liturgicalDay(on(2027, 4, 5), "1662").holyDay, null);
 
-  // Ember Days in 1662 keep Sunday's collect and emit both Ember Week prayers in afterCollects.
+  // Ember Days in 1662 keep Sunday's collect and emit both Ember Week prayers in afterCollects,
+  // including after the Litany on Ember Wednesday and Friday mornings.
   const emberWed = on(2027, 2, 17);
   assert.equal(liturgicalDay(emberWed, "1662").isEmberDay, true);
   assert.deepEqual(liturgicalDay(emberWed, "1662").collects, ["lent-1", "ash-wednesday"]);
-  for (const office of ["mp", "ep"] as const) {
-    const flat = flatten(doc1662(emberWed, office).blocks);
-    assert.ok(flat.some((b) => b.kind === "rubric" && b.text === L1662.RUBRICS_1662.emberWeeks), office);
-    assert.ok(flat.some((b) => b.kind === "heading" && b.text === "In the Ember Weeks"), office);
-    assert.ok(flat.some((b) => b.kind === "heading" && b.text === "Or this"), office);
+  for (const after of ["prayers", "litany"] as const) {
+    const mpFlat = flatten(doc1662(emberWed, "mp", { afterCollects: after }).blocks);
+    const emberRubricIdx = mpFlat.findIndex(
+      (b) => b.kind === "rubric" && b.text === L1662.RUBRICS_1662.emberWeeks,
+    );
+    const ember1Idx = mpFlat.findIndex(
+      (b) => b.kind === "heading" && b.text === "In the Ember Weeks",
+    );
+    const ember2Idx = mpFlat.findIndex((b) => b.kind === "heading" && b.text === "Or this");
+    const chrysostomIdx = mpFlat.findIndex(
+      (b) => b.kind === "heading" && b.text === "A Prayer of St. Chrysostom",
+    );
+    assert.ok(emberRubricIdx >= 0, `emberWed mp (${after}) rubric`);
+    assert.ok(ember1Idx > emberRubricIdx, `emberWed mp (${after}) first Ember prayer`);
+    assert.ok(ember2Idx > ember1Idx, `emberWed mp (${after}) second Ember prayer`);
+    assert.ok(chrysostomIdx > ember2Idx, `emberWed mp (${after}) before Chrysostom`);
+    if (after === "litany") {
+      const litanyIdx = mpFlat.findIndex((b) => b.kind === "section" && b.id === "litany");
+      const litanyEndIdx = mpFlat.findIndex(
+        (b) =>
+          b.kind === "rubric" &&
+          b.text === Lit1662.LITANY_1662_END_RUBRIC &&
+          b.closing === true,
+      );
+      assert.ok(litanyIdx >= 0, "emberWed mp (litany) includes #litany");
+      assert.ok(litanyEndIdx > litanyIdx, "emberWed mp (litany) includes closing rubric");
+      assert.ok(
+        emberRubricIdx > litanyEndIdx,
+        "emberWed mp (litany) places Ember prayers after Litany",
+      );
+    }
   }
-  assert.ok(!flatten(doc1662(FERIA, "mp").blocks).some((b) => b.kind === "heading" && b.text === "In the Ember Weeks"));
+  const emberEpFlat = flatten(doc1662(emberWed, "ep").blocks);
+  assert.ok(
+    emberEpFlat.some((b) => b.kind === "rubric" && b.text === L1662.RUBRICS_1662.emberWeeks),
+    "ep",
+  );
+  assert.ok(
+    emberEpFlat.some((b) => b.kind === "heading" && b.text === "In the Ember Weeks"),
+    "ep",
+  );
+  assert.ok(emberEpFlat.some((b) => b.kind === "heading" && b.text === "Or this"), "ep");
+  assert.ok(
+    !flatten(doc1662(FERIA, "mp").blocks).some(
+      (b) => b.kind === "heading" && b.text === "In the Ember Weeks",
+    ),
+  );
 
   // 1662 Vigils & Fasts: Christmas Day alone exempt among Fridays; Rogation fasts; Monday feast shifts vigil to Saturday.
   // Suppressed feasts and non-vigil feast eves do NOT mark fasting Vigils.

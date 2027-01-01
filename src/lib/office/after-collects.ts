@@ -19,6 +19,12 @@ export type AfterCollectsOptions = {
 const bidding: Block = { kind: "bidding", text: L.LET_US_PRAY };
 const apart = (text: string): Block => ({ kind: "said", text, space: "apart" });
 
+function closingRubric(rubric: PrintRubric, text: string): Block[] {
+  return rubric(text).map((block): Block =>
+    block.kind === "rubric" ? { ...block, closing: true } : block,
+  );
+}
+
 /**
  * A prayer list as it is said within the brackets: "Anna, John, and the harvest".
  * Each entry loses the stop it may have been typed with, since the prayer runs on
@@ -111,7 +117,7 @@ function litany(rubric: PrintRubric): Block {
       { kind: "petitions", rows: Lit.LITANY_ARISE },
       bidding,
       apart(Lit.LITANY_HUMBLY),
-      ...rubric(Lit.LITANY_END_RUBRIC),
+      ...closingRubric(rubric, Lit.LITANY_END_RUBRIC),
     ],
   };
 }
@@ -165,9 +171,16 @@ function litany1662(rubric: PrintRubric, statePrayers: StatePrayersId): Block {
       { kind: "petitions", rows: Lit1662.LITANY_1662_ARISE },
       bidding,
       apart(Lit1662.LITANY_1662_HUMBLY),
-      ...rubric(Lit1662.LITANY_1662_END_RUBRIC),
+      ...closingRubric(rubric, Lit1662.LITANY_1662_END_RUBRIC),
     ],
   };
+}
+
+function emberPrayers1662(rubric: PrintRubric): Block[] {
+  return [
+    ...rubric(L1662.RUBRICS_1662.emberWeeks),
+    ...L1662.EMBER_PRAYERS_1662.map((p) => prayer(p.title, p.text)),
+  ];
 }
 
 function prayers1662(
@@ -188,12 +201,7 @@ function prayers1662(
   return [
     ...stateBlocks,
     prayer("A Prayer for the Clergy and People", L1662.PRAYER_CLERGY_1662),
-    ...(isEmberDay
-      ? [
-          ...rubric(L1662.RUBRICS_1662.emberWeeks),
-          ...L1662.EMBER_PRAYERS_1662.map((p) => prayer(p.title, p.text)),
-        ]
-      : []),
+    ...(isEmberDay ? emberPrayers1662(rubric) : []),
     bracketed(
       "A Collect or Prayer for all Conditions of men",
       L1662.PRAYER_ALL_CONDITIONS_1662,
@@ -257,7 +265,11 @@ function afterCollects1662(
   if (said === "prayers") {
     blocks.push(...prayers1662(office, settings, president, rubric, statePrayers, isEmberDay));
   } else {
-    blocks.push(litany1662(rubric, statePrayers), chrysostom1662);
+    blocks.push(
+      litany1662(rubric, statePrayers),
+      ...(isEmberDay ? emberPrayers1662(rubric) : []),
+      chrysostom1662,
+    );
   }
   if (isAshWednesday) {
     blocks.push(...rubric(L1662.RUBRICS_1662.ashWednesdayCommination));

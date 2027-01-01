@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import * as Lit from "../../data/litany.ts";
+import * as Lit1662 from "../../data/litany-1662.ts";
 import * as L1662 from "../../data/liturgy-1662.ts";
 import { afterCollects, namesPhrase } from "./after-collects.ts";
 import { rubricPrinter, type Block } from "./blocks.ts";
@@ -97,4 +99,126 @@ test("1662 Royal afterCollects keeps King, Royal Family, and the verbatim five P
     "A General Thanksgiving",
     "A Prayer of St. Chrysostom",
   ]);
+});
+
+test("1928 and 1662 Litany end rubrics emit closing: true and omit when rubrics are hidden", () => {
+  const settings1928 = sanitizeSettings({
+    prayerBook: "1928",
+    afterCollects: "litany",
+    showRubrics: true,
+  });
+  const block1928 = afterCollects("mp", settings1928, "ruler", rubricPrinter(true));
+  const rubrics1928 = flatten(block1928).filter(
+    (b): b is Extract<Block, { kind: "rubric" }> => b.kind === "rubric",
+  );
+  const end1928 = rubrics1928.find((b) => b.text === Lit.LITANY_END_RUBRIC);
+  assert.ok(end1928);
+  assert.equal(end1928.closing, true);
+  assert.equal(
+    rubrics1928.find((b) => b.text === Lit.LITANY_RUBRIC)?.closing,
+    undefined,
+  );
+  const hidden1928 = afterCollects(
+    "mp",
+    { ...settings1928, showRubrics: false },
+    "ruler",
+    rubricPrinter(false),
+  );
+  assert.deepEqual(rubrics(hidden1928), []);
+
+  const settings1662 = sanitizeSettings({
+    prayerBook: "1662",
+    afterCollects: "litany",
+    showRubrics: true,
+  });
+  const block1662 = afterCollects("mp", settings1662, "ruler", rubricPrinter(true));
+  const rubrics1662 = flatten(block1662).filter(
+    (b): b is Extract<Block, { kind: "rubric" }> => b.kind === "rubric",
+  );
+  const end1662 = rubrics1662.find((b) => b.text === Lit1662.LITANY_1662_END_RUBRIC);
+  assert.ok(end1662);
+  assert.equal(end1662.closing, true);
+  assert.equal(
+    rubrics1662.find((b) => b.text === Lit1662.LITANY_1662_RUBRIC)?.closing,
+    undefined,
+  );
+  const hidden1662 = afterCollects(
+    "mp",
+    { ...settings1662, showRubrics: false },
+    "ruler",
+    rubricPrinter(false),
+  );
+  assert.deepEqual(rubrics(hidden1662), []);
+});
+
+test("1662 Ember Day Litany emits Ember Week prayers after #litany and before St. Chrysostom", () => {
+  for (const statePrayers of ["us", "royal"] as const) {
+    const settings = sanitizeSettings({
+      prayerBook: "1662",
+      statePrayers,
+      afterCollects: "litany",
+      showRubrics: true,
+    });
+    const block = afterCollects("mp", settings, "ruler", rubricPrinter(true), {
+      isEmberDay: true,
+    });
+    assert.equal(block.kind, "section");
+
+    const top = block.blocks;
+    const litanyIdx = top.findIndex((b) => b.kind === "section" && b.id === "litany");
+    const emberRubricIdx = top.findIndex(
+      (b) => b.kind === "rubric" && b.text === L1662.RUBRICS_1662.emberWeeks,
+    );
+    const ember1Idx = top.findIndex(
+      (b) => b.kind === "section" && headings(b).includes("In the Ember Weeks"),
+    );
+    const ember2Idx = top.findIndex(
+      (b) => b.kind === "section" && headings(b).includes("Or this"),
+    );
+    const chrysostomIdx = top.findIndex(
+      (b) => b.kind === "section" && headings(b).includes("A Prayer of St. Chrysostom"),
+    );
+
+    assert.ok(litanyIdx >= 0, `${statePrayers}: #litany present`);
+    assert.ok(emberRubricIdx > litanyIdx, `${statePrayers}: Ember rubric follows #litany`);
+    assert.ok(ember1Idx > emberRubricIdx, `${statePrayers}: first Ember prayer follows rubric`);
+    assert.ok(ember2Idx > ember1Idx, `${statePrayers}: second Ember prayer follows first`);
+    assert.ok(chrysostomIdx > ember2Idx, `${statePrayers}: Chrysostom follows Ember prayers`);
+
+    assert.deepEqual(headings(block), [
+      "The Litany",
+      "In the Ember Weeks",
+      "Or this",
+      "A Prayer of St. Chrysostom",
+    ]);
+    const saidTexts = flatten(block)
+      .filter((b): b is Extract<Block, { kind: "said" }> => b.kind === "said")
+      .map((b) => b.text);
+    for (const emberPrayer of L1662.EMBER_PRAYERS_1662) {
+      assert.ok(saidTexts.includes(emberPrayer.text), `${statePrayers}: ${emberPrayer.title}`);
+    }
+
+    // With rubrics hidden, the Ember rubric is omitted while both Ember prayers remain in order.
+    const hidden = afterCollects(
+      "mp",
+      { ...settings, showRubrics: false },
+      "ruler",
+      rubricPrinter(false),
+      { isEmberDay: true },
+    );
+    assert.deepEqual(rubrics(hidden), []);
+    assert.deepEqual(headings(hidden), [
+      "The Litany",
+      "In the Ember Weeks",
+      "Or this",
+      "A Prayer of St. Chrysostom",
+    ]);
+
+    // On a non-Ember Litany morning, Ember prayers are not emitted.
+    const ordinary = afterCollects("mp", settings, "ruler", rubricPrinter(true), {
+      isEmberDay: false,
+    });
+    assert.deepEqual(headings(ordinary), ["The Litany", "A Prayer of St. Chrysostom"]);
+    assert.equal(rubrics(ordinary).includes(L1662.RUBRICS_1662.emberWeeks), false);
+  }
 });

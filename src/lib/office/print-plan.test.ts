@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import * as L1662 from "../../data/liturgy-1662.ts";
 import type { LoadedVerse } from "./bible.ts";
 import { FIRST_CHOICES, type Block } from "./blocks.ts";
 import {
@@ -8,7 +9,11 @@ import {
   clampPrintDays,
   collectAsyncNeeds,
   defaultPrintOptions,
+  formatLitanyDates,
   formatPrintTitle,
+  getLitanySlots,
+  isLitanyDay,
+  isLitanySlot,
   lessonNeedKey,
   PRINT_MAX_DAYS,
   PRINT_MIN_DAYS,
@@ -88,6 +93,7 @@ test("clampPrintDays and defaultPrintOptions handle bounds, rounding, and non-fi
     scope: "current",
     days: 7,
     rangeOffices: "both",
+    includeLitany: false,
     layout: "standard",
     ink: "rubric",
     showRubrics: true,
@@ -96,6 +102,25 @@ test("clampPrintDays and defaultPrintOptions handle bounds, rounding, and non-fi
     scope: "current",
     days: 7,
     rangeOffices: "both",
+    includeLitany: false,
+    layout: "standard",
+    ink: "rubric",
+    showRubrics: false,
+  });
+  assert.deepEqual(defaultPrintOptions(true, true), {
+    scope: "current",
+    days: 7,
+    rangeOffices: "both",
+    includeLitany: true,
+    layout: "standard",
+    ink: "rubric",
+    showRubrics: true,
+  });
+  assert.deepEqual(defaultPrintOptions(false, true), {
+    scope: "current",
+    days: 7,
+    rangeOffices: "both",
+    includeLitany: true,
     layout: "standard",
     ink: "rubric",
     showRubrics: false,
@@ -607,4 +632,424 @@ test("preloadOfficeContent distinguishes rejected fetches from empty/null result
 
   assert.equal(progress.at(-1)?.done, 10);
   assert.equal(progress.at(-1)?.total, 10);
+});
+
+function hasSection(spec: PrintDocumentSpec, id: string): boolean {
+  return flattenBlocks(spec.document.blocks).some((b) => b.kind === "section" && b.id === id);
+}
+
+function headingsOf(spec: PrintDocumentSpec): string[] {
+  return flattenBlocks(spec.document.blocks)
+    .filter((b): b is Extract<Block, { kind: "heading" }> => b.kind === "heading")
+    .map((b) => b.text);
+}
+
+function petitionsText(spec: PrintDocumentSpec): string {
+  return flattenBlocks(spec.document.blocks)
+    .filter((b): b is Extract<Block, { kind: "petitions" }> => b.kind === "petitions")
+    .flatMap((b) => b.rows.map((r) => r.v))
+    .join("\n");
+}
+
+test("isLitanyDay, isLitanySlot, getLitanySlots, and formatLitanyDates follow 1928 and 1662 rules", () => {
+  // Sun Dec 27, 2026 through Sat Jan 2, 2027.
+  const weekDays = [
+    [on(2026, 12, 27), true], // Sun
+    [on(2026, 12, 28), false], // Mon
+    [on(2026, 12, 29), false], // Tue
+    [on(2026, 12, 30), true], // Wed
+    [on(2026, 12, 31), false], // Thu
+    [on(2027, 1, 1), true], // Fri
+    [on(2027, 1, 2), false], // Sat
+  ] as const;
+  for (const [date, expected] of weekDays) {
+    assert.equal(isLitanyDay(date), expected, date.toDateString());
+  }
+
+  // 7-day range (both): Sun, Wed, Fri MP only in both 1928 and 1662.
+  const weekBoth = buildPrintSlots(on(2026, 12, 27), "mp", {
+    scope: "range",
+    days: 7,
+    rangeOffices: "both",
+  });
+  for (const book of ["1928", "1662"] as const) {
+    const litanySlots = getLitanySlots(weekBoth, book);
+    assert.deepEqual(
+      litanySlots.map((s) => `${s.dateIso}:${s.office}`),
+      ["2026-12-27:mp", "2026-12-30:mp", "2027-01-01:mp"],
+      `${book} 7-day both`,
+    );
+    assert.equal(isLitanySlot(weekBoth[0]!, weekBoth, book), true, `${book} Sun MP`);
+    assert.equal(isLitanySlot(weekBoth[1]!, weekBoth, book), false, `${book} Sun EP with MP`);
+    assert.equal(isLitanySlot(weekBoth[2]!, weekBoth, book), false, `${book} Mon MP`);
+  }
+
+  // 7-day range (mp): Sun, Wed, Fri MP in both books.
+  const weekMp = buildPrintSlots(on(2026, 12, 27), "mp", {
+    scope: "range",
+    days: 7,
+    rangeOffices: "mp",
+  });
+  for (const book of ["1928", "1662"] as const) {
+    assert.deepEqual(
+      getLitanySlots(weekMp, book).map((s) => `${s.dateIso}:${s.office}`),
+      ["2026-12-27:mp", "2026-12-30:mp", "2027-01-01:mp"],
+      `${book} 7-day mp`,
+    );
+  }
+
+  // 7-day range (ep): 1928 appoints Litany on Sun/Wed/Fri EP; 1662 appoints ZERO Litanies at EP.
+  const weekEp = buildPrintSlots(on(2026, 12, 27), "ep", {
+    scope: "range",
+    days: 7,
+    rangeOffices: "ep",
+  });
+  assert.deepEqual(
+    getLitanySlots(weekEp, "1928").map((s) => `${s.dateIso}:${s.office}`),
+    ["2026-12-27:ep", "2026-12-30:ep", "2027-01-01:ep"],
+  );
+  assert.deepEqual(getLitanySlots(weekEp, "1662"), []);
+
+  // Single-office Sun EP: eligible in 1928, ineligible in 1662.
+  const sunEpOnly = buildPrintSlots(on(2026, 12, 27), "ep", {
+    scope: "current",
+    days: 7,
+    rangeOffices: "both",
+  });
+  assert.equal(getLitanySlots(sunEpOnly, "1928").length, 1);
+  assert.equal(getLitanySlots(sunEpOnly, "1662").length, 0);
+
+  // 2-day Mon-Tue range has zero Litany slots in both books.
+  const monTue = buildPrintSlots(on(2026, 12, 28), "mp", {
+    scope: "range",
+    days: 2,
+    rangeOffices: "both",
+  });
+  assert.deepEqual(getLitanySlots(monTue, "1928"), []);
+  assert.deepEqual(getLitanySlots(monTue, "1662"), []);
+
+  // 14-day range (Sun Dec 27, 2026 through Sat Jan 9, 2027) has 6 Litany slots.
+  const fortnight = buildPrintSlots(on(2026, 12, 27), "mp", {
+    scope: "range",
+    days: 14,
+    rangeOffices: "both",
+  });
+  const fortnightLitany = getLitanySlots(fortnight, "1928");
+  assert.deepEqual(
+    fortnightLitany.map((s) => `${s.dateIso}:${s.office}`),
+    [
+      "2026-12-27:mp",
+      "2026-12-30:mp",
+      "2027-01-01:mp",
+      "2027-01-03:mp",
+      "2027-01-06:mp",
+      "2027-01-08:mp",
+    ],
+  );
+  assert.equal(getLitanySlots(fortnight, "1662").length, 6);
+
+  // formatLitanyDates: 0, 1, duplicate dateIso, 2, 3, and 6 dates.
+  assert.equal(formatLitanyDates([]), "");
+  assert.equal(formatLitanyDates([fortnightLitany[0]!]), "Sun Dec 27");
+  assert.equal(
+    formatLitanyDates([
+      { date: on(2026, 12, 27), dateIso: "2026-12-27", office: "mp" },
+      { date: on(2026, 12, 27), dateIso: "2026-12-27", office: "ep" },
+    ]),
+    "Sun Dec 27",
+  );
+  assert.equal(
+    formatLitanyDates(fortnightLitany.slice(0, 2)),
+    "Sun Dec 27 and Wed Dec 30",
+  );
+  assert.equal(
+    formatLitanyDates(fortnightLitany.slice(0, 3)),
+    "Sun Dec 27, Wed Dec 30, and Fri Jan 1",
+  );
+  assert.equal(
+    formatLitanyDates(fortnightLitany),
+    "Sun Dec 27, Wed Dec 30, Fri Jan 1, Sun Jan 3, Wed Jan 6, and Fri Jan 8",
+  );
+});
+
+test("buildPrintDocuments schedules inline Litany across 1928 and 1662 ranges without leaking settings", () => {
+  const settings1928 = sanitizeSettings({ prayerBook: "1928", afterCollects: "prayers" });
+  const settings1662 = {
+    ...sanitizeSettings({}),
+    ...rubric1662Preset("1662"),
+    afterCollects: "prayers" as const,
+  };
+
+  // 7-day range (both): Sun/Wed/Fri MP get Litany; Mon/Tue/Thu/Sat MP and all EP get Prayers.
+  const weekBoth = buildPrintSlots(on(2026, 12, 27), "mp", {
+    scope: "range",
+    days: 7,
+    rangeOffices: "both",
+  });
+  const expectedLitanyBoth = new Set(["2026-12-27:mp", "2026-12-30:mp", "2027-01-01:mp"]);
+  for (const [label, settings] of [
+    ["1928", settings1928],
+    ["1662", settings1662],
+  ] as const) {
+    const withLitany = buildPrintDocuments(weekBoth, settings, FIRST_CHOICES, true, true);
+    assert.equal(withLitany.length, 14);
+    for (const spec of withLitany) {
+      const key = `${spec.slot.dateIso}:${spec.slot.office}`;
+      const expectLitany = expectedLitanyBoth.has(key);
+      assert.equal(hasSection(spec, "litany"), expectLitany, `${label} ${key} #litany`);
+      assert.equal(
+        headingsOf(spec).includes("A General Thanksgiving"),
+        !expectLitany,
+        `${label} ${key} General Thanksgiving`,
+      );
+      assert.equal(
+        headingsOf(spec).includes("A Prayer of St. Chrysostom"),
+        true,
+        `${label} ${key} Chrysostom`,
+      );
+    }
+
+    const withoutLitany = buildPrintDocuments(weekBoth, settings, FIRST_CHOICES, true, false);
+    assert.equal(
+      withoutLitany.filter((spec) => hasSection(spec, "litany")).length,
+      0,
+      `${label} includeLitany=false emits zero Litanies`,
+    );
+  }
+
+  // 7-day range (mp): both books emit Litany on Sun/Wed/Fri MP only.
+  const weekMp = buildPrintSlots(on(2026, 12, 27), "mp", {
+    scope: "range",
+    days: 7,
+    rangeOffices: "mp",
+  });
+  for (const [label, settings] of [
+    ["1928", settings1928],
+    ["1662", settings1662],
+  ] as const) {
+    const docs = buildPrintDocuments(weekMp, settings, FIRST_CHOICES, true, true);
+    assert.deepEqual(
+      docs.filter((d) => hasSection(d, "litany")).map((d) => `${d.slot.dateIso}:${d.slot.office}`),
+      ["2026-12-27:mp", "2026-12-30:mp", "2027-01-01:mp"],
+      `${label} mp range`,
+    );
+  }
+
+  // 7-day range (ep): 1928 emits Litany on Sun/Wed/Fri EP; 1662 emits ZERO Litanies.
+  const weekEp = buildPrintSlots(on(2026, 12, 27), "ep", {
+    scope: "range",
+    days: 7,
+    rangeOffices: "ep",
+  });
+  const docs1928Ep = buildPrintDocuments(weekEp, settings1928, FIRST_CHOICES, true, true);
+  assert.deepEqual(
+    docs1928Ep
+      .filter((d) => hasSection(d, "litany"))
+      .map((d) => `${d.slot.dateIso}:${d.slot.office}`),
+    ["2026-12-27:ep", "2026-12-30:ep", "2027-01-01:ep"],
+  );
+  const docs1662Ep = buildPrintDocuments(weekEp, settings1662, FIRST_CHOICES, true, true);
+  assert.equal(
+    docs1662Ep.filter((d) => hasSection(d, "litany")).length,
+    0,
+    "1662 EP-only range emits zero Litanies",
+  );
+
+  // 2-day Mon-Tue range: 0 Litany offices even with includeLitany=true.
+  const monTue = buildPrintSlots(on(2026, 12, 28), "mp", {
+    scope: "range",
+    days: 2,
+    rangeOffices: "both",
+  });
+  for (const settings of [settings1928, settings1662]) {
+    const docs = buildPrintDocuments(monTue, settings, FIRST_CHOICES, true, true);
+    assert.equal(docs.filter((d) => hasSection(d, "litany")).length, 0);
+  }
+
+  // 14-day range: 6 Litany slots (all Sun/Wed/Fri MP) in both books.
+  const fortnight = buildPrintSlots(on(2026, 12, 27), "mp", {
+    scope: "range",
+    days: 14,
+    rangeOffices: "both",
+  });
+  for (const [label, settings] of [
+    ["1928", settings1928],
+    ["1662", settings1662],
+  ] as const) {
+    const docs = buildPrintDocuments(fortnight, settings, FIRST_CHOICES, true, true);
+    assert.equal(docs.length, 28);
+    assert.equal(
+      docs.filter((d) => hasSection(d, "litany")).length,
+      6,
+      `${label} 14-day range has 6 Litanies`,
+    );
+  }
+});
+
+test("buildPrintDocuments preserves 1662 Ember prayers, Royal vs US Litany intercessions, and Ash Wednesday rubrics", () => {
+  // 1662 Ember Wednesday (2027-02-17) Full day with includeLitany=true in Royal and US Civil modes.
+  const emberDaySlots = buildPrintSlots(on(2027, 2, 17), "mp", {
+    scope: "day",
+    days: 7,
+    rangeOffices: "both",
+  });
+  for (const statePrayers of ["us", "royal"] as const) {
+    const settings = {
+      ...sanitizeSettings({}),
+      ...rubric1662Preset("1662"),
+      statePrayers,
+      afterCollects: "prayers" as const,
+    };
+    const [mp, ep] = buildPrintDocuments(emberDaySlots, settings, FIRST_CHOICES, true, true);
+    assert.ok(mp && ep);
+
+    assert.equal(hasSection(mp, "litany"), true, `${statePrayers} Ember Wed MP has Litany`);
+    assert.equal(hasSection(ep, "litany"), false, `${statePrayers} Ember Wed EP has Prayers`);
+
+    const mpFlat = flattenBlocks(mp.document.blocks);
+    const litanyIdx = mpFlat.findIndex((b) => b.kind === "section" && b.id === "litany");
+    const emberRubricIdx = mpFlat.findIndex(
+      (b) => b.kind === "rubric" && b.text === L1662.RUBRICS_1662.emberWeeks,
+    );
+    const ember1Idx = mpFlat.findIndex(
+      (b) => b.kind === "heading" && b.text === "In the Ember Weeks",
+    );
+    const ember2Idx = mpFlat.findIndex((b) => b.kind === "heading" && b.text === "Or this");
+    const chrysostomIdx = mpFlat.findIndex(
+      (b) => b.kind === "heading" && b.text === "A Prayer of St. Chrysostom",
+    );
+    assert.ok(litanyIdx >= 0 && emberRubricIdx > litanyIdx);
+    assert.ok(ember1Idx > emberRubricIdx && ember2Idx > ember1Idx && chrysostomIdx > ember2Idx);
+
+    const mpPetitions = petitionsText(mp);
+    if (statePrayers === "royal") {
+      assert.match(mpPetitions, /CHARLES our most gracious King and Governour/);
+      assert.doesNotMatch(mpPetitions, /President/);
+    } else {
+      assert.match(mpPetitions, /The President of the United States/);
+      assert.doesNotMatch(mpPetitions, /King CHARLES/);
+    }
+
+    assert.ok(headingsOf(ep).includes("In the Ember Weeks"));
+    assert.ok(headingsOf(ep).includes("Or this"));
+  }
+
+  // 1662 Ash Wednesday (2027-02-10): Litany + Commination rubric at MP, neither at EP.
+  const ashDaySlots = buildPrintSlots(on(2027, 2, 10), "mp", {
+    scope: "day",
+    days: 7,
+    rangeOffices: "both",
+  });
+  const settings1662 = {
+    ...sanitizeSettings({}),
+    ...rubric1662Preset("1662"),
+    afterCollects: "prayers" as const,
+  };
+  const [ashMp, ashEp] = buildPrintDocuments(ashDaySlots, settings1662, FIRST_CHOICES, true, true);
+  assert.ok(ashMp && ashEp);
+  assert.equal(hasSection(ashMp, "litany"), true);
+  assert.equal(hasSection(ashMp, "penitential"), false);
+  assert.ok(
+    flattenBlocks(ashMp.document.blocks).some(
+      (b) => b.kind === "rubric" && b.text === L1662.RUBRICS_1662.ashWednesdayCommination,
+    ),
+  );
+  assert.equal(hasSection(ashEp, "litany"), false);
+  assert.equal(
+    flattenBlocks(ashEp.document.blocks).some(
+      (b) => b.kind === "rubric" && b.text === L1662.RUBRICS_1662.ashWednesdayCommination,
+    ),
+    false,
+  );
+});
+
+test("buildPrintDocuments handles 1928 Ash Wednesday, stale screen afterCollects, and single-day WYSIWYG", () => {
+  // 1928 Ash Wednesday (Wed 2027-02-10): Current preserves both/penitential; 7-day range does not leak them.
+  const ashCurrent = buildPrintSlots(on(2027, 2, 10), "mp", {
+    scope: "current",
+    days: 7,
+    rangeOffices: "both",
+  });
+  const ashBothSettings = sanitizeSettings({ prayerBook: "1928", afterCollects: "both" });
+  const ashBothCurrent = buildPrintDocuments(
+    ashCurrent,
+    ashBothSettings,
+    FIRST_CHOICES,
+    true,
+    true,
+  );
+  assert.equal(hasSection(ashBothCurrent[0]!, "litany"), true);
+  assert.equal(hasSection(ashBothCurrent[0]!, "penitential"), true);
+
+  const ashPenSettings = sanitizeSettings({ prayerBook: "1928", afterCollects: "penitential" });
+  const ashPenCurrent = buildPrintDocuments(ashCurrent, ashPenSettings, FIRST_CHOICES, true, false);
+  assert.equal(hasSection(ashPenCurrent[0]!, "litany"), false);
+  assert.equal(hasSection(ashPenCurrent[0]!, "penitential"), true);
+
+  const ashRange = buildPrintSlots(on(2027, 2, 10), "mp", {
+    scope: "range",
+    days: 7,
+    rangeOffices: "both",
+  });
+  for (const screenSettings of [ashBothSettings, ashPenSettings]) {
+    const withLitany = buildPrintDocuments(ashRange, screenSettings, FIRST_CHOICES, true, true);
+    assert.deepEqual(
+      withLitany
+        .filter((d) => hasSection(d, "litany"))
+        .map((d) => `${d.slot.dateIso}:${d.slot.office}`),
+      ["2027-02-10:mp", "2027-02-12:mp", "2027-02-14:mp"],
+    );
+    assert.equal(
+      withLitany.filter((d) => hasSection(d, "penitential")).length,
+      0,
+      "7-day range never leaks Penitential Office onto Thu-Tue",
+    );
+
+    const withoutLitany = buildPrintDocuments(ashRange, screenSettings, FIRST_CHOICES, true, false);
+    assert.equal(withoutLitany.filter((d) => hasSection(d, "litany")).length, 0);
+    assert.equal(withoutLitany.filter((d) => hasSection(d, "penitential")).length, 0);
+  }
+
+  // Stale settings.afterCollects: "litany" on multi-day with includeLitany=false produces Prayers
+  // on every office without mutating caller settings.
+  const staleLitany = sanitizeSettings({ prayerBook: "1928", afterCollects: "litany" });
+  const weekBoth = buildPrintSlots(on(2026, 12, 27), "mp", {
+    scope: "range",
+    days: 7,
+    rangeOffices: "both",
+  });
+  const staleDocs = buildPrintDocuments(weekBoth, staleLitany, FIRST_CHOICES, true, false);
+  assert.equal(staleLitany.afterCollects, "litany", "caller settings not mutated");
+  assert.equal(staleDocs.filter((d) => hasSection(d, "litany")).length, 0);
+  for (const spec of staleDocs) {
+    assert.equal(headingsOf(spec).includes("A General Thanksgiving"), true);
+  }
+
+  // Non-Litany single-day Tue MP with screen afterCollects="litany" preserves WYSIWYG when includeLitany=false.
+  const tueMp = buildPrintSlots(on(2026, 12, 29), "mp", {
+    scope: "current",
+    days: 7,
+    rangeOffices: "both",
+  });
+  const tueOff = buildPrintDocuments(tueMp, staleLitany, FIRST_CHOICES, true, false);
+  assert.equal(hasSection(tueOff[0]!, "litany"), true);
+  const tueOn = buildPrintDocuments(tueMp, staleLitany, FIRST_CHOICES, true, true);
+  assert.equal(hasSection(tueOn[0]!, "litany"), true);
+
+  // Litany-day single-office Sun MP with screen afterCollects="litany" turns Litany off when includeLitany=false.
+  const sunMp = buildPrintSlots(on(2026, 12, 27), "mp", {
+    scope: "current",
+    days: 7,
+    rangeOffices: "both",
+  });
+  const sunOff = buildPrintDocuments(sunMp, staleLitany, FIRST_CHOICES, true, false);
+  assert.equal(hasSection(sunOff[0]!, "litany"), false);
+  assert.equal(headingsOf(sunOff[0]!).includes("A General Thanksgiving"), true);
+  assert.equal(staleLitany.afterCollects, "litany", "caller settings still not mutated");
+
+  // Litany-day single-office Sun MP with screen afterCollects="prayers" turns Litany on when includeLitany=true.
+  const plainPrayers = sanitizeSettings({ prayerBook: "1928", afterCollects: "prayers" });
+  const sunOn = buildPrintDocuments(sunMp, plainPrayers, FIRST_CHOICES, true, true);
+  assert.equal(hasSection(sunOn[0]!, "litany"), true);
+  assert.equal(plainPrayers.afterCollects, "prayers");
 });

@@ -1,7 +1,15 @@
 import { addDays, isoDate, startOfDay } from "../utils.ts";
 import type { Block, OfficeChoices } from "./blocks.ts";
 import { officeDocument, type OfficeDocument } from "./office-document.ts";
-import type { OfficeId, PsalmRef, PsalmTextId, Settings, Translation } from "./types.ts";
+import type {
+  AfterCollectsId,
+  OfficeId,
+  PrayerBookId,
+  PsalmRef,
+  PsalmTextId,
+  Settings,
+  Translation,
+} from "./types.ts";
 
 export type PrintScope = "current" | "day" | "range";
 export type PrintRangeOffices = "both" | "mp" | "ep";
@@ -12,6 +20,7 @@ export type PrintOptions = {
   scope: PrintScope;
   days: number;
   rangeOffices: PrintRangeOffices;
+  includeLitany: boolean;
   layout: PrintLayout;
   ink: PrintInk;
   showRubrics: boolean;
@@ -51,21 +60,87 @@ export const PRINT_MIN_DAYS = 2;
 export const PRINT_MAX_DAYS = 14;
 const PRINT_DEFAULT_DAYS = 7;
 
+const WEEKDAY_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] as const;
+const MONTH_SHORT = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+] as const;
+
 /** Round a finite day count into [PRINT_MIN_DAYS, PRINT_MAX_DAYS], or fall back to 7. */
 export function clampPrintDays(days: number): number {
   if (!Number.isFinite(days)) return PRINT_DEFAULT_DAYS;
   return Math.min(PRINT_MAX_DAYS, Math.max(PRINT_MIN_DAYS, Math.round(days)));
 }
 
-export function defaultPrintOptions(showRubrics: boolean): PrintOptions {
+export function defaultPrintOptions(showRubrics: boolean, includeLitany = false): PrintOptions {
   return {
     scope: "current",
     days: PRINT_DEFAULT_DAYS,
     rangeOffices: "both",
+    includeLitany,
     layout: "standard",
     ink: "rubric",
     showRubrics,
   };
+}
+
+/** Sundays, Wednesdays, and Fridays are the appointed Litany days. */
+export function isLitanyDay(date: Date): boolean {
+  const dow = date.getDay();
+  return dow === 0 || dow === 3 || dow === 5;
+}
+
+/**
+ * Whether `slot` carries the Litany when the Litany is enabled for `slots`:
+ * - Only Sundays, Wednesdays, and Fridays.
+ * - Always at Morning Prayer on those days (both 1928 and 1662).
+ * - Never at 1662 Evening Prayer (1662 appoints the Litany after Morning Prayer only).
+ * - At 1928 Evening Prayer only when that day's Morning Prayer is not also in `slots`.
+ */
+export function isLitanySlot(
+  slot: PrintSlot,
+  slots: readonly PrintSlot[],
+  prayerBook: PrayerBookId,
+): boolean {
+  if (!isLitanyDay(slot.date)) return false;
+  if (slot.office === "mp") return true;
+  if (prayerBook === "1662") return false;
+  return !slots.some((s) => s.dateIso === slot.dateIso && s.office === "mp");
+}
+
+/** Return the slots in `slots` that receive the Litany under `prayerBook`. */
+export function getLitanySlots(
+  slots: readonly PrintSlot[],
+  prayerBook: PrayerBookId,
+): PrintSlot[] {
+  return slots.filter((slot) => isLitanySlot(slot, slots, prayerBook));
+}
+
+/** Format distinct Litany slot dates as "Sun Dec 27, Wed Dec 30, and Fri Jan 1". */
+export function formatLitanyDates(slots: readonly PrintSlot[]): string {
+  const seen = new Set<string>();
+  const labels: string[] = [];
+  for (const slot of slots) {
+    if (seen.has(slot.dateIso)) continue;
+    seen.add(slot.dateIso);
+    const weekday = WEEKDAY_SHORT[slot.date.getDay()]!;
+    const month = MONTH_SHORT[slot.date.getMonth()]!;
+    labels.push(`${weekday} ${month} ${slot.date.getDate()}`);
+  }
+  if (labels.length === 0) return "";
+  if (labels.length === 1) return labels[0]!;
+  if (labels.length === 2) return `${labels[0]} and ${labels[1]}`;
+  return `${labels.slice(0, -1).join(", ")}, and ${labels[labels.length - 1]}`;
 }
 
 /**
@@ -106,18 +181,47 @@ export function buildPrintSlots(
   return slots;
 }
 
-/** Compose pure OfficeDocuments for each print slot with the requested rubric visibility. */
+/**
+ * Compose pure OfficeDocuments for each print slot with the requested rubric
+ * visibility and inline Litany scheduling, without mutating `settings`.
+ */
 export function buildPrintDocuments(
   slots: readonly PrintSlot[],
   settings: Settings,
   choices: OfficeChoices,
   showRubrics: boolean,
+  includeLitany = false,
 ): PrintDocumentSpec[] {
-  const printSettings: Settings = { ...settings, showRubrics };
-  return slots.map((slot) => ({
-    slot,
-    document: officeDocument(slot.date, slot.office, printSettings, choices),
-  }));
+  const litanyKeys = new Set(
+    getLitanySlots(slots, settings.prayerBook).map((s) => `${s.dateIso}:${s.office}`),
+  );
+  return slots.map((slot) => {
+    const isLitany = litanyKeys.has(`${slot.dateIso}:${slot.office}`);
+    let afterCollects: AfterCollectsId;
+    if (includeLitany) {
+      if (isLitany) {
+        afterCollects =
+          slots.length === 1 && settings.prayerBook === "1928" && settings.afterCollects === "both"
+            ? "both"
+            : "litany";
+      } else if (slots.length === 1) {
+        afterCollects = settings.afterCollects;
+      } else {
+        afterCollects = "prayers";
+      }
+    } else if (slots.length > 1) {
+      afterCollects = "prayers";
+    } else if (isLitany) {
+      afterCollects = settings.afterCollects === "penitential" ? "penitential" : "prayers";
+    } else {
+      afterCollects = settings.afterCollects;
+    }
+    const printSettings: Settings = { ...settings, showRubrics, afterCollects };
+    return {
+      slot,
+      document: officeDocument(slot.date, slot.office, printSettings, choices),
+    };
+  });
 }
 
 /** Stable deduplication key for a Psalm block's async fetch. */
