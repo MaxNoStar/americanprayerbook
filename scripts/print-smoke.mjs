@@ -375,6 +375,118 @@ try {
     `data-print-job=${afterMultiDayCleanup.printJob}, docs=${afterMultiDayCleanup.docs}`,
   );
 
+  // ---- d3. Occasional Prayers in native print and custom OfficePrintDocument ----
+  await page.emulateMedia({ media: "screen" });
+  await page.evaluate((key) => {
+    const saved = JSON.parse(localStorage.getItem(key) ?? '{"state":{},"version":4}');
+    saved.state = {
+      ...(saved.state ?? {}),
+      prayerBook: "1928",
+      afterCollects: "prayers",
+    };
+    saved.version = saved.version ?? 4;
+    localStorage.setItem(key, JSON.stringify(saved));
+  }, STORE);
+
+  await page.goto(`${BASE}/office/2026-12-28?o=mp`, { waitUntil: "networkidle" });
+  const prayersPicker = page.getByTestId("occasional-picker-prayers");
+  const prayersToggle = page.getByTestId("occasional-picker-toggle-prayers");
+  await prayersToggle.waitFor({ state: "visible", timeout: 10000 });
+  await prayersToggle.click();
+
+  await prayersPicker.getByLabel("For Rain").check();
+  const occasionalPrayersSection = page.locator("main #occasional-prayers");
+  await occasionalPrayersSection.waitFor({ state: "visible", timeout: 5000 });
+  const occasionalScreenHeadings = await occasionalPrayersSection.locator("h3").allTextContents();
+  const occasionalScreenText = (await occasionalPrayersSection.innerText()).trim();
+  check(
+    "checked For Rain occasional prayer appears inside #occasional-prayers",
+    occasionalScreenHeadings.some((h) => h.trim() === "For Rain") &&
+      occasionalScreenText.includes("moderate rain and showers"),
+    `headings=${occasionalScreenHeadings.map((h) => h.trim()).join(", ")}`,
+  );
+
+  await page.emulateMedia({ media: "print" });
+  const pickerPrintDisplay = await prayersPicker.evaluate((el) => getComputedStyle(el).display);
+  const occasionalPrintDisplay = await occasionalPrayersSection.evaluate(
+    (el) => getComputedStyle(el).display,
+  );
+  const occasionalPrintText = (await occasionalPrayersSection.innerText()).trim();
+  check(
+    "native print hides occasional picker while keeping checked prayer visible",
+    pickerPrintDisplay === "none" &&
+      occasionalPrintDisplay !== "none" &&
+      occasionalPrintText.includes("For Rain") &&
+      occasionalPrintText.includes("moderate rain and showers"),
+    `picker=${pickerPrintDisplay}, section=${occasionalPrintDisplay}`,
+  );
+
+  await page.emulateMedia({ media: "screen" });
+  await page.evaluate(() => {
+    window.__printCalled = 0;
+    window.print = () => {
+      window.__printCalled += 1;
+    };
+  });
+
+  await page.locator('button[aria-label="Print the office"]').click();
+  await dialog.waitFor({ state: "visible", timeout: 5000 });
+  const occDialogText = (await dialog.innerText()).trim();
+  const occSummaryLine =
+    occDialogText.split("\n").find((line) => line.includes("1 office")) ??
+    occDialogText.replace(/\s+/g, " ").slice(0, 160);
+  check(
+    "Print sheet summary includes 1 additional prayer",
+    occDialogText.includes("1 additional prayer"),
+    occSummaryLine.trim(),
+  );
+
+  await dialog.getByTestId("office-print-submit").click();
+  await page.waitForFunction(
+    () =>
+      document.documentElement.dataset.printJob === "active" &&
+      window.__printCalled >= 1 &&
+      document.querySelector(".office-print-document") !== null,
+    null,
+    { timeout: 15000 },
+  );
+  check("custom Office print job with occasional prayer activates and calls window.print()", true);
+
+  await page.emulateMedia({ media: "print" });
+  const occPrintDoc = page.locator(".office-print-document");
+  const occPrintText = (await occPrintDoc.innerText()).trim();
+  const occPickerCount = await occPrintDoc.locator('[data-testid^="occasional-picker"]').count();
+  const occHasHeading = occPrintText.includes("For Rain");
+  const occHasBody = occPrintText.includes("moderate rain and showers");
+  check(
+    "custom print document includes For Rain prayer and zero occasional pickers",
+    occHasHeading && occHasBody && occPickerCount === 0,
+    `hasHeading=${occHasHeading}, hasBody=${occHasBody}, pickers=${occPickerCount}`,
+  );
+
+  await page.evaluate(() => {
+    window.dispatchEvent(new Event("afterprint"));
+  });
+  const occCleanedUp = await page
+    .waitForFunction(
+      () =>
+        !document.documentElement.hasAttribute("data-print-job") &&
+        document.querySelector('[data-testid="office-print-document"]') === null,
+      null,
+      { timeout: 5000 },
+    )
+    .then(() => true)
+    .catch(() => false);
+  const afterOccCleanup = await page.evaluate(() => ({
+    printJob: document.documentElement.getAttribute("data-print-job"),
+    docs: document.querySelectorAll('[data-testid="office-print-document"]').length,
+  }));
+  check(
+    "afterprint clears occasional-prayer print job and unmounts print document",
+    occCleanedUp,
+    `data-print-job=${afterOccCleanup.printJob}, docs=${afterOccCleanup.docs}`,
+  );
+
   // ---- e. Additional reading themes still print white with dark ink ----
   for (const theme of ["mint", "midnight"]) {
     await page.emulateMedia({ media: "screen" });

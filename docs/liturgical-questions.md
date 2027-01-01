@@ -1379,6 +1379,93 @@ book-specific scheduling rules for both **1928 American** and **1662 Classic** o
 `after-collects.test.ts`, `office-1662.test.ts`, `print-plan.test.ts`, `guide.test.ts`, and
 `scripts/print-smoke.mjs`.
 
+### 33. Occasional Prayers and Thanksgivings in the 1928 and 1662 Daily Offices — *added*
+
+Readers praying Morning or Evening Prayer in either the **1928 American** or **1662 Classic**
+office can now select seasonal and occasional prayers and thanksgivings directly on the office
+page, without adding any persistent option to Settings.
+
+- **Primary sources and inventories.**
+  - **1928 American (`OCCASIONAL_1928`, 46 entries):** Transcribed verbatim from the American
+    1928 Book of Common Prayer *Prayers and Thanksgivings* (pp. 35–53, verified against the
+    Updike 1930 Standard Book PDFs and `Prayers.htm` at `justus.anglican.org`, cross-checked
+    with `episcopalnet.org/1928bcp/Prayers.html` — strictly not the English 1928 Proposed Book).
+    Omits *A Bidding Prayer* (pp. 47–49, a preaching bidding ending in its own Lord’s Prayer)
+    and *Family Prayer: Additional Prayers* (pp. 594–599), giving **33 prayer headings / 36
+    individual prayer texts** and **10 thanksgivings** (46 entries total). Historic bracketed
+    blanks, optional clauses, and rubrics (`[N.]`, `[especially those who are condemned to die]`,
+    `(or of his way)`, and the congregation rubric after *Meetings of Convention*) are preserved
+    verbatim.
+  - **1662 Classic (`OCCASIONAL_1662_ROYAL` and `OCCASIONAL_1662_US`, 17 entries each):**
+    Transcribed verbatim from the 1662 Sealed Book *Prayers and Thanksgivings, upon several
+    occasions* (verified against `churchofengland.org` and `justus.anglican.org/resources/bcp/1662/`),
+    excluding *A Collect or Prayer for all Conditions of men* and *A General Thanksgiving*
+    because both already stand permanently in the closing prayers of Morning and Evening Prayer.
+    That leaves **8 prayer headings / 10 prayer texts** and **6 thanksgiving headings / 7
+    thanksgiving texts** (17 entries total).
+- **1662 state-prayer alignment and Ember Week deduplication.**
+  - Consistent with item 27, `occasionalCatalog("1662", statePrayers)` serves
+    `OCCASIONAL_1662_ROYAL` when `statePrayers: "royal"` (offering *A Prayer for the High Court
+    of Parliament*, rubric *“to be read during their Session.”*) and `OCCASIONAL_1662_US` when
+    `statePrayers: "us"`, swapping *Parliament* in-place for the historic 1789/1928 *A Prayer for
+    Congress* (rubric *“To be used during their Session.”*).
+  - On 1662 Ember Days (`isEmberDay`, the Ember Wednesdays, Fridays, and Saturdays), both Ember
+    Week prayers (`L1662.EMBER_PRAYERS_1662`) are already auto-emitted in the closing prayers
+    (items 27 and 32). Their two catalog entries (`autoTag: "ember-1662"`) are marked
+    `Included today` and disabled on those days so they cannot be doubled, while remaining
+    manually selectable on the Sunday, Monday, Tuesday, and Thursday of Ember Weeks (per the 1662
+    rubric *“In the Ember Weeks, to be said every day”*).
+- **`Or this` alternatives and canonical Prayer Book order.** Every `Or this` alternative is
+  exposed as its own checkable option (`(I)` / `(II)` with an opening-phrase hint — in 1928:
+  *For Missions*, *For those who are to be admitted into Holy Orders*, and *For Fruitful
+  Seasons*; in 1662: *In the time of Dearth and Famine*, *In the Ember Weeks*, and *For
+  Deliverance from the Plague, or other common Sickness*) so a reader may choose one text without
+  inserting both. Checked prayers and thanksgivings always render in **canonical Prayer Book
+  order** regardless of click order, so in 1662 *A Prayer that may be said after any of the
+  former* (*“O God, whose nature and property is ever to have mercy and to forgive...”*)
+  naturally falls after Rain, Fair Weather, Dearth and Famine, War and Tumults, Plague, and Ember
+  Weeks and before Parliament/Congress and *A Collect or Prayer for all Conditions of men*.
+- **Rubrical placement and Litany / Penitential exclusion.**
+  - In **Prayers** mode (1928 Morning and Evening Prayer with `afterCollects: "prayers"`, 1662
+    Evening Prayer, and 1662 Morning Prayer with `afterCollects: "prayers"`), checked Prayers
+    stand immediately after *A Prayer for the Clergy and People* (and after the automatic 1662
+    Ember Week prayers on 1662 Ember Days) and before *A Prayer for all Conditions of Men* (*A
+    Collect or Prayer for all Conditions of men* in 1662), matching 1928 p. 35 (*“To be used
+    before the Prayer for all Conditions of Men...”*) and the 1662 section heading; checked
+    Thanksgivings stand immediately after *A General Thanksgiving* and before *A Prayer of St.
+    Chrysostom*, matching 1928 p. 50 (*“To be used after the General Thanksgiving...”*) and the
+    1662 heading.
+  - **Judgment, said here so it can be overruled.** Although the 1928 rubrics (pp. 35, 50, 59)
+    and the 1662 heading permit occasional prayers to be appended after the Litany (and in 1928,
+    before the final blessing of the Penitential Office), when **The Litany**, the 1928
+    **Penitential Office**, or **Both** is active (`afterCollects !== "prayers"`), both
+    occasional pickers and any checked occasional prayers or thanksgivings are omitted at the
+    user’s request so the Litany or Penitential Office stands cleanly in place of the closing
+    prayers. On 1662 Ember Wednesdays and Fridays with the Litany, the automatic Ember Week
+    prayers restored in item 32 remain in place.
+- **Ephemeral per-office state and printing.** Selections live solely in memory in
+  `src/lib/ui-store.ts` (`occasionalBySlot`), keyed per Prayer Book, date, and office
+  (`` `${prayerBook}:${dateIso}:${office}` `` via `occasionalSlotKey()`), adding zero Settings
+  fields and zero `localStorage` keys: selections persist across tab switches for that office
+  during a session, start fresh on other dates or offices, and clear on reload. Two quiet,
+  collapsed-by-default collapsible boxes (**Additional Prayers** and **Additional Thanksgivings**, emitted via the
+  26th `Block` variant `occasional-picker` in `blocks.ts`) sit directly above their inserted
+  sections (`#occasional-prayers` and `#occasional-thanksgivings`) and are hidden in both native
+  browser print (`print:hidden`) and custom `OfficePrintDocument` output (`printMode === true`).
+  `buildPrintDocuments()` passes each slot’s own selections into `officeDocument()` so Current,
+  Full-day, and Multi-day booklets include checked prayers only on the specific day and office
+  where they were chosen (and omit them whenever a print-time Litany replaces Prayers), while
+  `OfficePrintSheet` summarizes the active count via `countPrintOccasional()`.
+
+`src/data/occasional-prayers.ts`, `src/lib/office/blocks.ts`, `src/lib/office/after-collects.ts`,
+`src/lib/office/office-document.ts`, `src/lib/office/office-1662.ts`,
+`src/lib/office/print-plan.ts`, `src/lib/ui-store.ts`,
+`src/components/office/OccasionalPicker.tsx`, `src/components/office/OfficeBlocks.tsx`,
+`src/components/office/OfficeView.tsx`, `src/components/office/OfficePrintSheet.tsx`, and
+`src/data/guide.ts`, pinned by `occasional-prayers.test.ts`, `after-collects.test.ts`,
+`office-document.test.ts`, `office-1662.test.ts`, `print-plan.test.ts`, `guide.test.ts`, and
+`scripts/print-smoke.mjs`.
+
 ## Open
 
 ### A. Ember Days when the anchor date is itself a Wednesday
