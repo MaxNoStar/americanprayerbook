@@ -13,6 +13,8 @@ import {
   buildPrintSlots,
   clampPrintDays,
   defaultPrintOptions,
+  formatLitanyDates,
+  getLitanySlots,
   type PrintDocumentSpec,
   type PrintInk,
   type PrintLayout,
@@ -40,6 +42,18 @@ const RANGE_OFFICES: readonly SegmentedOption<PrintRangeOffices>[] = [
   { id: "both", label: "Both" },
   { id: "mp", label: "Morning" },
   { id: "ep", label: "Evening" },
+];
+
+type LitanyToggle = "off" | "on";
+
+const LITANY_RANGE_OPTIONS: readonly SegmentedOption<LitanyToggle>[] = [
+  { id: "off", label: "Off" },
+  { id: "on", label: "Sun, Wed & Fri" },
+];
+
+const LITANY_DAY_OPTIONS: readonly SegmentedOption<LitanyToggle>[] = [
+  { id: "off", label: "Off" },
+  { id: "on", label: "Include Litany" },
 ];
 
 const LAYOUTS: readonly SegmentedOption<PrintLayout>[] = [
@@ -105,8 +119,9 @@ function PrintSheetBody({
   choices,
   onPrint,
 }: OfficePrintSheetProps) {
+  const initialLitany = settings.afterCollects === "litany" || settings.afterCollects === "both";
   const [options, setOptions] = useState<PrintOptions>(() =>
-    defaultPrintOptions(settings.showRubrics),
+    defaultPrintOptions(settings.showRubrics, initialLitany),
   );
   const [prevOpen, setPrevOpen] = useState(open);
   const [preloaded, setPreloaded] = useState<PreloadRecord | null>(null);
@@ -120,21 +135,25 @@ function PrintSheetBody({
   if (open !== prevOpen) {
     setPrevOpen(open);
     if (open) {
-      setOptions(defaultPrintOptions(settings.showRubrics));
+      setOptions(defaultPrintOptions(settings.showRubrics, initialLitany));
       setProgress(null);
       setSubmitting(false);
     }
   }
 
-  const { scope, days, rangeOffices, layout, ink, showRubrics } = options;
+  const { scope, days, rangeOffices, includeLitany, layout, ink, showRubrics } = options;
 
   const slots = useMemo(
     () => buildPrintSlots(date, office, { scope, days, rangeOffices }),
     [date, office, scope, days, rangeOffices],
   );
+  const litanySlots = useMemo(
+    () => getLitanySlots(slots, settings.prayerBook),
+    [slots, settings.prayerBook],
+  );
   const entries = useMemo(
-    () => buildPrintDocuments(slots, settings, choices, showRubrics),
-    [slots, settings, choices, showRubrics],
+    () => buildPrintDocuments(slots, settings, choices, showRubrics, includeLitany),
+    [slots, settings, choices, showRubrics, includeLitany],
   );
 
   const readyContent = preloaded && preloaded.entries === entries ? preloaded.content : null;
@@ -187,6 +206,7 @@ function PrintSheetBody({
       patch.scope !== undefined ||
       patch.days !== undefined ||
       patch.rangeOffices !== undefined ||
+      patch.includeLitany !== undefined ||
       patch.showRubrics !== undefined
     ) {
       requestIdRef.current += 1;
@@ -250,6 +270,27 @@ function PrintSheetBody({
     }
   }
 
+  const hasLitanySlots = litanySlots.length > 0;
+  const litanyActive = includeLitany && hasLitanySlots;
+  const litanyDatesLabel = formatLitanyDates(litanySlots);
+  const litanyOfficeNoun = litanySlots[0]?.office === "ep" ? "Evening Prayer" : "Morning Prayer";
+  const is1662EveningOnly =
+    settings.prayerBook === "1662" &&
+    ((scope === "range" && rangeOffices === "ep") || (scope === "current" && office === "ep"));
+  const showLitanySection = hasLitanySlots || scope === "range" || is1662EveningOnly;
+  const litanyDayWord = litanySlots.length === 1 ? "day" : "days";
+  const litanyHelpText = hasLitanySlots
+    ? includeLitany
+      ? litanySlots.length === 1
+        ? `Replaces the closing prayers at ${litanyOfficeNoun} on ${litanyDatesLabel}.`
+        : `Replaces the closing prayers at ${litanyOfficeNoun} on ${litanyDatesLabel} (${litanySlots.length} offices).`
+      : scope === "range"
+        ? `Standard closing prayers on every day. (${litanySlots.length} Litany ${litanyDayWord} in this range: ${litanyDatesLabel}.)`
+        : `Standard closing prayers. (${litanyDatesLabel} is a Litany day.)`
+    : is1662EveningOnly
+      ? "In the 1662 Prayer Book, the Litany is appointed after Morning Prayer only."
+      : "No Sundays, Wednesdays, or Fridays fall in this date range.";
+
   const bookLabel =
     settings.prayerBook === "1662"
       ? "1662 Book of Common Prayer"
@@ -261,12 +302,18 @@ function PrintSheetBody({
       : rangeOffices === "mp"
         ? "Morning Prayer"
         : "Evening Prayer";
-  const summaryLine =
+  const baseSummaryLine =
     scope === "current"
       ? `1 office · ${office === "mp" ? "Morning Prayer" : "Evening Prayer"} · ${longDate(date)}`
       : scope === "day"
         ? `2 offices · Morning and Evening Prayer · ${longDate(date)}`
         : `${slots.length} offices · ${rangeOfficeLabel} · ${rangeLabel}`;
+  const litanySummary = litanyActive
+    ? litanySlots.length === 1
+      ? " · with Litany"
+      : ` · Litany on ${litanySlots.length} days`
+    : "";
+  const summaryLine = `${baseSummaryLine}${litanySummary}`;
 
   const submitLabel = submitting
     ? "Preparing…"
@@ -366,6 +413,22 @@ function PrintSheetBody({
             </div>
           ) : null}
         </section>
+
+        {showLitanySection ? (
+          <section className="space-y-2 border-t border-rule/40 pt-4">
+            <p className="kicker">The Litany</p>
+            {hasLitanySlots ? (
+              <Segmented
+                look="panel"
+                value={includeLitany ? "on" : "off"}
+                options={scope === "range" ? LITANY_RANGE_OPTIONS : LITANY_DAY_OPTIONS}
+                onChange={(next) => updateOptions({ includeLitany: next === "on" })}
+                ariaLabel="Include the Litany"
+              />
+            ) : null}
+            <p className="font-ui text-xs leading-snug text-muted">{litanyHelpText}</p>
+          </section>
+        ) : null}
 
         <section className="space-y-2 border-t border-rule/40 pt-4">
           <p className="kicker">Page layout</p>

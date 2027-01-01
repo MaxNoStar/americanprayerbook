@@ -14,7 +14,8 @@ export type Choose = (name: ChoiceName, value: string) => void;
 const HEADING = {
   plain: "mb-3 text-center font-display text-lg print-keep-next",
   saint: "mb-4 text-center font-display text-xl print-keep-next",
-  service: "mb-2 text-center font-display text-lg tracking-wide print-keep-next",
+  service:
+    "mb-2 text-center font-display text-lg tracking-wide print-keep-next litany-service-heading",
 } as const;
 
 const SPACE = { apart: "my-4", wide: "my-8" } as const;
@@ -115,12 +116,12 @@ function OfficeBlock({
       return <p className="rubric mb-2 text-center print-keep-next">{block.text}</p>;
     case "subtitle":
       return (
-        <p className="mb-4 text-center font-display text-sm tracking-wide text-ink-soft print-keep-next">
+        <p className="mb-4 text-center font-display text-sm tracking-wide text-ink-soft print-keep-next litany-subtitle">
           {block.text}
         </p>
       );
     case "rubric":
-      return <Rubric>{block.text}</Rubric>;
+      return <Rubric closing={block.closing}>{block.text}</Rubric>;
     case "note":
       return <p className="rubric mt-3 print-keep-prev">*{block.text}</p>;
     case "source":
@@ -282,12 +283,12 @@ function Lines({ lines }: { lines: readonly string[] }) {
 
 function Petitions({ rows }: Pick<BlockOf<"petitions">, "rows">) {
   const petitions = rows.map((row, i) => (
-    <div key={i} className="my-3 print-atomic">
+    <div key={i} className="my-3 print-atomic litany-petition">
       <p>{row.v}</p>
-      {row.r ? <p className="mt-1 italic text-ink-soft">{row.r}</p> : null}
+      {row.r ? <p className="mt-1 italic text-ink-soft litany-response">{row.r}</p> : null}
     </div>
   ));
-  return rows.length > 1 ? <div className="my-4">{petitions}</div> : petitions;
+  return rows.length > 1 ? <div className="my-4 litany-group">{petitions}</div> : petitions;
 }
 
 function Bracketed({ prayer, names }: Pick<BlockOf<"bracketed">, "prayer" | "names">) {

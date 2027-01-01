@@ -1138,6 +1138,7 @@
   .print-keep-next {
     break-after: avoid;
     page-break-after: avoid;
+    -webkit-column-break-after: avoid;
     break-inside: avoid;
     page-break-inside: avoid;
   }
@@ -1145,6 +1146,7 @@
   .print-keep-prev {
     break-before: avoid;
     page-break-before: avoid;
+    -webkit-column-break-before: avoid;
     break-inside: avoid;
     page-break-inside: avoid;
   }
@@ -1190,6 +1192,10 @@
     page-break-inside: avoid;
   }
 
+  .office-print-body .litany-response {
+    padding-left: 0.9em;
+  }
+
   :root[data-print-layout="compact"] .office-print-document {
     page: bcp-compact;
   }
@@ -1212,8 +1218,32 @@
     margin-block: 0.45rem;
   }
 
+  :root[data-print-layout="compact"] .office-print-body .my-3 {
+    margin-block: 0.3rem;
+  }
+
+  :root[data-print-layout="compact"] .office-print-body .mb-4 {
+    margin-bottom: 0.45rem;
+  }
+
   :root[data-print-layout="compact"] .office-print-body .mt-10 {
     margin-top: 1rem;
+  }
+
+  :root[data-print-layout="compact"] .office-print-body .litany-group {
+    margin-block: 0.55rem;
+  }
+
+  :root[data-print-layout="compact"] .office-print-body .litany-petition {
+    margin-block: 0.25rem;
+  }
+
+  :root[data-print-layout="compact"] .office-print-body .litany-service-heading {
+    font-size: 1.18em;
+  }
+
+  :root[data-print-layout="compact"] .office-print-body .litany-subtitle {
+    font-size: 0.92em;
   }
 
   :root[data-print-layout="two-column"] .office-print-document {
@@ -1229,11 +1259,7 @@
   :root[data-print-layout="two-column"] .office-print-body {
     column-count: 2;
     column-gap: 0.32in;
-    column-rule: 0.5pt solid #d4d4d4;
-  }
-
-  :root[data-print-layout="two-column"] .office-print-masthead {
-    column-span: all;
+    column-rule: 0.5pt solid var(--color-rule);
   }
 
   :root[data-print-layout="two-column"] .office-print-body .my-8 {
@@ -1248,11 +1274,35 @@
     margin-block: 0.38rem;
   }
 
+  :root[data-print-layout="two-column"] .office-print-body .my-3 {
+    margin-block: 0.24rem;
+  }
+
+  :root[data-print-layout="two-column"] .office-print-body .mb-4 {
+    margin-bottom: 0.38rem;
+  }
+
   :root[data-print-layout="two-column"] .office-print-body .mt-10 {
     margin-top: 0.85rem;
   }
 
   :root[data-print-layout="two-column"] .office-print-body .mb-6 {
     margin-bottom: 0.55rem;
+  }
+
+  :root[data-print-layout="two-column"] .office-print-body .litany-group {
+    margin-block: 0.48rem;
+  }
+
+  :root[data-print-layout="two-column"] .office-print-body .litany-petition {
+    margin-block: 0.2rem;
+  }
+
+  :root[data-print-layout="two-column"] .office-print-body .litany-service-heading {
+    font-size: 1.18em;
+  }
+
+  :root[data-print-layout="two-column"] .office-print-body .litany-subtitle {
+    font-size: 0.92em;
   }
 }

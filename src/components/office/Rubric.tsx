@@ -1,3 +1,7 @@
-export function Rubric({ children }: { children: React.ReactNode }) {
-  return <p className="rubric my-4 print-keep-next">¶ {children}</p>;
+export function Rubric({ children, closing }: { children: React.ReactNode; closing?: boolean }) {
+  return (
+    <p className={closing ? "rubric my-4 print-keep-prev" : "rubric my-4 print-keep-next"}>
+      ¶ {children}
+    </p>
+  );
 }
