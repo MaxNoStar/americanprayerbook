@@ -421,8 +421,8 @@ const OCCASIONAL_1662_PRAYERS_COMMON: readonly OccasionalPrayer[] = [
   {
     id: "1662-plague",
     kind: "prayers",
-    title: "In the time of any common Plague of Sickness",
-    label: "In the time of any common Plague of Sickness",
+    title: "In the time of any common Plague or Sickness",
+    label: "In the time of any common Plague or Sickness",
     text: "O ALMIGHTY God, who in thy wrath didst send a plague upon thine own people in the wilderness, for their obstinate rebellion against Moses and Aaron; and also, in the time of king David, didst slay with the plague of pestilence threescore and ten thousand, and yet remembering thy mercy didst save the rest: Have pity upon us miserable sinners, who now are visited with great sickness and mortality; that like as thou didst then accept of an atonement, and didst command the destroying Angel to cease from punishing, so it may now please thee to withdraw from us this plague and grievous sickness; through Jesus Christ our Lord. Amen.",
   },
   {

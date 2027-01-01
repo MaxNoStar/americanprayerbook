@@ -108,12 +108,17 @@ function occasionalSlot(
   const section: Block = {
     kind: "section",
     id: kind === "prayers" ? "occasional-prayers" : "occasional-thanksgivings",
-    blocks: checked.flatMap((p): Block[] => [
-      ...(p.rubricBefore ? rubric(p.rubricBefore) : []),
-      { kind: "heading", text: p.title },
-      { kind: "said", text: p.text },
-      ...(p.rubricAfter ? rubric(p.rubricAfter) : []),
-    ]),
+    blocks: checked.map(
+      (p): Block => ({
+        kind: "section",
+        blocks: [
+          ...(p.rubricBefore ? rubric(p.rubricBefore) : []),
+          { kind: "heading", text: p.title },
+          { kind: "said", text: p.text },
+          ...(p.rubricAfter ? closingRubric(rubric, p.rubricAfter) : []),
+        ],
+      }),
+    ),
   };
 
   return [picker, section];

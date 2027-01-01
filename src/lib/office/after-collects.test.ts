@@ -322,22 +322,42 @@ test("1928 prayers mode places pickers and checked occasional prayers in canonic
     if (prayersSection.kind !== "section") {
       throw new Error(`expected section, got ${prayersSection.kind}`);
     }
+    assert.equal(prayersSection.blocks.length, 4, `${office}: each checked prayer in own section`);
+    for (const entry of prayersSection.blocks) {
+      if (entry.kind !== "section") {
+        throw new Error(`expected inner section wrapper, got ${entry.kind}`);
+      }
+      assert.equal(entry.id, undefined);
+    }
     assert.deepEqual(headings(prayersSection), [
       "A Prayer for Congress",
       "A Prayer to be used at the Meetings of Convention",
       "For Rain",
       "For Prisoners",
     ]);
-    // rubricBefore precedes Congress heading; rubricAfter follows Convention said text.
-    const firstBlock = prayersSection.blocks[0]!;
+    // rubricBefore precedes Congress heading (not closing); rubricAfter follows Convention
+    // with closing: true so print keeps it attached to its own prayer.
+    const congressSection = prayersSection.blocks[0]!;
+    if (congressSection.kind !== "section") {
+      throw new Error(`expected congress section, got ${congressSection.kind}`);
+    }
+    const firstBlock = congressSection.blocks[0]!;
     if (firstBlock.kind !== "rubric") {
       throw new Error(`expected rubricBefore, got ${firstBlock.kind}`);
     }
     assert.equal(firstBlock.text, "To be used during their Session.");
-    const convRubric = prayersSection.blocks.find(
-      (b) => b.kind === "rubric" && b.text.includes("General or Diocesan Convention"),
-    );
-    assert.ok(convRubric);
+    assert.equal(firstBlock.closing, undefined);
+
+    const convSection = prayersSection.blocks[1]!;
+    if (convSection.kind !== "section") {
+      throw new Error(`expected convention section, got ${convSection.kind}`);
+    }
+    const convRubric = convSection.blocks.at(-1);
+    if (!convRubric || convRubric.kind !== "rubric") {
+      throw new Error(`expected trailing convention rubric, got ${convRubric?.kind}`);
+    }
+    assert.match(convRubric.text, /General or Diocesan Convention/);
+    assert.equal(convRubric.closing, true);
 
     // Hiding rubrics omits rubricBefore and rubricAfter while keeping prayers.
     const hidden = afterCollects(

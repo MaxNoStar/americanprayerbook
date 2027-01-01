@@ -188,4 +188,10 @@ test("every occasional prayer obeys BCP drop-cap, curly apostrophe, Amen., and v
     convention1928?.rubricAfter ?? "",
     /now assembled \[or about to assemble\] in thy Name and Presence/,
   );
+
+  // Pin 1662 Sealed Book heading ("Plague or Sickness", not "of Sickness").
+  const plague1662 = OCCASIONAL_1662_ROYAL.find((p) => p.id === "1662-plague");
+  assert.ok(plague1662);
+  assert.equal(plague1662.title, "In the time of any common Plague or Sickness");
+  assert.equal(plague1662.label, "In the time of any common Plague or Sickness");
 });
