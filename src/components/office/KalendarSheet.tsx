@@ -4,35 +4,23 @@ import { Button } from "@/components/ui/button";
 import { SideSheet, SideSheetHeader } from "@/components/ui/side-sheet";
 import { longDate } from "@/lib/office/calendar";
 import {
-  LITURGICAL_COLORS,
+  MONTH_NAMES,
   YEAR_MAX,
   YEAR_MIN,
   buildMonthGrid,
   buildYearOverview,
   liturgicalColorLabel,
+  liturgicalColorsFor,
   notableDaysInMonth,
+  notableMonthLabel,
   type KalendarCell,
 } from "@/lib/office/kalendar-grid";
 import { useOfficeStore } from "@/lib/office/settings";
 import { todayIso } from "@/lib/office/today";
+import type { PrayerBookId } from "@/lib/office/types";
 import { addDays, cn, isoDate, parseIsoDate } from "@/lib/utils";
 
 const SELECTED = "kalendar-selected";
-
-const MONTH_NAMES = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-] as const;
 
 const WEEKDAY_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] as const;
 const WEEKDAY_LONG = [
@@ -72,11 +60,9 @@ function shiftMonths(d: Date, deltaMonths: number): Date {
 }
 
 function cellAriaLabel(cell: KalendarCell): string {
-  const parts = [
-    longDate(cell.date),
-    cell.title,
-    liturgicalColorLabel(cell.liturgical.color),
-  ];
+  const parts = [longDate(cell.date), cell.title];
+  if (cell.liturgical.holyDay?.transferred) parts.push("Transferred");
+  parts.push(liturgicalColorLabel(cell.liturgical.color));
   if (cell.observance) parts.push(cell.observance);
   if (cell.devotion) parts.push(cell.devotion.name);
   return parts.join(", ");
@@ -553,8 +539,6 @@ function KalendarBody({ date, onPick }: { date: Date; onPick: (next: Date) => vo
               </div>
             </div>
 
-            <ColorKey className="px-4 pb-3 sm:px-5 md:px-6" />
-
             {activeCell ? (
               <div className="mx-3.5 mb-3 rounded-[var(--radius-md)] border border-rule/45 bg-paper-deep/45 px-3.5 py-2.5 sm:mx-5 md:mx-6">
                 <div className="flex flex-wrap items-center gap-2">
@@ -598,6 +582,8 @@ function KalendarBody({ date, onPick }: { date: Date; onPick: (next: Date) => vo
               </div>
             ) : null}
 
+            <ColorKey prayerBook={prayerBook} className="mx-3.5 mb-3 sm:mx-5 md:mx-6" />
+
             {notable.length > 0 ? (
               <section
                 aria-labelledby="kalendar-notable-heading"
@@ -614,6 +600,8 @@ function KalendarBody({ date, onPick }: { date: Date; onPick: (next: Date) => vo
                     <button
                       key={item.iso}
                       type="button"
+                      aria-label={cellAriaLabel(item)}
+                      aria-current={item.isToday ? "date" : undefined}
                       onClick={() => onPick(item.date)}
                       className={cn(
                         "flex w-full items-start gap-3 border-b border-b-rule/25 border-l-2 px-4 py-2.5 text-left transition-colors duration-150 last:border-b-0 sm:px-5 md:px-6",
@@ -622,17 +610,30 @@ function KalendarBody({ date, onPick }: { date: Date; onPick: (next: Date) => vo
                           : "border-l-transparent hover:bg-paper-deep/45",
                       )}
                     >
-                      <span className="w-6 shrink-0 pt-0.5 text-right font-display text-base leading-none tabular-nums text-ink">
-                        {item.day}
+                      <span
+                        aria-hidden="true"
+                        className="flex w-10 shrink-0 flex-col items-center pt-0.5 text-center"
+                      >
+                        <span className="font-ui text-[0.65rem] font-medium leading-tight tracking-[0.04em] text-ink-soft">
+                          {notableMonthLabel(item.date.getMonth())}
+                        </span>
+                        <span className="mt-0.5 font-display text-lg font-medium leading-none tabular-nums text-ink">
+                          {item.day}
+                        </span>
                       </span>
                       <span
                         aria-hidden="true"
                         data-lit-color={item.liturgical.color}
-                        className="lit-swatch mt-1.5 size-2.5 shrink-0 rounded-full"
+                        className="lit-swatch mt-3 size-2.5 shrink-0 rounded-full"
                       />
                       <span className="min-w-0 flex-1">
                         <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                          <span className="font-ui text-[0.65rem] uppercase tracking-[0.12em] text-muted">
+                          <span
+                            className={cn(
+                              "font-ui text-[0.65rem] uppercase tracking-[0.12em]",
+                              item.isSelected ? "text-ink-soft" : "text-muted",
+                            )}
+                          >
                             {WEEKDAY_LONG[item.date.getDay()]}
                           </span>
                           {item.observance ? (
@@ -666,7 +667,7 @@ function KalendarBody({ date, onPick }: { date: Date; onPick: (next: Date) => vo
           </>
         ) : (
           <>
-            <ColorKey className="px-4 pt-3.5 pb-2 sm:px-5 md:px-6" />
+            <ColorKey prayerBook={prayerBook} className="mx-3.5 mt-3.5 mb-3 sm:mx-5 md:mx-6" />
             <div className="grid grid-cols-2 gap-2.5 px-3.5 pb-6 sm:grid-cols-3 sm:px-5 md:px-6">
               {yearOverview.map((m) => {
                 const isCurrentView = m.month === viewMonth;
@@ -731,26 +732,34 @@ function KalendarBody({ date, onPick }: { date: Date; onPick: (next: Date) => vo
   );
 }
 
-function ColorKey({ className }: { className?: string }) {
+function ColorKey({ prayerBook, className }: { prayerBook: PrayerBookId; className?: string }) {
   return (
-    <ul
-      aria-label="Liturgical colors"
-      className={cn("flex flex-wrap items-center gap-x-3 gap-y-1.5", className)}
+    <section
+      aria-labelledby="kalendar-color-key-heading"
+      className={cn(
+        "rounded-[var(--radius-md)] border border-rule/45 bg-paper-deep/30 px-3.5 py-2.5",
+        className,
+      )}
     >
-      {LITURGICAL_COLORS.map((c) => (
-        <li
-          key={c.id}
-          title={c.meaning}
-          className="inline-flex items-center gap-1.5 font-ui text-[0.7rem] text-ink-soft"
-        >
-          <span
-            aria-hidden="true"
-            data-lit-color={c.id}
-            className="lit-swatch size-2.5 shrink-0 rounded-full"
-          />
-          <span>{c.label}</span>
-        </li>
-      ))}
-    </ul>
+      <h3
+        id="kalendar-color-key-heading"
+        className="mb-2 font-ui text-[0.65rem] uppercase tracking-[0.14em] text-ink-soft"
+      >
+        Liturgical color key
+      </h3>
+      <dl className="space-y-1.5">
+        {liturgicalColorsFor(prayerBook).map((c) => (
+          <div key={c.id} className="grid grid-cols-[auto_3.25rem_1fr] items-start gap-x-2">
+            <span
+              aria-hidden="true"
+              data-lit-color={c.id}
+              className="lit-swatch mt-[3px] size-3 shrink-0 rounded-[3px]"
+            />
+            <dt className="font-ui text-xs font-medium leading-snug text-ink">{c.label}</dt>
+            <dd className="font-ui text-xs leading-snug text-ink-soft">{c.meaning}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
   );
 }
