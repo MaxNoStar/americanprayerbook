@@ -162,7 +162,9 @@ test("1662 Ember Day Litany emits Ember Week prayers after #litany and before St
     const block = afterCollects("mp", settings, "ruler", rubricPrinter(true), {
       isEmberDay: true,
     });
-    assert.equal(block.kind, "section");
+    if (block.kind !== "section") {
+      throw new Error(`expected section block, got ${block.kind}`);
+    }
 
     const top = block.blocks;
     const litanyIdx = top.findIndex((b) => b.kind === "section" && b.id === "litany");
