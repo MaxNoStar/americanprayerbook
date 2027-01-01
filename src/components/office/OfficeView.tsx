@@ -5,14 +5,17 @@ import { OfficeBlocks, type Choose } from "./OfficeBlocks";
 import { OfficeHeader } from "./OfficeHeader";
 import { OfficePrintDocument, type PreparedPrintJob } from "./OfficePrintDocument";
 import { OfficePrintSheet } from "./OfficePrintSheet";
-import { FIRST_CHOICES } from "@/lib/office/blocks";
+import { FIRST_CHOICES, occasionalSlotKey } from "@/lib/office/blocks";
 import { officeDocument } from "@/lib/office/office-document";
 import { formatPrintTitle } from "@/lib/office/print-plan";
 import { selectSettings, useOfficeStore } from "@/lib/office/settings";
 import type { OfficeId } from "@/lib/office/types";
 import { useFontSizeClass } from "@/lib/office/use-font-size";
 import { startCustomPrintJob } from "@/lib/print";
+import { useUiStore } from "@/lib/ui-store";
 import { cn, isoDate } from "@/lib/utils";
+
+const EMPTY_OCCASIONAL: readonly string[] = [];
 
 /** The office of a day. What it says is decided in `officeDocument`. */
 export function OfficeView({
@@ -28,6 +31,9 @@ export function OfficeView({
 }) {
   const settings = useOfficeStore(useShallow(selectSettings));
   const patch = useOfficeStore((s) => s.patch);
+  const occasionalBySlot = useUiStore((s) => s.occasionalBySlot);
+  const toggleOccasional = useUiStore((s) => s.toggleOccasional);
+  const clearOccasional = useUiStore((s) => s.clearOccasional);
   const [choices, setChoices] = useState(FIRST_CHOICES);
   const [kalendarOpen, setKalendarOpen] = useState(false);
   const [printOpen, setPrintOpen] = useState(false);
@@ -42,9 +48,21 @@ export function OfficeView({
   }, []);
   const fs = useFontSizeClass();
 
+  const slotKey = occasionalSlotKey(settings.prayerBook, isoDate(date), office);
+  const occasionalIds = occasionalBySlot[slotKey] ?? EMPTY_OCCASIONAL;
+
+  const handleToggleOccasional = useCallback(
+    (id: string) => toggleOccasional(slotKey, id),
+    [toggleOccasional, slotKey],
+  );
+  const handleClearOccasional = useCallback(
+    (ids: readonly string[]) => clearOccasional(slotKey, ids),
+    [clearOccasional, slotKey],
+  );
+
   const { heading, blocks } = useMemo(
-    () => officeDocument(date, office, settings, choices),
-    [date, office, settings, choices],
+    () => officeDocument(date, office, settings, choices, occasionalIds),
+    [date, office, settings, choices, occasionalIds],
   );
 
   useEffect(() => {
@@ -83,7 +101,12 @@ export function OfficeView({
             fs,
           )}
         >
-          <OfficeBlocks blocks={blocks} onChoose={choose} />
+          <OfficeBlocks
+            blocks={blocks}
+            onChoose={choose}
+            onToggleOccasional={handleToggleOccasional}
+            onClearOccasional={handleClearOccasional}
+          />
         </main>
 
         <KalendarSheet
@@ -103,6 +126,7 @@ export function OfficeView({
           office={office}
           settings={settings}
           choices={choices}
+          occasionalBySlot={occasionalBySlot}
           onPrint={handleStartPrint}
         />
       </div>

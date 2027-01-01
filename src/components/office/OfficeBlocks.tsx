@@ -1,3 +1,4 @@
+import { OccasionalPicker } from "./OccasionalPicker";
 import { OfficeReading } from "./OfficeReading";
 import { PsalmSection } from "./PsalmSection";
 import { Rubric } from "./Rubric";
@@ -44,6 +45,8 @@ function blockKey(block: Block, index: number): string | number {
       return block.id ?? index;
     case "choice":
       return block.name;
+    case "occasional-picker":
+      return `occasional-picker:${block.slot}`;
     default:
       return index;
   }
@@ -53,11 +56,15 @@ function blockKey(block: Block, index: number): string | number {
 export function OfficeBlocks({
   blocks,
   onChoose,
+  onToggleOccasional,
+  onClearOccasional,
   preloaded,
   printMode = false,
 }: {
   blocks: readonly Block[];
   onChoose: Choose;
+  onToggleOccasional?: (id: string) => void;
+  onClearOccasional?: (ids: readonly string[]) => void;
   preloaded?: PreloadedOfficeContent;
   printMode?: boolean;
 }) {
@@ -66,6 +73,8 @@ export function OfficeBlocks({
       key={blockKey(block, i)}
       block={block}
       onChoose={onChoose}
+      onToggleOccasional={onToggleOccasional}
+      onClearOccasional={onClearOccasional}
       preloaded={preloaded}
       printMode={printMode}
     />
@@ -75,11 +84,15 @@ export function OfficeBlocks({
 function OfficeBlock({
   block,
   onChoose,
+  onToggleOccasional,
+  onClearOccasional,
   preloaded,
   printMode,
 }: {
   block: Block;
   onChoose: Choose;
+  onToggleOccasional?: (id: string) => void;
+  onClearOccasional?: (ids: readonly string[]) => void;
   preloaded?: PreloadedOfficeContent;
   printMode: boolean;
 }) {
@@ -99,6 +112,8 @@ function OfficeBlock({
           <OfficeBlocks
             blocks={block.blocks}
             onChoose={onChoose}
+            onToggleOccasional={onToggleOccasional}
+            onClearOccasional={onClearOccasional}
             preloaded={preloaded}
             printMode={printMode}
           />
@@ -214,6 +229,17 @@ function OfficeBlock({
       return <HymnText hymn={block.hymn} rubric={block.rubric} omitId={printMode} />;
     case "choice":
       return printMode ? null : <Choice block={block} onChoose={onChoose} />;
+    case "occasional-picker":
+      return printMode ? null : (
+        <OccasionalPicker
+          slot={block.slot}
+          title={block.title}
+          selected={block.selected}
+          options={block.options}
+          onToggle={onToggleOccasional}
+          onClear={onClearOccasional}
+        />
+      );
     case "psalms":
       return (
         <PsalmSection

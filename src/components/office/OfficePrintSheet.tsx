@@ -12,6 +12,7 @@ import {
   buildPrintDocuments,
   buildPrintSlots,
   clampPrintDays,
+  countPrintOccasional,
   defaultPrintOptions,
   formatLitanyDates,
   getLitanySlots,
@@ -89,6 +90,7 @@ type OfficePrintSheetProps = {
   office: OfficeId;
   settings: Settings;
   choices: OfficeChoices;
+  occasionalBySlot?: Readonly<Record<string, readonly string[]>>;
   onPrint: (job: PreparedPrintJob) => void;
 };
 
@@ -117,6 +119,7 @@ function PrintSheetBody({
   office,
   settings,
   choices,
+  occasionalBySlot,
   onPrint,
 }: OfficePrintSheetProps) {
   const initialLitany = settings.afterCollects === "litany" || settings.afterCollects === "both";
@@ -152,8 +155,13 @@ function PrintSheetBody({
     [slots, settings.prayerBook],
   );
   const entries = useMemo(
-    () => buildPrintDocuments(slots, settings, choices, showRubrics, includeLitany),
-    [slots, settings, choices, showRubrics, includeLitany],
+    () =>
+      buildPrintDocuments(slots, settings, choices, showRubrics, includeLitany, occasionalBySlot),
+    [slots, settings, choices, showRubrics, includeLitany, occasionalBySlot],
+  );
+  const occasionalCount = useMemo(
+    () => countPrintOccasional(slots, settings, includeLitany, occasionalBySlot),
+    [slots, settings, includeLitany, occasionalBySlot],
   );
 
   const readyContent = preloaded && preloaded.entries === entries ? preloaded.content : null;
@@ -313,7 +321,11 @@ function PrintSheetBody({
       ? " · with Litany"
       : ` · Litany on ${litanySlots.length} days`
     : "";
-  const summaryLine = `${baseSummaryLine}${litanySummary}`;
+  const occasionalSummary =
+    occasionalCount > 0
+      ? ` · ${occasionalCount} additional ${occasionalCount === 1 ? "prayer" : "prayers"}`
+      : "";
+  const summaryLine = `${baseSummaryLine}${litanySummary}${occasionalSummary}`;
 
   const submitLabel = submitting
     ? "Preparing…"
